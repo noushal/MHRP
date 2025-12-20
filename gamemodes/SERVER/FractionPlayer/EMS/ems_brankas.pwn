@@ -26,20 +26,20 @@ CMD:setbems(playerid, params[])
 {
     if(AccountData[playerid][pAdmin] == 7)
     {
-        new jumlah, str[128];
-        if(sscanf(params, "d", jumlah))
+        new amount, str[128];
+        if(sscanf(params, "d", amount))
         {
-            ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbems [jumlah]");
+            ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbems [amount]");
             return 1;
         }
 
-        MoneySamd = jumlah;
-        Medkit = jumlah;
-        PillStress = jumlah;
-        Bandage = jumlah;
+        MoneySamd = amount;
+        Medkit = amount;
+        PillStress = amount;
+        Bandage = amount;
         BrankasEms_Save();
 
-        format(str, sizeof str, "Successfully set the EMS Safe amount to %d", jumlah);
+        format(str, sizeof str, "Successfully set the EMS Safe amount to %d", amount);
         ShowTDN(playerid, NOTIFICATION_SUKSES, str);
     }
     return 1;

@@ -44,27 +44,27 @@ GetFactNameGarage(id)
     {
         if(FactionGarage[id][fgType] == 1) //polisi
         {
-            format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[Nexodus City Police Department]");
+            format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[MHRP Police Department]");
         }
         else if(FactionGarage[id][fgType] == 2) // pemerintah
         {
-            format(frmtname, sizeof(frmtname), ""LIGHTSKYBLUE1"[Nexodus Regional Government]");
+            format(frmtname, sizeof(frmtname), ""LIGHTSKYBLUE1"[MHRP Regional Government]");
         }
         else if(FactionGarage[id][fgType] == 3) // EMS
         {
-            format(frmtname, sizeof(frmtname), ""VIOLETRED1"[Nexodus City EMS]");
+            format(frmtname, sizeof(frmtname), ""VIOLETRED1"[MHRP EMS]");
         }
         else if(FactionGarage[id][fgType] == 4) // Trans
         {
-            format(frmtname, sizeof(frmtname), ""YELLOW"[TRANS Nexodus City]");
+            format(frmtname, sizeof(frmtname), ""YELLOW"[TRANS MHRP]");
         }
         else if(FactionGarage[id][fgType] == 5) // Bengkel
         {
-            format(frmtname, sizeof(frmtname), ""LIGHTGREEN"[Nexodus City Workshop]");
+            format(frmtname, sizeof(frmtname), ""LIGHTGREEN"[MHRP Workshop]");
         }
         else if(FactionGarage[id][fgType] == 6) // EMS
         {
-            format(frmtname, sizeof(frmtname), ""TOMATO1"[Nexodus City Merchant]");
+            format(frmtname, sizeof(frmtname), ""TOMATO1"[MHRP Merchant]");
         }
     }
     return frmtname;
@@ -113,10 +113,10 @@ FactGarage_Rebuild(id)
         if(DestroyDynamic3DTextLabel(FactionGarage[id][fgLabel]))
             FactionGarage[id][fgLabel] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
         
-        if(FactionGarage[id][fgaragePos][0] != 0.0) // This seems to be a check if the garage exists, but it's not very robust.
+        if(FactionGarage[id][fgaragePos][0] != 0.0)
         {
             new shstr[598];
-            format(shstr, sizeof(shstr), "%s\n"GREEN"%s"WHITE"\nGarasi Fraksi\nGunakan "YELLOW"'/fgarage'"WHITE" untuk mengakses menu garasi", GetFactNameGarage(id), FactionGarage[id][fgName]);
+            format(shstr, sizeof(shstr), "%s\n"GREEN"%s"WHITE"\nFaction Garage\nUse "YELLOW"'/fgarage'"WHITE" to access the garage menu", GetFactNameGarage(id), FactionGarage[id][fgName]);
             FactionGarage[id][fgPickup] = CreateDynamicPickup(1239, 23, FactionGarage[id][fgaragePos][0], FactionGarage[id][fgaragePos][1], FactionGarage[id][fgaragePos][2], FactionGarage[id][fgWorld], FactionGarage[id][fgInterior], -1, 20.0);
             FactionGarage[id][fgLabel] = CreateDynamic3DTextLabel(shstr, -1, FactionGarage[id][fgaragePos][0], FactionGarage[id][fgaragePos][1], FactionGarage[id][fgaragePos][2] + 0.65, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, FactionGarage[id][fgWorld], FactionGarage[id][fgInterior], -1);
         }
@@ -151,14 +151,14 @@ public LoadFactionGarage()
             FactGarage_Rebuild(fid);
             Iter_Add(DynamicFactGarage, fid);
         }
-        printf("[Dynamic Faction Garage]: Jumlah total garasi faction yang dimuat %d", cache_num_rows());
+        printf("[Dynamic Faction Garage]: Total number of faction garages loaded %d", cache_num_rows());
     }
 }
 
 FUNC::OnFactionGarageCreated(playerid, id)
 {
     FactGarageSave(id);
-    Info(playerid, "Berhasil membuat Garasi Fraksi Dinamis ID: %d dengan ID Fraksi: %d", id, FactionGarage[id][fgType]);
+    Info(playerid, "Successfully created Dynamic Faction Garage ID: %d with Faction ID: %d", id, FactionGarage[id][fgType]);
     return 1;
 }
 
@@ -167,10 +167,10 @@ CMD:addfgarage(playerid, params[])
     if(AccountData[playerid][pAdmin] < 5) return PermissionError(playerid);
 
     new id = Iter_Free(DynamicFactGarage);
-    if(id == -1) return Error(playerid, "No dapat menambahkan Garasi Fraksi Dinamis lagi!");
+    if(id == -1) return Error(playerid, "Cannot add any more Dynamic Faction Garages!");
     
     new type, frmxt[258];
-    if(sscanf(params, "ds[258]", type, frmxt)) return Syntax(playerid, "/addfgarage [id fraksi] [nama] (1.Polisi 2.Pemerintah 3.EMS 4.Trans 5.Bengkel 6.Pedagang)");
+    if(sscanf(params, "ds[258]", type, frmxt)) return Syntax(playerid, "/addfgarage [factionId] [name] (1.Police 2.Government 3.EMS 4.Trans 5.Workshop 6.Trader)");
     if(type < 1 || type > 6) return Error(playerid, "ID Fraksi No valid!");
 
     GetPlayerPos(playerid, FactionGarage[id][fgaragePos][0], FactionGarage[id][fgaragePos][1], FactionGarage[id][fgaragePos][2]);
@@ -200,9 +200,9 @@ CMD:removefgarage(playerid, params[])
     if(AccountData[playerid][pAdmin] < 5) return PermissionError(playerid);
 
     new id;
-    if(id < 0 || id >= MAX_DYNAMIC_FACTION_GARAGE) return Error(playerid, "ID Garasi Fraksi No valid!");
+    if(id < 0 || id >= MAX_DYNAMIC_FACTION_GARAGE) return Error(playerid, "Invalid Faction Garage ID!");
     if(sscanf(params, "d", id)) return Syntax(playerid, "/removefgarage [id]");
-    if(!Iter_Contains(DynamicFactGarage, id)) return Error(playerid, "ID Garasi Fraksi No ditemukan!");
+    if(!Iter_Contains(DynamicFactGarage, id)) return Error(playerid, "Faction Garage ID not found!");
 
     FactionGarage[id][fgExists] = false;
     FactionGarage[id][fgType] = FactionGarage[id][fgInterior] = FactionGarage[id][fgWorld] = 0;
@@ -212,7 +212,7 @@ CMD:removefgarage(playerid, params[])
     
     FactGarage_Rebuild(id);
     Iter_Remove(DynamicFactGarage, id);
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Menghapus Garasi Fraksi ID %d", AccountData[playerid][pAdminname], id);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Deleting Faction Garage ID %d", AccountData[playerid][pAdminname], id);
 
     new query[125];
     mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `factiongarage` WHERE `ID`=%d", id);
@@ -229,13 +229,13 @@ CMD:editfgarage(playerid, params[])
         option[24],
         nextParams[128];
     
-    if(id < 0 || id >= MAX_DYNAMIC_FACTION_GARAGE) return Error(playerid, "ID Garasi Fraksi No valid!");
+    if(id < 0 || id >= MAX_DYNAMIC_FACTION_GARAGE) return Error(playerid, "Invalid Faction Garage ID!");
     if(sscanf(params, "ds[24]S()[128]", id, option, nextParams))
     {
-        Syntax(playerid, "/editfgarage [id] [opsi] (position, spawnveh, name, faction)");
+        Syntax(playerid, "/editfgarage [id] [option] (position, spawnveh, name, faction)");
         return 1;
     }
-    if(!Iter_Contains(DynamicFactGarage, id)) return Error(playerid, "ID Garasi Fraksi No ditemukan!");
+    if(!Iter_Contains(DynamicFactGarage, id)) return Error(playerid, "Faction Garage ID not found!");
     if(!strcmp(option, "position", true))
     {
         GetPlayerPos(playerid, FactionGarage[id][fgaragePos][0], FactionGarage[id][fgaragePos][1], FactionGarage[id][fgaragePos][2]);
@@ -244,7 +244,7 @@ CMD:editfgarage(playerid, params[])
 
         FactGarage_Rebuild(id);
         FactGarageSave(id);
-        Info(playerid, "Anda mengubah posisi Garasi Fraksi ID %d", id);
+        Info(playerid, "You changed the position of the Faction Garage ID %d", id);
     }
     else if(!strcmp(option, "spawnveh", true))
     {
@@ -255,28 +255,28 @@ CMD:editfgarage(playerid, params[])
 
         FactGarage_Rebuild(id);
         FactGarageSave(id);
-        Info(playerid, "Anda mengubah posisi spawn Vehicle dari Garasi Fraksi ID %d", id);
+        Info(playerid, "You changed the vehicle spawn position of the Faction Garage ID %d", id);
     }
     else if(!strcmp(option, "name", true))
     {
         new frmxt[258];
-        if(sscanf(nextParams, "s[258]", frmxt)) return Syntax(playerid, "/editfgarage [id] name [nama baru]");
-        if(strlen(frmxt) < 1) return Error(playerid, "Nama No boleh kurang dari 1 karakter!");
+        if(sscanf(nextParams, "s[258]", frmxt)) return Syntax(playerid, "/editfgarage [id] name [new name]");
+        if(strlen(frmxt) < 1) return Error(playerid, "Name must not be less than 1 character!");
 
         strunpack(FactionGarage[id][fgName], frmxt, sizeof(frmxt));
         FactGarage_Rebuild(id);
         FactGarageSave(id);
-        Info(playerid, "Anda mengubah nama Garasi Fraksi ID %d menjadi %s", id, frmxt);
+        Info(playerid, "You changed the name of the Faction Garage ID %d to %s", id, frmxt);
     }
     else if(!strcmp(option, "faction", true))
     {
         new type;
-        if(sscanf(nextParams, "d", type)) return Syntax(playerid, "/editfgarage [id] faction [fraksi baru] (1.Kepolisian 2.Pemerintah 3.EMS 4.Trans 5.Bengkel 6.Pedagang)");
+        if(sscanf(nextParams, "d", type)) return Syntax(playerid, "/editfgarage [id] faction [new faction] (1.Police 2.Government 3.EMS 4.Trans 5.Workshop 6.Trader)");
 
         FactionGarage[id][fgType] = type;
         FactGarage_Rebuild(id);
         FactGarageSave(id);
-        Info(playerid, "Anda mengubah Fraksi dari Garasi Fraksi Dinamis ID %d menjadi %d", id, type);
+        Info(playerid, "You changed the faction of the Dynamic Faction Garage ID %d to %d", id, type);
     }
     return 1;
 }
@@ -288,11 +288,11 @@ CMD:fgarage(playerid, params[])
     new fgid = FactGarageNearest(playerid);
     if(fgid != -1)
     {
-        if(AccountData[playerid][pFaction] != FactionGarage[fgid][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Garasi ini hanya untuk anggota fraksi tertentu!");
-        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sadarkan diri!");
-        ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE_MENU, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Nexodus Roleplay "WHITE"- Garasi %s", GetFactGarageType(fgid)), "Keluarkan Vehicle\n"GRAY"Simpan Vehicle", "Select", "Cancel");
+        if(AccountData[playerid][pFaction] != FactionGarage[fgid][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This garage is only for members of a specific faction!");
+        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+        ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE_MENU, DIALOG_STYLE_LIST, sprintf(""MHRP"MHRP Roleplay "WHITE"- Garage %s", GetFactGarageType(fgid)), "Take out vehicle\n"GRAY"Store Vehicle", "Select", "Cancel");
     }
-    else ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No berada di dekat garasi fraksi!");
+    else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near the faction garage!");
     return 1;
 }
 
@@ -305,9 +305,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             new id = FactGarageNearest(playerid);
             if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near a faction garage!");
             if(!response) return 1; // Player cancelled
-            if(AccountData[playerid][pFaction] != FactionGarage[id][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Garasi ini hanya untuk anggota fraksi tertentu!");
-            if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sadarkan diri!");
-            if(CountPlayerFactVeh(playerid) >= 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah mengeluarkan Vehicle!");
+            if(AccountData[playerid][pFaction] != FactionGarage[id][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This garage is only for members of a specific faction!");
+            if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+            if(CountPlayerFactVeh(playerid) >= 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already taken out the vehicle!");
             switch(listitem)
             {
                 case 0: //sultan
@@ -349,8 +349,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             new fgid = FactGarageNearest(playerid);
             if(fgid == -1) return 0;
             if(!response) return 1; // Player cancelled
-            if(AccountData[playerid][pFaction] != FactionGarage[fgid][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Garasi ini hanya untuk anggota fraksi tertentu!");
-            if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sadarkan diri!");
+            if(AccountData[playerid][pFaction] != FactionGarage[fgid][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This garage is only for members of a specific faction!");
+            if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             switch(listitem)
             {
                 case 0: //Take out
@@ -359,47 +359,47 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         case 1: //polisi
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE1, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
-                            "Sultan Sabhara\
-                            \n"GRAY"Sanchez Sabhara\
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE1, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            "Sultan Patrol\
+                            \n"GRAY"Sanchez Patrol\
                             \nFBI Rancher\
-                            \n"GRAY"Mobil Tahanan\
+                            \n"GRAY"Prisoner Transport Vehicle\
                             \nHPV 1000\
-                            \n"GRAY"Mobil Patwal\
-                            \nBarracuda\
-                            \n"GRAY"Insurgent", "Select", "Cancel");
+                            \n"GRAY"Escort Vehicle\
+                            \nArmored Vehicle I\
+                            \n"GRAY"Armored Vehicle II", "Select", "Cancel");
                         } // The dialog options are in Indonesian, I will leave them as is unless you want them translated too.
                         case 2: //government
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE2, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
-                            "Mobil Gubernur\
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE2, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            "Governors Car\
                             \n"GRAY"Stratum\
                             \nRomero", "Select", "Cancel");
                         }
                         case 3: //EMS
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE3, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE3, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
                             "Ambulance\
                             \n"GRAY"FBI Rancher\
                             \nSanchez EMS\
-                            \n"GRAY"Mobil Jenazah", "Select", "Cancel");
+                            \n"GRAY"Corpse Transport Vehicle", "Select", "Cancel");
                         }
                         case 4: //Trans
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE4, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE4, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
                             "Taxi\
                             \n"GRAY"Cabbie\
                             \nPremier Trans", "Select", "Cancel");
                         }
                         case 5: // Workshop
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE5, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
-                            "Mobil Derek\
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE5, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            "Tow Truck\
                             \n"GRAY"Sanchez", "Select", "Cancel");
                         }
                         case 6: //merchant
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE6, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE6, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
                             "Rancher\
                             \n"GRAY"Sanchez", "Select", "Cancel");
                         }
@@ -407,9 +407,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1: // Store vehicle
                 {
-                    if(!CountPlayerFactVeh(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum pernah mengeluarkan Vehicle!");
+                    if(!CountPlayerFactVeh(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have not taken out any vehicle yet!");
                     VehicleFaction_Delete(playerid);
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Vehicle berhasil dikembalikan ke garasi fraksi.");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "The vehicle has been successfully returned to the faction garage.");
                 }
             }
         }

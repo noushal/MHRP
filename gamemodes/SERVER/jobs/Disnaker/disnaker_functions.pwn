@@ -81,7 +81,7 @@ Dialog:DISNAKER_MENU(playerid, response, listitem, inputtext[])
                 countkargo, 
                 countrecycler,
 				countmixers);
-                ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Disnaker", string, "Select", "Cancel");*/
+                ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Disnaker", string, "Select", "Cancel");*/
                 forex(i, 69)
                 {
                     PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
@@ -116,7 +116,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.0, 1480.9910, -1803.2869, 13.6628))
         {
-            Dialog_Show(playerid, DISNAKER_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Menu",
+            Dialog_Show(playerid, DISNAKER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Menu",
             "Get Job\n"GRAY"Create ID Card", "Select", "Cancel");
         }
         /*if(IsPlayerInRangeOfPoint(playerid, 2.0, 1376.7292, 1573.6344, 17.0003))
@@ -197,7 +197,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             countpetani, 
             countkargo, 
             countrecycler);
-            ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Disnaker", string, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Disnaker", string, "Select", "Cancel");
 		}*/
     }
     return 1;
@@ -215,14 +215,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_MINER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Penambang!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Penambang!");
                     MinerJobStuffs(playerid);
                 }
                 case 1:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_LUMBERJACK;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Kayu!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Kayu!");
                     LoadVarsLumber(playerid);
                     
                 }
@@ -230,49 +230,49 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_BUS;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Supir Bus!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Supir Bus!");
                     LoadVarsBus(playerid);
                 }
                 case 3:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_BUTCHER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Ayam!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Ayam!");
                     LoadVarsButcher(playerid);
                 }
                 case 4:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_TAILOR;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Jahit!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Jahit!");
                     LoadVarsTailor(playerid);
                 }
                 case 5:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_OILMAN;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Minyak!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Minyak!");
                     LoadVarsOilman(playerid);
                 }
                 case 6:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_FISHERMAN;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Nelayan!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Nelayan!");
                     LoadVarsFisherman(playerid);
                 }
                 case 7:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_MILKER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Pemerah Susu!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Pemerah Susu!");
                     LoadVarsMilker(playerid);
                 }
                 case 8:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_FARMER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Petani!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Petani!");
                     LoadVarsFarmer(playerid);
                 }
                 case 9:// // This is a comment, not user-facing text.
@@ -286,27 +286,27 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_RECYCLER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Recycler!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Recycler!");
                     LoadVarsDaur(playerid);
                 }
                 case 11:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_DRIVER_MIXERS;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Driver Mixer!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Driver Mixer!");
                 }
                 case 12:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_NONE;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil menjadi seorang Pengangguran!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil to seorang Pengangguran!");
                 }
                 case 13:// // This is a comment, not user-facing text.
                 {
                     ShowTDN(playerid, NOTIFICATION_WARNING, "Sedang dalam perbaikan!");
                     // UnloadVarsPlayerJob(playerid);
                     // AccountData[playerid][pJob] = JOB_TRASHMASTER;
-                    // ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Sampah!");
+                    // ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Sampah!");
                     // LoadVarsTrashmaster(playerid);
                 }
             }*/

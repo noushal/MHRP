@@ -213,7 +213,7 @@ Dialog:TagsMenu(playerid, response, listitem, inputtext[])
 				}
 				case 1: // Editing Text
 				{
-                    Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Text",
+                    Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Text",
                     "Please enter the text/graffiti you want to create:\
                     \n(n) = to create a new line/text below\
                     \n(r) = to make the text color red\
@@ -227,15 +227,15 @@ Dialog:TagsMenu(playerid, response, listitem, inputtext[])
                 }
 				case 2: // Font Name
 				{
-					Dialog_Show(playerid, TagsFont, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Font Name", object_font, "Change", "Back");
+					Dialog_Show(playerid, TagsFont, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Font Name", object_font, "Change", "Back");
 				}
 				case 3: // Font Name
 				{
-					Dialog_Show(playerid, TagsFontSize, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Font Size", WHITE"Current size: "YELLOW"%d\n\n"WHITE"Enter a font size from 1 to "#TAGS_DEFAULT_MAX_SIZE":", "Update", "Back", GetPVarInt(playerid, "TagsSize"));
+					Dialog_Show(playerid, TagsFontSize, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Font Size", WHITE"Current size: "YELLOW"%d\n\n"WHITE"Enter a font size from 1 to "#TAGS_DEFAULT_MAX_SIZE":", "Update", "Back", GetPVarInt(playerid, "TagsSize"));
 				}
 				case 4: // Font Color
 				{
-					Dialog_Show(playerid, TagsColor, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Font Color", color_string, "Change", "Back");
+					Dialog_Show(playerid, TagsColor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Font Color", color_string, "Change", "Back");
 				}
 				case 5: // Toggle bold
 				{
@@ -263,10 +263,10 @@ Dialog:TagsText(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(isnull(inputtext))
-			return Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Text", WHITE"error: text cannot be empty!!\n\nEnter the text to display on the spray tag:\n\nFormat code:\n- (n): for a new line | (b): for blue | (bl): for black | (g): for green\n- (r): for red | (y): for yellow | (w): for white", "Change", "Back");
+			return Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Text", WHITE"error: text cannot be empty!!\n\nEnter the text to display on the spray tag:\n\nFormat code:\n- (n): for a new line | (b): for blue | (bl): for black | (g): for green\n- (r): for red | (y): for yellow | (w): for white", "Change", "Back");
 
 		if(strlen(inputtext) > TAGS_TEXT_LENGTH)
-			return Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Text", WHITE"error: text is limited to 1 - "#TAGS_TEXT_LENGTH" characters!\n\nEnter the text to display on the spray tag:\n\nFormat code:\n- (n): for a new line | (b): for blue | (bl): for black | (g): for green\n- (r): for red | (y): for yellow | (w): for white", "Change", "Back");
+			return Dialog_Show(playerid, TagsText, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Text", WHITE"error: text is limited to 1 - "#TAGS_TEXT_LENGTH" characters!\n\nEnter the text to display on the spray tag:\n\nFormat code:\n- (n): for a new line | (b): for blue | (bl): for black | (g): for green\n- (r): for red | (y): for yellow | (w): for white", "Change", "Back");
 
 		SetPVarString(playerid, "TagsText", ReplaceString(inputtext));
 		Tags_ObjectSync(playerid);
@@ -281,7 +281,7 @@ Dialog:TagsFont(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(listitem == sizeof(FontNames) - 1)
-			return Dialog_Show(playerid, TagsFontCustom, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Custom Font", "Enter the name of the font you want to change:", "Input", "Back");
+			return Dialog_Show(playerid, TagsFontCustom, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Custom Font", "Enter the name of the font you want to change:", "Input", "Back");
 
 		SetPVarString(playerid, "TagsFont", inputtext);
 		Tags_ObjectSync(playerid);
@@ -296,7 +296,7 @@ Dialog:TagsFontCustom(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(!strlen(inputtext))
-			return Dialog_Show(playerid, TagsFontCustom, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Custom Font", "error: cannot be empty, please enter a valid font name!\n\nEnter the name of the font you want to change:", "Input", "Back");
+			return Dialog_Show(playerid, TagsFontCustom, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Custom Font", "error: cannot be empty, please enter a valid font name!\n\nEnter the name of the font you want to change:", "Input", "Back");
 
 		SetPVarString(playerid, "TagsFont", inputtext);
 		Tags_ObjectSync(playerid);
@@ -311,7 +311,7 @@ Dialog:TagsFontSize(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(!(0 < strval(inputtext) <= TAGS_DEFAULT_MAX_SIZE))
-			return Dialog_Show(playerid, TagsFontSize, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Font Size", WHITE"error: size is limited from 1 to "#TAGS_DEFAULT_MAX_SIZE"!\n\nCurrent size: "YELLOW"%d\n\n"WHITE"Enter a font size from 1 to "#TAGS_DEFAULT_MAX_SIZE":", "Update", "Back", GetPVarInt(playerid, "TagsSize"));
+			return Dialog_Show(playerid, TagsFontSize, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Font Size", WHITE"error: size is limited from 1 to "#TAGS_DEFAULT_MAX_SIZE"!\n\nCurrent size: "YELLOW"%d\n\n"WHITE"Enter a font size from 1 to "#TAGS_DEFAULT_MAX_SIZE":", "Update", "Back", GetPVarInt(playerid, "TagsSize"));
 
 		SetPVarInt(playerid, "TagsSize", strval(inputtext));
 		Tags_ObjectSync(playerid);
@@ -326,7 +326,7 @@ Dialog:TagsColor(playerid, response, listitem, inputtext[])
 	if(response)
 	{
         if(!(0 <= strval(inputtext) <= sizeof(ColorList)-1))
-			return Dialog_Show(playerid, TagsColor, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Font Color", color_string, "Change", "Back");
+			return Dialog_Show(playerid, TagsColor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Font Color", color_string, "Change", "Back");
 
 		SetPVarInt(playerid, "TagsColor", strval(inputtext));
 		Tags_ObjectSync(playerid);

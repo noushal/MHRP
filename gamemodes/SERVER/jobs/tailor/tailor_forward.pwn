@@ -3,7 +3,7 @@
 hook OnPlayerConnect(playerid)
 {
     pBenangTimer[playerid] = -1;
-    pKainTimer[playerid] = -1;
+    pClothTimer[playerid] = -1;
     pJahitTimer[playerid] = -1;
     return 1;
 }
@@ -11,10 +11,10 @@ hook OnPlayerConnect(playerid)
 hook OnPlayerDisconnect(playerid, reason)
 {
     KillTimer(pBenangTimer[playerid]);
-    KillTimer(pKainTimer[playerid]);
+    KillTimer(pClothTimer[playerid]);
     KillTimer(pJahitTimer[playerid]);
     pBenangTimer[playerid] = -1;
-    pKainTimer[playerid] = -1;
+    pClothTimer[playerid] = -1;
     pJahitTimer[playerid] = -1;
     return 1;
 }
@@ -116,13 +116,13 @@ public CollectBenang(playerid)
     return 1;
 }
 
-forward CollectKain(playerid);
-public CollectKain(playerid)
+forward CollectCloth(playerid);
+public CollectCloth(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
         return 0;
@@ -130,8 +130,8 @@ public CollectKain(playerid)
 
     if(!TailorKaC_Area(playerid))
     {
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -144,8 +144,8 @@ public CollectKain(playerid)
     if(IsPlayerInjured(playerid))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -158,8 +158,8 @@ public CollectKain(playerid)
     if(!PlayerHasItem(playerid, "Benang"))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Thread! (Min: 1)");
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -172,8 +172,8 @@ public CollectKain(playerid)
     if(GetTotalWeightStatus(playerid) >= 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -185,8 +185,8 @@ public CollectKain(playerid)
     
     if(AccountData[playerid][ActivityTime] >= 120)
     {
-        KillTimer(pKainTimer[playerid]);
-        pKainTimer[playerid] = -1;
+        KillTimer(pClothTimer[playerid]);
+        pClothTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -195,7 +195,7 @@ public CollectKain(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Benang", 1);
-        Inventory_Add(playerid, "Kain", 11747, 2);
+        Inventory_Add(playerid, "Cloth", 11747, 2);
         ShowItemBox(playerid, "Received 2x", "Cloth", 11747);
         GivePlayerXP(playerid, DEFAULT_XP);
     }
@@ -265,7 +265,7 @@ public CollectPakaian(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Kain"))
+    if(!PlayerHasItem(playerid, "Cloth"))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Cloth! (Min: 1)");
         KillTimer(pJahitTimer[playerid]);
@@ -290,7 +290,7 @@ public CollectPakaian(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        Inventory_Remove(playerid, "Kain", 1);
+        Inventory_Remove(playerid, "Cloth", 1);
         Inventory_Add(playerid, "Pakaian", 2399, 1);
         ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
         ShowItemBox(playerid, "Received 1x", "Clothes", 2399);

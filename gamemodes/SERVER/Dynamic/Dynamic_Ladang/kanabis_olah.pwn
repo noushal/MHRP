@@ -129,7 +129,7 @@ public MengolahKanabis(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Plastik") < 20)
+    if(Inventory_Count(playerid, "Plastic") < 20)
     {
         KillTimer(pOlahKanabis[playerid]);
         pOlahKanabis[playerid] = -1;
@@ -155,9 +155,9 @@ public MengolahKanabis(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
         Inventory_Remove(playerid, "Kanabis", 10);
-        Inventory_Remove(playerid, "Plastik", 20);
+        Inventory_Remove(playerid, "Plastic", 20);
         Inventory_Add(playerid, "Marijuana", 1575, 1);
-        ShowItemBox(playerid, "Removed 20x", "Plastik", 1264);
+        ShowItemBox(playerid, "Removed 20x", "Plastic", 1264);
         ShowItemBox(playerid, "Removed 10x", "Kanabis", 19473);
         ShowItemBox(playerid, "Received 1x", "Marijuana", 1575);
     }

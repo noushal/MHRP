@@ -288,7 +288,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             strcat(sstr, ""WHITE"Sugar\t"WHITE"Sugarcane: 4 | Cloth: 1\n");
             strcat(sstr, ""WHITE"Salt\t"WHITE"Crystal Salt: 4 | Bottle: 1\n");
             strcat(str, sstr, sizeof sstr);
-            ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Process Plants", str, "Select", "Cancel");   
+            ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Process Plants", str, "Select", "Cancel");   
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PetaniTebu]) && !PlayerFarmVars[playerid][DurringTebu])
@@ -2246,7 +2246,7 @@ CMD:buyplant(playerid, params[])
             new price = 3;
             new pay = total * price;
             if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Stok habis!");
-            if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang Anda No cukup!");
+            if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money Anda No cukup!");
             
             Inventory_Add(playerid, "Garam", 1279, total);
             ShowItemBox(playerid, sprintf("ADDED %dx", total), "GARAM", 1279);
@@ -2269,11 +2269,11 @@ CMD:setlumbung(playerid, params[])
     if(CheckAdmin(playerid, 6))
         return PermissionError(playerid);
 
-    new jumlah;
-    if(sscanf(params, "d", jumlah))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setlumbung [jumlah]");
+    new amount;
+    if(sscanf(params, "d", amount))
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setlumbung [amount]");
     
-    Stock += jumlah;
+    Stock += amount;
     Lumbung_Save();
     static
         sstr[10000];

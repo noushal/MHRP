@@ -231,7 +231,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
         if(!AccountData[playerid][pMowerTime])
         {
             SetCameraBehindPlayer(playerid);
-            ShowPlayerDialog(playerid, DIALOG_MOWER_START, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Mower Sidejob",
+            ShowPlayerDialog(playerid, DIALOG_MOWER_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Mower Sidejob",
             "Do you want to start the mowing job?\nYou will be paid based on the grass you cut", "Yes", "No");   
         }
         else

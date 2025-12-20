@@ -13,7 +13,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 AccountData[playerid][pTempValue2] = -1;
 
-                Dialog_Show(playerid, "CardealerCatalog", DIALOG_STYLE_LIST, ""NEXODUS"MHRP "WHITE"- Cardealer",
+                Dialog_Show(playerid, "CardealerCatalog", DIALOG_STYLE_LIST, ""MHRP"MHRP "WHITE"- Cardealer",
                 "Light Truck & Vans\n\
                 "GRAY"Heavy Truck\n\
                 SUV & Wagon\n\
@@ -518,7 +518,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
         CancelSelectTextDraw(playerid);
         DestroyVehicle(ShowroomVeh[playerid]);
     }
-    else if(clickedid == CarDealerTD[20]) //ungu
+    else if(clickedid == CarDealerTD[20]) //PURPLE
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -526,7 +526,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 136;
         }
     }
-    else if(clickedid == CarDealerTD[19]) //abu
+    else if(clickedid == CarDealerTD[19]) //GRAY
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -534,7 +534,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 24;
         }
     }
-    else if(clickedid == CarDealerTD[18]) //hitam
+    else if(clickedid == CarDealerTD[18]) //BLACK
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -542,7 +542,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 0;
         }
     }
-    else if(clickedid == CarDealerTD[17]) //putih
+    else if(clickedid == CarDealerTD[17]) //WHITE
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -559,7 +559,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 163;
         }
     }
-    else if(clickedid == CarDealerTD[15]) //biru
+    else if(clickedid == CarDealerTD[15]) //BLUE
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -567,7 +567,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 79;
         }
     }
-    else if(clickedid == CarDealerTD[14]) //hijau
+    else if(clickedid == CarDealerTD[14]) //GREEN
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -576,7 +576,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
         }
 
     }
-    else if(clickedid == CarDealerTD[13]) //kuning
+    else if(clickedid == CarDealerTD[13]) //YELLOW
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -584,7 +584,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][pTempValue2] = 6;
         }
     }
-    else if(clickedid == CarDealerTD[12]) //merah
+    else if(clickedid == CarDealerTD[12]) //RED
     {
         if(Iter_Contains(Vehicle, ShowroomVeh[playerid]))
         {
@@ -624,7 +624,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 1: //Heavy Truck
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Heavy_Truck[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Heavy_Truck[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, Heavy_Truck[ShowroomIndex_ID[playerid]][1]);
@@ -635,7 +635,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 2: //SUV
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < SUVWagon[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < SUVWagon[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, SUVWagon[ShowroomIndex_ID[playerid]][1]);
@@ -646,7 +646,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 3: //motor
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Motorbike[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Motorbike[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, Motorbike[ShowroomIndex_ID[playerid]][1]);
@@ -657,7 +657,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 4: //lowrider
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Lowriders[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < Lowriders[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, Lowriders[ShowroomIndex_ID[playerid]][1]);
@@ -668,7 +668,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 5: //2 door
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < TwoDoor_Compact[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < TwoDoor_Compact[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, TwoDoor_Compact[ShowroomIndex_ID[playerid]][1]);
@@ -679,7 +679,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
             }
             case 6: //4 door
             {
-                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < FourDoor_Luxury[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+                if(!TempFreeCar[playerid] && AccountData[playerid][pMoney] < FourDoor_Luxury[ShowroomIndex_ID[playerid]][1]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 
                 if(!TempFreeCar[playerid])
                     TakePlayerMoneyEx(playerid, FourDoor_Luxury[ShowroomIndex_ID[playerid]][1]);

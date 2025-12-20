@@ -126,7 +126,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
-                ShowPlayerDialog(playerid, DIALOG_RECYCLER_START, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Recycler Job",
+                ShowPlayerDialog(playerid, DIALOG_RECYCLER_START, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Recycler Job",
                 "Start Job\n"GRAY"Finish Job", "Select", "Cancel");
             }
 
@@ -554,8 +554,8 @@ public RecyclerOlah(playerid, t)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
         new rands = RandomEx(1, 90);
-        new randbaja = RandomEx(2, 3), randkaret = RandomEx(4, 15), 
-        randplastik = RandomEx(4, 5), randkaca = RandomEx(2, 3),   
+        new randbaja = RandomEx(2, 3), randRubber = RandomEx(4, 15), 
+        randPlastic = RandomEx(4, 5), randkaca = RandomEx(2, 3),   
         randalumu = RandomEx(2, 3), randplatbesi = RandomEx(1, 3);
         switch(rands)
         {
@@ -570,17 +570,17 @@ public RecyclerOlah(playerid, t)
             case 12..35:
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
-                Inventory_Add(playerid, "Plastik", 1264, randplastik);
+                Inventory_Add(playerid, "Plastic", 1264, randPlastic);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randplastik), "Plastic", 1264);
+                ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "Plastic", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
             case 36..56:
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
-                Inventory_Add(playerid, "Karet", 1316, randkaret);
+                Inventory_Add(playerid, "Rubber", 1316, randRubber);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randkaret), "Rubber", 1316);
+                ShowItemBox(playerid, sprintf("Received %dx", randRubber), "Rubber", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
             case 57..71:

@@ -477,7 +477,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             EnableAntiCheatForPlayer(playerid, 4, false);
             
-            ShowPlayerDialog(playerid, DIALOG_SHOWROOM_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Showroom",
+            ShowPlayerDialog(playerid, DIALOG_SHOWROOM_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Showroom",
             "Light Trucks & Vans\
             \n"GRAY"SUV & Wagon\
             \nMotor & Sepeda\
@@ -579,7 +579,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 6: 
                 {
-                    ShowPlayerDialog(playerid, DIALOG_SHOWROOM_SELL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Jual Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_SHOWROOM_SELL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Jual Vehicle",
                     "Hi, do you want to sell a vehicle?\n(Please enter the VID of the vehicle you want to sell in the column below):", "Submit", "Cancel");
                 }
             }
@@ -795,7 +795,7 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText: playertextid)
             }
         }
     }
-    else if(playertextid == NXRP_ShowroomTD[playerid][13]) // Keluar Showroom
+    else if(playertextid == NXRP_ShowroomTD[playerid][13]) // Exit Showroom
     {
         EnableAntiCheatForPlayer(playerid, 4, true);
         DestroyVehicle(ShowroomVeh[playerid]);

@@ -228,7 +228,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             SendClientMessage(playerid, -1, "");
 
             Info(playerid, "SLOT SYSTEM. PAY ATTENTION TO THE COMMANDS BELOW!");
-            Info(playerid, "~> '/spin' '/changebet'. To exit slot mode, use the "GREEN"F/Enter"WHITE" key");
+            Info(playerid, "~> '/spin' '/changebet'. To Exit slot mode, use the "GREEN"F/Enter"WHITE" key");
             PutPlayerInSlotMachine(playerid, _, Inventory_Count(playerid, "Chip"));
         }
     }
@@ -248,25 +248,25 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 //             new title[100];
 //             if(isnull(inputtext))
 //             {
-//                 format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
-//                 "Error: No dapat diisi kosong!\nMasukkan berapa jumlah uang yang ingin anda bid:", "Bid", "Cancel");
+//                 "Error: Cannot be left empty!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;
 //             }
 
 //             if(!IsNumeric(inputtext))
 //             {
-//                 format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
-//                 "Error: Hanya dapat diisi angka!\nMasukkan berapa jumlah uang yang ingin anda bid:", "Bid", "Cancel");
+//                 "Error: Numbers only!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;
 //             }
 
 //             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pMoney])
 //             {
-//                 format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
-//                 "Error: Jumlah No valid!\nMasukkan berapa jumlah uang yang ingin anda bid:", "Bid", "Cancel");
+//                 "Error: amount No valid!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;
 //             }
 //             new bidcash = strval(inputtext);

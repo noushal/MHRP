@@ -316,7 +316,7 @@ public OnFilterScriptExit()
 		TextDrawDestroy(selectorBaseTD[i]);
 	}
 
-	// Unlike gamemodes, filterscripts don't destroy per-player textdraws upon exit.
+	// Unlike gamemodes, filterscripts don't destroy per-player textdraws upon Exit.
 	for(new i = 0; i <= GetPlayerPoolSize(); i ++)
 	{
 	    if(IsPlayerConnected(i) && selectorMenu[i][pDisplayed])

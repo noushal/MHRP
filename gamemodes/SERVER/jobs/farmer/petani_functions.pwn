@@ -396,7 +396,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.0, -547.7806, -185.1288, 78.4063))
         {
-            ShowPlayerDialog(playerid, DIALOG_BUY_SEEDS, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Buy Seeds",
+            ShowPlayerDialog(playerid, DIALOG_BUY_SEEDS, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Buy Seeds",
             "Seed Type\tPrice\
             \nChili\t"DARKGREEN"$7\
             \nSugarcane\t"DARKGREEN"$10\
@@ -407,11 +407,11 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(GetPlayerJob(playerid) == JOB_FARMER)
             {
-                ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Olah Tanaman",
+                ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Olah Tanaman",
                 "Item\tReqruitment\
                 \nSambal\tCabe: 4 | Botol: 1\
-                \n"GRAY"Beras\t"GRAY"Padi: 4 | Kain: 1\
-                \nGula\tTebu: 4 | Kain: 1\
+                \n"GRAY"Beras\t"GRAY"Padi: 4 | Cloth: 1\
+                \nGula\tTebu: 4 | Cloth: 1\
                 \n"GRAY"Garam\t"GRAY"Garam Kristal: 4 | Botol: 1", "Select", "Cancel");
             }
         }
@@ -452,19 +452,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0:// cabe
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
                     ""WHITE"You are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
                 case 1:// tebu
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
                     ""WHITE"You are about to buy "YELLOW"sugarcane seeds"WHITE" for "DARKGREEN"$10/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
                 case 2:// padi
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
                     ""WHITE"You are about to buy "YELLOW"paddy seeds"WHITE" for "DARKGREEN"$8/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
@@ -476,21 +476,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 7)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Invalid amount or not enough money!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
@@ -510,21 +510,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"sugarcane seeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"sugarcane seeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 10)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Sugarcane Seeds",
                 ""WHITE"ERROR: Invalid amount or not enough money!\nYou are about to buy "YELLOW"sugarcane seeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
@@ -544,21 +544,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"paddy seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"paddy seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 8)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paddy Seeds",
                 ""WHITE"ERROR: Invalid amount!\nYou are about to buy "YELLOW"paddy seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
@@ -593,7 +593,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 1: // Beras
                 {
                     if(Inventory_Count(playerid, "Padi") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough paddy!");
-                    if(Inventory_Count(playerid, "Kain") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
+                    if(Inventory_Count(playerid, "Cloth") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
 
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("PlantProcessed", 1000, true, "d", playerid);
@@ -604,7 +604,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 2: //Gula
                 {
                     if(Inventory_Count(playerid, "Tebu") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough sugarcane!");
-                    if(Inventory_Count(playerid, "Kain") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
+                    if(Inventory_Count(playerid, "Cloth") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
 
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("PlantProcessed", 1000, true, "d", playerid);
@@ -742,19 +742,19 @@ public PlantProcessed(playerid)
             case 1: // beras
             {
                 Inventory_Remove(playerid, "Padi", 4);
-                Inventory_Remove(playerid, "Kain");
+                Inventory_Remove(playerid, "Cloth");
                 Inventory_Add(playerid, "Beras", 2060);
                 ShowItemBox(playerid, "Removed 4x", "Padi", 804);
-                ShowItemBox(playerid, "Removed 1x", "Kain", 11747);
+                ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
                 ShowItemBox(playerid, "Received 1x", "Beras", 2060);
             }
             case 2: //Tebu
             {
                 Inventory_Remove(playerid, "Tebu", 4);
-                Inventory_Remove(playerid, "Kain");
+                Inventory_Remove(playerid, "Cloth");
                 Inventory_Add(playerid, "Gula", 1575);
                 ShowItemBox(playerid, "Removed 4x", "Tebu", 806);
-                ShowItemBox(playerid, "Removed 1x", "Kain", 11747);
+                ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
                 ShowItemBox(playerid, "Received 1x", "Gula", 1575);
             }
             case 3: // Garam

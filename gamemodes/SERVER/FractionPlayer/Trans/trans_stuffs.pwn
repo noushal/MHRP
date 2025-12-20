@@ -73,14 +73,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             GetPlayerPos(playerid, x, y, z);
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Order Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transportation",
                 "Error: Cannot be empty!\nHi, where do you want to go today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Order Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transportation",
                 "Error: Cannot be numbers!\nHi, where do you want to go today?", "Input", "Cancel");
                 return 1;
             }
@@ -88,7 +88,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             foreach(new i : Player) if (AccountData[i][pFaction] == FACTION_TRANSPORT && AccountData[i][pDutyTrans])
             {
                 SendCustomMessage(i, "[Trans Request]", "Client: "YELLOW"(id: %d) %s"WHITE" Telp: "LIGHTGREEN"%s"WHITE" Lok: "SKYBLUE"%s", playerid, ReturnName(playerid), AccountData[playerid][pPhone], GetLocation(x, y, z));
-                SendCustomMessage(i, "[Pesan]", "[ "ORANGE"%s"WHITE" ]", inputtext);
+                SendCustomMessage(i, "[Message]", "[ "ORANGE"%s"WHITE" ]", inputtext);
                 SendCustomMessage(i, "NOTE", "Use the command "YELLOW"'/accept taxi [client id]'"WHITE" to respond to the call");
             }
             AccountData[playerid][pTaxiOrder] = 1;
@@ -232,7 +232,7 @@ ptask Player_TaxiUpdate[1000](playerid)
     
     new notes[125];
     if(sscanf(params, "s[125]", notes)) return Syntax(playerid, "/122 [mau diantar kemana?]");
-    if(strlen(params) < 0) return Error(playerid, "Pesan No dapat kosong!");
+    if(strlen(params) < 0) return Error(playerid, "Message No dapat kosong!");
     new Float:x, Float:y, Float:z;
     GetPlayerPos(playerid, x, y, z);
 
@@ -240,7 +240,7 @@ ptask Player_TaxiUpdate[1000](playerid)
     {
         SendCustomMessage(i, "[Taxi Request]", "Client: "YELLOW"(id: %d) %s"WHITE" Telp: "LIGHTGREEN"%s"WHITE" Lok: "SKYBLUE"%s", playerid, ReturnName(playerid), AccountData[playerid][pPhone], GetLocation(x, y, z));
         SendCustomMessage(i, "[Message]", "[ "ORANGE"%s"WHITE" ]", notes);
-        SendCustomMessage(i, "NOTE", "Gunakan Command "YELLOW"'/accept taxi [client id]'"WHITE" untuk merespon panggilan");
+        SendCustomMessage(i, "NOTE", "Use Command "YELLOW"'/accept taxi [client id]'"WHITE" untuk merespon panggilan");
     }
     AccountData[playerid][pTaxiOrder] = 1;
     SetPVarFloat(playerid, "pX", x);
@@ -275,7 +275,7 @@ CMD:jobduty(playerid, params[])
             return Error(playerid, "Kamu harus didalam Vehicle taxi!");
         
         if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
-            return Error(playerid, "Anda harus menjadi Driver jika ingin Duty Taxi!");
+            return Error(playerid, "Anda harus to Driver jika ingin Duty Taxi!");
         
         foreach (new i : Player) if (AccountData[i][pTaxiPlayer] == playerid && IsPlayerInVehicle(i, GetPlayerVehicleID(playerid))) {
             LeaveTaxi(i, playerid);

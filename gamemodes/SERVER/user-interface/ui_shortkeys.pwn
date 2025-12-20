@@ -83,7 +83,7 @@ CreateTDShortKey(playerid)
     PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 4);
     PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 1);
 
-    PlayerTextdraws[playerid][textdraw_interaksi][8] = CreatePlayerTextDraw(playerid, 588.000, 227.000, "Ambil Garam Kristal");
+    PlayerTextdraws[playerid][textdraw_interaksi][8] = CreatePlayerTextDraw(playerid, 588.000, 227.000, "take Garam Kristal");
     PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], 0.140, 0.999);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], 1);
     PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], -1);

@@ -280,7 +280,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot perform this action.");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are busy, please wait until the progress is complete!");
 
-            Dialog_Show(playerid, MixerUraniumConf, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Make Uranium",
+            Dialog_Show(playerid, MixerUraniumConf, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Make Uranium",
             "Are you sure you want to make Uranium with the following ingredients?\n\n"ORANGE"Uranium ACD (%d/5)\nSalt (%d/15)\nBottle (%d/1)\nMineral Water (%d/5)", "Yes", "No",
             Inventory_Count(playerid, "Uranium ACD"), Inventory_Count(playerid, "Salt"), Inventory_Count(playerid, "Bottle"), Inventory_Count(playerid, "Mineral Water"));
         }

@@ -711,7 +711,7 @@ stock Testing_RunAll()
 	//state ysi_debug : on;
 	CallLocalFunction("OnTestsComplete", "ii", tests, fails);
 	#if defined TEST_AUTO_EXIT
-		SendRconCommand("exit");
+		SendRconCommand("Exit");
 	#endif
 	//state ysi_debug : on;
 }

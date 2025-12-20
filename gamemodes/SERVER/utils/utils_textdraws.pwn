@@ -4317,7 +4317,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, LoginTD[playerid][8], 1);
 	PlayerTextDrawSetProportional(playerid, LoginTD[playerid][8], 1);
 
-	LoginTD[playerid][9] = CreatePlayerTextDraw(playerid, 297.000, 312.000, "EXIT");
+	LoginTD[playerid][9] = CreatePlayerTextDraw(playerid, 297.000, 312.000, "Exit");
 	PlayerTextDrawLetterSize(playerid, LoginTD[playerid][9], 0.200, 0.898);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][9], 2);
 	PlayerTextDrawColor(playerid, LoginTD[playerid][9], -1);
@@ -9185,7 +9185,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, Garage_TD[playerid][28], 1);
     PlayerTextDrawSetProportional(playerid, Garage_TD[playerid][28], 1);
 
-    Garage_TD[playerid][29] = CreatePlayerTextDraw(playerid, 413.000, 190.000, "Keluarkan Vehicle");
+    Garage_TD[playerid][29] = CreatePlayerTextDraw(playerid, 413.000, 190.000, "Take out vehicle");
     PlayerTextDrawLetterSize(playerid, Garage_TD[playerid][29], 0.108, 0.998);
     PlayerTextDrawTextSize(playerid, Garage_TD[playerid][29], 31.000, 71.000);
     PlayerTextDrawAlignment(playerid, Garage_TD[playerid][29], 2);
@@ -10275,7 +10275,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, MHRPSpawn[playerid][1], 1);
 	PlayerTextDrawSetProportional(playerid, MHRPSpawn[playerid][1], 1);
 
-	MHRPSpawn[playerid][2] = CreatePlayerTextDraw(playerid, 204.000, 119.000, "MENU SPAWN");
+	MHRPSpawn[playerid][2] = CreatePlayerTextDraw(playerid, 204.000, 119.000, "SPAWN MENU");
 	PlayerTextDrawLetterSize(playerid, MHRPSpawn[playerid][2], 0.324, 1.549);
 	PlayerTextDrawTextSize(playerid, MHRPSpawn[playerid][2], 62.000, 130.000);
 	PlayerTextDrawAlignment(playerid, MHRPSpawn[playerid][2], 2);
@@ -10631,7 +10631,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawSetProportional(playerid, MHRPSpawn[playerid][28], 1);
 	PlayerTextDrawSetSelectable(playerid, MHRPSpawn[playerid][28], 1);
 
-	MHRPSpawn[playerid][29] = CreatePlayerTextDraw(playerid, 204.000, 155.000, "BANDARA LOS SANTOS");
+	MHRPSpawn[playerid][29] = CreatePlayerTextDraw(playerid, 204.000, 155.000, "LOS SANTOS AIRPORT");
 	PlayerTextDrawLetterSize(playerid, MHRPSpawn[playerid][29], 0.229, 0.949);
 	PlayerTextDrawTextSize(playerid, MHRPSpawn[playerid][29], 62.000, 130.000);
 	PlayerTextDrawAlignment(playerid, MHRPSpawn[playerid][29], 2);
@@ -10642,7 +10642,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, MHRPSpawn[playerid][29], 1);
 	PlayerTextDrawSetProportional(playerid, MHRPSpawn[playerid][29], 1);
 
-	MHRPSpawn[playerid][30] = CreatePlayerTextDraw(playerid, 204.000, 197.000, "RUMAH");
+	MHRPSpawn[playerid][30] = CreatePlayerTextDraw(playerid, 204.000, 197.000, "HOUSE");
 	PlayerTextDrawLetterSize(playerid, MHRPSpawn[playerid][30], 0.229, 0.949);
 	PlayerTextDrawTextSize(playerid, MHRPSpawn[playerid][30], 62.000, 130.000);
 	PlayerTextDrawAlignment(playerid, MHRPSpawn[playerid][30], 2);
@@ -10653,7 +10653,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, MHRPSpawn[playerid][30], 1);
 	PlayerTextDrawSetProportional(playerid, MHRPSpawn[playerid][30], 1);
 
-	MHRPSpawn[playerid][31] = CreatePlayerTextDraw(playerid, 204.000, 218.000, "FRAKSI");
+	MHRPSpawn[playerid][31] = CreatePlayerTextDraw(playerid, 204.000, 218.000, "FACTION");
 	PlayerTextDrawLetterSize(playerid, MHRPSpawn[playerid][31], 0.229, 0.949);
 	PlayerTextDrawTextSize(playerid, MHRPSpawn[playerid][31], 62.000, 130.000);
 	PlayerTextDrawAlignment(playerid, MHRPSpawn[playerid][31], 2);
@@ -10697,7 +10697,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, MHRPSpawn[playerid][34], 1);
 	PlayerTextDrawSetProportional(playerid, MHRPSpawn[playerid][34], 1);
 
-	MHRPSpawn[playerid][35] = CreatePlayerTextDraw(playerid, 204.000, 293.000, "LAST EXIT");
+	MHRPSpawn[playerid][35] = CreatePlayerTextDraw(playerid, 204.000, 293.000, "LAST Exit");
 	PlayerTextDrawLetterSize(playerid, MHRPSpawn[playerid][35], 0.229, 0.949);
 	PlayerTextDrawTextSize(playerid, MHRPSpawn[playerid][35], 62.000, 130.000);
 	PlayerTextDrawAlignment(playerid, MHRPSpawn[playerid][35], 2);
@@ -12707,7 +12707,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, KTAtextdraws[playerid][10], 1);
     PlayerTextDrawSetProportional(playerid, KTAtextdraws[playerid][10], 1);
 
-    KTAtextdraws[playerid][11] = CreatePlayerTextDraw(playerid, 430.000, 232.000, "Tanggal Lahir");
+    KTAtextdraws[playerid][11] = CreatePlayerTextDraw(playerid, 430.000, 232.000, "Date Lahir");
     PlayerTextDrawLetterSize(playerid, KTAtextdraws[playerid][11], 0.128, 0.799);
     PlayerTextDrawAlignment(playerid, KTAtextdraws[playerid][11], 1);
     PlayerTextDrawColor(playerid, KTAtextdraws[playerid][11], 1515542527);
@@ -13306,7 +13306,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, ktpTextdraws[playerid][10], 1);
     PlayerTextDrawSetProportional(playerid, ktpTextdraws[playerid][10], 1);
 
-    ktpTextdraws[playerid][11] = CreatePlayerTextDraw(playerid, 430.000, 232.000, "Tanggal Lahir");
+    ktpTextdraws[playerid][11] = CreatePlayerTextDraw(playerid, 430.000, 232.000, "Date Lahir");
     PlayerTextDrawLetterSize(playerid, ktpTextdraws[playerid][11], 0.129, 0.799);
     PlayerTextDrawAlignment(playerid, ktpTextdraws[playerid][11], 1);
     PlayerTextDrawColor(playerid, ktpTextdraws[playerid][11], 1515542527);
@@ -14013,7 +14013,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawSetProportional(playerid, VR_ATMTD[playerid][48], 1);
     PlayerTextDrawSetSelectable(playerid, VR_ATMTD[playerid][48], 1);
 
-    VR_ATMTD[playerid][49] = CreatePlayerTextDraw (playerid, 465.000, 376.000, "exit");
+    VR_ATMTD[playerid][49] = CreatePlayerTextDraw (playerid, 465.000, 376.000, "Exit");
     PlayerTextDrawLetterSize(playerid, VR_ATMTD[playerid][49], 0.229, 1.199);
     PlayerTextDrawTextSize(playerid, VR_ATMTD[playerid][49], 400.000, 17.000);
     PlayerTextDrawAlignment(playerid, VR_ATMTD[playerid][49], 3);
@@ -15105,7 +15105,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, Radial_New[playerid][24], 4);
 	PlayerTextDrawSetProportional(playerid, Radial_New[playerid][24], 1);
 
-	Radial_New[playerid][25] = CreatePlayerTextDraw(playerid, 333.000, 199.000, "Ipong");
+	Radial_New[playerid][25] = CreatePlayerTextDraw(playerid, 333.000, 199.000, "Phone");
 	PlayerTextDrawLetterSize(playerid, Radial_New[playerid][25], 0.150, 0.799);
 	PlayerTextDrawTextSize(playerid, Radial_New[playerid][25], 1280.000, 1280.000);
 	PlayerTextDrawAlignment(playerid, Radial_New[playerid][25], 1);
@@ -15204,7 +15204,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, Radial_New[playerid][33], 1);
 	PlayerTextDrawSetProportional(playerid, Radial_New[playerid][33], 1);
 
-	Radial_New[playerid][34] = CreatePlayerTextDraw(playerid, 297.000, 196.000, "Bag");
+	Radial_New[playerid][34] = CreatePlayerTextDraw(playerid, 297.000, 196.000, "INV");
 	PlayerTextDrawLetterSize(playerid, Radial_New[playerid][34], 0.187, 0.898);
 	PlayerTextDrawTextSize(playerid, Radial_New[playerid][34], 1280.000, 1280.000);
 	PlayerTextDrawAlignment(playerid, Radial_New[playerid][34], 1);
@@ -15391,7 +15391,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, Radial_New[playerid][50], 4);
 	PlayerTextDrawSetProportional(playerid, Radial_New[playerid][50], 1);
 
-	Radial_New[playerid][51] = CreatePlayerTextDraw(playerid, 297.000, 279.000, "Action");
+	Radial_New[playerid][51] = CreatePlayerTextDraw(playerid, 297.000, 279.000, "Emote");
 	PlayerTextDrawLetterSize(playerid, Radial_New[playerid][51], 0.150, 0.799);
 	PlayerTextDrawTextSize(playerid, Radial_New[playerid][51], 1280.000, 1280.000);
 	PlayerTextDrawAlignment(playerid, Radial_New[playerid][51], 1);

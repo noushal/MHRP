@@ -91,7 +91,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if(count <= 4 && count2 <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum 4 Police on Duty & 2 EMS on Duty");
             
-            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sell Illegal Fish",
+            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Illegal Fish",
             "Shark\nTurtle", "Select", "Cancel");
         }
 
@@ -555,7 +555,7 @@ public SellingFish(playerid)
     
         new value = Inventory_Count(playerid, "Ikan Tawar");
         ShowItemBox(playerid, sprintf("Removed %dx", value), "Ikan Tawar", 1599);
-        ShowItemBox(playerid, sprintf("Received %s", FormatMoney(value * 3)), "Uang", 1212);
+        ShowItemBox(playerid, sprintf("Received %s", FormatMoney(value * 3)), "Money", 1212);
         Inventory_Remove(playerid, "Ikan Tawar", value);
         GivePlayerMoneyEx(playerid, (value * 3));
     }

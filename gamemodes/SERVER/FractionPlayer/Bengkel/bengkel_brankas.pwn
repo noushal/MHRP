@@ -20,16 +20,16 @@ function LoadBrankasBengkel()
 
 CMD:setbrankasbengkel(playerid, params[])
 {
-    new jumlah;
+    new amount;
     if(CheckAdmin(playerid, 6))
         return PermissionError(playerid);
     
-    if(sscanf(params, "d", jumlah))
+    if(sscanf(params, "d", amount))
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbrankasbengkel [amount]");
 
-    repairkit = jumlah;
-    toolskit = jumlah;
+    repairkit = amount;
+    toolskit = amount;
     BrankasBengkel_Save();
-    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully set the safe amount to %d", jumlah));
+    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully set the safe amount to %d", amount));
     return 1;
 }

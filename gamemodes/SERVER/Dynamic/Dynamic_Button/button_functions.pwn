@@ -401,7 +401,7 @@ hook OnPlayerEditDynObject(playerid, STREAMER_TAG_OBJECT:objectid, response, Flo
             SetDynamicObjectRot(objectid, EditRPosition[playerid][0], EditRPosition[playerid][1], EditRPosition[playerid][2]);
             EditPosition[playerid][0] = EditPosition[playerid][1] = EditPosition[playerid][2] = 0.0;
             EditRPosition[playerid][0] = EditRPosition[playerid][1] = EditRPosition[playerid][2] = 0.0;
-            Info(playerid, "Anda membatalkan pengeditan Button ID %d", id);
+            Info(playerid, "You canceled editing the Button ID %d", id);
 
             AccountData[playerid][bEditID] = -1;
             AccountData[playerid][bEdit] = 0;

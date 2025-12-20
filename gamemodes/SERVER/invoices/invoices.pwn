@@ -5,7 +5,7 @@ GivePlayerInvoice(playerid, targetid)
     if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     if(!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!");
 
-    ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice", "Please enter a name for this invoice:", "Input", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice", "Please enter a name for this invoice:", "Input", "Cancel");
     return 1;
 }
 
@@ -25,10 +25,10 @@ PeriksaInvoice(playerid, targetid)
 
             format(affah, sizeof(affah), "%s%s\t"RED"%s\n", affah, invoicename, FormatMoney(invoicecost));
         }
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pending Invoice", affah, "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pending Invoice", affah, "Close", "");
     }
     else
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pending Invoice", "That player has no pending invoices.", "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Pending Invoice", "That player has no pending invoices.", "Close", "");
     
     cache_delete(execute);
     return 1;
@@ -51,11 +51,11 @@ ShowPlayerInvoice(playerid)
 
             format(affah, sizeof(affah), "%s%s\t"RED"%s\n", affah, invoicename, FormatMoney(invoicecost));
         }
-        ShowPlayerDialog(playerid, DIALOG_PAY_INVOICE, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pending Invoice", affah, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_PAY_INVOICE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pending Invoice", affah, "Select", "Cancel");
     }
     else
     {
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Unpaid Invoice",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Unpaid Invoice",
         "You do not have any unpaid invoices.", "Close", "");
     }
 
@@ -79,20 +79,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(AccountData[playerid][pFaction] == FACTION_NONE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of any faction!");
         if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
-        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Name cannot be empty!\nPlease enter a name for this invoice:", "Input", "Cancel");
 
-        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Must be a name format, not numbers!\nPlease enter a name for this invoice:", "Input", "Cancel");
 
-        if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Name cannot be less than 1 character or more than 125!\nPlease enter a name for this invoice:", "Input", "Cancel");
 
-        if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Cannot use quotation marks ' '\nPlease enter a name for this invoice:", "Input", "Cancel");
 
         SetPVarString(playerid, "InvoiceName", inputtext);
-        ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice", "Please enter the invoice amount in the field below:", "Input", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice", "Please enter the invoice amount in the field below:", "Input", "Cancel");
     }
     else if(dialogid == DIALOG_INVOICE_COST)
     {
@@ -104,13 +104,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
         if(!IsPlayerNearPlayer(playerid, targetid, 3.5)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not near you!");
 
-        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Invoice amount cannot be empty\nPlease enter the invoice amount in the field below:", "Input", "Cancel");
 
-        if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: Only numbers can be entered!\nPlease enter the invoice amount in the field below:", "Input", "Cancel");
 
-        if(strval(inputtext) < 1) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invoice",
+        if(strval(inputtext) < 1) return ShowPlayerDialog(playerid, DIALOG_INVOICE_COST, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invoice",
         "Error: You cannot enter an amount less than $1 for invoices!\nPlease enter the invoice amount in the field below:", "Input", "Cancel");
 
         new cost = strval(inputtext), invoicename[125], cQuery[598];

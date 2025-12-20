@@ -68,7 +68,7 @@ stock dini_Set(filename[],key[],value[]) {
 	
 	fwhnd=fopen(tmpres,io_write);
 	if (!fwhnd) {
-		// we can't open the second file for writing, so .. let's close the open one and exit.
+		// we can't open the second file for writing, so .. let's close the open one and Exit.
 		fclose(fohnd);
 		return false;
 	}
@@ -156,7 +156,7 @@ stock dini_Unset(filename[],key[]) {
 	
 	fwhnd=fopen(tmpres,io_write);
 	if (!fwhnd) {
-		// we can't open the second file for writing, so .. let's close the open one and exit.
+		// we can't open the second file for writing, so .. let's close the open one and Exit.
 		fclose(fohnd);
 		return false;
 	}

@@ -327,7 +327,7 @@ ShowDurringBlacklist(playerid, targetid)
     status5,
     BlackListInfo[targetid][PEDAIssuer],
     BlackListInfo[targetid][PEDAReason]);
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Check Blacklist", strgbg, "Close", "");
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Check Blacklist", strgbg, "Close", "");
     return 1;
 }
 

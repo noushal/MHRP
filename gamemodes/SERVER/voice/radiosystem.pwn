@@ -283,7 +283,7 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText: playertextid)
 {
     if(playertextid == NXRP_RadioTD[playerid][10]) //set freq
     {   
-        ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Radio Fx",
+        ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Radio Fx",
         "Enter the radio frequency you want to apply in the field below\
         \n(Frequency must be between 0 - 9999)\
         \nNote: Enter frequency 0 to disconnect the frequency channel/neutral", "Submit", "Cancel");
@@ -349,17 +349,17 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_RADIO_FREQ:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Radio Fx",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Radio Fx",
             "Error: Cannot be empty!\nEnter the radio frequency you want to apply in the field below\
             \n(Frequency must be between 0 - 9999)\
             \nNote: Enter frequency 0 to disconnect the frequency channel/neutral", "Submit", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Radio Fx",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Radio Fx",
             "Error: Only numbers can be entered!\nEnter the radio frequency you want to apply in the field below\
             \n(Frequency must be between 0 - 9999)\
             \nNote: Enter frequency 0 to disconnect the frequency channel/neutral", "Submit", "Cancel");
 
-            if(strval(inputtext) < 0 || strval(inputtext) > 9999) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Radio Fx",
+            if(strval(inputtext) < 0 || strval(inputtext) > 9999) return ShowPlayerDialog(playerid, DIALOG_RADIO_FREQ, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Radio Fx",
             "Error: Frequency must be between 0 - 9999!\nEnter the radio frequency you want to apply in the field below\
             \n(Frequency must be between 0 - 9999)\
             \nNote: Enter frequency 0 to disconnect the frequency channel/neutral", "Submit", "Cancel");
@@ -582,7 +582,7 @@ CMD:sv(playerid, params[])
 {
     if(!IsPlayerConnected(playerid)) return 0;
 
-    ShowPlayerDialog(playerid, DIALOG_VOICEMODE, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Voice Range",
+    ShowPlayerDialog(playerid, DIALOG_VOICEMODE, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Voice Range",
     ""RED"Shout\
     \nNormal\
     \n"YELLOW"Whisper", "Select", "Cancel");
@@ -594,7 +594,7 @@ CMD:vkeys(playerid, params[])
     if(!IsPlayerConnected(playerid))
         return 0;
     
-    ShowPlayerDialog(playerid, DIALOG_VOICEKEYS, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Voice Keybind",
+    ShowPlayerDialog(playerid, DIALOG_VOICEKEYS, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Voice Keybind",
     "Keybind: B (Default)\
     \n"GRAY"Keybind: R\
     \nKeybind: X\

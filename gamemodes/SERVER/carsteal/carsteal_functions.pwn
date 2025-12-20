@@ -126,22 +126,22 @@ CMD:csinfo(playerid, params[])
         if(GetPVarInt(playerid, "CsInfo") == 1) // Sultan
         {
             format(frmxt, sizeof(frmxt), ""WHITE"Find this vehicle:\n\nModel: "YELLOW"Sultan\n"WHITE"Location: "YELLOW"%s\n\n"WHITE"Find it quickly and give it to the Gangster before the time runs out "ORANGE"(%02d Minutes %02d Seconds)", GetLocation(x, y, z), minutes, seconds);
-            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
+            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
         }
         else if(GetPVarInt(playerid, "CsInfo") == 2) // Bulet
         {
             format(frmxt, sizeof(frmxt), ""WHITE"Find this vehicle:\n\nModel: "YELLOW"Bullet\n"WHITE"Location: "YELLOW"%s\n\n"WHITE"Find it quickly and give it to the Gangster before the time runs out "ORANGE"(%02d Minutes %02d Seconds)", GetLocation(x, y, z), minutes, seconds);
-            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
+            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
         }
         else if(GetPVarInt(playerid, "CsInfo") == 3) // Jester
         {
             format(frmxt, sizeof(frmxt), ""WHITE"Find this vehicle:\n\nModel: "YELLOW"Jester\n"WHITE"Location: "YELLOW"%s\n\n"WHITE"Find it quickly and give it to the Gangster before the time runs out "ORANGE"(%02d Minutes %02d Seconds)", GetLocation(x, y, z), minutes, seconds);
-            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
+            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
         }
         else if(GetPVarInt(playerid, "CsInfo") == 4) // Cheetah
         {
             format(frmxt, sizeof(frmxt), ""WHITE"Find this vehicle:\n\nModel: "YELLOW"Cheetah\n"WHITE"Location: "YELLOW"%s\n\n"WHITE"Find it quickly and give it to the Gangster before the time runs out "ORANGE"(%02d Minutes %02d Seconds)", GetLocation(x, y, z), minutes, seconds);
-            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
+            ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Find Vehicle", frmxt, "Close", "");
         }
     }
     else
@@ -180,7 +180,7 @@ CMD:carsteal(playerid, params[])
         {
             UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster:"WHITE" You don't have a crowbar!\nWant to buy one from me?");
             ApplyDynamicActorAnimation(Steal_Stuffs[carstealActor], "GANGS", "prtial_gngtlkA", 4.1, 0, 0, 0, 0, 5000);
-            ShowPlayerDialog(playerid, DIALOG_CARSTEAL_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Steal Shop",
+            ShowPlayerDialog(playerid, DIALOG_CARSTEAL_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Steal Shop",
             "Item Name\tPrice\
             \nCrowbar\t$1000\
             \n"GRAY"Letter T\t"GRAY"$1000", "Select", "Cancel");
@@ -195,7 +195,7 @@ CMD:carsteal(playerid, params[])
         {
             UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster:"WHITE" You don't have a T-wrench!\nWant to buy one from me?");
             ApplyDynamicActorAnimation(Steal_Stuffs[carstealActor], "GANGS", "prtial_gngtlkA", 4.1, 0, 0, 0, 0, 5000);
-            ShowPlayerDialog(playerid, DIALOG_CARSTEAL_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Steal Shop",
+            ShowPlayerDialog(playerid, DIALOG_CARSTEAL_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Steal Shop",
             "Item Name\tPrice\
             \nCrowbar\t$1000\
             \n"GRAY"Letter T\t"GRAY"$1000", "Select", "Cancel");

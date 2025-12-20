@@ -34,4 +34,4 @@ new
 	STATS_STRING_5[] =		"  %d percobaan crashing",
 	STATS_STRING_6[] =		"  %d percobaan flooding",
 	STATS_STRING_7[] =		"  %d penyerangan",
-	STATS_STRING_8[] =		" Jumlah terdeteksi dan diberi sanksi %d cheaters";
+	STATS_STRING_8[] =		" amount terdeteksi dan diberi sanksi %d cheaters";

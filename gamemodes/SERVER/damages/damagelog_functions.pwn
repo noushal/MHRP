@@ -106,14 +106,14 @@ Damage_Show(playerid)
 
 			format(list, sizeof(list), "%s%s\t%s\t%.1f-%s\n", list, date, ReturnWeaponName(weaponid), damage, GetBodyPartName(bodypart));
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
 	}
 	else 
 	{
 		new list[108];
 		format(list, sizeof(list), "Date\tWeapon\tDamage\n");
 		format(list, sizeof(list), "%sThere are no Damage Logs to display to you!", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
 	}
 
 	cache_delete(execute);

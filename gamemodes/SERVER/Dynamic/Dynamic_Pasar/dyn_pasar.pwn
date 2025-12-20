@@ -230,7 +230,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 2)
                 {
-                    Dialog_Show(playerid, Pasar_HasilTambang, DIALOG_STYLE_TABLIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sell Mining Products",
+                    Dialog_Show(playerid, Pasar_HasilTambang, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Mining Products",
                     "Iron\t"GREEN"%s"ARWIN1"/pcs\
                     \n"GRAY"Copper\t"GREEN"%s"ARWIN1"/pcs\
                     \nGold\t"GREEN"%s"ARWIN1"/pcs\
@@ -257,15 +257,15 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     Inventory_Remove(playerid, "Ayam Kemas", total);
                     GivePlayerMoneyEx(playerid, valuepay);
                     ShowItemBox(playerid, sprintf("REMOVED %dx", total), "AYAM KEMAS", 2768);
-                    ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "UANG", 1212);
+                    ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212);
                 }
                 else if(PasarData[id][pasarType] == 5)
                 {
-                    Dialog_Show(playerid, Pasar_HasilDaur, DIALOG_STYLE_TABLIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sell Recycled Products",
+                    Dialog_Show(playerid, Pasar_HasilDaur, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Recycled Products",
                     "Steel\t"GREEN"%s"ARWIN1"/pcs\
                     \n"GRAY"Glass\t"GREEN"%s"ARWIN1"/pcs\
                     \nRubber\t"GREEN"%s"ARWIN1"/pcs\
-                    \n"GRAY"Aluminum\t"GREEN"%s"ARWIN1"/pcs", "Select", "Cancel", FormatMoney(BajaPrice), FormatMoney(KacaPrice), FormatMoney(KaretPrice), FormatMoney(AlumuniumPrice));
+                    \n"GRAY"Aluminum\t"GREEN"%s"ARWIN1"/pcs", "Select", "Cancel", FormatMoney(BajaPrice), FormatMoney(KacaPrice), FormatMoney(RubberPrice), FormatMoney(AlumuniumPrice));
                 }
                 else if(PasarData[id][pasarType] == 7)
                 {
@@ -276,7 +276,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     Inventory_Remove(playerid, "Pakaian", total);
                     GivePlayerMoneyEx(playerid, valuepay);
                     ShowItemBox(playerid, sprintf("REMOVED %dx", total), "PAKAIAN", 2399);
-                    ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "UANG", 1212);
+                    ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212);
                 }
                 else if(PasarData[id][pasarType] == 8)
                 {
@@ -287,7 +287,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     Inventory_Remove(playerid, "GAS", total);
                     GivePlayerMoneyEx(playerid, hasil);
                     ShowItemBox(playerid, sprintf("Removed %dx", total), "GAS", 1650);
-                    ShowItemBox(playerid, sprintf("Received %dx", hasil), "UANG", 1212);
+                    ShowItemBox(playerid, sprintf("Received %dx", hasil), "Money", 1212);
                 }
                 else if(PasarData[id][pasarType] == 9)
                 {
@@ -298,7 +298,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     Inventory_Remove(playerid, "Ikan Tawar", total);
                     GivePlayerMoneyEx(playerid, hasil);
                     ShowItemBox(playerid, sprintf("Removed %dx", total), "Ikan", 19630);
-                    ShowItemBox(playerid, sprintf("Received %s", FormatMoney(hasil)), "Uang", 1212);
+                    ShowItemBox(playerid, sprintf("Received %s", FormatMoney(hasil)), "Money", 1212);
                 }
             }
         }
@@ -333,13 +333,13 @@ Dialog:Pasar_HasilDaur(playerid, response, listitem, inputtext[])
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "GLASS", 1649);
             ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(value)), "MONEY", 1212);
         }
-        case 2://Karet
+        case 2://Rubber
         {
-            new total = Inventory_Count(playerid, "Karet");
-            new value = total*KaretPrice;
-            if(!PlayerHasItem(playerid, "Karet")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Rubber!");
+            new total = Inventory_Count(playerid, "Rubber");
+            new value = total*RubberPrice;
+            if(!PlayerHasItem(playerid, "Rubber")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Rubber!");
 
-            Inventory_Remove(playerid, "Karet", total);
+            Inventory_Remove(playerid, "Rubber", total);
             GivePlayerMoneyEx(playerid, value);
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "RUBBER", 1316);
             ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(value)), "MONEY", 1212);
@@ -384,7 +384,7 @@ Dialog:Pasar_HasilTambang(playerid, response, listitem, inputtext[])
             Inventory_Remove(playerid, "Tembaga", total);
             GivePlayerMoneyEx(playerid, valuepay);
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "TEMBAGA", 11748);
-            ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "UANG", 1212); 
+            ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212); 
         }
         case 2://Emas
         {

@@ -97,7 +97,7 @@ Underground_Sync(index)
 
 		if(IsValidDynamic3DTextLabel(UndergroundData[index][exitLabel]))
 		{
-			UpdateDynamic3DTextLabelText(UndergroundData[index][exitLabel], -1, sprintf(""BLUEJEGE"[Basement Park, %d]\n"WHITE"Press "RED"'H' "WHITE"to exit", index));
+			UpdateDynamic3DTextLabelText(UndergroundData[index][exitLabel], -1, sprintf(""BLUEJEGE"[Basement Park, %d]\n"WHITE"Press "RED"'H' "WHITE"to Exit", index));
 
 			Streamer_SetFloatData(STREAMER_TYPE_3D_TEXT_LABEL, UndergroundData[index][exitLabel], E_STREAMER_X, -1745.4021);
 			Streamer_SetFloatData(STREAMER_TYPE_3D_TEXT_LABEL, UndergroundData[index][exitLabel], E_STREAMER_Y, 987.9285);
@@ -105,7 +105,7 @@ Underground_Sync(index)
 
 			Streamer_SetIntData(STREAMER_TYPE_OBJECT, UndergroundData[index][exitLabel], E_STREAMER_WORLD_ID, (index + 2));
 		}
-		else UndergroundData[index][exitLabel] = CreateDynamic3DTextLabel(sprintf(""BLUEJEGE"[Basement Park, %d]\n"WHITE"Press "RED"'H' "WHITE"to exit", index), -1, -1745.4021,987.9285,17.6099 + 0.75, 5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, (index + 2), 0);
+		else UndergroundData[index][exitLabel] = CreateDynamic3DTextLabel(sprintf(""BLUEJEGE"[Basement Park, %d]\n"WHITE"Press "RED"'H' "WHITE"to Exit", index), -1, -1745.4021,987.9285,17.6099 + 0.75, 5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, (index + 2), 0);
 
 		// Checkpoint
 		if(IsValidDynamicCP(UndergroundData[index][enterCP]))	

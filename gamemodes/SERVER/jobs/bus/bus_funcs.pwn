@@ -550,7 +550,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -273.6859,-153.2742,2.5130, -74.1208,-435.4034,1.1779, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 33;
@@ -561,7 +561,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -74.1208,-435.4034,1.1779, -109.5937,-952.3293,22.7272, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 34;
@@ -572,7 +572,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -109.5937,-952.3293,22.7272, -115.2140,-1155.6555,2.1268, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 35;
@@ -583,7 +583,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -115.2140,-1155.6555,2.1268, -9.6364,-1524.4979,2.3418, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 36;
@@ -599,7 +599,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         SetPlayerRaceCheckpoint(playerid, 0, 172.6937,-1541.7325,12.6236, 310.5742,-1480.3171,33.3742, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 38;
@@ -610,7 +610,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 310.5742,-1480.3171,33.3742, 413.1094,-1446.2328,31.4077, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 39;
@@ -626,7 +626,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 869.0794,-1407.2970,13.0327, 1263.6222,-1369.0153,13.3465, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 41;
@@ -637,7 +637,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1263.6222,-1369.0153,13.3465, 1325.3833,-1283.3413,13.4833, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 42;
@@ -648,7 +648,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1325.3833,-1283.3413,13.4833, 1367.4031,-1085.0889,24.7867, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 43;
@@ -659,7 +659,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1367.4031,-1085.0889,24.7867, 1314.3898,-925.8003,38.2064, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 44;
@@ -675,7 +675,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 798.8291,-1003.4207,30.1350, 685.1666,-616.9871,16.2831, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 46;
@@ -686,7 +686,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 685.1666,-616.9871,16.2831, 662.3487,-482.8038,16.2851, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 47;
@@ -702,7 +702,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 545.5098,-412.1735,28.5848, 186.1240,-229.6381,1.5313, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 49;
@@ -713,7 +713,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 186.1240,-229.6381,1.5313, 75.3205,-242.3378,1.6800, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 50;
@@ -724,7 +724,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 75.3205,-242.3378,1.6800, 85.0369,-299.3788,1.6797, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 51;
@@ -735,7 +735,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 1, 85.0369,-299.3788,1.6797, 85.0369,-299.3788,1.6797, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 52;
@@ -752,7 +752,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         CountBusHospital --;
                         SetPVarInt(playerid, "BusRute", 0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
@@ -773,7 +773,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -283.9085,-149.4883,2.0649, -207.6026,215.2931,11.6893, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 54;
@@ -784,7 +784,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -207.6026,215.2931,11.6893, -844.0803,-47.8933,42.4670, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 55;
@@ -795,7 +795,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -844.0803,-47.8933,42.4670, -766.3112,-89.4049,65.7976, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 56;
@@ -806,7 +806,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -766.3112,-89.4049,65.7976, -960.4075,-289.5359,36.5512, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 57;
@@ -822,7 +822,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1215.2813,-750.0646,61.8660, -1758.7012,-602.5632,16.3245, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 59;
@@ -833,7 +833,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1758.7012,-602.5632,16.3245, -1923.5822,-604.5061,25.2457, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 60;
@@ -844,7 +844,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1923.5822,-604.5061,25.2457, -1911.9205,-1042.0327,38.3922, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 61;
@@ -855,7 +855,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1911.9205,-1042.0327,38.3922, -1911.8625,-1352.0985,40.4729, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 62;
@@ -866,7 +866,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1911.8625,-1352.0985,40.4729, -1548.4135,-1586.6697,37.8325, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 63;
@@ -877,7 +877,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1548.4135,-1586.6697,37.8325, -1905.5469,-1770.4061,29.6322, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 64;
@@ -888,7 +888,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -1905.5469,-1770.4061,29.6322, -2232.0400,-2256.2053,30.3266, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 65;
@@ -904,7 +904,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -2179.5137,-2342.9849,30.5680, -2098.7969,-2452.3965,30.5595, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 67;
@@ -925,7 +925,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -979.8699,-2871.4629,67.0867, -193.9389,-2873.6489,39.2829, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 70;
@@ -936,7 +936,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -193.9389,-2873.6489,39.2829, -229.0609,-2289.8477,28.3172, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 71;
@@ -947,7 +947,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -229.0609,-2289.8477,28.3172, -15.7218,-1419.0569,10.5612, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 72;
@@ -963,7 +963,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 6.2545,-1529.1285,3.4320, 525.9114,-1270.0645,16.2475, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 74;
@@ -974,7 +974,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 525.9114,-1270.0645,16.2475, 798.8906,-999.2177,31.0381, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 75;
@@ -990,7 +990,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 565.5526,-412.2194,28.0132, 106.9106,-208.3385,1.5314, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 77;
@@ -1000,7 +1000,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         SetPlayerRaceCheckpoint(playerid, 0, 106.9106,-208.3385,1.5314, 98.9817,-299.1543,1.6696, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 78;
@@ -1010,7 +1010,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         SetPlayerRaceCheckpoint(playerid, 1, 98.9817,-299.1543,1.6696, 98.9817,-299.1543,1.6696, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 79;
@@ -1025,7 +1025,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         
                         GivePlayerMoneyEx(playerid, 300);
-                        ShowItemBox(playerid, "Received $300", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $300", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 300); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $300", "Money", 1212);
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
@@ -1046,7 +1046,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 179.9168,-248.6260,1.5310, 445.9030,-408.7904,28.1035, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 2;
@@ -1057,7 +1057,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 445.9030,-408.7904,28.1035, 389.6937,-670.1260,26.5923, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 3;
@@ -1068,7 +1068,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 389.6937,-670.1260,26.5923, 224.6529,-1064.3547,61.2358, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 4;
@@ -1079,7 +1079,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 224.6529,-1064.3547,61.2358, 152.0972,-1388.0200,49.0849, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 5;
@@ -1090,7 +1090,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 152.0972,-1388.0200,49.0849, 122.3802,-1460.4767,24.2885, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 6;
@@ -1101,7 +1101,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 122.3802,-1460.4767,24.2885, 115.7602,-1609.5221,10.4715, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 7;
@@ -1117,7 +1117,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 414.6135,-1775.9048,5.3755, 626.9605,-1747.7344,13.3627, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 9;
@@ -1133,7 +1133,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 987.7833,-1804.6042,14.1609, 1066.2089,-2332.5205,12.7565, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 11;
@@ -1144,7 +1144,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1066.2089,-2332.5205,12.7565, 1360.7100,-2438.2649,8.1529, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 12;
@@ -1155,7 +1155,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1360.7100,-2438.2649,8.1529, 1364.3325,-2294.5962,13.4878, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 13;
@@ -1166,7 +1166,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1364.3325,-2294.5962,13.4878, 1487.1716,-2334.1235,13.4858, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 14;
@@ -1177,7 +1177,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1487.1716,-2334.1235,13.4858, 1642.2184,-2321.7688,13.4836, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 15;
@@ -1188,7 +1188,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1642.2184,-2321.7688,13.4836, 1735.5060,-2279.5496,13.4761, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 16;
@@ -1199,7 +1199,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1735.5060,-2279.5496,13.4761, 1696.1708,-2250.8074,13.4870, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 17;
@@ -1210,7 +1210,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1696.1708,-2250.8074,13.4870, 1548.4612,-2283.3728,13.4815, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 18;
@@ -1226,7 +1226,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1379.9990,-2282.7942,13.4309, 1569.9825,-2120.6152,16.1809, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 20;
@@ -1237,7 +1237,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1569.9825,-2120.6152,16.1809, 1612.5999,-1535.2872,28.6864, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 21;
@@ -1248,7 +1248,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1612.5999,-1535.2872,28.6864, 1671.6648,-1131.7931,59.2196, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 22;
@@ -1259,7 +1259,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1671.6648,-1131.7931,59.2196, 1327.9952,-922.2906,36.8436, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 23;
@@ -1270,7 +1270,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1327.9952,-922.2906,36.8436, 1159.5959,-901.1819,42.7490, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 24;
@@ -1286,7 +1286,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1223.1686,-251.2162,23.6118, 1084.7848,-183.7294,39.4679, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 26;
@@ -1297,7 +1297,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1084.7848,-183.7294,39.4679, 466.3721,-137.6863,26.3356, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 27;
@@ -1308,7 +1308,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 466.3721,-137.6863,26.3356, 279.4392,-178.2524,1.5298, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 28;
@@ -1319,7 +1319,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 279.4392,-178.2524,1.5298, 73.1662,-245.4490,1.6749, 2.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 29;
@@ -1334,7 +1334,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         SetPlayerRaceCheckpoint(playerid, 2, 77.4550,-299.0801,1.6755, 77.4550,-299.0801,1.6755, 5.0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         BusIndex[playerid] = 31;
@@ -1351,7 +1351,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         CountBusAirport --;
                         SetPVarInt(playerid, "BusRute", 0);
                         GivePlayerMoneyEx(playerid, 60);
-                        ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $60", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $60", "Money", 1212);
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
@@ -1372,7 +1372,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 204.7068,-288.5426,1.4297, 632.1907,-417.6755,16.1875, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 81;
@@ -1383,7 +1383,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 632.1907,-417.6755,16.1875, 638.2797,-552.0702,16.1875, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 82;
@@ -1394,7 +1394,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 638.2797,-552.0702,16.1875, 682.3107,-791.2142,33.8053, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 83;
@@ -1410,7 +1410,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 793.1075,-1025.8230,25.8031, 794.1853,-1379.0216,13.4744, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 85;
@@ -1421,7 +1421,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 794.1853,-1379.0216,13.4744, 914.9197,-1418.0079,13.2162, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 86;
@@ -1432,7 +1432,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 914.9197,-1418.0079,13.2162, 933.7965,-1575.5983,13.3828, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 87;
@@ -1443,7 +1443,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 933.7965,-1575.5983,13.3828, 1034.3263,-1584.6193,13.3828, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 88;
@@ -1459,7 +1459,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1070.5468,-1715.2983,13.3828, 1294.7834,-1722.2269,13.3906, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 90;
@@ -1475,7 +1475,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1308.2179,-1855.0807,13.3828, 1423.9498,-1878.8542,13.3828, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 92;
@@ -1486,7 +1486,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1423.9498,-1878.8542,13.3828, 1248.1713,-1918.7787,31.1185, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 93;
@@ -1497,7 +1497,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1248.1713,-1918.7787,31.1185, 1266.6886,-2009.7734,59.2635, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 94;
@@ -1508,7 +1508,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1266.6886,-2009.7734,59.2635, 1309.9088,-2059.1707,58.0681, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 95;
@@ -1524,7 +1524,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1252.5984,-1923.3146,31.2505, 1429.1202,-1884.8777,13.4507, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 97;
@@ -1535,7 +1535,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1429.1202,-1884.8777,13.4507, 1314.9207,-1831.5137,13.3828, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 98;
@@ -1545,7 +1545,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         DisablePlayerRaceCheckpoint(playerid);
                         SetPlayerRaceCheckpoint(playerid, 0, 1314.9207,-1831.5137,13.3828, 1293.3440,-1392.8809,13.2621, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 99;
@@ -1556,7 +1556,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1293.3440,-1392.8809,13.2621, 1202.3069,-1277.9476,13.3828, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 100;
@@ -1567,7 +1567,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1202.3069,-1277.9476,13.3828, 1064.3705,-1263.4731,14.1464, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 101;
@@ -1583,7 +1583,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 1025.5914,-1137.3575,23.6563, 812.9864,-1138.5229,23.7905, 2.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 103;
@@ -1599,7 +1599,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 797.4849,-1028.7705,25.4220, 689.2512,-805.9697,38.2737, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 105;
@@ -1610,7 +1610,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 689.2512,-805.9697,38.2737, 663.2259,-658.7592,16.3022, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 106;
@@ -1621,7 +1621,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 663.2259,-658.7592,16.3022, 405.9166,-580.7236,38.0806, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 107;
@@ -1632,7 +1632,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 405.9166,-580.7236,38.0806, 172.5882,-675.8779,10.8004, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 108;
@@ -1643,7 +1643,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 172.5882,-675.8779,10.8004, 40.8441,-636.3796,2.9970, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 109;
@@ -1654,7 +1654,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 40.8441,-636.3796,2.9970, -294.2030,-152.6470,1.2689, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 110;
@@ -1665,7 +1665,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, -294.2030,-152.6470,1.2689, 65.8807,-223.3382,1.5781, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 111;
@@ -1676,7 +1676,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 0, 65.8807,-223.3382,1.5781, 92.1431,-297.3812,1.5781, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 112;
@@ -1687,7 +1687,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
                         SetPlayerRaceCheckpoint(playerid, 1, 92.1431,-297.3812,1.5781, 92.1431,-297.3812,1.5781, 5.0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         BusIndex[playerid] = 113;
@@ -1704,7 +1704,7 @@ hook OnPlayerEnterRaceCP(playerid)
                         CountBusKanpol --;
                         SetPVarInt(playerid, "BusRute", 0);
                         GivePlayerMoneyEx(playerid, 50);
-                        ShowItemBox(playerid, "Received $50", "Uang", 1212);
+                        ShowItemBox(playerid, "Received $50", "Money", 1212);
                         GivePlayerMoneyEx(playerid, 50); // This is a value, not a string.
                         ShowItemBox(playerid, "Received $50", "Money", 1212);
                         PlayerPlaySound(playerid, 1139, 0.0, 0.0, 0.0);
@@ -1821,7 +1821,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -9.6364,-1524.4979,2.3418, 172.6937,-1541.7325,12.6236, 5.0);
                 GivePlayerMoneyEx(playerid, 65); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 65);
-                ShowItemBox(playerid, "Received $65", "Uang", 1212);
+                ShowItemBox(playerid, "Received $65", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 39)
 			{
@@ -1834,7 +1834,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 413.1094,-1446.2328,31.4077, 869.0794,-1407.2970,13.0327, 5.0);
                 GivePlayerMoneyEx(playerid, 65); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 65);
-                ShowItemBox(playerid, "Received $65", "Uang", 1212);
+                ShowItemBox(playerid, "Received $65", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 44)
 			{
@@ -1847,7 +1847,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1314.3898,-925.8003,38.2064, 798.8291,-1003.4207,30.1350, 5.0);
                 GivePlayerMoneyEx(playerid, 65); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 65);
-                ShowItemBox(playerid, "Received $65", "Uang", 1212);
+                ShowItemBox(playerid, "Received $65", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 47)
 			{
@@ -1860,7 +1860,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 662.3487,-482.8038,16.2851, 545.5098,-412.1735,28.5848, 5.0);
                 GivePlayerMoneyEx(playerid, 65); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 65);
-                ShowItemBox(playerid, "Received $65", "Uang", 1212);
+                ShowItemBox(playerid, "Received $65", "Money", 1212);
 			}
             else if(BusIndex[playerid] == 57) // Angle Pine
 			{
@@ -1873,7 +1873,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -960.4075,-289.5359,36.5512, -1215.2813,-750.0646,61.8660, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 65)
 			{
@@ -1886,7 +1886,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -2232.0400,-2256.2053,30.3266, -2179.5137,-2342.9849,30.5680, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 67)
 			{
@@ -1899,7 +1899,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -2098.7969,-2452.3965,30.5595, -1863.3921,-2692.3953,54.1923, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 68)
 			{
@@ -1912,7 +1912,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -1863.3921,-2692.3953,54.1923, -979.8699,-2871.4629,67.0867, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 72)
 			{
@@ -1925,7 +1925,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, -15.7218,-1419.0569,10.5612, 6.2545,-1529.1285,3.4320, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 75)
 			{
@@ -1938,7 +1938,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 798.8906,-999.2177,31.0381, 565.5526,-412.2194,28.0132, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
             else if(BusIndex[playerid] == 7) // Airport
 			{
@@ -1951,7 +1951,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 115.7602,-1609.5221,10.4715, 414.6135,-1775.9048,5.3755, 5.0);
                 GivePlayerMoneyEx(playerid, 75);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 9)
 			{
@@ -1964,7 +1964,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 626.9605,-1747.7344,13.3627, 987.7833,-1804.6042,14.1609, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 18)
 			{
@@ -1977,7 +1977,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1548.4612,-2283.3728,13.4815, 1379.9990,-2282.7942,13.4309, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 24)
 			{
@@ -1990,7 +1990,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1159.5959,-901.1819,42.7490, 1223.1686,-251.2162,23.6118, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 29)
 			{
@@ -2003,7 +2003,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 73.1662,-245.4490,1.6749, 77.4550,-299.0801,1.6755, 5.0);
                 GivePlayerMoneyEx(playerid, 75); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 75);
-                ShowItemBox(playerid, "Received $75", "Uang", 1212);
+                ShowItemBox(playerid, "Received $75", "Money", 1212);
 			}
             else if(BusIndex[playerid] == 83) // Kanpol
 			{
@@ -2016,7 +2016,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 682.3107,-791.2142,33.8053, 793.1075,-1025.8230,25.8031, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 88)
 			{
@@ -2029,7 +2029,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1034.3263,-1584.6193,13.3828, 1070.5468,-1715.2983,13.3828, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 90)
 			{
@@ -2042,7 +2042,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1294.7834,-1722.2269,13.3906, 1308.2179,-1855.0807,13.3828, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 95)
 			{
@@ -2055,7 +2055,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1309.9088,-2059.1707,58.0681, 1252.5984,-1923.3146,31.2505, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 101)
 			{
@@ -2068,7 +2068,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 1064.3705,-1263.4731,14.1464, 1025.5914,-1137.3575,23.6563, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
 			else if(BusIndex[playerid] == 103)
 			{
@@ -2081,7 +2081,7 @@ ptask BusWaitingDelay[1000](playerid)
 				SetPlayerRaceCheckpoint(playerid, 0, 812.9864,-1138.5229,23.7905, 797.4849,-1028.7705,25.4220, 5.0);
                 GivePlayerMoneyEx(playerid, 60); // This is a value, not a string.
                 GivePlayerMoneyEx(playerid, 60);
-                ShowItemBox(playerid, "Received $60", "Uang", 1212);
+                ShowItemBox(playerid, "Received $60", "Money", 1212);
 			}
         }
     }

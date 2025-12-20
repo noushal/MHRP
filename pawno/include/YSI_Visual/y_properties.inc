@@ -463,7 +463,7 @@ hook OnScriptInit()
 		ycmd("withdraw");
 		ycmd("sell");
 		ycmd("enter");
-		ycmd("exit");
+		ycmd("Exit");
 	#endif
 	P:5("Property_Property() 2");
 	for (new i = 0; i < MAX_AREAS; i++) YSI_g_sAreaPointers[i] = NO_PROPERTY;
@@ -1214,7 +1214,7 @@ hook OnPlayerLeaveCheckpointEx(playerid, cpid)
 					new
 						owner = _:YSI_g_sProperties[prop][E_PROP_DATA_PLAYERS][0];
 					if (owner == INVALID_PLAYER_ID) Text_SendFormat(playerid, "YSI_PROP_BUY_HOUSE", "buy", YSI_g_sProperties[prop][E_PROP_DATA_NAME][6]);
-					else if (owner == playerid) Text_SendFormat(playerid, "YSI_PROP_ENTER", "enter", "exit");
+					else if (owner == playerid) Text_SendFormat(playerid, "YSI_PROP_ENTER", "enter", "Exit");
 					else Text_SendFormat(playerid, "YSI_PROP_HOUSE_OWNED", ReturnPlayerName(owner));
 				}
 			}
@@ -1302,7 +1302,7 @@ Property_OnPlayerEnterCheckpointEx(playerid, cpid)
 			new
 				owner = _:YSI_g_sProperties[prop][E_PROP_DATA_PLAYERS][0];
 			if (owner == INVALID_PLAYER_ID) Text_SendFormat(playerid, "YSI_PROP_BUY_HOUSE", "buy", YSI_g_sProperties[prop][E_PROP_DATA_NAME][6]);
-			else if (owner == playerid) Text_SendFormat(playerid, "YSI_PROP_ENTER", "enter", "exit");
+			else if (owner == playerid) Text_SendFormat(playerid, "YSI_PROP_ENTER", "enter", "Exit");
 			else Text_SendFormat(playerid, "YSI_PROP_HOUSE_OWNED", ReturnPlayerName(owner));
 		}
 		case e_PROP_FLAGS_TYPE_AMMU:
@@ -2466,16 +2466,16 @@ YCMD:enter(playerid, params[], help)
 
 /*-------------------------------------------------------------------------*//**
  * Command:
- *  exit
+ *  Exit
  * Parameters:
  *  -
  * </returns>
  * <remarks>
- *  Allows you to exit a house you own.
+ *  Allows you to Exit a house you own.
  * </remarks>
  *//*------------------------------------------------------------------------**/
 
-YCMD:exit(playerid, params[], help)
+YCMD:Exit(playerid, params[], help)
 {
 	P:2("ycmd_enter() start");
 	if (help)

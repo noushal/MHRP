@@ -114,13 +114,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 			if(IsPlayerInDynamicArea(playerid, Gojek_Stuff[GojekBrankas]) && AccountData[playerid][pDutyGojek])
 			{
-				ShowPlayerDialog(playerid, DIALOG_GOJVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+				ShowPlayerDialog(playerid, DIALOG_GOJVAULT, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
 				"Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
 			}
 
 			if(IsPlayerInDynamicArea(playerid, Gojek_Stuff[GojekLocker]) && AccountData[playerid][pDutyGojek])
 			{
-				ShowPlayerDialog(playerid, DIALOG_GOJEK_LOCKER, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Locker", 
+				ShowPlayerDialog(playerid, DIALOG_GOJEK_LOCKER, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Gojek Locker", 
 				"Civilian Clothes\n"GRAY"Work Clothes", "Select", "Cancel");
 			}
 
@@ -128,7 +128,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			{
 				if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Treasurer rank required to access the desk!");
 
-				ShowPlayerDialog(playerid, DIALOG_BOSDESK_GOJEK, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Bos Desk",
+				ShowPlayerDialog(playerid, DIALOG_BOSDESK_GOJEK, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Bos Desk",
 				"Invite\ 
 				\n"GRAY"Manage Position\ 
 				\nKick\ 
@@ -140,7 +140,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 			if(IsPlayerInRangeOfPoint(playerid, 2.0, Gojek_Stuff[GojekGaragePOS][0], Gojek_Stuff[GojekGaragePOS][1], Gojek_Stuff[GojekGaragePOS][2]) && AccountData[playerid][pDutyGojek])
 			{
-				ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Garage",
+				ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Gojek Garage",
 				"Take Out Vehicle\ 
 				\n"GRAY"Store Vehicle\ 
 				\nBuy Vehicle\ 
@@ -189,7 +189,7 @@ DialogPages:GojekSetRank(playerid, response, listitem, inputtext[])
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set a position for a rank higher than yours!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position",
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position",
 		"Please select the position to be set (enter numbers only):\ 
 		\n1. Intern\ 
 		\n2. Junior\ 
@@ -269,7 +269,7 @@ DialogPages:GojekKickMember(playerid, response, listitem, inputtext[])
         Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, GojekRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Member",
         kckstr, "Close", "");
 
 		AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -302,11 +302,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(count == 0)
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Invite",
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Invite",
 						"There are no players nearby!", "Close", "");
 					}
 
-					ShowPlayerDialog(playerid, DIALOG_GOJEK_INVITECONF, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_GOJEK_INVITECONF, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
 				}
 				case 1:
 				{
@@ -326,12 +326,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							AddDialogListitem(playerid, "%s\t%s\t%s", fckname, GojekRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialogPages(playerid, "GojekSetRank", DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Set Position", "Select", "Cancel", 15, ""GREEN">> Next", ""ORANGE"<< Back");
+						ShowPlayerDialogPages(playerid, "GojekSetRank", DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Set Position", "Select", "Cancel", 15, ""GREEN">> Next", ""ORANGE"<< Back");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Set Position", "No Gojek Members!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Set Position", "No Gojek Members!", "Close", "");
 					}
 				}
 				case 2:
@@ -352,12 +352,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							AddDialogListitem(playerid, "%s\t%s\t%s", fckname, GojekRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialogPages(playerid, "GojekKickMember", DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member", "Kick", "Cancel", 15, ""GREEN">> Next", ""ORANGE"<< Back");
+						ShowPlayerDialogPages(playerid, "GojekKickMember", DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Kick Member", "Kick", "Cancel", 15, ""GREEN">> Next", ""ORANGE"<< Back");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member", "No Gojek Members!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Member", "No Gojek Members!", "Close", "");
 					}
 				}
 				case 3:
@@ -368,23 +368,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						format(list, sizeof(list), "%s%s\t%s\t%s\n", list, AccountData[i][pName], GetFactionRank(i), AccountData[i][pDutyPD] ? ""GREEN"On Duty" : ""DARKRED"Off Duty");
 					}
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Members", list, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Members", list, "Close", "");
 				}
 				case 4:
 				{
 					new frmxt[158];
 					format(frmxt, sizeof(frmxt), "The Gojek company currently has a balance of\ 
 					\n"DARKGREEN"%s", FormatMoney(GojekMoneyVault));
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Money", frmxt, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Gojek Money", frmxt, "Close", "");
 				}
 				case 5:
 				{
-					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Deposit",
+					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Deposit",
 					"Please enter the deposit amount for the company balance:", "Input", "Cancel");
 				}
 				case 6:
 				{
-					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Withdraw",
+					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Withdraw",
 					"Please enter the cash withdrawal amount from the company balance:", "Input", "Cancel");
 				}
 			}
@@ -432,7 +432,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(AccountData[playerid][pFaction] != FACTION_RIDE_HAILING) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gojek member!");
 			if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Assistant Boss Rank required to access the Boss Desk!");
 
-			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
 			"Error: Cannot be empty!\n\
 			Please select the position to be set (enter numbers only):\n\
 			1. Intern\n\
@@ -442,7 +442,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			5. Assistant Boss\n\
 			6. Gojek Boss", "Set", "Cancel");
 
-			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
 			"Error: Only numbers can be entered!\n\
 			Please select the position to be set (enter numbers only):\n\
 			1. Intern\n\
@@ -452,7 +452,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			5. Assistant Boss\n\
 			6. Gojek Boss", "Set", "Cancel");
 
-			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_GOJEK, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
 			"Error: Cannot be set to a rank lower than 1 or higher than your own!\n\
 			Please select the position to be set (enter numbers only):\n\
 			1. Intern\n\
@@ -530,7 +530,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							format(list,sizeof(list),"%s%d\t%s\t%s",list,iter+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
 						} else format(list,sizeof(list),"%s%d\t%s\t%s\n",list,iter+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
 					}
-					ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Garage", list, "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Gojek Garage", list, "Select", "Cancel");
 				}
 				case 1:// Simpan Vehicle
 				{
@@ -559,7 +559,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 2://Beli Vehicle
 				{
-					ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Buy Vehicle",
+					ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Buy Vehicle",
 					"Model\tPrice\ 
 					\nWayfarer\t$4000\ 
 					\n"GRAY"FCR-900\t"GRAY"$5000\ 
@@ -585,12 +585,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
 						}
-						ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", "You do not have a Gojek vehicle", "Close", "");
+						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", "You do not have a Gojek vehicle", "Close", "");
 					}
 				}
 			}
@@ -690,7 +690,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
 				\nDatabase ID: %d\
 				\nModel: %s", havpid, GetVehicleModelName(havmods));
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
 				new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_RIDE_HAILING);
 
@@ -736,12 +736,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_GOJVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_GOJVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                         "You don't have any items to store!", "Close", "");
                     }
                 }
@@ -759,11 +759,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_GOJVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_GOJVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -792,7 +792,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", 
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", 
                 shstr, "Input", "Cancel");
             }
 		}
@@ -807,7 +807,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nCannot be empty!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", 
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", 
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -815,7 +815,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nOnly numbers are allowed!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", 
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", 
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -823,7 +823,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
             {
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nInvalid amount!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe", 
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe", 
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -869,12 +869,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                 shstr, "Input", "Cancel");
             }
             else 
             {
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                 "This safe is empty!", "Close", "");
             }
 		}
@@ -889,7 +889,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nCannot be empty!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -897,7 +897,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nOnly numbers are allowed!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -905,7 +905,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
             {
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nInvalid amount!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek Safe",
+                ShowPlayerDialog(playerid, DIALOG_GOJVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }

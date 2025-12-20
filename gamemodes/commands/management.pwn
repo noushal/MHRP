@@ -281,7 +281,7 @@ task ScheduleMTExecute[1000]()
 			}*/
 			SaveAll();
 			SendClientMessageToAllEx(X11_RED, "[AdmCmd]"ARWIN1" The server has backed up all player and vehicle data to the "PINK1"MHRP Database");
-			SendRconCommand("exit");
+			SendRconCommand("Exit");
 		}
 	}
     return 1;
@@ -334,7 +334,7 @@ public DeleteCharQuery(playerid, UCP[])
 			
 			format(sha, sizeof(sha), "%s%s\n", sha, charname);
 		}
-		Dialog_Show(playerid, DeleteCharList, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Char %s", UCP), sha, "Delete", "Cancel");
+		Dialog_Show(playerid, DeleteCharList, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Char %s", UCP), sha, "Delete", "Cancel");
 	}
 	return 1;
 }
@@ -361,7 +361,7 @@ Dialog:DeleteCharList(playerid, response, listitem, inputtext[])
 			\nChar Name: %s\
 			\nUCP Name: %s\
 			\nDatabase ID: %d", charname, ucpname, playerID);
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Char", kckstr, "Close", "");
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Char", kckstr, "Close", "");
 
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_characters` WHERE `pID`=%d", playerID));
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_vehicles` WHERE `PVeh_OwnerID`=%d", playerID));

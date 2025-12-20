@@ -843,13 +843,13 @@ stock I@F()
  *  The second part is where the function loops back to.  This MUST start with a
  *  "RETN" instruction to end the function in all cases, so any startup code in
  *  the first segment must jump over that "RETN".  The remainder of this section
- *  can be used for any more entry or exit code that is required.  Note that
+ *  can be used for any more entry or Exit code that is required.  Note that
  *  it can also start with a "STACK" opcode when required.  This section starts
  *  at "loop" and ends at "code".
  *
  *  The final segment is not technically BEFORE the main function code but
  *  AFTER.  That's normally where the stack is restored, but we now have full
- *  control of that (so don't forget to write it in to the process exit code).
+ *  control of that (so don't forget to write it in to the process Exit code).
  *
  *  "Inline_Allocator" currently marks the end of the first segment, and
  *  "Inline_Main" marks the end of the second segment.

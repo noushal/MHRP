@@ -91,7 +91,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if(count <= 4 && count2 <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum 4 Police on Duty & 2 EMS on Duty");
             
-            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sell Illegal Fish",
+            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Illegal Fish",
             "Shark\nTurtle", "Select", "Cancel");
         }
 
@@ -987,12 +987,12 @@ Function:CheckContact(playerid)
 					            }
 					            case 11..21:
 					            {
-					                SendClientMessageEx(playerid, -1, "[i] Pancingan mu terbawa ikan besar dan jatuh ke dasar laut");
+					                SendClientMessageEx(playerid, -1, "[i] Your fishing rod was dragged by a big fish and fell to the bottom of the sea");
 					                Inventory_Remove(playerid, "Pancingan");
 					            }
 					            case 22..31:
 					            {
-					                SendClientMessage(playerid, -1, "[i] Anda zonk mendapatkan sampah makanan");
+					                SendClientMessage(playerid, -1, "[i] You got nothing and received food waste");
 					                Inventory_Add(playerid, "Sampah Makanan", 2840);
 					                ShowItemBox(playerid, "Received 1x", "Sampah Makanan", 2840);
 					            }
@@ -1020,7 +1020,7 @@ Function:CheckContact(playerid)
 									SetTimerEx("HideIkanTD", 5000, false, "i", playerid);
 					                Inventory_Add(playerid, "Ikan Tawar", 1599, 25);
 					                ShowItemBox(playerid, "Received 50x", "Ikan Tawar", 1599);
-					                Info(playerid, "Anda beruntung karena mendapatkan "YELLOW"25"WHITE" ikan hari ini");
+					                Info(playerid, "You are lucky because you got "YELLOW"25"WHITE" fish today");
 					            }
 					            case 54..55:
 					            {

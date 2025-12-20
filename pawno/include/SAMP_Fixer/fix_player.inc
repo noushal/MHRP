@@ -25,7 +25,7 @@
  * CREDITS:		KoczkaHUN
  *
  * FIX:			ClearAnimations
- * PROBLEM:  	Use ClearAnimation while you are in a vehicle cause the player exit from it.
+ * PROBLEM:  	Use ClearAnimation while you are in a vehicle cause the player Exit from it.
  * SOLUTION:  	Apply an animation instead of clear animation.
  * CREDITS:		xX_Simon_Xx
  *

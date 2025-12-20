@@ -1624,7 +1624,7 @@ GetFactRank(faction, factionrank)
 			}
 			if(factionrank == 7)
 			{
-				rank = "SEKBEN"; // This is an acronym, it should not be translated.
+				rank = "Secretary General"; // This is an acronym, it should not be translated.
 			}
 			if(factionrank == 8)
 			{
@@ -1959,7 +1959,7 @@ GetFactionRank(playerid)
 		}
 		if(AccountData[playerid][pFactionRank] == 7)
 		{
-			rank = "SEKBEN"; // This is an acronym, it should not be translated.
+			rank = "Secretary General"; // This is an acronym, it should not be translated.
 		}
 		if(AccountData[playerid][pFactionRank] == 8)
 		{
@@ -2762,7 +2762,7 @@ Player_Stats(playerid, targetid)
 	}
 
 	new title[255], shstr[2125];
-	format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]); // The user is expected to input a name, which is not translatable.
+	format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]); // The user is expected to input a name, which is not translatable.
 	format(shstr, sizeof(shstr), "Category\t\t-\tDetails\n");
 	format(shstr, sizeof(shstr), "%sCharacter UID\t\t:	%d\n", shstr, AccountData[targetid][pID]); // The user is expected to input an ID, which is not translatable.
 	format(shstr, sizeof(shstr), "%s"GRAY"UCP Name\t\t:	"GRAY"%s\n", shstr, AccountData[targetid][pUCP]);
@@ -2898,7 +2898,7 @@ DisplayLicensi(playerid, p2)
 	gunlictime,
 	huntinglic,
 	huntlictime); // The user is expected to input a time, which is not translatable.
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- License", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- License", jskc, "Close", "");
 }
 
 DisplayBPJS(playerid, p2)
@@ -2917,7 +2917,7 @@ DisplayBPJS(playerid, p2)
 		", AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], AccountData[p2][pBPJSLevel], ReturnDate(AccountData[p2][pBPJSTime]), // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- MHRP Health Card", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- MHRP Health Card", jskc, "Close", "");
 	return 1;
 }
 
@@ -2935,7 +2935,7 @@ DisplaySKWB(playerid, nearplayer)
 	\nValidity Period Until: "DARKORANGE"%s\n\
 	",
 	ReturnName(playerid), (AccountData[playerid][pGender] == 1) ? "Male" : "Female", AccountData[playerid][pOrigin], AccountData[playerid][pAge], AccountData[playerid][pPhone], RemainingTimelapse(AccountData[playerid][pSKWBTime]));
-	ShowPlayerDialog(nearplayer, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- SKWB", shstr, "Close", "");
+	ShowPlayerDialog(nearplayer, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- SKWB", shstr, "Close", "");
 	return 1;
 }
 
@@ -2961,7 +2961,7 @@ DisplaySKCK(playerid, p2)
 		", AccountData[p2][pSKCKNamePol], AccountData[p2][pSKCKRankPol], AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pSKCKReason], ReturnDate(AccountData[p2][pSKCKTime]), AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Police Record Certificate", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Record Certificate", jskc, "Close", "");
 	return 1;
 }
 
@@ -2987,7 +2987,7 @@ DisplaySKS(playerid, p2)
 		", AccountData[p2][pSKSNameDoc], AccountData[p2][pSKSRankDoc], AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pSKSReason], ReturnDate(AccountData[p2][pSKSTime]), AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Certificate of Good Health", dannn, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Certificate of Good Health", dannn, "Close", "");
 	return 1;
 }
 
@@ -3009,7 +3009,7 @@ GetBoneStatus(playerid, p2)
 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
 	format(string, sizeof string, "%s Hunger\t%d%%\n", string, AccountData[p2][pHunger]);
 	format(string, sizeof string, "%s "GRAY"Thirst\t%d%%\n", string, AccountData[p2][pThirst]);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
     return 1;
 }
 
@@ -3061,7 +3061,7 @@ SendFactionMessage(factionid, color, const str[], {Float,_}:...)
 	EmbedChannel = DCC_FindChannelById(channel_id);
 
 	if (!EmbedChannel) {
-		return 0; // gagal mengirim pesan karena kanal No ditemukan
+		return 0; // gagal mengirim Message karena kanal No ditemukan
 	}
 
 	Embed = DCC_CreateEmbed(.title = title, .description = description);
@@ -3131,7 +3131,7 @@ RefreshFactionMap(playerid)
 			{
 				PoliceObject[playerid][1] = CreateCirclePickup(COLOR_CLIENT, 1779.1835,-1788.7664,14.1069, 6, 6, playerid); // Desk Polda
 				PoliceObject[playerid][2] = CreateCirclePickup(COLOR_CLIENT, 1774.3555,-1778.8868,18.9219, 6, 6, playerid); // Locker Gun
-				PoliceObject[playerid][3] = CreateCirclePickup(COLOR_CLIENT, 1776.0189,-1775.7782,18.9219, 6, 6, playerid); // Brankas Barang
+				PoliceObject[playerid][3] = CreateCirclePickup(COLOR_CLIENT, 1776.0189,-1775.7782,18.9219, 6, 6, playerid); // Safe Barang
 				PoliceObject[playerid][4] = CreateCirclePickup(COLOR_CLIENT, 1770.4396,-1775.2961,18.9229, 6, 6, playerid); // Locker Clothes
 				PoliceObject[playerid][5] = CreateCirclePickup(COLOR_CLIENT, 1759.8170,-1785.3849,13.5990, 0, 0, playerid); // Garasi
 				PoliceObject[playerid][6] = CreateCirclePickup(COLOR_CLIENT, 1750.6733,-1768.0406,13.6090, 0, 0, playerid); // Impound
@@ -3148,7 +3148,7 @@ RefreshFactionMap(playerid)
 			if(AccountData[playerid][pDutyPemerintah])
 			{
 				PemerObject[playerid][1] = CreateCirclePickup(0xC855E8E0, 1398.7368,3441.1350,221.8984, -1, -1, playerid); // Locker
-				PemerObject[playerid][2] = CreateCirclePickup(0xC855E8E0, 1398.3098,3437.7278,221.8984, -1, -1, playerid); // Brankas
+				PemerObject[playerid][2] = CreateCirclePickup(0xC855E8E0, 1398.3098,3437.7278,221.8984, -1, -1, playerid); // Safe
 				PemerObject[playerid][3] = CreateCirclePickup(0xC855E8E0, 1391.3766,3430.5327,221.8984, -1, -1, playerid); // Desk
 				PemerObject[playerid][4] = CreateCirclePickup(0xC855E8E0, 1499.1049,-1755.0933,13.5925, -1, -1, playerid); // Garasi
 			}
@@ -3163,7 +3163,7 @@ RefreshFactionMap(playerid)
 				EMSObject[playerid][2] = CreateCirclePickup(0xC8F4477D, 878.7027, 728.9026, 5005.0371, 5, 5, playerid); // Apotik
 				EMSObject[playerid][3] = CreateCirclePickup(0xC8F4477D, 1283.6329,-1364.8800,13.6691, 5, 5, playerid); // Desk
 				EMSObject[playerid][4] = CreateCirclePickup(0xC8F4477D, 1294.7867,-1373.3348,13.5779, 5, 5, playerid); // Locker
-				EMSObject[playerid][5] = CreateCirclePickup(0xC8F4477D, 1295.9595,-1370.5758,13.5799, 5, 5, playerid); // Brankas Item
+				EMSObject[playerid][5] = CreateCirclePickup(0xC8F4477D, 1295.9595,-1370.5758,13.5799, 5, 5, playerid); // Safe Item
 				EMSObject[playerid][6] = CreateCirclePickup(0xC8F4477D, 2065.6079, -1431.7476, 48.3359, 0, 0, playerid); // Helipad
 			}
 		}
@@ -3186,7 +3186,7 @@ RefreshFactionMap(playerid)
 			if(AccountData[playerid][pDutyBengkel])
 			{
 				Bengkel_Object[playerid][1] = CreateCirclePickup(0xC8F8B15C, -112.0324,1022.4334,20.2014, -1, -1, playerid); // Craft
-				Bengkel_Object[playerid][2] = CreateCirclePickup(0xC8F8B15C, -111.9508,1001.9775,20.2014, -1, -1, playerid); // Brankas
+				Bengkel_Object[playerid][2] = CreateCirclePickup(0xC8F8B15C, -111.9508,1001.9775,20.2014, -1, -1, playerid); // Safe
 				Bengkel_Object[playerid][3] = CreateCirclePickup(0xC8F8B15C, -105.2542,1017.1575,23.6373, -1, -1, playerid); // Locker
 				Bengkel_Object[playerid][4] = CreateCirclePickup(0xC8F8B15C, -105.6841,1019.7625,23.6373, -1, -1, playerid); // Desk
 				Bengkel_Object[playerid][5] = CreateCirclePickup(0xC8F8B15C, -84.8240, 1043.5159, 19.7411, -1, -1, playerid); // Duty
@@ -3815,7 +3815,7 @@ TerminateConnection(playerid)
 {
 	foreach(new id : Player) if(AccountData[id][pSpec] == playerid && GetPlayerState(id) == PLAYER_STATE_SPECTATING)
     {
-        Info(id, "Player %s telah keluar dari server pada saat anda mengawasinya.", ReturnName(playerid));
+        Info(id, "Player %s telah Exit dari server pada saat anda mengawasinya.", ReturnName(playerid));
         callcmd::spec(id, "off");
     }
 
@@ -4303,7 +4303,7 @@ stock FormatText(text[])
 Player_Item(playerid, targetid)
 {
 	new shstr[1218], itemname[64];
-	format(shstr, sizeof(shstr), "Nama Item\tJumlah Item\n");
+	format(shstr, sizeof(shstr), "Nama Item\tamount Item\n");
 	for(new i = 0; i < MAX_INVENTORY; i++)
 	{
 		if(InventoryData[targetid][i][invExists])
@@ -4312,7 +4312,7 @@ Player_Item(playerid, targetid)
 			format(shstr, sizeof(shstr), "%s%s\t%d\n", shstr, itemname, InventoryData[targetid][i][invQuantity]);
 		}
 		new title[100];
-		format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(targetid), targetid);
+		format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(targetid), targetid);
 		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, title, shstr, "Close", "");
 	}
 	return 1;

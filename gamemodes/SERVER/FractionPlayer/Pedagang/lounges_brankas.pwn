@@ -44,7 +44,7 @@ function LoadBrankasLounges()
     cache_get_value_name_int(0, "esteh", EsTeh);
     cache_get_value_name_int(0, "kopikenangan", KopiKenangan);
     cache_get_value_name_int(0, "cochomatcha", CochoMatcha);
-	printf("[Brankas] Loaded Data Lounges...");
+	printf("[Safe] Loaded Data Lounges...");
 }
 
 CMD:setblounge(playerid, params[])
@@ -52,26 +52,26 @@ CMD:setblounge(playerid, params[])
     if(AccountData[playerid][pAdmin] < 6)
         return PermissionError(playerid);
     
-    new jumlah;
-    if(sscanf(params, "d", jumlah))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setblounge [jumlah]");
+    new amount;
+    if(sscanf(params, "d", amount))
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setblounge [amount]");
     
-    Sambal = jumlah;
-    Beras = jumlah;
-    Gula = jumlah;
-    Garam = jumlah;
-    Ikan = jumlah;
-    AyamFillet = jumlah;
-    SusuOlahan = jumlah;
-    AirMineral = jumlah;
-    NasiGoreng = jumlah;
-    Bakso = jumlah;
-    NasiPecel = jumlah;
-    BuburPedas = jumlah;
-    SusuFresh = jumlah;
-    EsTeh = jumlah;
-    KopiKenangan = jumlah;
-    CochoMatcha = jumlah;
+    Sambal = amount;
+    Beras = amount;
+    Gula = amount;
+    Garam = amount;
+    Ikan = amount;
+    AyamFillet = amount;
+    SusuOlahan = amount;
+    AirMineral = amount;
+    NasiGoreng = amount;
+    Bakso = amount;
+    NasiPecel = amount;
+    BuburPedas = amount;
+    SusuFresh = amount;
+    EsTeh = amount;
+    KopiKenangan = amount;
+    CochoMatcha = amount;
     BrankasLounge_Save();
     return 1;
 }

@@ -915,7 +915,7 @@ in the output code.
  *
  * <fix name="ClearAnimations">
  *     <problem>
- *         Use ClearAnimation while you are in a vehicle cause the player exit
+ *         Use ClearAnimation while you are in a vehicle cause the player Exit
  *         from it.
  *     </problem>
  *     <solution>
@@ -8639,7 +8639,7 @@ native BAD_GetPlayerMenu(playerid) = GetPlayerMenu;
 				//  BEGIN: TrainExit
 				// ==================
 				#if FIX_TrainExit
-					FIXES_PRINTF("train exit");
+					FIXES_PRINTF("train Exit");
 					if (bools & e_FIXES_BOOLS_PUT_IN_TRAIN)
 					{
 						FIXES_PRINTF("OK");

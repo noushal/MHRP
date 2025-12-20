@@ -61,7 +61,7 @@ hook OnPlayerConnect(playerid)
 
 hook OnPlayerDisconnect(playerid, reason)
 {
-	// when player exit, we need to reset it back to "true"
+	// when player Exit, we need to reset it back to "true"
 	clientType[playerid] = CLIENT_TYPE_ANDROID;
 	return 1;
 }

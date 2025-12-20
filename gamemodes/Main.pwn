@@ -366,7 +366,7 @@ enum E_PLAYERS
     pBankMoney,
     pSaldoGopay,
     pTargetGopay,
-    pJumlahGopay,
+    pamountGopay,
     pBankRek,
     Smartphone,
     pPhone[32],
@@ -1848,7 +1848,7 @@ stock DatabaseConnection()
     if (g_SQL == MYSQL_INVALID_HANDLE || mysql_errno(g_SQL) != 0)
     {
         print("Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!");
-        SendRconCommand("exit");
+        SendRconCommand("Exit");
     }
     else
     {
@@ -1965,13 +1965,13 @@ public OnGameModeInit()
 //   	format(strings, sizeof(strings), "[Y]{ffffff}> To use static bicycle.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 659.7963, -1863.7405, 5.4609, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga atau meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 659.8690,-1869.7894,5.5537, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga atau meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 654.5159,-1869.6046,5.5537, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga atau meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 664.3617,-1865.5663,5.4609, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
     for (new i = 0; i < sizeof(BarrierInfo); i ++)
@@ -2029,7 +2029,7 @@ public OnGameModeInit()
     OldBerlianPrice = BerlianPrice;
     OldMaterialPrice = MaterialPrice;
     OldAlumuniumPrice = AlumuniumPrice;
-    OldKaretPrice = KaretPrice;
+    OldRubberPrice = RubberPrice;
     OldKacaPrice = KacaPrice;
     OldBajaPrice = BajaPrice;
     OldAyamKemasPrice = AyamKemasPrice;
@@ -2222,8 +2222,8 @@ public OnPlayerClickPlayer(playerid, clickedplayerid, source)
         if (clickedplayerid == playerid) return 0;
 
         new title[127];
-        format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(clickedplayerid), clickedplayerid);
-        ShowPlayerDialog(playerid, DIALOG_CLICKPLAYER, DIALOG_STYLE_LIST, title, ""NEXODUS"Admin Menu\n\
+        format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(clickedplayerid), clickedplayerid);
+        ShowPlayerDialog(playerid, DIALOG_CLICKPLAYER, DIALOG_STYLE_LIST, title, ""MHRP"Admin Menu\n\
 		\nSpectate Player\
 		\n"GRAY"Pull Player\
 		\nTeleport to Player\
@@ -2628,12 +2628,12 @@ public OnPlayerConnect(playerid)
     snowtext1[playerid] = CreatePlayerObject(playerid, 19481, 925.50, -2448.91, 55.33,   0.00, 0.00, 10.00);
     SetPlayerObjectMaterialText(playerid, snowtext1[playerid], "{BABABA}Welcome", 0, 140,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	snowtext2[playerid] = CreatePlayerObject(playerid, 19481, 932.17, -2440.68, 55.39,   0.00, 0.00, 100.00);
-    SetPlayerObjectMaterialText(playerid, snowtext2[playerid], "{BABABA}PUNCAKK!!", 0, 140,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+    SetPlayerObjectMaterialText(playerid, snowtext2[playerid], "{BABABA}Peak!!", 0, 140,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 	snowtext3[playerid] = CreatePlayerObject(playerid, 19481, 934.95, -2455.36, 56.48,   0.00, 0.00, 100.00);
-    SetPlayerObjectMaterialText(playerid, snowtext3[playerid], "{FFFFFF}GG PAK", 0, 140,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+    SetPlayerObjectMaterialText(playerid, snowtext3[playerid], "{FFFFFF}GG sir", 0, 140,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 //entrance text
 	snowtext4[playerid] = CreatePlayerObject(playerid, 19481, 1028.35, -2328.57, 21.80,   0.00, 0.00, 38.50);
-	SetPlayerObjectMaterialText(playerid, snowtext4[playerid], "{BABABA}GunungSalju", 0, 100,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
+	SetPlayerObjectMaterialText(playerid, snowtext4[playerid], "{BABABA}Snow Mountain", 0, 100,"Arial", 28, 0, 0xFFFF8200, 0, OBJECT_MATERIAL_TEXT_ALIGN_CENTER);
 //snow mountain textures
     snow1[playerid] = CreatePlayerObject(playerid, 16109, 928.42, -2303.11, 28.88,   0.00, 0.00, 190.79);
 	SetPlayerObjectMaterial(playerid, snow1[playerid], 1, 3915, "libertyhi3", "mp_snow", 0);
@@ -2789,7 +2789,7 @@ public OnPlayerSpawn(playerid)
 	        SetPlayerCameraLookAt(playerid, 582.755, -2178.958, 129.546);
 	        InterpolateCameraPos(playerid, 584.769, -2183.039, 131.617, 584.769, -2183.039, 131.617, 20000, CAMERA_MOVE);
 	        SetPlayerVirtualWorld(playerid, 3);
-	        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in the format dd/mm/yyyy e.g.: (25/09/2001)", "Input", "");
+	        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in the format dd/mm/yyyy e.g.: (25/09/2001)", "Input", "");
 	    }
 	    else
 	    {
@@ -2999,7 +2999,7 @@ public OnPlayerDeath(playerid, killerid, reason)
 	{
 	    SetVehicleToRespawn(GetPlayerVehicleID(playerid));
 	    usingcarwash = -1;
-	    Update3DTextLabelText(entrancetext, -1, "{FFFFFF}No ada yang menggunakan pencucian mobil sekarang.\n{FF8CC0}Harga: $15.00 cmd: /carwash");
+	    Update3DTextLabelText(entrancetext, -1, "{FFFFFF}No one is using the car wash right now.\n{FF8CC0}Price: $15.00 cmd: /carwash");
 	}
 	AccountData[playerid][pNambangBatu] = 0;
 	AccountData[playerid][pMainXo] = 0;
@@ -3240,19 +3240,19 @@ public OnPlayerEnterRaceCheckpoint(playerid)
     }
     if (pMapCP[playerid])
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda berhasil sampai ke lokasi tujuan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You have successfully reached the destination");
         DisablePlayerRaceCheckpoint(playerid);
         pMapCP[playerid] = false;
     }
     if (AccountData[playerid][pTrackCar] == 1)
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda berhasil sampai ke lokasi tujuan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You have successfully reached the destination");
         AccountData[playerid][pTrackCar] = 0;
         DisablePlayerRaceCheckpoint(playerid);
     }
     if (AccountData[playerid][pTrackHoused] == 1)
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda berhasil sampai ke lokasi tujuan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You have successfully reached the destination");
         AccountData[playerid][pTrackHoused] = 0;
         DisablePlayerRaceCheckpoint(playerid);
     }
@@ -3275,7 +3275,7 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 Dialog:DeathRespawnConf(playerid, response, listitem, inputtext[])
 {
     if (!response) return 1;
-    if (!IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang Pingsan!");
+    if (!IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not unconscious!");
 
     SetPlayerHealthEx(playerid, 100.0);
     AccountData[playerid][pHunger] = 100;
@@ -3286,7 +3286,7 @@ Dialog:DeathRespawnConf(playerid, response, listitem, inputtext[])
     Inventory_Clear(playerid);
     ResetPlayerWeaponsEx(playerid);
 
-    ShowTDN(playerid, NOTIFICATION_INFO, "Kamu koma dan dilarikan ke Rumah Sakit");
+    ShowTDN(playerid, NOTIFICATION_INFO, "You are in a coma and have been rushed to the hospital");
 
     SetPlayerPositionEx(playerid, 907.8289, 711.1892, 5010.3184, 358.7794, 5000);
     SetPlayerVirtualWorldEx(playerid, 5);
@@ -3296,11 +3296,11 @@ Dialog:DeathRespawnConf(playerid, response, listitem, inputtext[])
     {
         if (AccountData[pid][pFaction] == FACTION_EMS && AccountData[pid][pDutyEms])
         {
-            SendClientMessageEx(pid, -1, ""YELLOW"[Koma]"WHITE_E" %s telah terbangun di ruang koma", ReturnName(playerid));
+            SendClientMessageEx(pid, -1, ""YELLOW"[Coma]"WHITE_E" %s has awakened in the coma room", ReturnName(playerid));
         }
     }
 
-    AddPMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], "KOMA", 0);
+    AddPMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], "COMA", 0);
     return 1;
 }
 
@@ -3614,7 +3614,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     if (newkeys & KEY_YES && AccountData[playerid][pInjured])
     {
-        Dialog_Show(playerid, DeathRespawnConf, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Comma Confirmation",
+        Dialog_Show(playerid, DeathRespawnConf, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Comma Confirmation",
                     "Are you really sure you want to perform this action?\n"RED"NOTE: This action may remove all items in the Bag, including cash money.", "Yes", "No");
     }
     if (newkeys & KEY_SECONDARY_ATTACK && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
@@ -3679,7 +3679,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if (PlayerVehicle[iter][pVehPhysic] == vehid)
                 {
-                    if (PlayerVehicle[iter][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle ini bukan milik anda!");
+                    if (PlayerVehicle[iter][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
 
                     PlayerPlaySound(playerid, 1147, 0.0, 0.0, 0.0);
                     PlayerVehicle[iter][pVehLocked] = !(PlayerVehicle[iter][pVehLocked]);
@@ -3779,7 +3779,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             // 						PlayStream(playerid, "https://h.top4top.io/m_3355h5iw11.mp3", BarrierInfo[i][brPos_X],BarrierInfo[i][brPos_Y],BarrierInfo[i][brPos_Z]);
             // 						BarrierInfo[i][brOpen] = true;
             // 						ShowTDN(playerid, NOTIFICATION_INFO, "Hati hati dijalan, Pintu akan terClose selama 15 detik");
-            // 						ShowItemBox(playerid, "Removed $100", "Uang", 1212);
+            // 						ShowItemBox(playerid, "Removed $100", "Money", 1212);
             // 						TakePlayerMoneyEx(playerid, 100);
             // 						if(BarrierInfo[i][brForBarrierID] != -1)
             // 						{
@@ -3811,7 +3811,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
             {
                 AccountData[playerid][pTurningEngine] = true;
                 SetTimerEx("EngineStatus", 2500, false, "id", playerid, vehicleid);
-                SendRPMeAboveHead(playerid, "Mencoba menghidupkan mesin Vehicle", X11_PLUM1);
+                SendRPMeAboveHead(playerid, "Trying to start the vehicles engine.", X11_PLUM1);
             }
         }
     }
@@ -3885,7 +3885,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
                 if (AccountData[ii][pSpec] == playerid)
                 {
                     PlayerSpectatePlayer(ii, playerid);
-                    SendClientMessageEx(ii, -1, ""YELLOW"SPEC:"WHITE" %s(%d) sekarang berjalan kaki.", AccountData[playerid][pName], playerid);
+                    SendClientMessageEx(ii, -1, ""YELLOW"SPEC:"WHITE" %s(%d) Now walking on foot.", AccountData[playerid][pName], playerid);
                 }
             }
         }
@@ -4268,7 +4268,7 @@ public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
         SendClientMessageToAll(0xFF9900FF, string);
 
         // Bisa juga Freeze / Ban / Kick
-        // FreezePlayer(attackerid); atau Kick(attackerid);
+        // FreezePlayer(attackerid); or Kick(attackerid);
     }
     return 1;
 }
@@ -4468,7 +4468,7 @@ public OnVehicleSpawn(vehicleid)
 
             foreach(new pid : Player) if (PlayerVehicle[i][pVehOwnerID] == AccountData[pid][pID])
             {
-                Syntax(pid, "Vehicle anda rusak dan sudah dikirimkan ke Asuransi!");
+                Syntax(pid, "Your vehicle is damaged and has been sent to insurance!");
             }
 
             for (new slot = 0; slot < MAX_VEHICLE_OBJECT; slot ++) if (VehicleObjects[i][slot][vehObjectExists])
@@ -4492,7 +4492,7 @@ public OnVehicleSpawn(vehicleid)
 
             foreach(new pid : Player) if (PlayerVehicle[i][pVehOwnerID] == AccountData[pid][pID])
             {
-                Info(pid, "Kendaaraanmu rental anda telah hancur. Anda dikenakan denda sebesar "GREEN"%s!", FormatMoney(PlayerVehicle[i][pVehPrice] / 2));
+                Info(pid, "Your rented vehicle has been destroyed. You have been fined an amount of "GREEN"%s!", FormatMoney(PlayerVehicle[i][pVehPrice] / 2));
                 TakePlayerMoneyEx(pid, (PlayerVehicle[i][pVehPrice] / 2));
             }
 
@@ -4687,19 +4687,19 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
 {
     if (!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     switch (listitem)
     {
         case 1: // lihat ktp
         {
-            if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki KTP!");
+            if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an ID card!");
             ShowKTPTD(playerid);
         }
         case 2: // Tunjukan KTP
         {
-            if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki KTP!");
+            if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an ID card!");
             foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
                 {
                     if (IsPlayerNearPlayer(playerid, i, 3.0))
@@ -4724,13 +4724,13 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
         }
         case 5: // Lihat SKWB
         {
-            if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki SKWB!");
+            if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an SKWB!");
 
             DisplaySKWB(playerid, playerid);
         }
         case 6: // tunjukan SKWB
         {
-            if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki SKWB!");
+            if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an SKWB!");
 
             foreach (new i : Player) if (IsPlayerConnected(i))
                 {
@@ -4743,12 +4743,12 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
 
         case 8: //lihat bpjs
         {
-            if (!AccountData[playerid][pBPJS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki BPJS/Expired!");
+            if (!AccountData[playerid][pBPJS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have health insurance, or it has expired!");
             DisplayBPJS(playerid, playerid);
         }
         case 9: //tunjukan bpjs
         {
-            if (!AccountData[playerid][pBPJS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki BPJS/Expired!");
+            if (!AccountData[playerid][pBPJS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have health insurance, or it has expired!");
             foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
             {
                 if (IsPlayerNearPlayer(playerid, i, 3.0))
@@ -4757,14 +4757,14 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                 }
             }
         }
-        case 10: //lihat skck
+        case 10: //lihat Police Clearance Certificate
         {
-            if (!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki SKCK/Expired!");
+            if (!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an police clearance certificate, or it has expired!");
             DisplaySKCK(playerid, playerid);
         }
-        case 11: //tunjuk skck
+        case 11: //tunjuk Police Clearance Certificate
         {
-            if (!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki SKCK/Expired!");
+            if (!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an police clearance certificate, or it has expired!");
             foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
                 {
                     if (IsPlayerNearPlayer(playerid, i, 3.0))
@@ -4773,14 +4773,14 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                     }
                 }
         }
-        case 12: //lihat sks
+        case 12: //lihat Credit Hour
         {
-            if (!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Surat Keterangan Sehat/Expired!");
+            if (!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a Credit Hours, or it has expired!");
             DisplaySKS(playerid, playerid);
         }
-        case 13: //tunjuk sks
+        case 13: //tunjuk Credit Hour
         {
-            if (!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Surat Keterangan Sehat/Expired!");
+            if (!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a Credit Hours, or it has expired!");
             foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
                 {
                     if (IsPlayerNearPlayer(playerid, i, 3.0))
@@ -4907,7 +4907,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
         {
             new price = 200;
 
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang No cukup! (Price: $200)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough money! (Price: $200)");
             TakePlayerMoneyEx(playerid, price);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Clothes seharga ~g~$200");
 
@@ -4941,7 +4941,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][toySelected] = 0;
 
             new price = 80;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $80)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $80)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisHat[SelectAccTopi[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -4955,7 +4955,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5004,7 +5004,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][toySelected] = 1;
 
             new price = 50;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $50)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $50)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = GlassesToys[SelectAccGlasses[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -5018,7 +5018,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5068,7 +5068,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][toySelected] = 2;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisToys[SelectAccAksesoris[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -5082,7 +5082,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5132,7 +5132,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             AccountData[playerid][toySelected] = 3;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: 100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: 100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = BackpackToys[SelectAccBackpack[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -5146,7 +5146,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6419,9 +6419,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             new price = 200;
 
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang No cukup! (Price: $200)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough money! (Price: $200)");
             TakePlayerMoneyEx(playerid, price);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Clothes seharga ~g~$200");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought clothes for the price of ~g~$200");
 
             AccountData[playerid][pSkin] = GetPlayerSkin(playerid);
             for(new txd = 0; txd < 84; txd++)
@@ -6453,7 +6453,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 0;
 
             new price = 80;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $80)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $80)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisHat[SelectAccTopi[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -6467,7 +6467,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6488,7 +6488,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			\n"GRAY"Jaw", "Select", "Cancel");
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Topi seharga ~g~$80");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a hat for the price of ~g~$80");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -6516,7 +6516,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 1;
 
             new price = 50;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $50)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $50)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = GlassesToys[SelectAccGlasses[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -6530,7 +6530,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6552,7 +6552,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Kacamata seharga ~g~$50");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought glasses for the price of ~g~$50");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -6580,7 +6580,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 2;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisToys[SelectAccAksesoris[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -6594,7 +6594,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6616,7 +6616,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Aksesoris seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought accessories for the price of ~g~$100");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -6644,7 +6644,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 3;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: 100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: 100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = BackpackToys[SelectAccBackpack[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -6658,7 +6658,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6679,7 +6679,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			\n"GRAY"Jaw", "Select", "Cancel");
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Bag seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a bag for the price of ~g~$100");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -6709,7 +6709,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == ConfirmBuyTD[playerid][4]) // cancel Clothes
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda membatalkan pilihan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection");
         SetCameraBehindPlayer(playerid);
         TogglePlayerControllable(playerid, 1);
         if (AccountData[playerid][pUsingUniform])
@@ -6948,7 +6948,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == notesbook[playerid][Note::p_td][50])
 	{
         if(notesbook[playerid][Note::ReadMode]) return 0;
-        Dialog_Show(playerid, DialogNoteCreate, DIALOG_STYLE_INPUT, ""NEXODUS""SERVER_NAME""WHITE" - Note", "{FFFFFF}Please enter the text you want to create", "Submit", "Cancel");
+        Dialog_Show(playerid, DialogNoteCreate, DIALOG_STYLE_INPUT, ""MHRP""SERVER_NAME""WHITE" - Note", "{FFFFFF}Please enter the text you want to create", "Submit", "Cancel");
     }
 	if(playertextid == scmiw_notes[playerid][Note::p_td][7])
 	{
@@ -7021,39 +7021,39 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == RegisterPixel[playerid][21])
     {
-        ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""NEXODUS"MHRP"WHITE"- Character Creation",
-        ""WHITE"Welcome to "NEXODUS"MHRP\n"WHITE"Before playing you must create a character first\
-        \nEnter a character name (Roleplay Format)\nEx: John_Doe, Michael_Smith", "Input", "");
+        ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Character Creation",
+        ""WHITE"Welcome to "MHRP"MHRP\n"WHITE"Before playing you must create a character first\
+        \nEnter a character name (Roleplay Format)\nEx: John_Doe, Michael_Smith", "Ok", "");
     }
     // Date of Birth
     if(playertextid == RegisterPixel[playerid][25])
     {
-        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter date of birth in format dd/mm/yyyy ex: (25/09/2001)", "Input", "");
+        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter date of birth in format dd/mm/yyyy ex: (25/09/2001)", "Ok", "");
     }
     // Height
     if(playertextid == RegisterPixel[playerid][22])
     {
-        ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter character height (cm)!\nNote: Format only numbers in cm (ex: 163).", "Input", "");
+        ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter character height (cm)!\nNote: Format only numbers in cm (ex: 163).", "Ok", "");
     }
     // Weight
     if(playertextid == RegisterPixel[playerid][23])
     {
-        ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter character weight (kg)!\nNote: Format only numbers in kg (ex: 75).", "Input", "");
+        ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter character weight (kg)!\nNote: Format only numbers in kg (ex: 75).", "Ok", "");
     }
     // Origin/Country
     if(playertextid == RegisterPixel[playerid][24])
     {
-        ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (ex: Indonesia/USA).", "Input", "");
+        ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (ex: India/USA).", "Ok", "");
     }
 /*
     if(playertextid == RegisterTD[playerid][12])//daftar select
 	{
 	    if(AccountData[playerid][pBetulNama] == 0) return Error(playerid, "Anda belum memasukkan nama karakter");
-	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan tanggal lahir");
+	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan Date lahir");
 	    if(AccountData[playerid][pBetulHeight] == 0) return Error(playerid, "Anda belum memasukkan tinggi badan");
 	    if(AccountData[playerid][pBetulWeight] == 0) return Error(playerid, "Anda belum memasukkan berat badan");
 	    if(AccountData[playerid][pBetulGender] == 0) return Error(playerid, "Anda belum memilih jenis kelamin");
-	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan tanggal lahir");
+	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan Date lahir");
         if(AccountData[playerid][pBetulOrigin] == 0) return Error(playerid, "Anda belum memasukkan negara anda");
 
 	    AccountData[playerid][pSkin] = (AccountData[playerid][pGender]) ? (193) : (59);
@@ -7095,25 +7095,25 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	}
 	if(playertextid == RegisterTD[playerid][24])//nama
 	{
-	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""NEXODUS"MHRP"WHITE"- Pembuatan Karakter",
-		""WHITE"Selamat Datang di "NEXODUS"MHRP\n"WHITE"Sebelum bermain anda harus membuat karakter terlebih dahulu\
+	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Pembuatan Karakter",
+		""WHITE"Selamat Datang di "MHRP"MHRP\n"WHITE"Sebelum bermain anda harus membuat karakter terlebih dahulu\
 		\nMasukkan nama karakter hanya dengan nama orang Indonesia\nCth: Dudung_Sutarman, Aldy_Firmansyah", "Input", "");
 	}
-	if(playertextid == RegisterTD[playerid][25])//tanggal lahir
+	if(playertextid == RegisterTD[playerid][25])//Date lahir
 	{
-	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Tanggal Lahir", "Mohon masukkan tanggal lahir sesuai format hh/bb/tttt cth: (25/09/2001)", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date Lahir", "Mohon masukkan Date lahir sesuai format hh/bb/tttt cth: (25/09/2001)", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][26])//negara
 	{
-	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan kembali negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][27])//tinggi
 	{
-	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][28])//berat badan
 	{
-	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
+	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
 	}*/
     if(playertextid == LoginTD[playerid][2])//quit
 	{
@@ -7136,8 +7136,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	if(playertextid == LoginTD[playerid][23])//password
 	{
 	    new frmxtdialog[128];
-        format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"This UCP is registered!\nUCP Name: "LIGHTGREEN"%s\
-        \n"WHITE"Version: "NEXODUS"CRRP 2025\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
+        format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is registered!\nUCP Name: "LIGHTGREEN"%s\
+        \n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
         ShowPlayerDialog(playerid, DIALOG_LOGIN2, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 	}
     if(playertextid == EmoteMenu[playerid][4])
@@ -7186,7 +7186,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
    		if(SlotTimert[playerid]>0)
    		{
-   			SendClientMessage(playerid,-1,"Anda Sedang Bermain Harap Tunggu Hingga Selesai");
+   			SendClientMessage(playerid,-1,"You are currently playing. Please wait until it finishes");
     	}
     	else
     	{
@@ -7201,7 +7201,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         	if(SlotTimert[playerid]>0)
        		{
-        		SendClientMessage(playerid,-1,"Harap tunggu hingga babak ini selesai!");
+        		SendClientMessage(playerid,-1,"Please wait until this round is finished!");
          	}
           	else
            	{
@@ -7621,7 +7621,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_MINER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Penambang!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a miner!");
        	MinerJobStuffs(playerid);
        	NotifJobs(playerid,"Penambang");
 	}
@@ -7629,7 +7629,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_BUTCHER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Ayam!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Chicken Butcher!");
        	LoadVarsButcher(playerid);
        	NotifJobs(playerid,"Tukang Ayam");
 	}
@@ -7637,7 +7637,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_BUS;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Supir Bus!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Bus Driver!");
        	LoadVarsBus(playerid);
        	NotifJobs(playerid,"Driver Bus");
 	}
@@ -7645,7 +7645,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_MILKER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Pemerah Susu!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Milk Milker!");
        	LoadVarsMilker(playerid);
        	NotifJobs(playerid,"Pemeras Susu");
 	}
@@ -7653,7 +7653,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_OILMAN;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Minyak!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as an Oil Worker!");
        	LoadVarsOilman(playerid);
        	NotifJobs(playerid,"Minyak");
 	}
@@ -7661,7 +7661,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_TAILOR;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Jahit!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Tailor!");
        	LoadVarsTailor(playerid);
        	NotifJobs(playerid,"Penjahit");
 	}
@@ -7669,7 +7669,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_FARMER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Petani!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Farmer!");
        	LoadVarsFarmer(playerid);
        	NotifJobs(playerid,"Petani");
 	}
@@ -7677,7 +7677,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_LUMBERJACK;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Tukang Kayu!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Carpenter!");
        	LoadVarsLumber(playerid);
        	NotifJobs(playerid,"Tukang Kayu");
 	}
@@ -7685,7 +7685,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_RECYCLER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Recycler!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Recycler!");
        	LoadVarsDaur(playerid);
        	NotifJobs(playerid,"Recycler");
 	}
@@ -7693,14 +7693,14 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_NONE;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil menjadi seorang Pengangguran!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully become unemployed!");
       	NotifJobs(playerid,"Pengangguran");
 	}
 	if(playertextid == JoinJobTD[playerid][53])
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_FISHERMAN;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Nelayan!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Fisherman!");
        	LoadVarsFisherman(playerid);
        	NotifJobs(playerid,"Nelayan");
 	}
@@ -7708,7 +7708,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_KARGO;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan Kargo!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the Cargo job!");
        	LoadVarsKargo(playerid);
        	NotifJobs(playerid,"Kargo");
 	}
@@ -7716,14 +7716,14 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_DRIVER_MIXERS;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Driver Mixer!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Mixer Driver!");
       	NotifJobs(playerid,"Driver Mixer");
 	}
 	if(playertextid == JoinJobTD[playerid][65])
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_PORTER;
-      	ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan menjadi seorang Porter!");
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Porter!");
       	NotifJobs(playerid,"Porter");
 	}
     if(playertextid == jobs::Pmixer[playerid][5])
@@ -7801,84 +7801,84 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneKalkulator[playerid][28])//+/-
     {
    		strcat(KalkulatorInput[playerid], "+/-");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][29])//%
     {
    		strcat(KalkulatorInput[playerid], "%");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][30])//bagi
     {
    		strcat(KalkulatorInput[playerid], "/");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][31])//
     {
    		strcat(KalkulatorInput[playerid], "7");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][32])//
     {
    		strcat(KalkulatorInput[playerid], "8");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][33])//
     {
    		strcat(KalkulatorInput[playerid], "9");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][34])//
     {
    		strcat(KalkulatorInput[playerid], "x");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][35])//
     {
    		strcat(KalkulatorInput[playerid], "4");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][36])//
     {
    		strcat(KalkulatorInput[playerid], "5");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][37])//
     {
    		strcat(KalkulatorInput[playerid], "6");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][38])//-
     {
    		strcat(KalkulatorInput[playerid], "-");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][39])//+
     {
    		strcat(KalkulatorInput[playerid], "+");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
@@ -7902,35 +7902,35 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneKalkulator[playerid][41])//
     {
    		strcat(KalkulatorInput[playerid], "1");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][42])//
     {
    		strcat(KalkulatorInput[playerid], "2");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][43])//
     {
    		strcat(KalkulatorInput[playerid], "3");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][45])//
     {
    		strcat(KalkulatorInput[playerid], ".");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
     if(playertextid == HandphoneKalkulator[playerid][47])//
     {
    		strcat(KalkulatorInput[playerid], "0");
-        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Teks sudah maksimal");
+        if(strlen(KalkulatorInput[playerid]) >= 18) return Error(playerid, "Text is already at the maximum limit");
         PlayerTextDrawSetString(playerid, HandphoneKalkulator[playerid][71], KalkulatorInput[playerid]);
         PlayerTextDrawShow(playerid, HandphoneKalkulator[playerid][71]);
     }
@@ -7948,7 +7948,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneAirdrop[playerid][28])//airdrop
     {
         			if(!AccountData[playerid][AirdropPermission])
-                        return ShowTDN(playerid, NOTIFICATION_WARNING, "Izinkan terlebih dahulu Permission Share Contact!");
+                        return ShowTDN(playerid, NOTIFICATION_WARNING, "Please allow the Share Contact permission first!");
 
                     new frmxt[255], count = 0;
 
@@ -7961,11 +7961,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Airdrop",
-                        "No ada player yang dekat dengan anda!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop",
+                        "There are no players near you!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Airdrop", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop", frmxt, "Select", "Cancel");
     }
     if(playertextid == HandphoneMenuApk[playerid][73])
     {
@@ -8200,7 +8200,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][phoneAirplaneMode]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Smartphone is in Airplane Mode!");
         if(AccountData[playerid][pTaxiPlayer] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently a passenger in Trans!");
-        ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Order Transport",
+        ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transport",
         "Hi, you want to order Trans, where are you going today?", "Input", "Cancel");
     }
     // bank
@@ -8267,7 +8267,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(40.9869, 1211.4176, 19.0493), GetPlayerDistanceFromPoint(playerid, 40.9869, 1211.4176, 19.0493), //AsuransiLV
         GetLocation(-2608.0696, -2323.1155, 11.2235), GetPlayerDistanceFromPoint(playerid, -2608.0696, -2323.1155, 11.2235), //Pulau
         GetLocation(2832.8967, 1903.7570, 10.8203), GetPlayerDistanceFromPoint(playerid, 2832.8967, 1903.7570, 10.8203)); //drag race
-        ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][29])//lokasi garkot
     {
@@ -8350,7 +8350,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1001.3441, -1445.8391, 13.5469), GetPlayerDistanceFromPoint(playerid, 1001.3441, -1445.8391, 13.5469),
         GetLocation(-1723.7289, -63.5671, 3.5547), GetPlayerDistanceFromPoint(playerid, -1723.7289, -63.5671, 3.5547),
         GetLocation(2386.5820,563.6393,10.3691), GetPlayerDistanceFromPoint(playerid, 2386.5820,563.6393,10.3691));
-        ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][32])//Hobby Locations
     {
@@ -8365,62 +8365,62 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1052.0156,-345.4073,73.9922), GetPlayerDistanceFromPoint(playerid, 1052.0156,-345.4073,73.9922),
         GetLocation(-387.3126,-2259.8279,45.5646), GetPlayerDistanceFromPoint(playerid, -387.3126,-2259.8279,45.5646),
         GetLocation(-1693.3431,-88.9088,3.5654), GetPlayerDistanceFromPoint(playerid, -1693.3431,-88.9088,3.5654));
-        ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][33])//lokasi Warung
     {
         new id = WarungNearby(playerid);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Warung terdekat dari posisi anda!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no nearby shop near your location!");
 
         SetPlayerRaceCheckpoint(playerid, 1, WarungData[id][warungPOS][0], WarungData[id][warungPOS][1], WarungData[id][warungPOS][2], WarungData[id][warungPOS][0], WarungData[id][warungPOS][1], WarungData[id][warungPOS][2], 5.0);
         pMapCP[playerid] = true;
-        Info(playerid, "Silahkan ikuti tanda blip yang sudah ditandai pada map anda");
+        Info(playerid, "Please follow the blip marker that has been marked on your map.");
     }
     if(playertextid == HandphoneGps[playerid][34])//lokasi Pom
     {
         new id = GasFuelNearby(playerid);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Pom Bensin terdekat dari posisi anda!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no gas station near your location!");
 
         SetPlayerRaceCheckpoint(playerid, 1, PomNearest[id][0], PomNearest[id][1], PomNearest[id][2], PomNearest[id][0], PomNearest[id][1], PomNearest[id][2], 5.0);
         pMapCP[playerid] = true;
-        Info(playerid, "Silahkan ikuti tanda blip yang sudah ditandai pada map anda");
+        Info(playerid, "Please follow the blip marker that has been marked on your map.");
     }
     if(playertextid == HandphoneGps[playerid][35])//lokasi toko
     {
-        ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- GPS",
-        "Toko Pakaian Terdekat\
-        \n"GRAY"Toko Elektronik Terdekat", "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS",
+        "Nearest Clothing Store\
+        \n"GRAY"Nearest Electronics Store", "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][36])//lokasi atm
     {
         new id = NearestAtm(playerid);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada ATM terdekat dari posisi anda!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no ATM near your location!");
 
         SetPlayerRaceCheckpoint(playerid, 1, AtmData[id][atmX], AtmData[id][atmY], AtmData[id][atmZ], AtmData[id][atmX], AtmData[id][atmY], AtmData[id][atmZ], 5.0);
         pMapCP[playerid] = true;
-        Info(playerid, "Silahkan ikuti tanda blip yang sudah ditandai pada map anda");
+        Info(playerid, "Please follow the blip marker that has been marked on your map.");
     }
     if(playertextid == HandphoneGps[playerid][37])//lokasi Modshop
     {
         SetPlayerRaceCheckpoint(playerid, 1, 1101.4049, -1233.4498, 15.8203, 1101.4049, -1233.4498, 15.8203, 5.0);
         pMapCP[playerid] = true;
-        Info(playerid, "Silahkan ikuti tanda blip yang sudah ditandai pada map anda");
+        Info(playerid, "Please follow the blip marker that has been marked on your map.");
     }
     if(playertextid == HandphoneGps[playerid][48])//disable cekpoint
     {
         DisablePlayerRaceCheckpoint(playerid);
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil menghapus Checkpoint");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully removed the checkpoint!");
         pMapCP[playerid] = false;
     }
     if(playertextid == HandphoneGps[playerid][49])//disable shareloc
     {
         if(!IsValidDynamicMapIcon(SharelocSender[playerid]))
         {
-            return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada yang mengirimkan anda share lokasi!");
+            return ShowTDN(playerid, NOTIFICATION_ERROR, "No one has sent you a shared location!");
         }
         else
         {
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil menghapus Shareloc!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully removed the share location!");
 
             DestroyDynamicMapIcon(SharelocSender[playerid]);
             SharelocSender[playerid] = INVALID_STREAMER_ID;
@@ -8440,13 +8440,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
         RemovePlayerAttachedObject(playerid, 9);
         AccountData[playerid][phoneShown] = false;
-        SendRPMeAboveHead(playerid, "Menutup HP Miliknya.", X11_PLUM1);
+        SendRPMeAboveHead(playerid, "Closes his/her phone.", X11_PLUM1);
     }
 
     if(playertextid == HandphoneMenuApk[playerid][26])//telepon
     {
         Toggle_PhoneTD(playerid, true, "telpon");
-        //ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Telepon", "Mohon masukan nomor telepon yang ingin anda hubungi:", "Telfon", "Cancel");
+        //ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Telepon", "Mohon masukan nomor telepon yang ingin anda hubungi:", "Telfon", "Cancel");
     }
     if(playertextid == HandphoneMenuApk[playerid][27])//whatsapp
     {
@@ -8454,18 +8454,18 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneMenuApk[playerid][28])
     {
-        if(BusIndex[playerid] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang beWork sebagai supir bus!");
-        if(DurringSweeping[playerid]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang beWork sebagai pembersih jalan!");
-        if(PlayerKargoVars[playerid][KargoStarted]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang beWork sebagai Supir Kargo!");
+        if(BusIndex[playerid] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently working as a bus driver!");
+        if(DurringSweeping[playerid]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently working as a street cleaner!");
+        if(PlayerKargoVars[playerid][KargoStarted]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently working as a cargo driver!");
 
         if(AccountData[playerid][pFaction] == FACTION_EMS && AccountData[playerid][pDutyEms]) {
-            Dialog_Show(playerid, GpsMenu, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Menu Gps",
-            "Lokasi GPS\n"GRAY"Signal Emergency (EMS)", "Select", "Cancel");
+            Dialog_Show(playerid, GpsMenu, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Menu Gps",
+            "GPS Location\n"GRAY"Signal Emergency (EMS)", "Select", "Cancel");
         }
 		else
 		{
 		    Toggle_PhoneTD(playerid, true, "gps");
-            /*ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lokasi",
+            /*ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Lokasi",
             "Lokasi Umum\
             \n"GRAY"Lokasi PeWorkan\
             \nLokasi Hobi\
@@ -8484,13 +8484,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
 	if(playertextid == HandphoneMbanking[playerid][39])
     {
-		ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Transfer",
-        "Mohon masukkan nomor rekening yang ingin anda transfer:", "Submit", "Cancel");
+		ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+        "Please enter the account number you want to transfer to:", "Submit", "Cancel");
     }
     if(playertextid == HandphoneMbanking[playerid][40])//delay
     {
 		new shstr[255];
-		format(shstr, sizeof(shstr), "Kegiatan\tWaktu (Menit)\
+		format(shstr, sizeof(shstr), "Activities\tTime (Minutes)\
 		\nMower Sidejob\t%d\
 		\n"GRAY"Delivery Sidejob\t"GRAY"%d\
 		\nSweeper Sidejob\t%d\
@@ -8501,7 +8501,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		AccountData[playerid][pSweeperTime]/60,
 		AccountData[playerid][pForkliftTime]/60,
 		AccountData[playerid][pTrashmasterDelay]/60);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Waktu Delay", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delay Time", shstr, "Close", "");
     }
     if(playertextid == HandphoneMbanking[playerid][44])//invoice
     {
@@ -8520,7 +8520,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             {
                 AccountData[playerid][pContact] = i;
 
-                ShowPlayerDialog(playerid, DialogContactMenu, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
+                ShowPlayerDialog(playerid, DialogContactMenu, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
                 "Call\
                 \n"GRAY"Share Location\
                 \nEdit Contact Name\
@@ -8540,10 +8540,10 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                     new cidt = AccountData[playerid][pContact];
             		new ownernumber = GetNumberOwner(ContactData[playerid][cidt][contactNumber]);
                 	if(AccountData[playerid][phoneAirplaneMode])
-                        return ShowTDN(playerid, NOTIFICATION_ERROR, "Smartphone sedang dalam Mode Pesawat!");
+                        return ShowTDN(playerid, NOTIFICATION_ERROR, "The smartphone is in Airplane Mode!");
 
-                    if(!IsPlayerConnected(ownernumber)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Mohon maaf nomor tersebut No aktif di kota!");
-                    if(CheckNumberBlocked(playerid, AccountData[ownernumber][pPhone])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Nomor tersebut anda blokir, buka terlebih dahulu!");
+                    if(!IsPlayerConnected(ownernumber)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Sorry, that number is not active in the city!");
+                    if(CheckNumberBlocked(playerid, AccountData[ownernumber][pPhone])) return ShowTDN(playerid, NOTIFICATION_ERROR, "That number is blocked by you. Please unblock it first!");
 
                     new query[525], harlem[128];
                     mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `whatsapp_chats` WHERE `ID`=%d ORDER BY `chatTimestamp` ASC LIMIT 30", AccountData[playerid][pMaskID]+AccountData[ownernumber][pMaskID]);
@@ -8562,7 +8562,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                         mysql_format(g_SQL, query, sizeof(query), "UPDATE `contacts` SET `contactUnread`= 0 WHERE `contactID`=%d", ContactData[playerid][cidt][contactID]);
                         mysql_tquery(g_SQL, query);
 
-                        format(list, sizeof(list), "Tanggal\tPengirim\tPesan\n");
+                        format(list, sizeof(list), "Date\tSender\tMessage\n");
                         for(new iv; iv < cache_num_rows(); ++iv)
                         {
                             cache_get_value_name(iv, "chatTimestamp", date);
@@ -8573,15 +8573,15 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                         }
                         new title[100];
                         format(title, sizeof(title), "WhatsApp Chat - %s", ContactData[playerid][cidt][contactName]);
-                        ShowPlayerDialog(playerid, DIALOG_WHATSAPP_CHAT, DIALOG_STYLE_TABLIST_HEADERS, title, list, "Kirim", "Kembali");
+                        ShowPlayerDialog(playerid, DIALOG_WHATSAPP_CHAT, DIALOG_STYLE_TABLIST_HEADERS, title, list, "Send", "Back");
                     }
                     else
                     {
                         new list[208], title[102];
-                        format(list, sizeof(list), "Tanggal\tPengirim\tPesan\n");
-                        format(list, sizeof(list), "%sPesan dan panggilan terenkripsi secara end-to-end.", list);
+                        format(list, sizeof(list), "Date\tSender\tMessage\n");
+                        format(list, sizeof(list), "%sMessages and calls are end-to-end encrypted.", list);
                         format(title, sizeof(title), "WhatsApp Chat - %s", ContactData[playerid][cidt][contactName]);
-                        ShowPlayerDialog(playerid, DIALOG_WHATSAPP_CHAT_EMPTY, DIALOG_STYLE_TABLIST_HEADERS, title, list, "Kirim", "Kembali");
+                        ShowPlayerDialog(playerid, DIALOG_WHATSAPP_CHAT_EMPTY, DIALOG_STYLE_TABLIST_HEADERS, title, list, "Send", "Back");
                     }
                     AccountData[playerid][CurrentlyReadWA] = true;
             }
@@ -8601,7 +8601,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneTwitter[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "GRAY"- Kirim Tweet", "Masukkan Tweet yang ingin anda buat dibawah sini:", "Kirim", "Kembali");
+        ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet", "Enter the tweet you want to create below:", "Send", "Back");
     }
     if(playertextid == HandphoneAds[playerid][60])
     {
@@ -8616,8 +8616,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == HandphoneAds[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Yellow Pages",
-        "Melihat antrian iklan\nKirim iklan baru", "Select", "Cancel");    }
+        ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Yellow Pages",
+        "View ad queue\nSend a new advertisement", "Select", "Cancel");    }
     // Phone
     if(playertextid == HandphoneKontak[playerid][40])
     {
@@ -8638,7 +8638,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             PlayerContactPage[playerid] = PlayerContactPage[playerid];
             ShowContactList(playerid);
-            Error(playerid, "Anda No memiliki kontak lagi di halaman selanjutnya!");
+            Error(playerid, "You dont have any more contacts on the next page!");
         }
     }
     if(playertextid == HandphoneWhatsapp[playerid][40])
@@ -8660,14 +8660,14 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             PlayerContactPage[playerid] = PlayerContactPage[playerid];
             ShowWhatsappList(playerid);
-            Error(playerid, "Anda No memiliki konta/pesan lagi di halaman selanjutnya!");
+            Error(playerid, "You dont have any more contacts/messages on the next page!");
         }
     }
 
     if(playertextid == HandphoneKontak[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Tambah Kontak",
-                    "Mohon masukkan nama kontak yang akan disimpan dibawah ini:", "Set", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact",
+                    "Please enter the contact name to be saved below:", "Set", "Cancel");
     }
 
     if(playertextid == HandphoneLockScreen[playerid][13])
@@ -8678,22 +8678,22 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneSetting[playerid][27])
     {
 		static minsty[200];
-  		format(minsty, sizeof(minsty), "Aevhone X25 Milik: %s\
-    	\nNomor Telepon: %s\
-     	\nNama Series Model: X25\
-      	\nNomor Serial: VR81AXS23S33\nIMEI (slot 1): 7182991211\nIMEI (slot 2): 9928192882", ReturnName(playerid), AccountData[playerid][pPhone]);
-       	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Tentang Ponsel", minsty, "Close", "");
+  		format(minsty, sizeof(minsty), "Aevhone X25 Owned by: %s\
+    	\nPhone Number: %s\
+     	\nModel Series Name: X25\
+      	\nSerial Number: VR81AXS23S33\nIMEI (slot 1): 7182991211\nIMEI (slot 2): 9928192882", ReturnName(playerid), AccountData[playerid][pPhone]);
+       	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- About Phone", minsty, "Close", "");
     }
     if(playertextid == HandphoneSetting[playerid][28])
     {
-		Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Ubah Nada Dering",
-  		"Mohon masukkan link mp3 yang sudah anda upload dimanapun itu untuk dijadikan sebagai nada dering saat ada panggilan masuk\
-    	\nNOTE: No dapat memasukkan link langsung dari YouTube!", "Submit", "Cancel");
+		Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone",
+  		"Please enter the MP3 link that you have uploaded anywhere to be used as the ringtone when an incoming call is received\
+    	\nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
     }
     if(playertextid == HandphoneSetting[playerid][29])
     {
 		AccountData[playerid][phoneCallRingtone][0] = EOS;
-  		ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil menghapus nada dering!");
+  		ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully deleted the ringtone!");
     }
     if(playertextid == HandphoneSetting[playerid][30])
     {
@@ -8702,12 +8702,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     		case false:
       		{
         		AccountData[playerid][phoneAirplaneMode] = true;
-          		ShowTDN(playerid, NOTIFICATION_INFO, "Anda mengaktifkan Mode Pesawat");
+          		ShowTDN(playerid, NOTIFICATION_INFO, "You have activated Airplane Mode");
         	}
          	case true:
           	{
            		AccountData[playerid][phoneAirplaneMode] = false;
-             	ShowTDN(playerid, NOTIFICATION_INFO, "Anda menonaktifkan Mode Pesawat");
+             	ShowTDN(playerid, NOTIFICATION_INFO, "You have deactivated Airplane Mode");
            	}
     	}
     }
@@ -8716,29 +8716,29 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneSpotify[playerid][36])//boombox
     {
-		if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan pengguna VIP!");
+		if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 
         if(GetPVarType(playerid, "PlacedBB"))
 		{
 			if(IsPlayerInRangeOfPoint(playerid, 3.0, GetPVarFloat(playerid, "BBX"), GetPVarFloat(playerid, "BBY"), GetPVarFloat(playerid, "BBZ")))
 			{
-				ShowPlayerDialog(playerid, DANN_BOOMBOX, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Boombox", "Matikan Boombox\nPutar Musik", "Select", "Cancel");
+				ShowPlayerDialog(playerid, DANN_BOOMBOX, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boombox", "Turn off the boombox\nPlay Music", "Select", "Cancel");
 			}
 			else
 			{
-	   			return ShowTDN(playerid, NOTIFICATION_ERROR, "~g~[!]~w~: Kamu No berada didekat boombox mu!");
+	   			return ShowTDN(playerid, NOTIFICATION_ERROR, "~g~[!]~w~: You are not near your boombox!");
 			}
 	    }
 	    else
 	    {
-	    	ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No menaruh boombox sebelumnya!");
+	    	ShowTDN(playerid, NOTIFICATION_ERROR, "You did not place a boombox earlier!");
 		}
     }
     if(playertextid == HandphoneSpotify[playerid][37])//erapohone
     {
-		if(AccountData[playerid][pEarphone] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Earphone!");
+		if(AccountData[playerid][pEarphone] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have earphones!");
 
-        ShowPlayerDialog(playerid, DialogSpotify, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Spotify", "Matikan Musik\nPutar Musik", "Select", "Cancel");
+        ShowPlayerDialog(playerid, DialogSpotify, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Spotify", "Turn off the music\nPlay Music", "Select", "Cancel");
     }
     if(playertextid == RedButtonincomingCall[playerid])
     {
@@ -8784,8 +8784,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == GreenButtonincomingCall[playerid])
     {
-        if(AccountData[playerid][phoneDurringConversation]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang dalam percakapan!");
-        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan No dapat mengangkat panggilan!");
+        if(AccountData[playerid][phoneDurringConversation]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently in a conversation!");
+        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot answer the call!");
         foreach(new i : Player) if (IsPlayerConnected(i) && AccountData[i][phoneCallingWithPlayerID] == playerid)
         {
             new callingWithPlayerID = i;
@@ -8882,8 +8882,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[callDurringWithPlayerID][phoneDurringConversation] = false;
             AccountData[callDurringWithPlayerID][phoneIncomingCall] = false;
             AccountData[callDurringWithPlayerID][phoneCallingTime] = 0;
-            Info(playerid, "Telepon terputus...");
-            Info(callDurringWithPlayerID, "Telepon terputus...");
+            Info(playerid, "Call disconnected...");
+            Info(callDurringWithPlayerID, "Call disconnected...");
         }
         else
         {
@@ -8902,7 +8902,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][phoneDurringConversation] = false;
             AccountData[playerid][phoneIncomingCall] = false;
             AccountData[playerid][phoneCallingTime] = 0;
-            Info(playerid, "Nomor tersebut berada di panggilan lain/No aktif...");
+            Info(playerid, "That number is on another call or is not active...");
         }
     }
     if(playertextid == Garage_TD[playerid][29])
@@ -8984,7 +8984,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         if (AccountData[playerid][ActivityTime] != 0)
         {
             CancelSelectTextDraw(playerid);
-            return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu sampai progress selesai!");
+            return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something. Please wait until the process is finished!");
         }
 
         ShowInventory(playerid);
@@ -9000,21 +9000,21 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
         ShowPlayerRadialNew(playerid, false);
-        Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dokument",
-        ""YELLOW"Identitas:\
-		\n\n> Lihat KTP\
-		\n"GRAY"> Tunjukan KTP\
-		\n> Lihat SIM\
-		\n"GRAY"> Tunjukan SIM\
-		\n> Lihat SKWB\
-		\n"GRAY"> Tunjukan SKWB\
-		\n\n"YELLOW"Dokument:\
-		\n\n> Lihat BPJS\
-		\n"GRAY"> Perlihatkan BPJS\
-		\n> Lihat SKCK\
-		\n"GRAY"> Perlihatkan SKCK\
-		\n> Lihat SKS\
-		\n"GRAY"> Perlihatkan SKS", "Select", "Cancel");
+        Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Document",
+        ""YELLOW"Identity:\
+		\n\n> View ID Card\
+		\n"GRAY"> Show ID Card\
+		\n> View Driver’s License\
+		\n"GRAY"> Show Driver’s License\
+		\n> View Well being certificate\
+		\n"GRAY"> Show Well being certificate\
+		\n\n"YELLOW"Document:\
+		\n\n> View Health insurance\
+		\n"GRAY"> Show Health insurance\
+		\n> View police clearance certificate\
+		\n"GRAY"> Show police clearance certificate\
+		\n> View Credit Hours\
+		\n"GRAY"> Show Credit Hours", "Select", "Cancel");
     }
     if (playertextid == Radial_New[playerid][7]) // toys
     {
@@ -9028,21 +9028,21 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
 		ShowPlayerRadialNew(playerid, false);
 		new vehid = GetNearestVehicleToPlayer(playerid, 3.5, false);
-		if(vehid == INVALID_VEHICLE_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle apapun di sekitar!"), CancelSelectTextDraw(playerid);
+		if(vehid == INVALID_VEHICLE_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no vehicles nearby!"), CancelSelectTextDraw(playerid);
 		
 		static string[178];
 		NearestVehicleID[playerid] = vehid;
         format(string, sizeof(string), 
-        "Mesin"\
-        "\n"GRAY"Kunci\
-		\nLampu\
-		\n"GRAY"Hood buka/Close\
-		\nTrunk buka/Close\
-		\n"GRAY"Bagasi\
+        "Engine"\
+        "\n"GRAY"Key\
+		\nLights\
+		\n"GRAY"Open hood/Close\
+		\nOpen trunk/Close\
+		\n"GRAY"Trunk\
 		\nHolster\
-		\n"GRAY"Masuk ke dalam bagasi");
+		\n"GRAY"Enter the trunk");
 		
-		ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
+		ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
 		string, "Select", "Cancel");
 	}
 /*
@@ -9056,7 +9056,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		strcat(lstr, ""WHITE"Phone\n");
 		strcat(lstr, ""GREY"Invoice\n");
 		strcat(lstr, ""WHITE"Fashion\n");
-		Dialog_Show(playerid, RadialGeneral, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- General Menu", lstr, "Select", "Cancel");
+		Dialog_Show(playerid, RadialGeneral, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- General Menu", lstr, "Select", "Cancel");
 	}
 
     if (playertextid == RadialTD2[4]) // Invoice
@@ -9078,21 +9078,21 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			
 		if (AccountData[playerid][pFaction] == FACTION_NONE && AccountData[playerid][pFamily] == -1)
 		{
-			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Menu Warga", "Drag/Undrag Person", "Select", "Cancel");
+			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 			ShowPlayerRadialNew(playerid, false);
 		}
 		else if (AccountData[playerid][pFaction] == FACTION_TRANSPORT && AccountData[playerid][pFamily] == -1)
 		{
-			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Menu Warga", "Drag/Undrag Person", "Select", "Cancel");
+			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 			ShowPlayerRadialNew(playerid, false);
 		}
 		else
 		{
 			if (count > 0)
 			{
-				Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
+				Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
 			}
-			else ShowTDN(playerid, NOTIFICATION_WARNING, "No ada orang disekitar anda!");
+			else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 			
 			return ShowPlayerRadialNew(playerid, false);
 		}
@@ -9101,9 +9101,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		{
 			if (count > 0)
 			{
-				Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
+				Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
 			}
-			else ShowTDN(playerid, NOTIFICATION_WARNING, "No ada orang disekitar anda!");
+			else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 			return ShowPlayerRadialNew(playerid, false);
 		}*/
 		PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
@@ -9114,8 +9114,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == MHRPSpawn[playerid][28])
 	{ //last spawn
-        if(gettime() < AccountData[playerid][LastSpawn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Tunggu beberapa saat untuk last spawn!");
-        if(AccountData[playerid][pPosX] == 0.0 && AccountData[playerid][pPosY] == 0.0 && AccountData[playerid][pPosZ] == 0.0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Select tempat spawn lainnya!");
+        if(gettime() < AccountData[playerid][LastSpawn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Please wait a moment for the last spawn!");
+        if(AccountData[playerid][pPosX] == 0.0 && AccountData[playerid][pPosY] == 0.0 && AccountData[playerid][pPosZ] == 0.0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Select another spawn location!");
         forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 		AccountData[playerid][pPosX] = AccountData[playerid][pPosX];
@@ -9152,7 +9152,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
         if (!foundHouse) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki rumah untuk spawn!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a house to spawn at!");
             return 1;
         }
     }
@@ -9191,11 +9191,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == MHRPSpawn[playerid][25]) { //instansi
     
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "instansi Sedang dalam pengembangan!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "This institution is currently under development!");
     }
     if(playertextid == MHRPSpawn[playerid][27]) { //instansi
 
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "property Sedang dalam pengembangan!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Property is currently under development!");
     }
     if(playertextid == MHRPSpawn[playerid][26]) { //motel
     
@@ -9223,7 +9223,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
-    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Identitas",
+    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Identitas",
     	"Lihat KTP\
     	\n"GRAY"Tunjukan KTP\
     	\nLihat SIM\
@@ -9248,7 +9248,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	\n"GRAY"Holster\
     	\nMasuk ke dalam bagasi");
 
-    	ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
+    	ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
     	string, "Select", "Cancel");
     	CancelSelectTextDraw(playerid);
     }
@@ -9263,13 +9263,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
-    	ShowPlayerDialog(playerid, DIALOG_PLAYER_DOKUMENT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dokumen Pribadi",
+    	ShowPlayerDialog(playerid, DIALOG_PLAYER_DOKUMENT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Dokumen Pribadi",
     	"Lihat BPJS\
     	\n"GRAY"Perlihatkan BPJS\
-    	\nLihat SKCK\
-    	\n"GRAY"Perlihatkan SKCK\
-    	\nLihat SKS\
-    	\n"GRAY"Perlihatkan SKS", "Select", "Cancel");
+    	\nLihat Police Clearance Certificate\
+    	\n"GRAY"Perlihatkan Police Clearance Certificate\
+    	\nLihat Credit Hour\
+    	\n"GRAY"Perlihatkan Credit Hour", "Select", "Cancel");
     	return CancelSelectTextDraw(playerid);
     }
     if(playertextid == FashionPanel[playerid])// Pakaian
@@ -9315,14 +9315,14 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                         {
                             if (AccountData[playerid][pMoney] < 100 && !IsVehicleFaction(GetPlayerVehicleID(playerid)))
                             {
-                                ShowTDN(playerid, NOTIFICATION_INFO, "Anda membutuhkan "YELLOW"$100"WHITE" untuk membayar Toll");
+                                ShowTDN(playerid, NOTIFICATION_INFO, "You need "YELLOW"$100"WHITE" to pay the toll");
                             }
                             else if (IsVehicleFaction(GetPlayerVehicleID(playerid)))
                             {
                                 MoveDynamicObject(gBarrier[i], BarrierInfo[i][brPos_X], BarrierInfo[i][brPos_Y], BarrierInfo[i][brPos_Z] + 0.7, BARRIER_SPEED, 0.0, 0.0, BarrierInfo[i][brPos_A] + 180);
                                 SetTimerEx("BarrierClose", 15000, 0, "i", i);
                                 BarrierInfo[i][brOpen] = true;
-                                ShowTDN(playerid, NOTIFICATION_INFO, "Hati hati dijalan, Pintu akan terClose selama 15 detik");
+                                ShowTDN(playerid, NOTIFICATION_INFO, "Drive safely. The gate will be closed for 15 seconds");
                                 if (BarrierInfo[i][brForBarrierID] != -1)
                                 {
                                     new barrierid = BarrierInfo[i][brForBarrierID];
@@ -9335,8 +9335,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                                 MoveDynamicObject(gBarrier[i], BarrierInfo[i][brPos_X], BarrierInfo[i][brPos_Y], BarrierInfo[i][brPos_Z] + 0.7, BARRIER_SPEED, 0.0, 0.0, BarrierInfo[i][brPos_A] + 180);
                                 SetTimerEx("BarrierClose", 15000, 0, "i", i);
                                 BarrierInfo[i][brOpen] = true;
-                                ShowTDN(playerid, NOTIFICATION_INFO, "Hati hati dijalan, Pintu akan terClose selama 15 detik");
-                                ShowItemBox(playerid, "Removed $100", "Uang", 1212);
+                                ShowTDN(playerid, NOTIFICATION_INFO, "Drive safely. The gate will be closed for 15 seconds");
+                                ShowItemBox(playerid, "Removed $100", "Money", 1212);
                                 TakePlayerMoneyEx(playerid, 100);
                                 if (BarrierInfo[i][brForBarrierID] != -1)
                                 {
@@ -9347,7 +9347,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                             }
                         }
                     }
-                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat membuka toll ini!");
+                    else ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot open this toll gate!");
                     break;
                 }
             }
@@ -9511,7 +9511,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == P_MENUCLOTHES[playerid][11]) // Cancel
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda membatalkan pilihan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection");
         SetCameraBehindPlayer(playerid);
         TogglePlayerControllable(playerid, 1);
         for (new txd; txd < 12; txd ++)
@@ -9521,7 +9521,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         CancelSelectTextDraw(playerid);
     }
-    if (playertextid == P_CLOTHESSELECT[playerid][14]) // Kembali
+    if (playertextid == P_CLOTHESSELECT[playerid][14]) // Back
     {
         if (BuyClothes[playerid] == 1)
         {
@@ -9600,7 +9600,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             new price = 200;
 
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang No cukup! (Price: $200)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough money! (Price: $200)");
             TakePlayerMoneyEx(playerid, price);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Clothes seharga ~g~$200");
 
@@ -9621,7 +9621,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 0;
 
             new price = 80;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $80)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $80)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisHat[SelectAcc[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -9635,7 +9635,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9672,7 +9672,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 1;
 
             new price = 50;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $50)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $50)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = GlassesToys[SelectAcc[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -9686,7 +9686,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9723,7 +9723,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 2;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: $100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: $100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = AksesorisToys[SelectAcc[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -9737,7 +9737,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9774,7 +9774,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             AccountData[playerid][toySelected] = 3;
 
             new price = 100;
-            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang kamu No cukup! (Price: 100)");
+            if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money kamu No cukup! (Price: 100)");
             TakePlayerMoneyEx(playerid, price);
             pToys[playerid][AccountData[playerid][toySelected]][toy_model] = BackpackToys[SelectAcc[playerid]];
             pToys[playerid][AccountData[playerid][toySelected]][toy_status] = 1;
@@ -9788,7 +9788,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9907,11 +9907,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		new id = AccountData[playerid][pSelectItem];
 		if(id == -1)
 		{
-			Info(playerid, "Select barang terlebih dahulu");
+			Info(playerid, "Please select an item first");
 		}
         else
         {
-            Dialog_Show(playerid, DIALOG_INVAMOUNT, DIALOG_STYLE_INPUT, "Inventory Set Amount", "Mohon maukkan berapa jumlah item yang akan diberikan:", 
+            Dialog_Show(playerid, DIALOG_INVAMOUNT, DIALOG_STYLE_INPUT, "Inventory Set Amount", "Please enter the number of items to be given:", 
 			"Set", "Cancel");
         }  
     }
@@ -9938,17 +9938,17 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
             Inventory_Close(playerid);
-            return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Give Item",
+            return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Give Item",
             "No player nearby!", "Close", "");
         }
 
-        Dialog_Show(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Give Item", frmxt, "Select", "Close");
+        Dialog_Show(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Give Item", frmxt, "Select", "Close");
     }
     if (playertextid == Inv_Textdraw[playerid][19])//drop
     {
-        if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "No Bisa Membuka Menu Ini Jika Didalam Vehicle");
-        if(AccountData[playerid][pBukaWarung] == 1) return Error(playerid, "No Bisa Membuka Menu Ini Jika Sedang Belanja Di warung");
-        if(AccountData[playerid][pBukaElektronik] == 1) return Error(playerid, "No Bisa Membuka Menu Ini Jika Sedang Belanja Di Elektronik");
+        if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot open this menu while inside a vehicle");
+        if(AccountData[playerid][pBukaWarung] == 1) return Error(playerid, "You cannot open this menu while shopping at a store");
+        if(AccountData[playerid][pBukaElektronik] == 1) return Error(playerid, "You cannot open this menu while shopping at the electronics store");
         OpenDropItemTD(playerid);
     }
     /*for(new i = 0; i < 9; i++)
@@ -9991,7 +9991,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
 	                        if (giveAmount > bnk || giveAmount < 1)
 	                        {
-	                            return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+	                            return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
 	                        }
 	                        new trash_nearest = TrashNearest(playerid);
 							if(trash_nearest != -1)
@@ -10001,7 +10001,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 								AccountData[playerid][pSelectItem] = -1;
 								ShowItemBox(playerid, sprintf("Removed %dx", giveAmount), string, model);
 								ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-								SendRPMeAboveHead(playerid, sprintf("Membuang %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
+								SendRPMeAboveHead(playerid, sprintf("MembMoney %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
 							}
 							else
 							{
@@ -10029,22 +10029,22 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             {
             	if(id != -1)
 	            {
-                    	if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-	                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+                    	if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+	                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory slots are full!");
 
 	                    if(PickupItem(playerid, id))
 	                    {
 	                        SendRPMeAboveHead(playerid, "Picks up something from the ground", X11_PLUM1);
 	                        ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
 	                    }
-	                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+	                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
 
 	            }
 	            else
 	            {
-            		if(AccountData[playerid][pSelectItem] < 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda belum memilih barang!");
-					if(AccountData[playerid][pGiveAmount] == 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda belum menentukan jumlah barang!");
-					if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
+            		if(AccountData[playerid][pSelectItem] < 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven’t selected an item yet!");
+					if(AccountData[playerid][pGiveAmount] == 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven’t specified the item quantity yet!");
+					if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something. Please wait until the progress is complete!");
 
 					new itemid = AccountData[playerid][pSelectItem],
 						amount = AccountData[playerid][pGiveAmount],
@@ -10066,121 +10066,121 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 					}
 					else if(IsMeltingArea(playerid))
 					{
-						if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-						if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
-						if(amount < 1 || amount > InventoryData[playerid][AccountData[playerid][pSelectItem]][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah No valid!");
+						if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+						if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+						if(amount < 1 || amount > InventoryData[playerid][AccountData[playerid][pSelectItem]][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid amount!");
 
 						Inventory_Remove(playerid, string, amount);
 						Inventory_Close(playerid);
 						ShowItemBox(playerid, sprintf("Removed %dx", amount), string, model);
 						ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
 
-						SendRPMeAboveHead(playerid, sprintf("Melempar %d %s ke tempat peleburan", amount, string), X11_PLUM1);
+						SendRPMeAboveHead(playerid, sprintf("Throw %d %s to the smelting area", amount, string), X11_PLUM1);
 					}
 					else
 					{
 						if(!strcmp(string, "Sampah Makanan"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang sampah sembarangan!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Hiu"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Penyu"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Kayu"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Kayu Potongan"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Ayam Hidup"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Ayam Potongan"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Bulu"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Boxmats"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Pancingan"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Umpan"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Batu Kotor"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Batu Bersih"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Petrol"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Pure Oil"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Uang Merah"))
+						else if(!strcmp(string, "Money RED"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
                         else if(!strcmp(string, "Smartphone"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 					 	else if(!strcmp(string, "Boombox"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Penyu"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
 						else if(!strcmp(string, "Vape"))
 						{
-							ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat membuang item ini!");
+							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah input No valid!");
-						if(amount > InventoryData[playerid][itemid][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("Anda No memiliki %s sebanyak itu!", string));
+						if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input amount!");
+						if(amount > InventoryData[playerid][itemid][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("You do not have %s that much!", string));
 
 						if(!strcmp(string, "Radio", true))
 						{
@@ -10239,7 +10239,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
                         if (giveAmount > bnk || giveAmount < 1)
                         {
-                            return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+                            return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
                         }
                         new trash_nearest = TrashNearest(playerid);
 						if(trash_nearest != -1)
@@ -10248,7 +10248,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 							Inventory_Close(playerid);
 							ShowItemBox(playerid, sprintf("Removed %dx", giveAmount), string, model);
 							ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-							SendRPMeAboveHead(playerid, sprintf("Membuang %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
+							SendRPMeAboveHead(playerid, sprintf("MembMoney %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
 						}
 						else
 						{
@@ -10282,7 +10282,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
                 if (giveAmount > bnk || giveAmount < 1)
                 {
-                    return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+                    return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
                 }
                 new trash_nearest = TrashNearest(playerid);
 				if(trash_nearest != -1)
@@ -10291,7 +10291,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 					Inventory_Close(playerid);
 					ShowItemBox(playerid, sprintf("Removed %dx", giveAmount), string, model);
 					ApplyAnimation(playerid, "GRENADE", "WEAPON_throwu", 4.1, 0, 0, 0, 0, 0, 1);
-					SendRPMeAboveHead(playerid, sprintf("Membuang %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
+					SendRPMeAboveHead(playerid, sprintf("MembMoney %d %s miliknya ke tong sampah", giveAmount, string), X11_PLUM1);
 				}
 				else
 				{
@@ -10318,7 +10318,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     //     if (giveAmount > bnk || giveAmount < 1) 
     //     {
-    //         return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+    //         return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
     //     }
 
     //     DropPlayerItem(playerid, itemid, giveAmount);
@@ -10334,7 +10334,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
         if (id == -1) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih item");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet");
         } 
         else 
         {
@@ -10342,7 +10342,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             strunpack(string, InventoryData[playerid][id][invItem]);
 
             if (!PlayerHasItem(playerid, string)) {
-                ShowTDN(playerid, NOTIFICATION_ERROR, "Item ini No ada di dalam inventory anda");
+                ShowTDN(playerid, NOTIFICATION_ERROR, "This item is not in your inventory");
                 ShowInventory(playerid);
             } 
             else 
@@ -10358,17 +10358,17 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 		if(ToggleElectric == 1)
 		{
-			ShowTDN(playerid, NOTIFICATION_ERROR, "Job Electric sedang dimatikan karena alasan tertentu.");
+			ShowTDN(playerid, NOTIFICATION_ERROR, "The Electric job is currently disabled for certain reasons.");
 			return 1;
 		}
 
-		Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""NEXODUS"MHRP"WHITE"- Electrican Job",
-		"Membuat group baru\n\
-		Undang ke dalam group\n\
-		Keluarkan dari group\n\
+		Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""MHRP"MHRP"WHITE"- Electrican Job",
+		"Creating a new group\n\
+		Invite to the group\n\
+		Remove from the group\n\
 		Join Group\n\
-		Mulai PeWorkan\n\
-		Berhenti peWorkan", "Select", "Cancel");
+		Start working\n\
+		Stop working", "Select", "Cancel");
 
 		HideElectricianJobTD(playerid);
 		return 1;
@@ -10382,8 +10382,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	if(playertextid == SusuInfo[playerid][23]) // MEMULAI Work
 	{
 
-		ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""NEXODUS"MHRP"WHITE"- Susu Job",
-		"Mulai Perah susu\nSelesaikan PeWorkan", "Select", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""MHRP"MHRP"WHITE"- Milk Job",
+		"Start milking\nComplete the job", "Select", "Cancel");
 
 		HideSusuJobTD(playerid);
 		return 1;
@@ -10403,9 +10403,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == ElektronikTD[playerid][6])
     {
-        if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan pengguna VIP!");
-        if(AccountData[playerid][pMoney] < 500) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
-        if(PlayerHasItem(playerid, "Boombox")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah memiliki boombox!");
+        if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
+        if(AccountData[playerid][pMoney] < 500) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
+        if(PlayerHasItem(playerid, "Boombox")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You already have a boombox!");
         TakePlayerMoneyEx(playerid, 500);
         Inventory_Update(playerid);
         Inventory_Add(playerid, "Boombox", 2103);
@@ -10413,38 +10413,38 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == ElektronikTD[playerid][7])
     {
-        if(AccountData[playerid][pMoney] < 950) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 950) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 950);
         Inventory_Add(playerid, "Radio", 19942);
         Inventory_Update(playerid);
         ShowItemBox(playerid, "Received 1x", "Radio", 19942);
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase successful");
     }
     if (playertextid == ElektronikTD[playerid][8])
     {
-        if(AccountData[playerid][pEarphone]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah memiliki earphone!");
-        if(AccountData[playerid][pMoney] < 300) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pEarphone]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You already have earphones!");
+        if(AccountData[playerid][pMoney] < 300) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 300);
         AccountData[playerid][pEarphone] = 1;
         Inventory_Update(playerid);
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase successful");
         new query[128];
         mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Earphone`=1 WHERE `pID`=%d", AccountData[playerid][pID]);
         mysql_tquery(g_SQL, query);
     }
     if (playertextid == WarungBiasaTD[playerid][12])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Store",
-        "You are buying Nasi Uduk for "GREEN"$250/pcs\n"YELLOW"(Enter amount to buy):", "Buy", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Store",
+        "You are buying Rice Noodles for "GREEN"$250/pcs\n"YELLOW"(Enter amount to buy):", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][13])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Store",
+        ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Store",
         "You are buying Mineral Water for "GREEN"$200/pcs\n"YELLOW"(Enter amount to buy):", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][14])
     {
-       	if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+       	if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
        	TakePlayerMoneyEx(playerid, 150);
        	Inventory_Update(playerid);
 		Inventory_Add(playerid, "Rokok", 19896, 12);
@@ -10453,7 +10453,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][15])
     {
-        if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 150);
 		Inventory_Add(playerid, "Korek Api", 19998);
 		ShowItemBox(playerid, "Received 1x", "Korek Api", 19998);
@@ -10461,7 +10461,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][16])
     {
-        if(AccountData[playerid][pMoney] < 1000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 1000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 1000);
 		Inventory_Add(playerid, "Senter", 18641);
 		ShowItemBox(playerid, "Received 1x", "Senter", 18641);
@@ -10469,7 +10469,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][17])
     {
-        if(AccountData[playerid][pMoney] < 80) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 80) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 80);
         Inventory_Add(playerid, "Pancingan", 18632);
         ShowItemBox(playerid, "Received 1x", "Pancingan", 18632);
@@ -10477,12 +10477,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][18])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
-			"Anda akan membeli umpan seharga "GREEN"$18/umpan\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli)", "Beli", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Food stall",
+			"You are about to buy bait for the price of "GREEN"$18/bait\n"YELLOW"(Enter how many you want to buy)", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][19])
     {
-        if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 650);
         Inventory_Add(playerid, "Masker", 19036);
         ShowItemBox(playerid, "Received 1x", "Masker", 19036);
@@ -10490,9 +10490,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][20])
     {
-        if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan pengguna VIP!");
-        if(PlayerHasItem(playerid, "Vape")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah memiliki Vape!");
-        if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
+        if(PlayerHasItem(playerid, "Vape")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You already have a vape!");
+        if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 650);
         Inventory_Add(playerid, "Vape", 19823);
         ShowItemBox(playerid, "Received 1x", "Vape", 19823);
@@ -10500,7 +10500,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][21])
     {
-        if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 10000);
 		Inventory_Add(playerid, "Pilox", 365);
   		ShowItemBox(playerid, "Received 1x", "Pilox", 365);
@@ -10508,11 +10508,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][22])
     {
-        if(AccountData[playerid][pHelmet]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah memiliki helm!");
-        if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+        if(AccountData[playerid][pHelmet]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You already have a helmet!");
+        if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 150);
         AccountData[playerid][pHelmet] = 1;
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase successful");
         Inventory_Update(playerid);
     }
     return 1;
@@ -10592,8 +10592,8 @@ CMD:pos(playerid, params[])
 
 	new Float: x, Float: y, Float: z;
 
-	if(sscanf(params, "P<,>fff", x, y, z))
-		return Info(playerid, "Gunakan: /pos [x y z]");
+	if (sscanf(params, "fff", x, y, z))
+		return Info(playerid, "Use: /pos [x y z]");
 
 	//sscanf(params, "P<,>{fff}dd", interior, virtual_world);
 
@@ -10606,14 +10606,14 @@ CMD:posintvir(playerid, params[])
 	new Float: x, Float: y, Float: z,interior,virtualworld;
 
 	if(sscanf(params, "P<,>fffdd", x, y, z,interior,virtualworld))
-		return Info(playerid, "Gunakan: /posintvir [x, y, z, int, vir]");
+		return Info(playerid, "Use: /posintvir [x, y, z, int, vir]");
 
 	SetPlayerPos(playerid, x, y, z);
 	SetPlayerInterior(playerid,interior);
 	SetPlayerVirtualWorld(playerid,virtualworld);
 	return 1;
 }
-CMD:savekor(playerid, params[])
+CMD:savecoords(playerid, params[])
 {
         new str[256];
         new Float:Pos[MAX_PLAYERS][4];
@@ -10846,7 +10846,7 @@ CMD:compass(playerid, params[])
 CMD:cursor(playerid, params[])
 {
 	if(isnull(params))
-		return Info(playerid, "/cursor ~y~'show/hide'");
+		return Info(playerid, "/cursor "YELLOW"'show/hide'");
 
 	if(!strcmp(params, "show", true))
 	{
@@ -10880,7 +10880,7 @@ public HideNotif(playerid)
 
 CMD:elists(playerid, const params[])
 {
-    Dialog_Show(playerid, ListEmotes, DIALOG_STYLE_LIST, "Daftar Emote", ""SBLUE_E"Emotes\n"GREY_E"Emotes Property\n"SBLUE_E"", "Select", "Cancel");
+    Dialog_Show(playerid, ListEmotes, DIALOG_STYLE_LIST, "Emote List", ""SBLUE_E"Emotes\n"GREY_E"Emotes Property\n"SBLUE_E"", "Select", "Cancel");
     return 1;
 }
 
@@ -10918,7 +10918,7 @@ Dialog:ListEmotes(playerid, response, listitem, inputext[])
 
 	if(AccountData[playerid][pInDoor] != 16 && AccountData[playerid][pInDoor] != 17 && AccountData[playerid][pInDoor] != 18 && AccountData[playerid][pInDoor] != 19) return Error(playerid, "Anda hanya dapat menggunakan dadu di setiap Casino!");
 
-	extract params -> new to_player, money; else return SCM(playerid, 0xCECECEFF, "Gunakan: /dice [id pemain] [jumlahnya]");
+	extract params -> new to_player, money; else return SCM(playerid, 0xCECECEFF, "Use: /dice [id pemain] [amountnya]");
 
 	if(!IsPlayerConnected(to_player) || to_player == playerid)
 		return SendClientMessage(playerid, 0x999999FF, "No ada pemain seperti itu");
@@ -10929,13 +10929,13 @@ Dialog:ListEmotes(playerid, response, listitem, inputext[])
     if(AccountData[to_player][pLevel] < 2) return SCM(playerid, COLOR_GREY, "Pemain ini kurang dari level 2!");
 
 	if(!(1000 <= money <= 100000))
-		return SendClientMessage(playerid, 0x999999FF, "Jumlahnya No boleh kurang dari 1000 dan lebih dari $100000");
+		return SendClientMessage(playerid, 0x999999FF, "amountnya No boleh kurang dari 1000 dan lebih dari $100000");
 
 	if(AccountData[playerid][pCash] < money)
-		return SendClientMessage(playerid, 0x999999FF, "Anda No punya uang sebanyak itu");
+		return SendClientMessage(playerid, 0x999999FF, "Anda No punya Money sebanyak itu");
 
 	if(AccountData[to_player][pCash] < money)
-		return SendClientMessage(playerid, 0x999999FF, "Pemain No memiliki uang sebanyak itu");
+		return SendClientMessage(playerid, 0x999999FF, "Pemain No memiliki Money sebanyak itu");
 
 	if(GetPlayerOfferInfo(to_player, O_INCOMING_PLAYER) != INVALID_PLAYER_ID) return SCM(playerid, COLOR_GREY, "Pemain sudah memiliki permintaan pertukaran masuk!");
 
@@ -10944,7 +10944,7 @@ Dialog:ListEmotes(playerid, response, listitem, inputext[])
 	SCMF(playerid, 0x6BB3FFAA, "Anda menyarankan %s bermain dadu denganmu. Tawaran: $%i", GetPlayerNameEx(to_player), money);
 	SCMF(to_player, 0x6BB3FFAA, "%s mengundang Anda untuk bermain dadu. Tawaran: $%i", GetPlayerNameEx(playerid), money);
 
-    return SCM(to_player, -1, "Untuk menyetujui, (/accept) atau untuk penolakan(/cancel)");
+    return SCM(to_player, -1, "Untuk menyetujui, (/accept) or untuk penolakan(/cancel)");
 }
 */
 forward CheckGhostVehicle();
@@ -10970,7 +10970,7 @@ public CheckGhostVehicle()
             {
                 // Beri peringatan bahwa mungkin ada ghost vehicle
                 new string[128];
-                format(string, sizeof(string), "[ANTICHEAT] %s (ID:%d) diduga menggunakan Ghost Vehicle!", GetPlayerNameEx(i), i);
+                format(string, sizeof(string), "[ANTICHEAT] %s (ID:%d) Suspected of using a Ghost Vehicle!", GetPlayerNameEx(i), i);
                 SendClientMessageToAll(0xFF0000FF, string);
 
                 // Bisa tambahkan tindakan (Kick / Ban / Freeze)
@@ -11114,7 +11114,7 @@ CMD:ShowContactList(playerid)
 	new start_index = page * 15;
 	new end_index = start_index + 15;
 
-	strcat(sha, "Nama\tNomor\tStatus\tBlokir\n");
+	strcat(sha, "Name\tNumber\tStatus\tBlock\n");
 	for (new i = start_index; i < end_index && i < MAX_CONTACTS; i ++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 	{
 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
@@ -11124,7 +11124,7 @@ CMD:ShowContactList(playerid)
 				ContactData[playerid][i][contactName],
 				ContactData[playerid][i][contactNumber],
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
-				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 
 			strcat(sha, shstr);
 		}
@@ -11135,7 +11135,7 @@ CMD:ShowContactList(playerid)
 				ContactData[playerid][i][contactNumber],
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
 				ContactData[playerid][i][contactUnread],
-				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 
 			strcat(sha, shstr);
 		}
@@ -11144,12 +11144,12 @@ CMD:ShowContactList(playerid)
 
 	if(count)
 	{
-		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Halaman Selanjutnya\t\n");
-		if(page != 0) strcat(sha, ""RED"<< Halaman Sebelumnya\t\n");
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
+		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
+		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
 		return 1;
 	}
-	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), "Anda No memiliki kontak tersimpan!", "Close", ""), PlayerContactPage[playerid] = 0;
+	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 	return 1;
 }
 
@@ -11177,21 +11177,21 @@ Dialog:A_ACTION_LIST(playerid, response, listitem, inputtext[])
 
 			if (AccountData[playerid][pFaction] == FACTION_NONE && AccountData[playerid][pFamily] == -1)
 			{
-				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Menu Warga", "Drag/Undrag Person", "Select", "Cancel");
+				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 				ShowPlayerRadialNew(playerid, false);
 			}
 			else if (AccountData[playerid][pFaction] == FACTION_TRANSPORT && AccountData[playerid][pFamily] == -1)
 			{
-				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Menu Warga", "Drag/Undrag Person", "Select", "Cancel");
+				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 				ShowPlayerRadialNew(playerid, false);
 			}
 			else
 			{
 				if (count > 0)
 				{
-					Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
+					Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
 				}
-				else ShowTDN(playerid, NOTIFICATION_WARNING, "No ada orang disekitar anda!");
+				else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 
 				return ShowPlayerRadialNew(playerid, false);
 			}
@@ -11200,9 +11200,9 @@ Dialog:A_ACTION_LIST(playerid, response, listitem, inputtext[])
 			{
 				if (count > 0)
 				{
-					Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
+					Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
 				}
-				else ShowTDN(playerid, NOTIFICATION_WARNING, "No ada orang disekitar anda!");
+				else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 				return ShowPlayerRadialNew(playerid, false);
 			}
 		}
@@ -11242,7 +11242,7 @@ function Robberr(playerid)
 	AccountData[playerid][pActivityTime] = 0;
 	AccountData[playerid][pRedMoney] += 50;
 	ShowItemBox(playerid, "Addx$50", "RedMoney", 1580);
-	SendFactionMessage(1, 0xFFD7004A, "[ATM] Terpantau ada seseorang sedang Membobol Atm");
+	SendFactionMessage(1, 0xFFD7004A, "[ATM] Someone has been detected breaking into an ATM");
 	ClearAnimations(playerid);
 	InRob[playerid] = 0;
 	//GiveMoneyRob(playerid, 1, 5121);

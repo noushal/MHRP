@@ -235,7 +235,7 @@ static LoadClientCheckFix()
 	{
 		printf("[Android Check]: Cannot load callbackfix.amx");
 		printf("NOTE: Make sure you have the \"scriptfiles\" folder");
-		SendRconCommand("exit");
+		SendRconCommand("Exit");
 	}
 }
 

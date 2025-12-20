@@ -125,7 +125,7 @@ hook OnGameModeInitEx()
 	Digit3[5] = CreateSprite(362.0, SLOT_MACHINE_POS_Y, "LD_SLOT:bar2_o", 64.0, 64.0);
 	
 	
-	ReadyText = TextDrawCreate(320.0, SLOT_MACHINE_POS_Y+1.4, "~w~Ready to play.~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet");
+	ReadyText = TextDrawCreate(320.0, SLOT_MACHINE_POS_Y+1.4, "~w~Ready to play.~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~Exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet");
 	TextDrawUseBox(ReadyText, 1);
 	TextDrawFont(ReadyText, 2);
 	TextDrawSetShadow(ReadyText, 0);
@@ -377,7 +377,7 @@ CMD:changebet(playerid, params[])
 {
 	if(Gambling[playerid] == G_STATE_READY)
 	{
-		Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$5\n"WHITE"Max Bet: "GREEN"$10", // "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 	} else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not in slot machine mode!");
@@ -425,11 +425,11 @@ Dialog:ChangeBetSpin(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bet = strval(inputtext);
-		if(bet < MIN_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		if(bet < MIN_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"ERROR: Minimum Bet $10!\n"WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$10\n"WHITE"Max Bet: "GREEN"$10", // "ERROR: Minimum Bet $10!", "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 
-		if(bet > MAX_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		if(bet > MAX_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"ERROR: You don't have enough chips!\n"WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$10\n"WHITE"Max Bet: "GREEN"$10", // "ERROR: You don't have enough chips!", "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 
@@ -621,11 +621,11 @@ public RDYBLINK()
 	rdy=!rdy;
 	if(rdy)
 	{
-	    TextDrawSetString(ReadyText, "~w~Place ~y~your bet~w~!~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet");
+	    TextDrawSetString(ReadyText, "~w~Place ~y~your bet~w~!~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~Exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet");
 	}
 	else
 	{
-	    TextDrawSetString(ReadyText, "_~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet"); // "gamble", "exit", "increase Bet"
+	    TextDrawSetString(ReadyText, "_~n~~b~ ~k~~PED_SPRINT~ ~w~- ~g~gamble~n~~b~~k~~VEHICLE_ENTER_EXIT~ ~w~- ~r~Exit~n~~b~~k~~PED_JUMPING~ ~w~- ~y~increase Bet"); // "gamble", "Exit", "increase Bet"
 	}
 }
 

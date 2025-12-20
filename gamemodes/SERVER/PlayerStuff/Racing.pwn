@@ -295,7 +295,7 @@ ptask Race_Countdown[1000](playerid)
             strcat(query_batch, query_part);
             batch_size++;
 
-            // Setiap 50 checkpoint, kirim query batch ke database
+            // Setiap 50 checkpoint, Send query batch ke database
             if(batch_size >= 50) {
                 query_batch[strlen(query_batch)-1] = '\0'; // Menghapus koma terakhir
                 mysql_format(string, sizeof(string), "INSERT INTO `race_checkpoints` (`RaceID`, `Type`, `PosX`, `PosY`, `PosZ`, `CPIndex`) VALUES %s", query_batch);
@@ -306,7 +306,7 @@ ptask Race_Countdown[1000](playerid)
         }
     }
 
-    // Kirim sisa data jika ada
+    // Send sisa data jika ada
     if(batch_size > 0) {
         query_batch[strlen(query_batch)-1] = '\0'; // Menghapus koma terakhir
         mysql_format(string, sizeof(string), "INSERT INTO `race_checkpoints` (`RaceID`, `Type`, `PosX`, `PosY`, `PosZ`, `CPIndex`) VALUES %s", query_batch);
@@ -409,7 +409,7 @@ CMD:race(playerid, params[], help) {
             return Info(playerid, "You are not in any race.");
 
         if(RaceWith[playerid] == playerid)
-            return Info(playerid, "Kamu adalah pemilik balapan dan No bisa keluar sendiri. Gunakan /race cancel jika ingin membatalkan.");
+            return Info(playerid, "Kamu adalah pemilik balapan dan No bisa Exit sendiri. Use /race cancel jika ingin membatalkan.");
 
         new host = RaceWith[playerid];
 
@@ -419,7 +419,7 @@ CMD:race(playerid, params[], help) {
         if(IsPlayerConnected(host))
             SendClientMessageEx(host, COLOR_RED, "[Race]: "WHITE"%s has left your race.", ReturnName(playerid));
 
-        // Cek apakah semua peserta sudah keluar
+        // Cek apakah semua peserta sudah Exit
         new count = 0;
         foreach(new i : Player) if(RaceWith[i] == host && i != host) count++;
 
@@ -453,7 +453,7 @@ CMD:race(playerid, params[], help) {
         RaceWith[targetid] = playerid;
 
         Servers(playerid, "You have invited %s to your race.", ReturnName(targetid));
-        Servers(targetid, "You have been invited by %s to their race. Use /race leave to exit.", ReturnName(playerid));
+        Servers(targetid, "You have been invited by %s to their race. Use /race leave to Exit.", ReturnName(playerid));
     }
     else if(!strcmp(type, "finish", true)) {
 
@@ -549,7 +549,7 @@ public CheckRaceName(playerid, name[])
     mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `races` (`OwnerID`, `RaceName`, `CreationDate`) VALUES('%d', '%s', '%s')",
         AccountData[playerid][pID], name, SQLDateFromTimestamp(gettime()));
 
-    // Insert race metadata, lalu callback-nya kita ambil RaceID yang baru
+    // Insert race metadata, lalu callback-nya kita take RaceID yang baru
     mysql_tquery(g_SQL, query, "OnRaceListCreated", "ds", playerid, name);
     return 1;
 }
@@ -557,7 +557,7 @@ public CheckRaceName(playerid, name[])
 forward OnRaceListCreated(playerid, name[]);
 public OnRaceListCreated(playerid, name[])
 {
-    new lastid = cache_insert_id(); // Ambil RaceID dari INSERT terakhir
+    new lastid = cache_insert_id(); // take RaceID dari INSERT terakhir
 
     if(lastid <= 0)
         return Info(playerid, "Failed to save race, please try again.");

@@ -558,12 +558,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				case 0: // nasi uduk
 				{
-					ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+					ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 					"You are about to buy nasi uduk for "GREEN"$250/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 				}
 				case 1: //airmineral
 				{
-					ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+					ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 					"You are about to buy mineral water for "GREEN"$200/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 				}
 				case 2: //Rokok
@@ -595,7 +595,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 5: // Umpan
 				{
-					ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+					ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 					"You are about to buy bait for "GREEN"$18/bait\n"YELLOW"(Enter how many you want to buy)", "Buy", "Cancel");
 				}
 				case 6: //Helm
@@ -641,19 +641,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(isnull(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: No dapat diisi kosong!\nAnda akan membeli nasi uduk seharga "GREEN"$250/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
+				"Error: Cannot be left empty!\nAnda akan membeli nasi uduk seharga "GREEN"$250/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Only numbers can be entered!\nYou are about to buy nasi uduk for "GREEN"$250/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 
 			if(strval(inputtext) < 1 || strval(inputtext) > (strval(inputtext) * 250))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Invalid amount!\nYou are about to buy nasi uduk for "GREEN"$250/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 			new quantity = strval(inputtext);
@@ -676,19 +676,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(isnull(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: No dapat diisi kosong!\nAnda akan membeli air mineral seharga "GREEN"$200/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
+				"Error: Cannot be left empty!\nAnda akan membeli air mineral seharga "GREEN"$200/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Only numbers can be entered!\nYou are about to buy mineral water for "GREEN"$200/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 
 			if(strval(inputtext) < 1 || strval(inputtext) > (strval(inputtext) * 200))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Invalid amount!\nYou are about to buy mineral water for "GREEN"$200/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 			new quantity = strval(inputtext);
@@ -711,19 +711,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					
 			if(isnull(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: No dapat diisi kosong!\nAnda akan membeli umpan seharga "GREEN"$18/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
+				"Error: Cannot be left empty!\nAnda akan membeli umpan seharga "GREEN"$18/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Only numbers can be entered!\nYou are about to buy bait for "GREEN"$18/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 
 			if(strval(inputtext) < 1 || strval(inputtext) > (strval(inputtext) * 18))
 			{
-				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warung",
+				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 				"Error: Invalid amount!\nYou are about to buy bait for "GREEN"$18/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 			}
 			new quantity = strval(inputtext);

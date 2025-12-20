@@ -60,7 +60,7 @@ CMD:setrender(playerid, params[])
 	strcat(str, "Normal\t700 (default)\t1.0\n");
 	strcat(str, "High\t800\t1.5\n");
 	strcat(str, "Max\t950\t2.0\n");
-	Dialog_Show(playerid, StreamerSetting, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Render Setting", str, "Select", "Cancel");
+	Dialog_Show(playerid, StreamerSetting, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Render Setting", str, "Select", "Cancel");
 	return 1;
 }*/
 
@@ -103,7 +103,7 @@ GetPlayerRenderName(playerid)
 	if(!SQL_IsCharacterLogged(playerid))
 		return 0;
 	
-	ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Render Settings",
+	ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Render Settings",
 	"Jenis\tRadius\
 	\nSoft\t300.0\
 	\n"GRAY"Medium\t500.0\
@@ -176,21 +176,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 // 						new config = 300;
 						
 // 						Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, config, playerid);
-// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah menjadi soft!");
+// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah to soft!");
 // 					}
 // 					case 1:
 // 					{
 // 						new config = 500;
 						
 // 						Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, config, playerid);
-// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah menjadi medium!");
+// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah to medium!");
 // 					}
 // 					case 2:
 // 					{
 // 						new config = 1000;
 						
 // 						Streamer_SetVisibleItems(STREAMER_TYPE_OBJECT, config, playerid);
-// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah menjadi high!");
+// 						ShowTDN(playerid, NOTIFICATION_SUKSES, "Render setting berhasil diubah to high!");
 // 					}
 // 				}
 // 			}

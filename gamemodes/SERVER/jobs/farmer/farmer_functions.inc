@@ -6610,7 +6610,7 @@ public ProcessBeras(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kain") < 1)
+    if(Inventory_Count(playerid, "Cloth") < 1)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6636,7 +6636,7 @@ public ProcessBeras(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
         Inventory_Remove(playerid, "Padi");
-        Inventory_Remove(playerid, "Kain", 1);
+        Inventory_Remove(playerid, "Cloth", 1);
         Inventory_Add(playerid, "Beras", 2060, 1);
         ShowItemBox(playerid, "ADDED 1x", "RICE", 2060);
     }
@@ -6730,7 +6730,7 @@ public ProcessGula(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kain") < 1)
+    if(Inventory_Count(playerid, "Cloth") < 1)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6756,7 +6756,7 @@ public ProcessGula(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
         Inventory_Remove(playerid, "Tebu");
-        Inventory_Remove(playerid, "Kain", 1);
+        Inventory_Remove(playerid, "Cloth", 1);
         Inventory_Add(playerid, "Gula", 1575, 1);
         ShowItemBox(playerid, "ADDED 1x", "SUGAR", 1575);
     }

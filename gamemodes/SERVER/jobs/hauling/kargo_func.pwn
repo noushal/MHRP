@@ -59,7 +59,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(PlayerKargoVars[playerid][KargoStarted]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are on a cargo delivery, please deliver it immediately!");
 
-                Dialog_Show(playerid, DialogKargoRute, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Cargo", ""WHITE"Pertamina\n"VERONA_ARWIN"Goods", "Select", "Cancel");
+                Dialog_Show(playerid, DialogKargoRute, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Cargo", ""WHITE"Pertamina\n"VERONA_ARWIN"Goods", "Select", "Cancel");
             }
         }
     }
@@ -231,7 +231,7 @@ hook OnPlayerEnterRaceCP(playerid)
             {
                 DisablePlayerRaceCheckpoint(playerid);
                 GivePlayerMoneyEx(playerid, 1250);
-                ShowItemBox(playerid, "Received $1250", "UANG", 1212);
+                ShowItemBox(playerid, "Received $1250", "Money", 1212);
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully delivered the cargo!");
                 GivePlayerXP(playerid, DEFAULT_XP);
 

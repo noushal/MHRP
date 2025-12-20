@@ -115,7 +115,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
             if(AccountData[playerid][pDeliveryTime] == 0)
             {
                 SetCameraBehindPlayer(playerid); // This is a function call, not user-facing text.
-                ShowPlayerDialog(playerid, DIALOG_DELIVERY_START, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delivery Sidejob", // This is a title, not user-facing text.
+                ShowPlayerDialog(playerid, DIALOG_DELIVERY_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delivery Sidejob", // This is a title, not user-facing text.
                 ""WHITE"This job is to deliver packages to every house.\nYou can find houses in every city. Follow the "RED"radar "WHITE"instructions provided.\nThat is the location you need to go to.\n\
                     \n\n"RED"WARNING: "WHITE"Get out of the vehicle to take the package box and place it in front of the house.", "Yes", "No");
             }
@@ -254,7 +254,7 @@ hook OnPlayerEnterRaceCP(playerid)
     {
         if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be driving the delivery vehicle!");
         GivePlayerMoneyEx(playerid, 1500);
-        ShowItemBox(playerid, "Received $1,500", "Uang", 1212);
+        ShowItemBox(playerid, "Received $1,500", "Money", 1212);
         AccountData[playerid][pDeliveryTime] = 1800;
 
         CancelDelivery(playerid, GetPlayerVehicleID(playerid));
@@ -314,7 +314,7 @@ ptask RespawnDeliveryVehicle[1000](playerid)
                 SendCustomMessage(playerid, "ERROR", "Anda telah gagal menjalankan misi sebagai delivery!");
             }
             PlayerPlaySound(playerid, 1056, 0.0, 0.0, 0.0);
-            GameTextForPlayer(playerid, sprintf("~y~Kembali ke Vehicle~n~~r~%d detik", DeliveryRespawnCounter[playerid]), 1000, 6);
+            GameTextForPlayer(playerid, sprintf("~y~Back ke Vehicle~n~~r~%d detik", DeliveryRespawnCounter[playerid]), 1000, 6);
         }
     }
     return 1;

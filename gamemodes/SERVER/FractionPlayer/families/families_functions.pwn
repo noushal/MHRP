@@ -76,7 +76,7 @@ ShowFamiliesWeapon(playerid, famid)
         else 
             format(shstr, sizeof(shstr), "%s"ORANGE"%d\t"ORANGE"%s\t"ORANGE"%d\n", shstr, i, ReturnWeaponName(FamData[famid][famWeapon][i]), FamData[famid][famAmmo][i]);
     }
-    ShowPlayerDialog(playerid, DIALOG_FAMS_WEAPON, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_FAMS_WEAPON, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
     return 1;
 }
 
@@ -199,7 +199,7 @@ Families_Refresh(id)
 
         if(FamData[id][famBrankasPos][0] != 0.0)
         {
-            FamData[id][famBrankasLabel] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE" Brankas", -1, FamData[id][famBrankasPos][0], FamData[id][famBrankasPos][1],FamData[id][famBrankasPos][2] + 0.25, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, id, FamData[id][famInterior], -1);
+            FamData[id][famBrankasLabel] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE" Safe", -1, FamData[id][famBrankasPos][0], FamData[id][famBrankasPos][1],FamData[id][famBrankasPos][2] + 0.25, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, id, FamData[id][famInterior], -1);
         }
 
         if(FamData[id][famBosDeskPos][0] != 0.0 && FamData[id][famBosDeskPos][1] != 0.0 && FamData[id][famBosDeskPos][2] != 0.0)
@@ -224,7 +224,7 @@ stock Families_GedelahFiture(playerid, targetid)
         str[512],
         string[256],
         count2 = 0;
-    //Nama Barang = Item Name, Jumlah = Amount
+    //Nama Barang = Item Name, amount = Amount
     format(str, sizeof(str), "Item Name\tAmount\n");
     forex(i, MAX_INVENTORY)
     {
@@ -241,7 +241,7 @@ stock Families_GedelahFiture(playerid, targetid)
         }
     }
     if(!count2) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player doesn't have any items!");
-    Dialog_Show(playerid, FamiliesGeledah, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Search", str, "Select", "Close");
+    Dialog_Show(playerid, FamiliesGeledah, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Search", str, "Select", "Close");
     return 1;
 }
 
@@ -309,7 +309,7 @@ public Families_Load()
             Families_Refresh(fid);
             i++;
         }
-        printf("[Families]: Jumlah total Families yang dimuat %d", rows);
+        printf("[Families]: amount total Families yang dimuat %d", rows);
     }
 }
 
@@ -433,7 +433,7 @@ CMD:famedit(playerid, params[])
     if(sscanf(params, "ds[24]S()[128]", fid, type, string))
     {
         // ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [name]~n~location, interior, name, leader, safe, money");
-        Syntax(playerid, "/famedit [id] [entinity] (location, interior, name, leader, bosdesk, brankas, money, garage, garagespawn)");
+        Syntax(playerid, "/famedit [id] [entinity] (location, interior, name, leader, bosdesk, Safe, money, garage, garagespawn)");
         return 1;
     }
     if(fid < 0 || fid >= MAX_FAMILIES)
@@ -489,7 +489,7 @@ CMD:famedit(playerid, params[])
 
         SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the Leader of Family: %s to %s", GetAdminName(playerid), FamData[fid][famName], AccountData[otherid][pName]);
     }
-    else if(!strcmp(type, "brankas", true))
+    else if(!strcmp(type, "Safe", true))
     {
         GetPlayerPos(playerid, FamData[fid][famBrankasPos][0], FamData[fid][famBrankasPos][1], FamData[fid][famBrankasPos][2]);
 
@@ -731,10 +731,10 @@ CMD:families(playerid, params[])
 
             format(list, sizeof(list), "%s%d\t%s\t%d\t%s\n", list, id, famname, famonline, famleader);
         }
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Fam List", list, "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Fam List", list, "Close", "");
     }
     else 
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Official Family", "There are currently no official families in the city.", "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Official Family", "There are currently no official families in the city.", "Close", "");
     
     cache_delete(execute);
     return 1;
@@ -855,7 +855,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = gid;
-            ShowPlayerDialog(playerid, DIALOG_FAMGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay"WHITE" - %s Garage", FamData[gid][famName]), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_FAMGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay"WHITE" - %s Garage", FamData[gid][famName]), list, "Select", "Cancel");
             HideShortKey(playerid);
         }
 
@@ -871,7 +871,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if(countpd <= 4 && countems <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "A minimum of 4 on-duty police officers and 2 on-duty EMS personnel are required!");
 
-            if(AccountData[playerid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki uang merah!");
+            if(AccountData[playerid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Money RED!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
 
             AccountData[playerid][ActivityTime] = 1;
@@ -885,7 +885,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         if(IsPlayerInDynamicArea(playerid, Families_Stuffs[BlackmarketArea]))
         {
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen.");
-            ShowPlayerDialog(playerid, DIALOG_BLACKMARKET, DIALOG_STYLE_TABLIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- BlackMarket Store",
+            ShowPlayerDialog(playerid, DIALOG_BLACKMARKET, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- BlackMarket Store",
             "Desert Eagle\t"RED"$80,000\
             \n"GRAY"Shotgun\t"RED"$100,000\
             \nTec 9\t"RED"$145,000\
@@ -915,7 +915,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     if(AccountData[playerid][pFamilyRank] >= 4)
                     {
-                        Dialog_Show(playerid, Bosdesk_Family, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Boss Desk", ""WHITE"Invite\n"VERONA_ARWIN"Manage Positions\n"WHITE"Kick\n"WHITE"Check Finances\n"VERONA_ARWIN"Deposit/Withdraw Money", "Select", "Cancel");
+                        Dialog_Show(playerid, Bosdesk_Family, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boss Desk", ""WHITE"Invite\n"VERONA_ARWIN"Manage Positions\n"WHITE"Kick\n"WHITE"Check Finances\n"VERONA_ARWIN"Deposit/Withdraw Money", "Select", "Cancel");
                     }
                     else ShowTDN(playerid, NOTIFICATION_ERROR, "Your rank is too low!");
                 }
@@ -932,7 +932,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     if(AccountData[playerid][pFamilyRank] < 3) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank of Insider required to access the safe!");
                     
-                    ShowPlayerDialog(playerid, DIALOG_FAMSBRANKAS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Families",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSBRANKAS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Families",
                     "Red Money Storage\
                     \n"GRAY"Weapon Storage\
                     \nItem Storage", "Select", "Cancel");
@@ -989,9 +989,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!response) return 1;
             switch(listitem)
             {
-                case 0: // Uang Merah
+                case 0: // Money RED
                 {       
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_VAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Red Money Storage",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_VAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Red Money Storage",
                     "Check Red Money\
                     \n"GRAY"Deposit\
                     \nWithdraw", "Select", "Cancel");
@@ -1000,12 +1000,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     ShowFamiliesWeapon(playerid, famid);
                 }
-                case 2: //ambil
+                case 2: //take
                 {
                     if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "A nearby player is using the safe!");
                     
                     AccountData[playerid][menuShowed] = true;
-                    ShowPlayerDialog(playerid, DIALOG_FAMSVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Family Safe",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Safe",
                     "Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
                 }
             }
@@ -1023,16 +1023,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     static frmtmoney[255];
                     format(frmtmoney, sizeof(frmtmoney), "Currently, the %s Family has\
                     \n"RED"%s in red money.", FamData[famid][famName], FormatMoney(FamData[famid][famRedMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Red Money", frmtmoney, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Red Money", frmtmoney, "Close", "");
                 }
                 case 1: //
                 {
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                     "Please enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
                 }
                 case 2: //
                 {
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                     "Please enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
                 }
             }
@@ -1046,21 +1046,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Cannot be empty!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
                 return 1;
             }
             
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > FamData[famid][famRedMoney])
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Invalid amount or not enough red money in the safe!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
                 return 1;
             }
@@ -1081,21 +1081,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Cannot be empty!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
                 return 1;
             }
             
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pRedMoney])
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Deposit",
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
                 "Error: Invalid amount or you do not have that much red money!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
                 return 1;
             }
@@ -1217,21 +1217,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Cannot be empty!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Only numbers can be entered!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) >= AccountData[targetid][pMoney])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Invalid amount/exceeds the amount the player has!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
             new value = strval(inputtext);
 
@@ -1272,21 +1272,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Cannot be empty!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Only numbers can be entered!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) >= AccountData[targetid][pRedMoney])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Invalid amount/exceeds the amount the player has!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
             new value = strval(inputtext);
 
@@ -1602,7 +1602,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FamilyRank", AccountData[playerid][pTempSQLFamRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFamMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFamRank] >= AccountData[playerid][pFamilyRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set a position for a rank higher than or equal to yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Jabatan",
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Jabatan",
                 "Please select the position to be set (enter numbers only):\n\
                 1. Associate\n\
                 2. Outsider\n\
@@ -1650,7 +1650,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, FamiliesRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
                 kckstr, "Close", "");
             }
         }
@@ -1664,7 +1664,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any Family!");
             if(AccountData[playerid][pFamilyRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank of Deputy Leader required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
             "Error: Cannot be empty!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1674,7 +1674,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Leader\n\
             6. Leader", "Set", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
             "Error: Only numbers can be entered!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1684,7 +1684,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Leader\n\
             6. Leader", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFamilyRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFamilyRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
             "Error: Cannot be set to a rank lower than 1 or higher than your own!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1822,22 +1822,22 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					SendRPMeAboveHead(playerid, "removes the bag from the head of the person in front of them.", X11_PLUM1);
                 }
-                case 9: // Ambil Uang Kotor
+                case 9: // take Money Kotor
                 {
                     if(AccountData[targetid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have any dirty money!");
                     
                     new frmxt[225];
                     format(frmxt, sizeof(frmxt), ""WHITE"Amount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
                     SetPVarInt(playerid, "TargetFamsID", targetid);
                 }
-                case 10: // ambil uang
+                case 10: // take Money
                 {
                     if(AccountData[targetid][pMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have any money!");
 
                     new frmxt[225];
                     format(frmxt, sizeof(frmxt), ""WHITE"Amount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
                     SetPVarInt(playerid, "TargetFamsID", targetid);
                 }
                 case 11: // Cek Senjata
@@ -1896,10 +1896,10 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
                     ListBosDesk[playerid][count ++] = i;
                 }
             }
-            if(!count) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", "There is no one near you!", "Close", "");
-            Dialog_Show(playerid, FamiliesInvite, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", sstr, "Select", "Cancel");
+            if(!count) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", "There is no one near you!", "Close", "");
+            Dialog_Show(playerid, FamiliesInvite, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", sstr, "Select", "Cancel");
         }
-        case 1:// Kelola Jabatan Online / Offline
+        case 1:// Manage Positions Online / Offline
         {
             mysql_query(g_SQL, sprintf("SELECT * FROM player_characters WHERE Char_Family = %d ORDER BY Char_FamilyRank DESC", AccountData[playerid][pFamily]));
 
@@ -1917,12 +1917,12 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
 
                     format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, FamiliesRank[fckrank], fcklastlogin);
                 }
-                ShowPlayerDialog(playerid, DIALOG_FAMILIESSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMILIESSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
             }
             else 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", "No Family Members!", "Close", "");
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "No Family Members!", "Close", "");
             }
         }
         case 2:// Offline Kick / Online
@@ -1943,30 +1943,30 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
 
                     format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, FamiliesRank[fckrank], fcklastlogin);
                 }
-                ShowPlayerDialog(playerid, DIALOG_FAMILIESKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMILIESKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
             }
             else 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", "No Family Members!", "Close", "");
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "No Family Members!", "Close", "");
             }
         }
-        case 3:// cek keuangan
+        case 3:// cek keMoneyan
         {
             new sstr[512];
             format(sstr, sizeof(sstr), "Our family currently has %s\nAnyone who takes money without mutual consent will be punished.", FormatMoney(FamData[id][famMoney]));
-            Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Close", "");
+            Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Close", "");
         }
-        case 4:// Ambil atau taruh uang
+        case 4:// take or taruh Money
         {
             new sstr[512];
-            format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'depo [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, FamiliesKeuangan, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
+            format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'deposit [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
+            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
         }
     }
     return 1;
 }
-Dialog:FamiliesKeuangan(playerid, response, listitem, inputtext[])
+Dialog:FamiliesKeMoneyan(playerid, response, listitem, inputtext[])
 {
     new id = AccountData[playerid][pFamily];
     if(id == -1) return 0;
@@ -1976,11 +1976,11 @@ Dialog:FamiliesKeuangan(playerid, response, listitem, inputtext[])
         if(sscanf(inputtext, "s[128]d", option, amount))
         {
             new sstr[512];
-            format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'depo [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, FamiliesKeuangan, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
+            format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'deposit [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
+            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > FamData[id][famMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much money in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Input");
@@ -1990,7 +1990,7 @@ Dialog:FamiliesKeuangan(playerid, response, listitem, inputtext[])
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took money from the safe.");
             Families_Save(id);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much money!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -2041,7 +2041,7 @@ Dialog:FamiliesGeledah(playerid, response, listitem, inputtext[])
         if(InventoryData[targetid][listitem][invExists])
         {
             format(str, sizeof(str), "You are about to take an item:\nName: %s\nAmount: %d\nPlease enter the amount you want to take:", name, InventoryData[targetid][listitem][invQuantity]);
-            Dialog_Show(playerid, FamiliesTakeBarang, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Search", str, "Input", "Back");
+            Dialog_Show(playerid, FamiliesTakeBarang, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Search", str, "Input", "Back");
         }
     }
     return 1;
@@ -2138,7 +2138,7 @@ public SellMarjun(playerid)
         Inventory_Remove(playerid, "Marijuana", total);
         GivePlayerMoneyEx(playerid, pay);
         ShowItemBox(playerid, sprintf("Removed %dx", total), "MARIJUANA", 1575);
-        ShowItemBox(playerid, sprintf("Received %s", FormatMoney(pay)), "UANG", 1212);
+        ShowItemBox(playerid, sprintf("Received %s", FormatMoney(pay)), "Money", 1212);
     }
     else 
     {
@@ -2265,8 +2265,8 @@ public WashingRedMoney(playerid)
         cache_get_value_name_int(listitem, "Char_FamilyRank", AccountData[playerid][pTempSQLFamRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFamMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat mengatur jabatan diri sendiri!");
         if(AccountData[playerid][pTempSQLFamRank] >= AccountData[playerid][pFamilyRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan pangkat diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Jabatan",
-        "Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\n\
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Jabatan",
+        "Please select a position to assign (enter numbers only):\n\
         1. Relasi\n\
         2. Outsider\n\
         3. Insider\n\
@@ -2315,7 +2315,7 @@ DialogPages:FamiliesKickMember(playerid, response, listitem, inputtext[])
         Nama: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, FamiliesRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",
         kckstr, "Close", "");
     }
     return 1;

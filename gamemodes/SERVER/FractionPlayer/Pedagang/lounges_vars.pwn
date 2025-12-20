@@ -205,7 +205,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInDynamicArea(playerid, Pedagang_Stuff[PdgLocker]) && AccountData[playerid][pDutyPedagang])
             {
-                ShowPlayerDialog(playerid, DIALOG_LOCKERPEDAGANG, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Locker",
+                ShowPlayerDialog(playerid, DIALOG_LOCKERPEDAGANG, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Trader Locker",
                 "Normal Clothes\
                 \n"GRAY"Trader 1\
                 \nTrader 2\
@@ -216,7 +216,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if((IsPlayerInDynamicArea(playerid, Pedagang_Stuff[PdgCooking]) || IsPlayerInDynamicArea(playerid, Pedagang_Stuff[PdgCookingEms])) && AccountData[playerid][pDutyPedagang])
             {
                 if(!AccountData[playerid][pUsingUniform]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Please change your clothes first!");
-                ShowPlayerDialog(playerid, DIALOG_LOUNGES_MASAK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Kitchen",
+                ShowPlayerDialog(playerid, DIALOG_LOUNGES_MASAK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Trader Kitchen",
                 "Name\tIngredient #1\tIngredient #2\tIngredient #3\
                 \nRice\tRice\tSalt\tChili Sauce\
                 \n"GRAY"Meatballs\tFish\tChili Sauce\tSalt\
@@ -251,13 +251,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 format(shstr, sizeof(shstr), "%s"GRAY"Iced Tea\t%d\n", shstr, EsTeh);
                 format(shstr, sizeof(shstr), "%sCoffee\t%d\n", shstr, KopiKenangan);
                 format(shstr, sizeof(shstr), "%s"GRAY"Choco Matcha\t%d\n", shstr, CochoMatcha);
-                Dialog_Show(playerid, BrankasLounge, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", shstr, "Select", "Cancel");
+                Dialog_Show(playerid, BrankasLounge, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", shstr, "Select", "Cancel");
                 HideShortKey(playerid);
             }
 
             if(IsPlayerInRangeOfPoint(playerid, 1.5, Pedagang_Stuff[PdggaragePos][0], Pedagang_Stuff[PdggaragePos][1], Pedagang_Stuff[PdggaragePos][2]) && AccountData[playerid][pDutyPedagang])
             {
-                ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Garage",
+                ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Trader Garage",
                 "Take Out Vehicle\
                 \n"GRAY"Store Vehicle\
                 \nBuy Vehicle\
@@ -268,7 +268,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(IsPlayerInDynamicArea(playerid, Pedagang_Stuff[PdgDesk]))
             {
                 if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy CEO rank required to access the Desk!");
-                Dialog_Show(playerid, BosDesk_Pedagang, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Bos Desk",
+                Dialog_Show(playerid, BosDesk_Pedagang, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Bos Desk",
                 "Invite\
                 \n"GRAY"Manage Position\
                 \nKick\
@@ -302,13 +302,13 @@ Dialog:BosDesk_Pedagang(playerid, response, listitem, inputtext[])
 				if(count == 0)
 				{
 					PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-					return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Invite",
+					return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Invite",
 					"There are no players nearby!", "Close", "");
 				}
 
-                Dialog_Show(playerid, Pedagang_Invite, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Boss Desk", frmxt, "Select", "Cancel");
+                Dialog_Show(playerid, Pedagang_Invite, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Boss Desk", frmxt, "Select", "Cancel");
             }
-            case 1: // Kelola Jabatan offline / online
+            case 1: // Manage Positions offline / online
 			{
                 mysql_query(g_SQL, "SELECT * FROM player_characters WHERE Char_Faction = 6 ORDER BY Char_FactionRank DESC");
 
@@ -326,12 +326,12 @@ Dialog:BosDesk_Pedagang(playerid, response, listitem, inputtext[])
 
                         format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, PedagangRank[fckrank], fcklastlogin);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_PEDSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PEDSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
                 }
                 else 
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Set Position", "No Trader Members!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Set Position", "No Trader Members!", "Close", "");
                 }
 			}
 			case 2:
@@ -352,12 +352,12 @@ Dialog:BosDesk_Pedagang(playerid, response, listitem, inputtext[])
 
                         format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, PedagangRank[fckrank], fcklastlogin);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_PEDKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PEDKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
                 }
                 else 
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member", "No Workshop Members!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Member", "No Workshop Members!", "Close", "");
                 }
 			}
 			case 3:
@@ -382,25 +382,25 @@ Dialog:BosDesk_Pedagang(playerid, response, listitem, inputtext[])
 					}
 				}
 				format(lstr, sizeof lstr, "%s\n", lstr);
-				Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Members", lstr, "Close", "");
+				Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Members", lstr, "Close", "");
 			}
 			case 4:
 			{
 				new sstr[512];
 				format(sstr, sizeof sstr, "The current financial balance of the Trader is %s\nAnyone who embezzles company funds will be sanctioned or even\nexpelled!", FormatMoney(RestoMoneyVault));
-				Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Financial Balance", sstr, "Close", "");
+				Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Financial Balance", sstr, "Close", "");
 			}
 			case 5:
 			{
 				new sstr[512];
-				format(sstr, sizeof sstr, "Please follow this format:\nUse 'depo [amount]' to deposit into the Safe\nUse without brackets [] in the field below:");
-				Dialog_Show(playerid, SaldoPedagangDeposit, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
+				format(sstr, sizeof sstr, "Please follow this format:\nUse 'deposit [amount]' to deposit into the Safe\nUse without brackets [] in the field below:");
+				Dialog_Show(playerid, SaldoPedagangDeposit, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
 			}
 			case 6:
 			{
 				new sstr[512];
 				format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' to withdraw from the Safe\nUse without brackets [] in the field below:");
-				Dialog_Show(playerid, SaldoPedagangWithdraw, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
+				Dialog_Show(playerid, SaldoPedagangWithdraw, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
 			}
         }
     }
@@ -417,18 +417,18 @@ Dialog:SaldoPedagangDeposit(playerid, response, listitem, inputtext[])
         if(sscanf(inputtext, "s[128]d", string, amount))
         {
             new sstr[512];
-            format(sstr, sizeof sstr, "Please follow this format:\nUse 'depo [amount]' to deposit into the Safe\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, SaldoPedagangDeposit, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
+            format(sstr, sizeof sstr, "Please follow this format:\nUse 'deposit [amount]' to deposit into the Safe\nUse without brackets [] in the field below:");
+            Dialog_Show(playerid, SaldoPedagangDeposit, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
             return 1;
         }
-        if(!strcmp(string, "depo", true))
+        if(!strcmp(string, "deposit", true))
         {
             if(amount > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much money!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid amount!");
 
             RestoMoneyVault += amount;
             TakePlayerMoneyEx(playerid, amount);
-            ShowItemBox(playerid, sprintf("Removed %s", FormatMoney(amount)), "UANG", 1212);
+            ShowItemBox(playerid, sprintf("Removed %s", FormatMoney(amount)), "Money", 1212);
             
             new query[255];
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `stuffs` SET `restomoneyvault` = %d WHERE `ID` = 0", RestoMoneyVault);
@@ -450,17 +450,17 @@ Dialog:SaldoPedagangWithdraw(playerid, response, listitem, inputtext[])
         {
             new sstr[512];
             format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' to withdraw from the Safe\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, SaldoPedagangWithdraw, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
+            Dialog_Show(playerid, SaldoPedagangWithdraw, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", sstr, "Input", "Cancel");
             return 1;
         }
-        if(!strcmp(string, "ambil", true))
+        if(!strcmp(string, "take", true))
         {
             if(amount > RestoMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "The safe balance is not that much!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid amount!");
 
             RestoMoneyVault -= amount;
             GivePlayerMoneyEx(playerid, amount);
-            ShowItemBox(playerid, sprintf("Received %s", FormatMoney(amount)), "UANG", 1212);
+            ShowItemBox(playerid, sprintf("Received %s", FormatMoney(amount)), "Money", 1212);
             
             // BrankasFaction_Save();
             new query[255];
@@ -498,67 +498,67 @@ Dialog:BrankasLounge(playerid, response, listitem, inputtext[])
         {
             case 0:
             {
-                Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 1:
             {
-                Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 2:
             {
-                Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 3:
             {
-                Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 4:
             {
-                Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 5:
             {
-                Dialog_Show(playerid, BrankasAyamFillet, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasAyamFillet, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 6:
             {
-                Dialog_Show(playerid, BrankasSusuOlahan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasSusuOlahan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 7:
             {
-                Dialog_Show(playerid, BrankasAirMineral, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasAirMineral, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 8:
             {
-                Dialog_Show(playerid, BrankasNasgor, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasNasgor, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 9:
             {
-                Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 10:
             {
-                Dialog_Show(playerid, BrankasNasiPecel, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasNasiPecel, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 11:
             {
-                Dialog_Show(playerid, BrankasBuburPedas, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasBuburPedas, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 12:
             {
-                Dialog_Show(playerid, BrankasSusuFresh, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasSusuFresh, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 13:
             {
-                Dialog_Show(playerid, BrankasEsTeh, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasEsTeh, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 14:
             {
-                Dialog_Show(playerid, BrankasKopiKenangan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasKopiKenangan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 15:
             {
-                Dialog_Show(playerid, BrankasCochoMatcha, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Brankas Pedagang", "Mohon ikuti format berikut\n[ambil] [jumlah] atau [depo] [jumlah]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasCochoMatcha, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
         }
     }
@@ -575,11 +575,11 @@ Dialog:BrankasSambal(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Sambal) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much chili sauce in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -593,7 +593,7 @@ Dialog:BrankasSambal(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Chili Sauce from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Sambal")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much chili sauce!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -622,11 +622,11 @@ Dialog:BrankasBeras(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Beras) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Rice in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -640,7 +640,7 @@ Dialog:BrankasBeras(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Rice from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Beras")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -669,11 +669,11 @@ Dialog:BrankasGula(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Gula) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Sugar in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -687,7 +687,7 @@ Dialog:BrankasGula(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Sugar from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Gula")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Sugar!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -716,11 +716,11 @@ Dialog:BrankasGaram(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Garam) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Salt in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -734,7 +734,7 @@ Dialog:BrankasGaram(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Salt from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Garam")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Salt!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -763,11 +763,11 @@ Dialog:BrankasIkan(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Ikan) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Fish in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -781,7 +781,7 @@ Dialog:BrankasIkan(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Fish from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Ikan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fish!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -810,11 +810,11 @@ Dialog:BrankasAyamFillet(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasAyamFillet, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasAyamFillet, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > AyamFillet) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Packaged Chicken in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -829,7 +829,7 @@ Dialog:BrankasAyamFillet(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Packaged Chicken from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Ayam Kemas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Packaged Chicken!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -859,11 +859,11 @@ Dialog:BrankasSusuOlahan(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasSusuOlahan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasSusuOlahan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > SusuOlahan) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Processed Milk in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -877,7 +877,7 @@ Dialog:BrankasSusuOlahan(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Processed Milk from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Susu Olahan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Processed Milk!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -906,11 +906,11 @@ Dialog:BrankasAirMineral(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasAirMineral, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasAirMineral, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > AirMineral) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Mineral Water in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -924,7 +924,7 @@ Dialog:BrankasAirMineral(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Mineral Water from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Air Mineral")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Mineral Water!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -953,11 +953,11 @@ Dialog:BrankasNasgor(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasNasgor, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasNasgor, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > NasiGoreng) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Fried Rice in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -971,7 +971,7 @@ Dialog:BrankasNasgor(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Fried Rice from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Nasi Goreng")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fried Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1000,11 +1000,11 @@ Dialog:BrankasBakso(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > Bakso) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are not that many Meatballs in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1018,7 +1018,7 @@ Dialog:BrankasBakso(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Meatballs from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Bakso")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that many Meatballs!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1047,11 +1047,11 @@ Dialog:BrankasNasiPecel(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasNasiPecel, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasNasiPecel, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > NasiPecel) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Pecel Rice in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1065,7 +1065,7 @@ Dialog:BrankasNasiPecel(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Pecel Rice from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Nasi Pecel")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Pecel Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1094,11 +1094,11 @@ Dialog:BrankasBuburPedas(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasBuburPedas, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasBuburPedas, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > BuburPedas) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Spicy Porridge in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1112,7 +1112,7 @@ Dialog:BrankasBuburPedas(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Spicy Porridge from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Bubur Pedas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Spicy Porridge!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1141,11 +1141,11 @@ Dialog:BrankasSusuFresh(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasSusuFresh, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasSusuFresh, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > SusuFresh) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Fresh Milk in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1159,7 +1159,7 @@ Dialog:BrankasSusuFresh(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Fresh Milk from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Susu Fresh")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fresh Milk!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1188,11 +1188,11 @@ Dialog:BrankasEsTeh(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasEsTeh, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasEsTeh, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > EsTeh) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Iced Tea in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1206,7 +1206,7 @@ Dialog:BrankasEsTeh(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Iced Tea from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Es Teh")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Iced Tea!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1235,11 +1235,11 @@ Dialog:BrankasKopiKenangan(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasKopiKenangan, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasKopiKenangan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > KopiKenangan) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Coffee in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1253,7 +1253,7 @@ Dialog:BrankasKopiKenangan(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Coffee from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Kopi Kenangan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Coffee!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1282,11 +1282,11 @@ Dialog:BrankasCochoMatcha(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasCochoMatcha, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [depo] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasCochoMatcha, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
-        if(!strcmp(option, "ambil", true))
+        if(!strcmp(option, "take", true))
         {
             if(amount > CochoMatcha) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Choco Matcha in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1300,7 +1300,7 @@ Dialog:BrankasCochoMatcha(playerid, response, listitem, inputtext[])
             format(frmtx, sizeof(frmtx), "TRADER - Took %d Choco Matcha from the Refrigerator", amount);
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], amount, frmtx);
         }
-        else if(!strcmp(option, "depo", true))
+        else if(!strcmp(option, "deposit", true))
         {
             if(amount > Inventory_Count(playerid, "Choco Matcha")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Choco Matcha!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
@@ -1381,7 +1381,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             format(lstr, sizeof(lstr), "%s%d\t%s\t%s", lstr, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                         } else format(lstr, sizeof(lstr), "%s%d\t%s\t%s\n", lstr, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Trader Garage", lstr, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Trader Garage", lstr, "Select", "Cancel");
                 }
                 case 1:// Store Vehicle
                 {
@@ -1409,7 +1409,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 2:// Buy Vehicle
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Take Vehicle", 
+                    ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Take Vehicle", 
                     "Model\
                     \nRancher Resto\
                     \n"GRAY"Sanchez\
@@ -1435,12 +1435,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEDAGANG_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", "You do not have a Trader vehicle", "Close", "");
+                        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", "You do not have a Trader vehicle", "Close", "");
                     }
                 }
             }
@@ -1536,7 +1536,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", havpid, GetVehicleModelName(havmods));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_MERCHANT);
 
@@ -1563,7 +1563,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Trader member!");
             if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy CEO Rank required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be empty!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -1573,7 +1573,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy CEO\n\
             6. CEO", "Set", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
             "Error: Only numbers can be entered!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -1583,7 +1583,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy CEO\n\
             6. CEO", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be set to a rank lower than 1 or higher than your own!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -1676,7 +1676,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, PedagangRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Member",
                 kckstr, "Close", "");
 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -1697,7 +1697,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set a position for a rank higher than yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Manage Position", \
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Position", \
                 "Please select the position to be set (enter numbers only):\n\
                 1. Intern\n\
                 2. Junior\n\
@@ -1788,7 +1788,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 /*DialogPages:PedagangSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil CEO untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 6 ORDER BY `Char_FactionRank` DESC");
@@ -1799,8 +1799,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No dapat mengatur jabatan sendiri!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan rank diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Kelola Jabatan", \
-        "Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\n\
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEDAGANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Manage Positions", \
+        "Please select a position to assign (enter numbers only):\n\
         1. Magang\n\
         2. Junior\n\
         3. Senior\n\
@@ -1814,7 +1814,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil CEO untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 6 ORDER BY `Char_FactionRank` DESC");
@@ -1870,7 +1870,7 @@ DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
                     AccountData[i][pUsingUniform] = false;
                 SetPlayerSkin(i, AccountData[i][pSkin]);
                 RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Pedagang Nexodus!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Pedagang MHRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -1879,7 +1879,7 @@ DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
         Nama: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, PedagangRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Kick Anggota",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Anggota",
         kckstr, "Close", "");
 
         AccountData[playerid][pTempSQLFactMemberID] = -1;

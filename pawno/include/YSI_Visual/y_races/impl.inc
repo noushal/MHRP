@@ -537,7 +537,7 @@ global void:Race_SetPrize(raceid, position, amount)
  * <param name="time">Time to set.</param>
  * Notes:
  *  Sets the time you are allowed out a vehicle before you
- *  fail the race.  0 means a vehicle exit is an instant fail.
+ *  fail the race.  0 means a vehicle Exit is an instant fail.
  *
  *  Useful for long races where cars may well be destroyed.
  *//*------------------------------------------------------------------------**/
@@ -609,7 +609,7 @@ _Y_RACES_STATIC Race_Rejoin(playerid)
 /*-------------------------------------------------------------------------*//**
  * <param name="playerid">Player to check.</param>
  * Notes:
- *  Called from Race_Dropout after the race's exit time.  If
+ *  Called from Race_Dropout after the race's Exit time.  If
  *  the player still isn't in a vehicle (set by Race_Rejoin) the
  *  player fails the race.
  *//*------------------------------------------------------------------------**/
@@ -1017,7 +1017,7 @@ _Y_RACES_STATIC Race_DoEnterRaceCP(playerid)
  * <param name="newstate">Their new state.</param>
  * <param name="oldstate">Their last state.</param>
  * Notes:
- *  Processes a players vehicle exit or entry mid race and
+ *  Processes a players vehicle Exit or entry mid race and
  *  calls the relevant functions.
  *//*------------------------------------------------------------------------**/
 

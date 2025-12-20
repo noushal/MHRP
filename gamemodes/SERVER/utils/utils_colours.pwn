@@ -66,7 +66,7 @@
 #define REACTIONS   "{FD4141}"
 #define COLOR_GPS	"{9AD0EC}"
 
-#define NEXODUS		"{3DA395}"//"{F0635E}"
+#define MHRP		"{840091}"//"{F0635E}"
 #define VERONA		"{ffff00}"
 #define VTWITTER	"{0599fb}"
 #define VERONADOT	"{FFFF00}[!] {FFFFFF}"

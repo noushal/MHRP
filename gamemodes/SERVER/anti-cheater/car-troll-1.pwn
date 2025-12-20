@@ -183,8 +183,8 @@ public OnPlayerCarTroll1(playerid, vehicleid, trolledid, trolltype)
 	{
 		new str[250];
 		//SendPlayerLog(playerid, "SUSPECTED", "Car-Troll", "1145127021094121570");
-		format(str, sizeof(str), "{FFFFFF}Halo, {FF000E}%s\n\n{FFFFFF}Anda telah dikeluarkan karena diduga: {FF000E}CarTroll-Hack\n\n{FFFFFF}Catatan: Jika pelanggaran ini terus berlanjut, hukuman akan lebih berat. Jika ini adalah kesalahan\nsilakan hubungi Admin!",  GetPlayerNameEx(playerid));
-		ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", str, "Oke", "");
+		format(str, sizeof(str), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been removed because you are suspected of: {FF000E}CarTroll-Hack\n\n{FFFFFF}NOTE: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an admin!",  GetPlayerNameEx(playerid));
+		ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", str, "Ok", "");
 		KickEx(playerid);
 	}
 	return 1;

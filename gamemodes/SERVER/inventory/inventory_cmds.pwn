@@ -1,6 +1,6 @@
 #include <YSI\y_hooks>
 #define box_index  99
-#define jumlah_index  39
+#define amount_index  39
 #define prev_index  79
 #define nama_index  59
 // ini yang baru
@@ -1845,12 +1845,12 @@ stock ShowInventory(playerid)
             PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + nama_index], str);
             PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + nama_index]); // nama barang
             format(str, sizeof(str), "%d", InventoryData[playerid][i][invQuantity]);
-            PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + jumlah_index], str);
-            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + jumlah_index]);
+            PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + amount_index], str);
+            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + amount_index]);
 		}
 		else
 		{
-			PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + jumlah_index]);
+			PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + amount_index]);
             PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + prev_index]);
             PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + nama_index]);
 		}
@@ -1881,12 +1881,12 @@ stock Inventory_Update(playerid)
             PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + nama_index], str);
             PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + nama_index]);
             format(str, sizeof(str), "%d", InventoryData[playerid][i][invQuantity]);
-            PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + jumlah_index], str);
-            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + jumlah_index]);
+            PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + amount_index], str);
+            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + amount_index]);
 		}
 		else
 		{
-            PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + jumlah_index]);
+            PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + amount_index]);
             PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + prev_index]);
             PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][i + nama_index]);
 		}

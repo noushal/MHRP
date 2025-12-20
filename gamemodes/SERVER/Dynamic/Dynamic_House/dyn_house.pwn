@@ -37,7 +37,7 @@ enum housedata {
     househelipadInt,
     househelipadWorld,
 
-    // Brankas
+    // Safe
     Float:housebrankasPos[3],
     STREAMER_TAG_3D_TEXT_LABEL:housebrankasLabel,
 
@@ -95,7 +95,7 @@ ShowKeysHouseList(playerid)
     }
     if(count < MAX_MEMBER_HOUSE)
         strcat(playerName, ""GREEN"+ Give Key");
-    ShowPlayerDialog(playerid, DIALOG_HKEYS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Key Holder", playerName, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_HKEYS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Key Holder", playerName, "Select", "Cancel");
     return 1;
 }
 
@@ -123,18 +123,18 @@ HouseSave(id)
     if(IsPlayerInRangeOfPoint(playerid, 2.0, 1025.4963, -1850.0709, -34.0800)) return 1;
     if(IsPlayerInRangeOfPoint(playerid, 2.0, 1961.6010, -2393.2036, -5.3809)) return 1;
     if(IsPlayerInRangeOfPoint(playerid, 2.0, 1470.4167, 1581.6273, 711.3125)) return 1;    
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1152.3268, -1634.0383, -26.7109)) return 1; // Brankas Frank
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1312.5522, 1571.3951, 1006.0914)) return 1; // Brankas Rudy
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1699.7654, -1472.8687, 3002.8413)) return 1; // Brankas Bas
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1385.3816, -772.1603, 3007.1279)) return 1; // Brankas Taufiq
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, -899.7325, -509.3965, -87.1744)) return 1; // Brankas Bay
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1555.4872, -1613.9661, 328.7875)) return 1; // Brankas Vin
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 2056.2632, 1326.3376, 1003.5000)) return 1; // Brankas Agus
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, -2533.4326, 1984.3046, 9.0048)) return 1; // Brankas Piyo
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1177.7626, -1735.0680, 3059.0205)) return 1; // Brankas Mahen
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1312.9015, -1421.9357, 1018.0255)) return 1; // Brankas Abeng
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1311.6315, 1595.9337, 1010.9063)) return 1; // Brankas Serana
-    if(IsPlayerInRangeOfPoint(playerid, 2.0, 3453.3645, 586.9905, 637.0519)) return 1; // Brankas A
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1152.3268, -1634.0383, -26.7109)) return 1; // Safe Frank
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1312.5522, 1571.3951, 1006.0914)) return 1; // Safe Rudy
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1699.7654, -1472.8687, 3002.8413)) return 1; // Safe Bas
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1385.3816, -772.1603, 3007.1279)) return 1; // Safe Taufiq
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, -899.7325, -509.3965, -87.1744)) return 1; // Safe Bay
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1555.4872, -1613.9661, 328.7875)) return 1; // Safe Vin
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 2056.2632, 1326.3376, 1003.5000)) return 1; // Safe Agus
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, -2533.4326, 1984.3046, 9.0048)) return 1; // Safe Piyo
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1177.7626, -1735.0680, 3059.0205)) return 1; // Safe Mahen
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1312.9015, -1421.9357, 1018.0255)) return 1; // Safe Abeng
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 1311.6315, 1595.9337, 1010.9063)) return 1; // Safe Serana
+    if(IsPlayerInRangeOfPoint(playerid, 2.0, 3453.3645, 586.9905, 637.0519)) return 1; // Safe A
     if(IsPlayerInRangeOfPoint(playerid, 2.0, 1531.9861, -673.5004, 49.2960)) return 1; // Gema
     if(IsPlayerInRangeOfPoint(playerid, 2.0, -2685.3752, 776.8386, 10055.9629)) return 1; // Aluna
     if(IsPlayerInRangeOfPoint(playerid, 2.0, 1333.4060, 4589.4561, 1013.9850)) return 1; // Azzahra
@@ -301,15 +301,15 @@ HouseRefresh(houseid)
         
         /*if(HouseData[houseid][hsType] == 1)
         {
-            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1025.4963, -1850.0709, -34.0800, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1025.4963, -1850.0709, -34.0800, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
         }
         if(HouseData[houseid][hsType] == 2)
         {
-            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1961.6010, -2393.2036, -5.3809, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1961.6010, -2393.2036, -5.3809, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
         }
         if(HouseData[houseid][hsType] == 3 || HouseData[houseid][hsType] == 4)
         {
-            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1152.3268, -1634.0383, -26.7109, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+            HouseData[houseid][hsLabelBrankas] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1152.3268, -1634.0383, -26.7109, 3.5, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
         }*/
     }
     return 1;
@@ -317,23 +317,23 @@ HouseRefresh(houseid)
 
 /*hook OnGameModeInit()
 {
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1470.4167, 1581.6273, 711.3125, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 10, -1, 10.0, -1, 0); // Frank
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1312.5522, 1571.3951, 1006.0914, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 23, -1, 10.0, -1, 0); // Rudy
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1699.7654, -1472.8687, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 35, -1, 10.0, -1, 0); // Gil
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1385.3816, -772.1603, 3007.1279, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 25, -1, 10.0, -1, 0); // Taufiq
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, -899.7325, -509.3965, -87.1744, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 30, -1, 10.0, -1, 0); // Bay
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1555.4872, -1613.9661, 328.7875, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 21, -1, 10.0, -1, 0); // Vin
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 2056.2632, 1326.3376, 1003.5000, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 10, -1, 10.0, -1, 0); // Agus
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, -2533.4326, 1984.3046, 9.0048, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 30, -1, 10.0, -1, 0); // Piyo
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1177.7626, -1735.0680, 3059.0205, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 31, -1, 10.0, -1, 0); // Mahen
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1312.9015, -1421.9357, 1018.0255, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 41, -1, 10.0, -1, 0); // Abeng
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1311.6315, 1595.9337, 1010.9063, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 42, -1, 10.0, -1, 0); // Serana
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 3453.3645, 586.9905, 637.0519, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 43, -1, 10.0, -1, 0); // A
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1531.9861, -673.5004, 49.2960, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 44, -1, 10.0, -1, 0); // Gema
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, -2685.3752, 776.8386, 10055.9629, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 45, -1, 10.0, -1, 0); // Aluna
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1333.4060, 4589.4561, 1013.9850, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 46, -1, 10.0, -1, 0); // Azzahra
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1671.7180, -352.1066, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 47, -1, 10.0, -1, 0); // Bejo
-    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Brankas", -1, 1671.7257, 3647.8896, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 48, -1, 10.0, -1, 0); // Aiden
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1470.4167, 1581.6273, 711.3125, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 10, -1, 10.0, -1, 0); // Frank
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1312.5522, 1571.3951, 1006.0914, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 23, -1, 10.0, -1, 0); // Rudy
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1699.7654, -1472.8687, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 35, -1, 10.0, -1, 0); // Gil
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1385.3816, -772.1603, 3007.1279, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 25, -1, 10.0, -1, 0); // Taufiq
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, -899.7325, -509.3965, -87.1744, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 30, -1, 10.0, -1, 0); // Bay
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1555.4872, -1613.9661, 328.7875, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 21, -1, 10.0, -1, 0); // Vin
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 2056.2632, 1326.3376, 1003.5000, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 10, -1, 10.0, -1, 0); // Agus
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, -2533.4326, 1984.3046, 9.0048, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 30, -1, 10.0, -1, 0); // Piyo
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1177.7626, -1735.0680, 3059.0205, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 31, -1, 10.0, -1, 0); // Mahen
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1312.9015, -1421.9357, 1018.0255, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 41, -1, 10.0, -1, 0); // Abeng
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1311.6315, 1595.9337, 1010.9063, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 42, -1, 10.0, -1, 0); // Serana
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 3453.3645, 586.9905, 637.0519, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 43, -1, 10.0, -1, 0); // A
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1531.9861, -673.5004, 49.2960, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 44, -1, 10.0, -1, 0); // Gema
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, -2685.3752, 776.8386, 10055.9629, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 45, -1, 10.0, -1, 0); // Aluna
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1333.4060, 4589.4561, 1013.9850, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 46, -1, 10.0, -1, 0); // Azzahra
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1671.7180, -352.1066, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 47, -1, 10.0, -1, 0); // Bejo
+    CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE"- Safe", -1, 1671.7257, 3647.8896, 3002.8413, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, -1, 48, -1, 10.0, -1, 0); // Aiden
     return 1;
 }*/
 
@@ -400,7 +400,7 @@ public LoadRumah()
             
             HouseData[hid][househelipadArea] = CreateDynamicSphere(HouseData[hid][househelipadPos][0], HouseData[hid][househelipadPos][1], HouseData[hid][househelipadPos][2], 2.0, HouseData[hid][househelipadWorld], HouseData[hid][househelipadInt], -1, 0);
 
-            // Brankas
+            // Safe
             cache_get_value_name_float(i, "HS_BrankasX", HouseData[hid][housebrankasPos][0]);
             cache_get_value_name_float(i, "HS_BrankasY", HouseData[hid][housebrankasPos][1]);
             cache_get_value_name_float(i, "HS_BrankasZ", HouseData[hid][housebrankasPos][2]);
@@ -522,7 +522,7 @@ CMD:edithouse(playerid, params[])
         format(shstr, sizeof(shstr), "Used cmd /edithouse [owner] on House ID: owned by %s to %s.", did, oldhousename, AccountData[otherid][pName]);
         AddAdminLog(AccountData[playerid][pName], AccountData[playerid][pUCP], GetStaffRank(playerid), shstr); 
     }
-    else if(!strcmp(type, "brankas", true))
+    else if(!strcmp(type, "Safe", true))
     {
         new Float:x, Float:y, Float:z;
         GetPlayerPos(playerid, x, y, z);
@@ -824,7 +824,7 @@ ShowHouseWeapons(playerid, hid)
         else 
             format(shstr, sizeof(shstr), "%s"GREEN"%d\t"GREEN"%s\t"GREEN"%d\n", shstr, i, ReturnWeaponName(HouseData[hid][hsWeapon][i]), HouseData[hid][hsAmmo][i]);
     }
-    ShowPlayerDialog(playerid, DIALOG_WEAPON_CHEST, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_WEAPON_CHEST, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
     return 1;
 }
 
@@ -893,7 +893,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(!House_HaveAccess(playerid, hid))
                 {
                     new title[100];
-                    format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]);
+                    format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]);
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
                     return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, title, "This house is already owned by another citizen!", "Close", "");
                 }
@@ -941,7 +941,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -956,7 +956,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
             }
@@ -981,7 +981,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = ghid;
-            ShowPlayerDialog(playerid, DIALOG_HOUSEGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- House Garage %d", ghid), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_HOUSEGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- House Garage %d", ghid), list, "Select", "Cancel");
             HideShortKey(playerid);
         }
 
@@ -1002,7 +1002,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = hpid;
-            ShowPlayerDialog(playerid, DIALOG_HOUSEHELIPAD_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Helipad Garage %d", hpid), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_HOUSEHELIPAD_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Helipad Garage %d", hpid), list, "Select", "Cancel");
         }
     }
     if(newkeys & KEY_CROUCH && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -1097,7 +1097,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1112,7 +1112,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 AccountData[playerid][menuShowed] = false;
@@ -1150,12 +1150,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                         "You have no items to store!", "Close", "");
                     }
                 }
@@ -1182,12 +1182,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -1218,7 +1218,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -1235,7 +1235,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Cannot be empty!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1244,7 +1244,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Only numbers are allowed!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1253,7 +1253,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Invalid amount!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1307,7 +1307,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "hsItemQuantity", HouseBrankas[playerid][housebrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -1324,7 +1324,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Cannot be empty!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1333,7 +1333,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Only numbers are allowed!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1342,7 +1342,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Invalid amount!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1398,11 +1398,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0, 0, 0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite Friend",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
                         "There are no players near your house door!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_INVITE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite Friend", frmxt, "Invite", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend", frmxt, "Invite", "Cancel");
                 }
                 case 4:
                 {
@@ -1422,13 +1422,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 7:
                 {
                     if(!House_HaveAccess(playerid, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only the owner and key holders can access!");
-                    ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Safe",
+                    ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
                     "Store Item\n"GRAY"Take Item", "Select", "Cancel");
                     AccountData[playerid][menuShowed] = true;
                 }
                 case 8:// Putar Musik
                 {
-                    Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Music",
+                    Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music",
                     "House Music - Brighten your life as bright as the morning sun\
                     \nWe recommend you upload the mp3 file to Discord first.\
                     \n"RED"NOTE: This feature does not directly support YouTube links!\
@@ -1463,7 +1463,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1478,7 +1478,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
@@ -1529,7 +1529,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1544,7 +1544,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
@@ -1559,7 +1559,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
             
             AccountData[targetid][pInviteAccept] = AccountData[playerid][pInHouse];
-            ShowPlayerDialog(targetid, DIALOG_HOUSE_INVITECONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite Friend",
+            ShowPlayerDialog(targetid, DIALOG_HOUSE_INVITECONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
             "The owner of the house invites you to enter their house", "Yes", "No");
         }
         case DIALOG_HOUSE_INVITECONF:
@@ -1664,7 +1664,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Music\
                     \nKey Holder", houseid, GetLocation(HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2]));
                     
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1680,18 +1680,18 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music", houseid, GetLocation(HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2]));
                     
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
                     shstr, "Select", "Cancel");
                 }
                 return 1;
             }
 
-            if(HouseMemberName[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(HouseMemberName[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
             "Please enter the playerid you want to give the house key to:", "Input", "Back");
             
             static shstr[255];
             format(shstr, sizeof(shstr), "Are you sure you want to take the key from %s?", HouseMemberName[playerid][listitem]);
-            ShowPlayerDialog(playerid, DIALOG_HKEYS_REMOVE, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Key Holder", shstr, "Yes", "No");
+            ShowPlayerDialog(playerid, DIALOG_HKEYS_REMOVE, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay"WHITE"- Key Holder", shstr, "Yes", "No");
             SetPVarString(playerid, "RemoveKeysName", HouseMemberName[playerid][listitem]);
         }
         case DIALOG_HKEYS_REMOVE:
@@ -1735,13 +1735,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Alamat Rumah: "YELLOW"%s\
                     \n\
                     \nUndang Teman\
-                    \n"GRAY"Lemari Pakaian\
-                    \nMembuang Pakaian\
+                    \n"GRAY"Wardrobe\
+                    \nMembMoney Pakaian\
                     \n"GRAY"Weapon Chest\
                     \nBrankas\
                     \n"GRAY"Musik\
                     \nPemegang Kunci", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1751,21 +1751,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Alamat Rumah: "YELLOW"%s\
                     \n\
                     \nUndang Teman\
-                    \n"GRAY"Lemari Pakaian\
-                    \nMembuang Pakaian\
+                    \n"GRAY"Wardrobe\
+                    \nMembMoney Pakaian\
                     \n"GRAY"Weapon Chest\
                     \nBrankas\
                     \n"GRAY"Musik", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
             }
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
             "Error: Cannot be empty!\nPlease enter the playerid you want to give the house key to:", "Input", "Back");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
             "Error: Only numbers are allowed!\nPlease enter the playerid you want to give the house key to:", "Input", "Back");
             
             new targetid = strval(inputtext);
@@ -1807,7 +1807,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
             \nSafe\
             \n"GRAY"Music\
             \nKey Holder", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
             shstr, "Select", "Cancel");
         } 
         else 
@@ -1822,7 +1822,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
             \n"GRAY"Weapon Chest\
             \nSafe\
             \n"GRAY"Music", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
             shstr, "Select", "Cancel");             
         }
         return 1;
@@ -1832,7 +1832,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\nError: Cannot be empty!\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 
@@ -1840,7 +1840,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\n\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 
@@ -2168,7 +2168,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.04;
     }
@@ -2384,11 +2384,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.005;
     }
@@ -2518,7 +2518,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.04;
     }
@@ -2734,11 +2734,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.005;
     }

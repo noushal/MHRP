@@ -308,7 +308,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             \nSkin\t%dx\t$20",
             Inventory_Count(playerid, "Daging"), Inventory_Count(playerid, "Tanduk"), Inventory_Count(playerid, "Kulit")); // Assuming "Daging", "Tanduk", "Kulit" are item names
 
-            ShowPlayerDialog(playerid, DIALOG_HUNTING_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Sell Hunting Results",
+            ShowPlayerDialog(playerid, DIALOG_HUNTING_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Hunting Results",
             shstr, "Sell", "Cancel");
         }
     }

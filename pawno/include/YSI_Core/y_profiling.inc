@@ -296,7 +296,7 @@ stock Profiling_RunAll()
 	PROFILE_REPORT(" ");
 	CallLocalFunction("OnProfilingsComplete", "i", profilings);
 	#if defined PROFILE_AUTO_EXIT
-		SendRconCommand("exit");
+		SendRconCommand("Exit");
 	#endif
 }
 

@@ -156,13 +156,13 @@ ShowPlayerClothes(playerid)
 
             format(list, sizeof(list), "%s%s\n", list, frmtname);
         }
-        ShowPlayerDialog(playerid, DIALOG_CLOTHES, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lemari Pakaian", list, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_CLOTHES, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Wardrobe", list, "Select", "Cancel");
     }
     else 
     {
         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lemari Pakaian",
-        "Anda No memiliki pakaian tersimpan!", "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Wardrobe",
+        "You have no saved clothes!", "Close", "");
     }
     return 1;
 }
@@ -181,7 +181,7 @@ DropClothesPlayer(playerid)
             
             format(list, sizeof(list), "%s%s\n", list, frmtname);
         }
-        ShowPlayerDialog(playerid, DIALOG_CLOTHES_DELETE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Discard Clothes", list, "Discard", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_CLOTHES_DELETE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Discard Clothes", list, "Discard", "Cancel");
     }
     else 
     {

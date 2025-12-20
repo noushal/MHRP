@@ -88,7 +88,7 @@ ShowTDN(playerid, notifid, text[])
     return 1;
 }
 
-/*stock ShowTDN(playerid, notifid, pesan[])
+/*stock ShowTDN(playerid, notifid, Message[])
 {
     switch(notifid)
     {
@@ -96,31 +96,31 @@ ShowTDN(playerid, notifid, text[])
 		{
             if(MaxPlayerNotify[playerid] >= 4) return false;
 			PlayerPlaySound(playerid, 1085, 0, 0, 0);
-			ShowNotify(playerid, pesan, 2);
+			ShowNotify(playerid, Message, 2);
 		}
 		case NOTIFICATION_INFO:
 		{
             if(MaxPlayerNotify[playerid] >= 4) return false;
 			PlayerPlaySound(playerid, 1139, 0, 0, 0);
-			ShowNotify(playerid, pesan, 1);
+			ShowNotify(playerid, Message, 1);
 		}
 		case NOTIFICATION_SUKSES:
 		{
             if(MaxPlayerNotify[playerid] >= 4) return false;
 			PlayerPlaySound(playerid, 5203, 0, 0, 0);
-			ShowNotify(playerid, pesan, 3);
+			ShowNotify(playerid, Message, 3);
 		}
 		case NOTIFICATION_SYNTAX:
 		{
             if(MaxPlayerNotify[playerid] >= 4) return false;
 			PlayerPlaySound(playerid, 5201, 0, 0, 0);
-			ShowNotify(playerid, pesan, 4);
+			ShowNotify(playerid, Message, 4);
 		}
 		case NOTIFICATION_WARNING:
 		{
             if(MaxPlayerNotify[playerid] >= 4) return false;
 			PlayerPlaySound(playerid, 4203, 0, 0, 0);
-			ShowNotify(playerid, pesan, 5);
+			ShowNotify(playerid, Message, 5);
 		}
     }
     return 1;

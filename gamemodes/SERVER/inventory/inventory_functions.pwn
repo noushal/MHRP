@@ -42,7 +42,7 @@ new const g_aInventoryItems[][e_InventoryItems] =
 	{"Kayu Kemas", 2912},
 	{"Marijuana", 1575},
 	{"Benang", 1902},
-	{"Kain", 11747},
+	{"Cloth", 11747},
 	{"Pakaian", 2399},
 	{"Bandage", 11736},
     {"Medkit", 11738},
@@ -67,7 +67,7 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Jerigen", 1650},
     {"Tools Kit", 19918},
     {"Repair Kit", 19921},
-    {"Uang Merah", 1212},
+    {"Money RED", 1212},
     {"Linggis", 18634},
     {"Kunci T", 334},
     {"Nasi Pecel", 2218},
@@ -98,8 +98,8 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Baja", 19772},
     {"Material", 19843},
     {"Kaca", 1649},
-    {"Karet", 1316},
-    {"Plastik", 1264},
+    {"Rubber", 1316},
+    {"Plastic", 1264},
     {"Alumunium", 2937},
     {"Backpack", 3026},
     {"Masker", 19036},
@@ -1446,7 +1446,7 @@ public OpenInventory(playerid)
         shstr[255],
         count = 0;
     
-    strcat(shstr, "Nama Item\tJumlah\tBerat (-)\n");
+    strcat(shstr, "Nama Item\tamount\tBerat (-)\n");
     for (new i = 0; i < MAX_INVENTORY; i ++) if (InventoryData[playerid][i][invExists])
     {
         strunpack(itemname, InventoryData[playerid][i][invItem]);
@@ -1456,7 +1456,7 @@ public OpenInventory(playerid)
     if(count)
     {
         AccountData[playerid][pStorageSelect] = 0;
-        ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Inventory", shstr, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Inventory", shstr, "Select", "Cancel");
         return 1;
     }
     ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki item apapun di inventory!");
@@ -2052,11 +2052,11 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
     }
     else if(!strcmp(itemname, "Vape", true))
 	{
-		if(AccountData[playerid][pIsSmoking]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang merokok. Selesaikanlah atau gunakan '/stopsmoke' untuk berhenti!");
-		//if(AccountData[playerid][pEatingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang makan. Selesaikanlah atau gunakan '/stopeating' untuk berhenti!");
-	//	if(AccountData[playerid][pDrinkingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang minum. Selesaikanlah atau gunakan '/stopdrinking' untuk berhenti!");
+		if(AccountData[playerid][pIsSmoking]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang merokok. Selesaikanlah or Use '/stopsmoke' untuk berhenti!");
+		//if(AccountData[playerid][pEatingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang makan. Selesaikanlah or Use '/stopeating' untuk berhenti!");
+	//	if(AccountData[playerid][pDrinkingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang minum. Selesaikanlah or Use '/stopdrinking' untuk berhenti!");
 
-		if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan pengguna VIP!");
+		if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 		
 		SendRPMeAboveHead(playerid, "takes out a vape and sets it up.", X11_PLUM1);
 
@@ -2195,7 +2195,7 @@ CMD:asetitem(playerid, params[])
 	{
         Inventory_Add(playerid, g_aInventoryItems[i][e_InventoryItem], g_aInventoryItems[i][e_InventoryModel], amount);
         return SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" set item %s amount %d for themself", AccountData[playerid][pAdminname], item, amount);
-        // return SendClientMessageEx(playerid, X11_GRAY, "[AdmCmd] berhasil mengset item %s sejumlah %d", item, amount);
+        // return SendClientMessageEx(playerid, X11_GRAY, "[AdmCmd] berhasil mengset item %s seamount %d", item, amount);
 	}
 	ShowTDN(playerid, NOTIFICATION_WARNING, "Invalid Item Name, Check /itemlist");
     PlayerPlaySound(playerid, 5205, 0, 0, 0);
@@ -2277,7 +2277,7 @@ CMD:setitem(playerid, params[])
         return PermissionError(playerid);
     
     if(sscanf(params,"uds[32]", userid, amount, item))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setitem [playerid/Name] [jumlah] [nama item]");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setitem [playerid/Name] [amount] [nama item]");
 
     for(new i = 0; i < sizeof(g_aInventoryItems); i ++) if (!strcmp(g_aInventoryItems[i][e_InventoryItem], item, true))
     {
@@ -2323,7 +2323,7 @@ CMD:itemlist(playerid, params[])
             format(string, sizeof(string), "%s%s\n", string, g_aInventoryItems[i][e_InventoryItem]);
         }
     }
-    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Item Name", string, "Select", "Cancel");
+    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Item Name", string, "Select", "Cancel");
 }
 
 forward LoadPlayerInventory(playerid);

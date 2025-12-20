@@ -13,7 +13,7 @@ public DCC_DM_EMBED(str[], pin, id[])
 {
 	new DCC_Channel: PM, query[255];
 	PM = DCC_GetCreatedPrivateChannel();
-	new DCC_Embed:embed = DCC_CreateEmbed(.title="NEXODUS ROLEPLAY", .image_url="https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=607&height=607", .footer_text = "Nexodus Roleplay Ticket Notification");
+	new DCC_Embed:embed = DCC_CreateEmbed(.title="MHRP ROLEPLAY", .image_url="https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=607&height=607", .footer_text = "MHRP Roleplay Ticket Notification");
 
 	new shstr[1218];
 	format(shstr, sizeof(shstr), "Dear, %s.\
@@ -43,7 +43,7 @@ public DCC_DM_LUPAPW(pin, id[])
 	new DCC_Channel:PM;
 	PM = DCC_GetCreatedPrivateChannel();
 
-	new DCC_Embed:embed = DCC_CreateEmbed(.title="Account Recovery - Nexodus Roleplay", .image_url="https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=669&height=669", .footer_text = "Nexodus Roleplay #1");
+	new DCC_Embed:embed = DCC_CreateEmbed(.title="Account Recovery - MHRP Roleplay", .image_url="https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=669&height=669", .footer_text = "MHRP Roleplay #1");
 	new str1[1000];
 
 	format(str1, sizeof str1, "⚠ **Warning**\nYou have requested the forgot password service.\nIf this was not your request, please ignore this message!\n\n**Recovery Code**:\n```\n%d\n```\nEnter the server and input the Recovery Code to\ncreate a new password!\n**#NexodusRoleplay**\n_~Our beloved server_", pin);
@@ -66,7 +66,7 @@ public CheckAccountUCP(DiscordID[])
 	new dc[512];
 	new DCC_Channel:registchannel, DCC_User: user;
 	registchannel = DCC_FindChannelById("1160993063234179102");
-	new DCC_Embed:regist = DCC_CreateEmbed(.footer_text = "Nexodus Roleplay City Guard", .thumbnail_url = "https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=669&height=669");
+	new DCC_Embed:regist = DCC_CreateEmbed(.footer_text = "MHRP Roleplay City Guard", .thumbnail_url = "https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=669&height=669");
 	format(dc, sizeof dc, "> :white_check_mark: UCP password has been successfully reset!\nPlease check your Direct Messages!");
 
 	user = DCC_FindUserById(DiscordID);
@@ -85,7 +85,7 @@ public CheckDiscordUCP(DiscordID[], Nama_UCP[])
 	new VerifCode = RandomEx(111111, 999999);
 	if(cache_num_rows())
 	{
-		SendEmbedMessage("NEXODUS ROLEPLAY", "> :x1: That **UCP Name** already exists in the Database!\n> Use another **UCP Name**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "> :x1: That **UCP Name** already exists in the Database!\n> Use another **UCP Name**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 	else 
@@ -96,7 +96,7 @@ public CheckDiscordUCP(DiscordID[], Nama_UCP[])
 		DCC_SetGuildMemberNickname(GuildID, UserID, sprintf("Warga | %s", Nama_UCP));
 		DCC_AddGuildMemberRole(GuildID, UserID, WargaRole);
 		
-		SendEmbedMessage("NEXODUS ROLEPLAY", sprintf("> :white_check_mark: UCP **%s** has been successfully registered!\n> Please check your direct messages from the Bot", Nama_UCP), "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", sprintf("> :white_check_mark: UCP **%s** has been successfully registered!\n> Please check your direct messages from the Bot", Nama_UCP), "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		DCC_CreatePrivateChannel(UserID, "DCC_DM_EMBED", "sds", Nama_UCP, VerifCode, DiscordID);
 	}
 	return 1;
@@ -107,7 +107,7 @@ public CheckDiscordPlayer(DiscordID[])
 {
 	if(!cache_num_rows())
 	{
-		SendEmbedMessage("NEXODUS ROLEPLAY", "> :x1: You have not created a UCP before!", "Nexodus Roleplay City Guard", "", "", "1160993063234179102", 0xff0000);
+		SendEmbedMessage("MHRP ROLEPLAY", "> :x1: You have not created a UCP before!", "MHRP Roleplay City Guard", "", "", "1160993063234179102", 0xff0000);
 	}
 	else
 	{
@@ -128,7 +128,7 @@ public CheckDiscordID(DiscordID[], Nama_UCP[])
 
 		new frmxt[155];
 		format(frmxt, sizeof(frmxt), "> :x: You have previously taken a ticket with the name **%s**", UCP);
-		SendEmbedMessage("NEXODUS ROLEPLAY!", frmxt, "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY!", frmxt, "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 	else 
@@ -177,7 +177,7 @@ public KickPlayerAll()
 		SendClientMessage(i, X11_YELLOW, "[AdmCmd] All your databases have been successfully saved to the central server!");
 		KickEx(i);
 
-		SendRconCommand("exit");
+		SendRconCommand("Exit");
 	}
 	return 1;
 }
@@ -190,7 +190,7 @@ DCMD:icmsg(user, channel, params[])
 
 	if(sscanf(params, "s[128]", shstr))
 	{
-		SendEmbedMessage("SYNTAX USAGE", "!icmsg [message]", "Nexodus Roleplay #1", "", "", "1159376834337701941", 0x707371);
+		SendEmbedMessage("SYNTAX USAGE", "!icmsg [message]", "MHRP Roleplay #1", "", "", "1159376834337701941", 0x707371);
 		return 1;
 	}
 
@@ -206,7 +206,7 @@ DCMD:icmsg(user, channel, params[])
 		SendClientMessageToAllEx(X11_YELLOW, "-> %s", shstr);
 	}
 
-	SendEmbedMessage("MESSAGE TO SERVER", shstr, "Nexodus Roleplay #1", "", "", "1159376834337701941", 0x707371);
+	SendEmbedMessage("MESSAGE TO SERVER", shstr, "MHRP Roleplay #1", "", "", "1159376834337701941", 0x707371);
 	return 1;
 }
 
@@ -218,17 +218,17 @@ DCMD:update(user, channel, params[])
 
 	if (strcmp(id, "844446272273383425", true) != 0)
     {
-        SendEmbedMessage("ERROR", "Only the Founder can use this discord command!", "Nexodus Roleplay #Updates", "", "", "1010976548326756422", 0x3bd17c);
+        SendEmbedMessage("ERROR", "Only the Founder can use this discord command!", "MHRP Roleplay #Updates", "", "", "1010976548326756422", 0x3bd17c);
         return 1;
     }
 	
 	if(isnull(params))
 	{
-		return SendEmbedMessage("SYNTAX USAGE", "!update [update list]", "Nexodus Roleplay #Updates", "", "", "1010976548326756422", 0x3bd17c);
+		return SendEmbedMessage("SYNTAX USAGE", "!update [update list]", "MHRP Roleplay #Updates", "", "", "1010976548326756422", 0x3bd17c);
 	}
 
 	format(shstr, sizeof(shstr), "%s", params);
-	SendEmbedMessage("UPDATES", shstr, "Nexodus Roleplay #Updates", "https://cdn.discordapp.com/attachments/1063836454586962020/1111675562428207165/verona_1.jpg", "", "1010976548326756422", 0x3bd17c);
+	SendEmbedMessage("UPDATES", shstr, "MHRP Roleplay #Updates", "https://cdn.discordapp.com/attachments/1063836454586962020/1111675562428207165/verona_1.jpg", "", "1010976548326756422", 0x3bd17c);
 	return 1;
 }
 
@@ -236,8 +236,8 @@ DCMD:players(user, channel, params[])
 {
 	new dc[555];
 
-	new DCC_Embed:leave = DCC_CreateEmbed(.title = "Nexodus Roleplay", .footer_text = "City Gatekeeper #1");
-	format(dc, sizeof(dc), "**Players currently in Nexodus Roleplay city:**\n**Total:** %d", Iter_Count(Player));
+	new DCC_Embed:leave = DCC_CreateEmbed(.title = "MHRP Roleplay", .footer_text = "City Gatekeeper #1");
+	format(dc, sizeof(dc), "**Players currently in MHRP Roleplay city:**\n**Total:** %d", Iter_Count(Player));
 	DCC_SetEmbedDescription(leave, dc);
 	DCC_SetEmbedColor(leave, 0xff8fd5);
 	DCC_SendChannelEmbedMessage(channel, leave);
@@ -253,13 +253,13 @@ DCMD:ambiltiket(user, channel, params[])
 	
 	if(isnull(params))
 	{
-		SendEmbedMessage("NEXODUS ROLEPLAY", "**Use Format: !ambiltiket [ucp name]**\n**NOTE: Use a valid UCP name, not less than 5 or more than 10 letters!**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "**Use Format: !ambiltiket [ucp name]**\n**NOTE: Use a valid UCP name, not less than 5 or more than 10 letters!**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 
 	if(!IsValidNameUCP(params))
 	{
-		SendEmbedMessage("NEXODUS ROLEPLAY", "> **Use a Valid UCP Name!**\n\n:white_check_mark:**Valid UCP Examples**: _**Cecep**_, _**Pragos**_\n:x:**Invalid UCP Examples**: _**Banteng_Merah**_, _**Ucok?**_\n\n>>> **NOTE: Do not use symbols in your UCP name like `#`, `&` or anything else**\n**Try to make the UCP Name not too difficult to remember**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "> **Use a Valid UCP Name!**\n\n:white_check_mark:**Valid UCP Examples**: _**Cecep**_, _**Pragos**_\n:x:**Invalid UCP Examples**: _**Banteng_Merah**_, _**Ucok?**_\n\n>>> **NOTE: Do not use symbols in your UCP name like `#`, `&` or anything else**\n**Try to make the UCP Name not too difficult to remember**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 

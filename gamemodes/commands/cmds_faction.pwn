@@ -6,7 +6,7 @@ CMD:fhelp(playerid, params[])
 	{
 		case 1: // Polisi
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Police Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Commands",
 			"Command\tDescription\n\
 			/taser\tUse a Taser Gun to create a shock effect\n\
 			"GRAY"/takektp\t"GRAY"To forcibly confiscate someone's ID card\n\
@@ -27,7 +27,7 @@ CMD:fhelp(playerid, params[])
 		}
 		case 2: // Pemerintah
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Commands",
 			"Command\tDescription\n\
 			/ubahnamaktp\tChange someone's ID card name\n\
 			"GRAY"/makehuntlic\t"GRAY"Create a hunting license for someone\n\
@@ -37,9 +37,9 @@ CMD:fhelp(playerid, params[])
 		}
 		case 3: //ems
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- EMS Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Commands",
 			"Command\tDescription\n\
-			/makesks\tCreate a Health Certificate for someone\n\
+			/makesks\tCreate a Credit Hours for someone\n\
 			"GRAY"/makebpjs\t"GRAY"Create a BPJS (Health Insurance) for someone\n\
 			/togsiren\tTo turn on the siren on an EMS vehicle\n\
 			"GRAY"/blacklist\t"GRAY"Blacklist a player from agency services", "Close", "");
@@ -50,7 +50,7 @@ CMD:fhelp(playerid, params[])
 		}
 		case 5: // Bengkel
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Commands",
 			"Command\tDescription\n\
 			/modif\tModify a vehicle at a modification point\n\
 			"GRAY"/togsiren\t"GRAY"Turn on the siren on a workshop vehicle\n\
@@ -185,7 +185,7 @@ CMD:makekta(playerid, params[])
 	}
 	else if(AccountData[playerid][pFaction] == FACTION_EMS)
 	{
-		if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank SEKBEN to access this!");
+		if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank Secretary General to access this!");
 	}
 	else return ShowTDN(playerid, NOTIFICATION_ERROR, "Only for Police, EMS, and Government!");
 
@@ -301,12 +301,12 @@ CMD:trace(playerid, params[])
 // 	if(!IsPlayerConnected(playerid)) return 1;
 
 // 	if(AccountData[playerid][pTraceTime] > gettime())
-// 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Anda sudah melakukan pelacakan, tunggu %d detik untuk melacak kembali", AccountData[playerid][pTraceTime] - gettime()));
+// 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Anda sudah melakukan pelacakan, tunggu %d detik untuk melacak Back", AccountData[playerid][pTraceTime] - gettime()));
 
 // 	if(GetPlayerFaction(playerid) != FACTION_POLICE)
 // 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian!");
 	
-// 	Dialog_Show(playerid, DialogTrace, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Tracking", ""WHITE"Lacak Nomor Telepon\n"GRAY"Lacak Plate Vehicle\n"WHITE"Lacak Akun Twitter", "Select", "Cancel");
+// 	Dialog_Show(playerid, DialogTrace, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Tracking", ""WHITE"Lacak Nomor Telepon\n"GRAY"Lacak Plate Vehicle\n"WHITE"Lacak Akun Twitter", "Select", "Cancel");
 // 	return 1;
 // }
 
@@ -317,15 +317,15 @@ Dialog:DialogTrace(playerid, response, listitem, inputtext[])
 	{
 		case 0:// nomor hp
 		{
-			Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 		}
 		case 1:// Plate Nomor
 		{
-			Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 		}
 		case 2:// Akun Twitter
 		{
-			Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Social Media", "Please enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Social Media", "Please enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
 		}
 	}
 	return 1;
@@ -334,7 +334,7 @@ Dialog:TrackAkunTwitter(playerid, response, listitem, inputtext[])
 {
 	if(!response) return false;
 	if(isnull(inputtext))
-		return Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Social Media", "ERROR: Cannot be empty!\nPlease enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Social Media", "ERROR: Cannot be empty!\nPlease enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
 
 	static 
 		Float:fX,
@@ -371,7 +371,7 @@ Dialog:TrackNoPhone(playerid, response, listitem, inputtext[])
 {
 	if(!response) return 1;
 	if(isnull(inputtext))
-		return Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 	
 	static 
 		Float:fX,
@@ -408,7 +408,7 @@ Dialog:TrackPlateNomor(playerid, response, listitem, inputtext[])
 {
 	if(!response) return 1;
 	if(isnull(inputtext) || IsNumeric(inputtext))
-		return Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 	
 	static 
 		Float:fX,
@@ -457,8 +457,8 @@ CMD:makesks(playerid, params[])
 	AccountData[otherid][pSKS] = 1;
 	AccountData[otherid][pSKSTime] = gettime() + (3600 * 24 * 7); // 1 Minggu
 
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully created a Health Certificate for %s", GetRPName(otherid)));
-	ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s created a Health Certificate for you", GetRPName(playerid)));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully created a Credit Hours for %s", GetRPName(otherid)));
+	ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s created a Credit Hours for you", GetRPName(playerid)));
 	return 1;
 }
 
@@ -496,8 +496,8 @@ CMD:makeskck(playerid, params[])
 	AccountData[otherid][pSKCK] = 1;
 	AccountData[otherid][pSKCKTime] = gettime() + (3600 * 24 * 5); // 5 Hari
 
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully created a SKCK for %s", GetRPName(otherid)));
-	ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s created a SKCK for you", GetRPName(otherid)));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully created a Police Clearance Certificate for %s", GetRPName(otherid)));
+	ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s created a Police Clearance Certificate for you", GetRPName(otherid)));
 	return 1;
 }
 
@@ -517,7 +517,7 @@ CMD:makeskck(playerid, params[])
 
 	AccountData[otherid][pRadio] = 0;
 	ShowTDN(playerid, NOTIFICATION_INFO, sprintf("Berhasil mengambil radio milik %s", ReturnName(otherid)));
-	ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Petugas %s menyita radio anda", ReturnName(playerid)));
+	ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Officer %s menyita radio anda", ReturnName(playerid)));
 	
 	new query[255];
 	mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Radio`=0 WHERE `pID`=%d", AccountData[otherid][pID]);

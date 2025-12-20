@@ -125,318 +125,318 @@ business_Reset(id)
 	business_Refresh(id);
 }
 
-GetOwnedbusiness(playerid)
-{
-	new tmpcount;
-	foreach(new bid : business)
-	{
-	    if(!strcmp(businessData[bid][bOwner], AccountData[playerid][pName], true))
-	    {
-     		tmpcount++;
-		}
-	}
-	return tmpcount;
-}
+// GetOwnedbusiness(playerid)
+// {
+// 	new tmpcount;
+// 	foreach(new bid : business)
+// 	{
+// 	    if(!strcmp(businessData[bid][bOwner], AccountData[playerid][pName], true))
+// 	    {
+//      		tmpcount++;
+// 		}
+// 	}
+// 	return tmpcount;
+// }
 
-ReturnPlayerbusinessID(playerid, hslot)
-{
-	new tmpcount;
-	if(hslot < 1 && hslot > 2) return -1;
-	foreach(new bid : business)
-	{
-	    if(!strcmp(AccountData[playerid][pName], businessData[bid][bOwner], true))
-	    {
-     		tmpcount++;
-       		if(tmpcount == hslot)
-       		{
-        		return bid;
-  			}
-	    }
-	}
-	return -1;
-}
+// ReturnPlayerbusinessID(playerid, hslot)
+// {
+// 	new tmpcount;
+// 	if(hslot < 1 && hslot > 2) return -1;
+// 	foreach(new bid : business)
+// 	{
+// 	    if(!strcmp(AccountData[playerid][pName], businessData[bid][bOwner], true))
+// 	    {
+//      		tmpcount++;
+//        		if(tmpcount == hslot)
+//        		{
+//         		return bid;
+//   			}
+// 	    }
+// 	}
+// 	return -1;
+// }
 
-business_BuyMenu(playerid, bizid)
-{
-    if(bizid <= -1 )
-        return 0;
+// business_BuyMenu(playerid, bizid)
+// {
+//     if(bizid <= -1 )
+//         return 0;
 
-    static
-        string[512];
+//     static
+//         string[512];
 
-    switch(businessData[bizid][bType])
-    {
-		case 1:
-        {
-            format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 2:
-        {
-            format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-				FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 3:
-        {
-            format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4]),
-				businessData[bizid][bPName5],
-                FormatMoney(businessData[bizid][bP][5]),
-				businessData[bizid][bPName6],
-                FormatMoney(businessData[bizid][bP][6])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 4:
-        {
-            format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-		case 5:
-        {
-            format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-    }
-    return 1;
-}
+//     switch(businessData[bizid][bType])
+//     {
+// 		case 1:
+//         {
+//             format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 2:
+//         {
+//             format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+// 				FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 3:
+//         {
+//             format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4]),
+// 				businessData[bizid][bPName5],
+//                 FormatMoney(businessData[bizid][bP][5]),
+// 				businessData[bizid][bPName6],
+//                 FormatMoney(businessData[bizid][bP][6])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 4:
+//         {
+//             format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+// 		case 5:
+//         {
+//             format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//     }
+//     return 1;
+// }
 
-business_ProductMenu(playerid, bizid)
-{
-    if(bizid <= -1)
-        return 0;
+// business_ProductMenu(playerid, bizid)
+// {
+//     if(bizid <= -1)
+//         return 0;
 
-    static
-        string[512];
+//     static
+//         string[512];
 
-    switch (businessData[bizid][bType])
-    {
-        case 1:
-        {
-            format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 2:
-        {
-            format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-				FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 3:
-        {
-            format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4]),
-				businessData[bizid][bPName5],
-                FormatMoney(businessData[bizid][bP][5]),
-				businessData[bizid][bPName6],
-                FormatMoney(businessData[bizid][bP][6])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 4:
-        {
-            format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-		case 5:
-        {
-            format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-    }
-    return 1;
-}
+//     switch (businessData[bizid][bType])
+//     {
+//         case 1:
+//         {
+//             format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 2:
+//         {
+//             format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+// 				FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 3:
+//         {
+//             format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4]),
+// 				businessData[bizid][bPName5],
+//                 FormatMoney(businessData[bizid][bP][5]),
+// 				businessData[bizid][bPName6],
+//                 FormatMoney(businessData[bizid][bP][6])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 4:
+//         {
+//             format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+// 		case 5:
+//         {
+//             format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//     }
+//     return 1;
+// }
 
-business_ProductMenuName(playerid, bizid)
-{
-    if(bizid <= -1)
-        return 0;
+// business_ProductMenuName(playerid, bizid)
+// {
+//     if(bizid <= -1)
+//         return 0;
 
-    static
-        string[512];
+//     static
+//         string[512];
 
-    switch (businessData[bizid][bType])
-    {
-        case 1:
-        {
-            format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 2:
-        {
-            format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-				FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 3:
-        {
-            format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4]),
-				businessData[bizid][bPName5],
-                FormatMoney(businessData[bizid][bP][5]),
-				businessData[bizid][bPName6],
-                FormatMoney(businessData[bizid][bP][6])
-            );
-            ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-        case 4:
-        {
-            format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3]),
-				businessData[bizid][bPName4],
-                FormatMoney(businessData[bizid][bP][4])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-		case 5:
-        {
-            format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
-                businessData[bizid][bPName0],
-				FormatMoney(businessData[bizid][bP][0]),
-				businessData[bizid][bPName1],
-                FormatMoney(businessData[bizid][bP][1]),
-				businessData[bizid][bPName2],
-                FormatMoney(businessData[bizid][bP][2]),
-				businessData[bizid][bPName3],
-                FormatMoney(businessData[bizid][bP][3])
-            );
-            ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
-        }
-    }
-    return 1;
-}
+//     switch (businessData[bizid][bType])
+//     {
+//         case 1:
+//         {
+//             format(string, sizeof(string), "%s (Menu +12)  - $%s\n%s (Menu +45)  - $%s\n%s (Menu +60)  - $%s\n%s (Energy Drink) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 2:
+//         {
+//             format(string, sizeof(string), "%s (Snack) - $%s\n%s (Water) - $%s\n%s (Bandage) - $%s\n%s (Pack of Cigaretes) - $%s\n%s (Toll Card (50)) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+// 				FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 3:
+//         {
+//             format(string, sizeof(string), "%s (Clothes) - $%s\n%s (Caps) - $%s\n%s (Bandana) - $%s\n%s (Mask) - $%s\n%s (Helmet) - $%s\n%s (Watch) - $%s\n%s (Glasses) - $%s\n%s (Hair) - $%s\n%s (Misc) - $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4]),
+// 				businessData[bizid][bPName5],
+//                 FormatMoney(businessData[bizid][bP][5]),
+// 				businessData[bizid][bPName6],
+//                 FormatMoney(businessData[bizid][bP][6])
+//             );
+//             ShowPlayerDialog(playerid, business_BUYPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//         case 4:
+//         {
+//             format(string, sizeof(string), "%s (Baseball bat) - $%s\n%s (Shovel) - $%s\n%s (Cane) - $%s\n%s (Fish Tool)- $%s\n%s (Mask)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3]),
+// 				businessData[bizid][bPName4],
+//                 FormatMoney(businessData[bizid][bP][4])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+// 		case 5:
+//         {
+//             format(string, sizeof(string), "%s (Handphone) - $%s\n%s (GPS) - $%s\n%s (Phone Credit (1000)) - $%s\n%s (Walkie Talkie)- $%s",
+//                 businessData[bizid][bPName0],
+// 				FormatMoney(businessData[bizid][bP][0]),
+// 				businessData[bizid][bPName1],
+//                 FormatMoney(businessData[bizid][bP][1]),
+// 				businessData[bizid][bPName2],
+//                 FormatMoney(businessData[bizid][bP][2]),
+// 				businessData[bizid][bPName3],
+//                 FormatMoney(businessData[bizid][bP][3])
+//             );
+//             ShowPlayerDialog(playerid, business_EDITPROD, DIALOG_STYLE_LIST, businessData[bizid][bName], string, "Buy", "Cancel");
+//         }
+//     }
+//     return 1;
+// }
 
 business_ProductNameRefresh(id)
 {

@@ -389,7 +389,7 @@ CMD:settings(playerid, params[])
 	\n"GRAY"Notification Style\t%s", AccountData[playerid][pID], AccountData[playerid][pUCP], AccountData[playerid][pName], GetPlayerRenderName(playerid),
 	AccountData[playerid][pTogAutoEngine] ? ""GREEN"Active" : ""RED"Inactive", AccountData[playerid][pTogPM] ? ""GREEN"Active" : ""RED"Inactive", AccountData[playerid][pTogGlobal] ? ""GREEN"Active" : ""RED"Inactive",
 	AccountData[playerid][pStyleNotif] == 1 ? ""YELLOW"Textdraw" : ""YELLOW"Chat Logs");
-	Dialog_Show(playerid, DialogToggle, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Settings", list, "Select", "Cancel");
+	Dialog_Show(playerid, DialogToggle, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Settings", list, "Select", "Cancel");
 	return 1;
 }
 
@@ -458,14 +458,14 @@ CMD:mywarn(playerid, params[])
 
 			format(list, sizeof(list), "%s%s\t%s\t%s\t%s\n", list, typename, sender, ReturnDateNoTime(date), reason);
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
 	}
 	else 
 	{
 		new list[255];
 		format(list, sizeof(list), "Type\tIssuer\tDate\tReason\n");
 		format(list, sizeof(list), "%sThere are no warnings to display to you.", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
 	}
 	return 1;
 }
@@ -487,7 +487,7 @@ CMD:delay(playerid, params[])
 	AccountData[playerid][pSweeperTime]/60,
 	AccountData[playerid][pForkliftTime]/60,
 	AccountData[playerid][pTrashmasterDelay]/60);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Waktu Delay", shstr, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Waktu Delay", shstr, "Close", "");
 	return 1;
 }*/
 
@@ -542,15 +542,15 @@ CMD:evipname(playerid, params[])
 {
 	if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");	
 
-	ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
-	"Gunakan format dibawah ini untuk menambahkan warna\
-	\n- (b) = Warna Biru\
+	ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
+	"Use format dibawah ini untuk menambahkan warna\
+	\n- (b) = Warna BLUE\
 	\n- (p) = Warna Pink\
-	\n- (bl) = Warna Hitam\
-	\n- (w) = Warna Putih\
-	\n- (r) = Warna Merah\
-	\n- (g) = Warna Hijau\
-	\n- (y) = Warna Kuning\
+	\n- (bl) = Warna BLACK\
+	\n- (w) = Warna WHITE\
+	\n- (r) = Warna RED\
+	\n- (g) = Warna GREEN\
+	\n- (y) = Warna YELLOW\
 	\n\nExample: (r)Red (y)Yellow (g)Green = The color will be Red Yellow Green\
 	\n(Enter your custom vip name below):", "Submit", "Cancel");
 	return 1;
@@ -586,7 +586,7 @@ CMD:mprice(playerid, params[])
 	FormatMoney(OldBerlianPrice), FormatMoney(BerlianPrice),
 	FormatMoney(OldMaterialPrice), FormatMoney(MaterialPrice),
 	FormatMoney(OldAlumuniumPrice), FormatMoney(AlumuniumPrice),
-	FormatMoney(OldKaretPrice), FormatMoney(KaretPrice),
+	FormatMoney(OldRubberPrice), FormatMoney(RubberPrice),
 	FormatMoney(OldKacaPrice), FormatMoney(KacaPrice),
 	FormatMoney(OldBajaPrice), FormatMoney(BajaPrice),
 	FormatMoney(OldAyamKemasPrice), FormatMoney(AyamKemasPrice),
@@ -594,7 +594,7 @@ CMD:mprice(playerid, params[])
 	FormatMoney(OldPakaianPrice), FormatMoney(PakaianPrice),
 	FormatMoney(OldKayuKemasPrice), FormatMoney(KayuKemasPrice),
 	FormatMoney(OldGasPrice), FormatMoney(GasPrice));
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Selling Prices", frmtprice, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Selling Prices", frmtprice, "Close", "");
 	return 1;
 }
 
@@ -609,7 +609,7 @@ CMD:cmusik(playerid, params[])
 	
 	if(!IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Can only be used inside a vehicle!");
 	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must move to the Driver's seat to use this!");
-	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vehicle Music", "Spotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):",
+	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Music", "Spotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):",
 	"Input", "Cancel");
 	return 1;
 }
@@ -619,7 +619,7 @@ Dialog:VehicleAudioPlayer(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
-			return 	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vehicle Music", "ERROR, link length cannot be less than 1, maximum 128 characters!\n\nSpotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):", "Input", "Cancel");
+			return 	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Music", "ERROR, link length cannot be less than 1, maximum 128 characters!\n\nSpotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):", "Input", "Cancel");
 
 		PlayVehicleAudioInCar(playerid, inputtext);
 	}
@@ -636,7 +636,7 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 		{
 			case 4: // Dynamic Render
 			{
-				ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Setting Render",
+				ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Setting Render",
 				"Priority\tRendered Object\tRadius Multiplayer\
 				\nVery Low\t250\t0.2\
 				\n"GRAY"Low\t500\t0.5\
@@ -732,7 +732,7 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/911 [message]");
 
 	if(AccountData[playerid][pHotlineTime] >= gettime()){
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline ke factions kembali", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline ke factions Back", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 	foreach(new i : Player) {
@@ -744,7 +744,7 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
 	SendClientMessageEx(playerid, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Telpon: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim pesan kepada KEPOLISIAN!");
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada KEPOLISIAN!");
 	return 1;
 }
 CMD:ems(playerid, params[])
@@ -754,7 +754,7 @@ CMD:ems(playerid, params[])
 	
 	if(AccountData[playerid][pHotlineTime] >= gettime())
 	{
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions kembali!", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions Back!", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 
@@ -767,7 +767,7 @@ CMD:ems(playerid, params[])
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
 	SendClientMessageEx(playerid, -1, ""C_DOKTER"[EMS CALL CENTER]"WHITE" Laporan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim pesan kepada EMS!");
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada EMS!");
 	return 1;
 }*/
 
@@ -789,7 +789,7 @@ CMD:rst(playerid, params[])
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""C_PEDAGANG"[RESTO CALL CENTER]"WHITE" Pesan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""C_PEDAGANG"[RESTO CALL CENTER]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully sent a message to RESTO!");
 	return 1;
@@ -824,20 +824,20 @@ CMD:mek(playerid, params[])
 
 	if(AccountData[playerid][pHotlineTime] >= gettime())
 	{
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions kembali!", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions Back!", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 
 	foreach(new i : Player) {
 		if(AccountData[i][pFaction] == FACTION_GOVERNMENT && AccountData[i][pDutyPemerintah]) {
-			SendClientMessageEx(i, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Pesan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+			SendClientMessageEx(i, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 			SendClientMessageEx(i, -1, ""WHITE"-> %s", params);
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Pesan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim pesan kepada Pemerintah!");
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada Pemerintah!");
 	return 1;
 }*/
 
@@ -923,7 +923,7 @@ CMD:accept(playerid, params[])
 				count ++;
 		}
 		if(count >= GetPlayerVehicleLimit(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Vehicle anda sudah penuh!");
-		if(AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No cukup!");
+		if(AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No cukup!");
 		
 		new vehicle_index;
 		if((vehicle_index = Vehicle_ReturnID(vehicleid)) != RETURN_INVALID_VEHICLE_ID)
@@ -1044,7 +1044,7 @@ CMD:helpbb(playerid, params[])
 
 	if(isnull(params))
 	{
-		ShowTDN(playerid, NOTIFICATION_SYNTAX, "/bb [name]~n~ play, ambil");
+		ShowTDN(playerid, NOTIFICATION_SYNTAX, "/bb [name]~n~ play, take");
 		return 1;
 	}
 	return 1;
@@ -1106,7 +1106,7 @@ CMD:elist(playerid, params[])
 {
 	if(AccountData[playerid][IsLoggedIn] == false) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged in to use this");
 
-	ShowPlayerDialog(playerid, DialogElist, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Animation List", "Elist\nEprop Anim\nInteraction Anim", "Select", "Cancel");
+	ShowPlayerDialog(playerid, DialogElist, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Animation List", "Elist\nEprop Anim\nInteraction Anim", "Select", "Cancel");
 	return 1;
 }
 
@@ -1249,7 +1249,7 @@ CMD:sm(playerid, params[])
 	\nCar Steal\t4 Police & 2 EMS\t%s\
 	\n"GRAY"Shop Robbery\t"GRAY"4 Police & 2 EMS\t%s\
 	\nWarfare\t15 Police & 6 EMS\t%s", status1, status2, status3, status4, status5);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Cloudy Status", list, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Cloudy Status", list, "Close", "");
 	return 1;
 }
 
@@ -1258,7 +1258,7 @@ CMD:fixme(playerid, params[])
 	if(!AccountData[playerid][IsLoggedIn])
 		return false;
 
-	Dialog_Show(playerid, DialogFixMe, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fix Me", "Complaint\tDescription\
+	Dialog_Show(playerid, DialogFixMe, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Me", "Complaint\tDescription\
 	\nVisual Bug\tIf you cannot see any object/player (in the afterlife)\
 	\n"GRAY"Character Stuck\t"GRAY"If you are stuck because you are hit by an object/vehicle so you cannot move\
 	\nCharacter Freezing\tIf your character really cannot be moved or walk at all", "Select", "Cancel");
@@ -1334,7 +1334,7 @@ Dialog:DialogFixMe(playerid, response, listitem, inputtext[])
 			{
 				AccountData[playerid][pFreeze] = 0;
 				TogglePlayerControllable(playerid, 1);
-				ShowTDN(playerid, NOTIFICATION_INFO, "Sistem kami berhasil membantu anda mengatasi masalah Karakter Stuck");
+				ShowTDN(playerid, NOTIFICATION_INFO, "Our system has successfully helped you resolve the character stuck issue");
 			}
 			else
 			{
@@ -1357,7 +1357,7 @@ Dialog:DialogFixMe(playerid, response, listitem, inputtext[])
 
 				AccountData[playerid][pFreeze] = 0;
 				TogglePlayerControllable(playerid, 1);
-				ShowTDN(playerid, NOTIFICATION_INFO, "Sistem kami berhasil membantu anda mengatasi masalah karakter Freezing");
+				ShowTDN(playerid, NOTIFICATION_INFO, "Our system has successfully helped you resolve the character freezing issue");
 			}
 			else
 			{
@@ -1380,7 +1380,7 @@ CMD:help(playerid, params[])
 	if(!AccountData[playerid][IsLoggedIn])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged into the server!");
 
-	Dialog_Show(playerid, DialogHelp, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Help", "Help Type\tDescription\
+	Dialog_Show(playerid, DialogHelp, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Help", "Help Type\tDescription\
 	\nBasic Commands\tContains some basic commands for players\
 	\n"GRAY"Vehicle Commands\t"GRAY"Contains some commands about vehicles\
 	\nRoleplay Commands\tContains some commands to complement roleplay\
@@ -1397,7 +1397,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 		{
 			case 0:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Basic Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Basic Commands",
 				"Command Type\tDescription\
 				\n"GRAY"/settings\t"GRAY"To configure server toggles\
 				\n/drag\tCarry another player\
@@ -1420,7 +1420,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 1:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Vehicle Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Vehicle Commands",
 				"Command Type\tDescription\
 				\n/sellveh\tSell a vehicle to another player\
 				\n"GRAY"/en\t"GRAY"Manually turn the vehicle's engine on/off\
@@ -1430,7 +1430,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 2:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Roleplay Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Roleplay Commands",
 				"Command Type\tDescription\
 				\n/ado\tExplain a situation with a 3D text label\
 				\n"GRAY"/me\t"GRAY"Explain an RP activity by displaying a label above the head\
@@ -1442,7 +1442,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 3:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Basic Instructions",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Basic Instructions",
 				"Command Type\tDescription\
 				\n/sv\tTo change the voice distance mode\
 				\n"GRAY"/e (animation name)\t"GRAY"To play an animation\
@@ -1450,12 +1450,12 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 				\n"GRAY"/einter (interaction animation name)\t"GRAY"To play an interaction animation\
 				\nN Key\tTo open the Radial Menu\
 				\n"GRAY"Crouch + ALT Key\t"GRAY"To pick up an item on the ground\
-				\nF Key\tEnter/exit an interior", "Close", "");
+				\nF Key\tEnter/Exit an interior", "Close", "");
 			}
 			case 4:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Hunger & Thirst Instructions",
-				""WHITE"Because "NEXODUS"Mallu Hub Roleplay"WHITE" is a Roleplay mode server, your character can certainly\
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay"WHITE" - Hunger & Thirst Instructions",
+				""WHITE"Because "MHRP"Mallu Hub Roleplay"WHITE" is a Roleplay mode server, your character can certainly\
 				\nfeel hunger and thirst to the point of stress.\
 				\nHow to distinguish them and find them on your monitor screen?\
 				\n\nIn general, all three are located at the bottom left of your monitor,\
@@ -1507,7 +1507,7 @@ CMD:saving(playerid, params[])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not logged in!");
 		
 	UpdatePlayerData(playerid);
-	ShowTDN(playerid, NOTIFICATION_INFO, "Successfully updated your account data to the "NEXODUS"MHRP Database");
+	ShowTDN(playerid, NOTIFICATION_INFO, "Successfully updated your account data to the "MHRP"MHRP Database");
 	return 1;
 }
 
@@ -1540,7 +1540,7 @@ CMD:health(playerid, params[])
 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
     return 1;
 }
 
@@ -1604,9 +1604,9 @@ CMD:pay(playerid, params[])
 	AddPMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], frmxt, money);
 
 	// new dc[712];
-	// format(dc, sizeof dc, "**🔥 | Pay Logs**\n\n**Pengirim**: %s\n**UCP Pengirim**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**Jumlah Nominal**: %s\n\n**NOTE**: Jika Pemberian Uang Melebihi $5000 kepada akun baru ditugaskan kalian para admin untuk bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
+	// format(dc, sizeof dc, "**🔥 | Pay Logs**\n\n**Sender**: %s\n**UCP Sender**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**amount Nominal**: %s\n\n**NOTE**: Jika Pemberian Money Melebihi $5000 kepada akun baru ditugaskan kalian para admin untuk bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
 	// AccountData[playerid][pName], AccountData[playerid][pUCP], AccountData[playerid][pLevel], AccountData[otherid][pName], AccountData[otherid][pUCP], AccountData[otherid][pLevel], FormatMoney(money));
-	// SendEmbedMessage("NEXODUS ROLEPLAY", dc, "Security RTM Money", "https://cdn.discordapp.com/attachments/1011319839366856806/1110744778250919976/20230426_210737-1_2.png", "https://cdn.discordapp.com/attachments/1124221192778285076/1124227665201725450/1.png", "1109630050174779472", 0xeeca0d);
+	// SendEmbedMessage("MHRP ROLEPLAY", dc, "Security RTM Money", "https://cdn.discordapp.com/attachments/1011319839366856806/1110744778250919976/20230426_210737-1_2.png", "https://cdn.discordapp.com/attachments/1124221192778285076/1124227665201725450/1.png", "1109630050174779472", 0xeeca0d);
 	return 1;
 }
 
@@ -1692,8 +1692,8 @@ CMD:stats(playerid, params[])
 	}
 
 	new title[255], shstr[2125];
-	format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[playerid][pName], playerid, AccountData[playerid][pUCP]);
-	format(shstr, sizeof(shstr), "Kategori\t\t-	Detail\n");
+	format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[playerid][pName], playerid, AccountData[playerid][pUCP]);
+	format(shstr, sizeof(shstr), "Category\t\t-	Detail\n");
 	format(shstr, sizeof(shstr), "%sCharacter UID\t\t:	%d\n", shstr, AccountData[playerid][pID]);
 	format(shstr, sizeof(shstr), "%s"GRAY"UCP Name\t\t:	"GRAY"%s\n", shstr, AccountData[playerid][pUCP]);
 	format(shstr, sizeof(shstr), "%sFull Name\t\t:	%s\n", shstr, AccountData[playerid][pName]);

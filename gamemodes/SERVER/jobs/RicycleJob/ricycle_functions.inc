@@ -122,7 +122,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(AccountData[playerid][pInjured]) return 0;
                 if(GetPlayerJob(playerid) == JOB_RECYCLER)
                 {
-                    Dialog_Show(playerid, DialogStartRecycler, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Recycler Job", ""VERONA_ARWIN"Start Job\n"WHITE"Finish Job\n", "Select", "Cancel");
+                    Dialog_Show(playerid, DialogStartRecycler, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Recycler Job", ""VERONA_ARWIN"Start Job\n"WHITE"Finish Job\n", "Select", "Cancel");
                 }
             }
 
@@ -890,8 +890,8 @@ public DaurUlang1(playerid)
         DestroyDynamicObject(PlayerDaurVars[playerid][DaurObject][0]);
         
         new rands = RandomEx(1, 90);
-        new randbaja = RandomEx(2, 10), randkaret = RandomEx(4, 15), 
-        randplastik = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
+        new randbaja = RandomEx(2, 10), randRubber = RandomEx(4, 15), 
+        randPlastic = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
         randalumu = RandomEx(1, 12), randplatbesi = RandomEx(1, 3);
         switch(rands)
         {
@@ -906,17 +906,17 @@ public DaurUlang1(playerid)
             case 12..35:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Plastik", 1264, randplastik);
+                Inventory_Add(playerid, "Plastic", 1264, randPlastic);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randplastik), "PLASTIC", 1264);
+                ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "PLASTIC", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 36..56:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Karet", 1316, randkaret);
+                Inventory_Add(playerid, "Rubber", 1316, randRubber);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randkaret), "RUBBER", 1316);
+                ShowItemBox(playerid, sprintf("Received %dx", randRubber), "RUBBER", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 57..71:
@@ -1030,8 +1030,8 @@ public DaurUlang2(playerid)
         DestroyDynamicObject(PlayerDaurVars[playerid][DaurObject][1]);
         
         new rands = RandomEx(1, 90);
-        new randbaja = RandomEx(2, 10), randkaret = RandomEx(4, 15), 
-        randplastik = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
+        new randbaja = RandomEx(2, 10), randRubber = RandomEx(4, 15), 
+        randPlastic = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
         randalumu = RandomEx(1, 12), randplatbesi = RandomEx(1, 3);
         switch(rands)
         {
@@ -1046,17 +1046,17 @@ public DaurUlang2(playerid)
             case 12..35:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Plastik", 1264, randplastik);
+                Inventory_Add(playerid, "Plastic", 1264, randPlastic);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randplastik), "PLASTIC", 1264);
+                ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "PLASTIC", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 36..56:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Karet", 1316, randkaret);
+                Inventory_Add(playerid, "Rubber", 1316, randRubber);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randkaret), "RUBBER", 1316);
+                ShowItemBox(playerid, sprintf("Received %dx", randRubber), "RUBBER", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 57..71:
@@ -1170,8 +1170,8 @@ public DaurUlang3(playerid)
         DestroyDynamicObject(PlayerDaurVars[playerid][DaurObject][2]);
         
         new rands = RandomEx(1, 90);
-        new randbaja = RandomEx(2, 10), randkaret = RandomEx(4, 15), 
-        randplastik = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
+        new randbaja = RandomEx(2, 10), randRubber = RandomEx(4, 15), 
+        randPlastic = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
         randalumu = RandomEx(1, 12), randplatbesi = RandomEx(1, 3);
         switch(rands)
         {
@@ -1186,17 +1186,17 @@ public DaurUlang3(playerid)
             case 12..35:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Plastik", 1264, randplastik);
+                Inventory_Add(playerid, "Plastic", 1264, randPlastic);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randplastik), "PLASTIC", 1264);
+                ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "PLASTIC", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 36..56:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Karet", 1316, randkaret);
+                Inventory_Add(playerid, "Rubber", 1316, randRubber);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randkaret), "RUBBER", 1316);
+                ShowItemBox(playerid, sprintf("Received %dx", randRubber), "RUBBER", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 57..71:
@@ -1310,8 +1310,8 @@ public DaurUlang4(playerid)
         DestroyDynamicObject(PlayerDaurVars[playerid][DaurObject][3]);
         
         new rands = RandomEx(1, 90);
-        new randbaja = RandomEx(2, 10), randkaret = RandomEx(4, 15), 
-        randplastik = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
+        new randbaja = RandomEx(2, 10), randRubber = RandomEx(4, 15), 
+        randPlastic = RandomEx(4, 10), randkaca = RandomEx(1, 6), 
         randalumu = RandomEx(1, 12), randplatbesi = RandomEx(1, 3);
         switch(rands)
         {
@@ -1326,17 +1326,17 @@ public DaurUlang4(playerid)
             case 12..35:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Plastik", 1264, randplastik);
+                Inventory_Add(playerid, "Plastic", 1264, randPlastic);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randplastik), "PLASTIC", 1264);
+                ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "PLASTIC", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 36..56:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Karet", 1316, randkaret);
+                Inventory_Add(playerid, "Rubber", 1316, randRubber);
                 Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
-                ShowItemBox(playerid, sprintf("Received %dx", randkaret), "RUBBER", 1316);
+                ShowItemBox(playerid, sprintf("Received %dx", randRubber), "RUBBER", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
             }
             case 57..71:

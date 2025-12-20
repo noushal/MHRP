@@ -55,7 +55,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
 
 		if(areaid == Trans_Stuff[TransStorage] && AccountData[playerid][pDutyTrans])
 		{
-			ShowKey(playerid, "Brankas Trans", "Y");
+			ShowKey(playerid, "Safe Trans", "Y");
 		}
     }
     return 1;
@@ -133,17 +133,17 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInDynamicArea(playerid, Trans_Stuff[TransStorage]) && AccountData[playerid][pDutyTrans])
             {
-                if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain disekitar sedang membuka brankas!");
-                if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses Brankas!");
+                if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain disekitar sedang membuka Safe!");
+                if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses Safe!");
 
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
-                "Simpan Barang\n"GRAY"Ambil Barang", "Select", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
+                "Simpan Barang\n"GRAY"take Barang", "Select", "Cancel");
             }
 
             if(IsPlayerInDynamicArea(playerid, Trans_Stuff[TransLocker]) && AccountData[playerid][pDutyTrans])
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANS_LOCKER, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Locker Trans",
+                ShowPlayerDialog(playerid, DIALOG_TRANS_LOCKER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Locker Trans",
                 "Clothes Biasa\n"GRAY"Clothes 1\nClothes 2", "Select", "Cancel");
             }
 
@@ -151,9 +151,9 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses desk!");
 
-				ShowPlayerDialog(playerid, DIALOG_TRANS_DESK, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bos Desk",
+				ShowPlayerDialog(playerid, DIALOG_TRANS_DESK, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Bos Desk",
 				"Invite\
-				\n"GRAY"Kelola Jabatan\
+				\n"GRAY"Manage Positions\
 				\nKick\
 				\n"GRAY"Lihat Anggota\
 				\nSaldo Finansial\
@@ -163,8 +163,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2]) && AccountData[playerid][pDutyTrans])
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Garasi Trans",
-                "Keluarkan Vehicle\
+                ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Garage",
+                "Take out vehicle\
                 \n"GRAY"Simpan Vehicle\
                 \nBeli Vehicle\
                 \n"GRAY"Hapus Vehicle", "Select", "Cancel");
@@ -181,7 +181,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_DESK:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses desk!");
             switch(listitem)
             {
@@ -198,11 +198,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite",
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite",
 						"No ada orang di sekitar anda!", "Close", "");
 					}
 
-					ShowPlayerDialog(playerid, DIALOG_TRANS_INVITECONF, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TRANS_INVITECONF, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
                 }
                 case 1:
                 {
@@ -222,12 +222,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, TransRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Jabatan", shstr, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Jabatan", shstr, "Select", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Jabatan", "No ada Anggota Trans!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Jabatan", "No ada Anggota Trans!", "Close", "");
 					}
                 }
                 case 2:
@@ -248,12 +248,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, TransRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota", shstr, "Kick", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota", shstr, "Kick", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota", "No ada Anggota Trans!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota", "No ada Anggota Trans!", "Close", "");
 					}
                 }
                 case 3:
@@ -264,23 +264,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						format(list, sizeof(list), "%s%s\t%s\t%s\n", list, AccountData[i][pName], GetFactionRank(i), AccountData[i][pDutyTrans] ? ""GREEN"On Duty" : ""DARKRED"Off Duty");
 					}
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Anggota", list, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Anggota", list, "Close", "");
                 }
                 case 4:
                 {
                     new frmxt[158];
-					format(frmxt, sizeof(frmxt), "Perusahaan Transportasi Nexodus saat ini memiliki saldo sebesar\
+					format(frmxt, sizeof(frmxt), "Perusahaan Transportasi MHRP saat ini memiliki saldo sebesar\
 					\n"DARKGREEN"%s", FormatMoney(TransMoneyVault));
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Trans Money", frmxt, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Trans Money", frmxt, "Close", "");
                 }
 				case 5:
 				{
-					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Trans Deposit",
+					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Trans Deposit",
 					"Mohon masukkan nominal deposit untuk saldo perusahaan:", "Input", "Cancel");
 				}
 				case 6:
 				{
-					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Trans Withdraw",
+					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Trans Withdraw",
 					"Mohon masukkan nominal penarikan tunai dari saldo perusahaan:", "Input", "Cancel");
 				}
             }
@@ -288,7 +288,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_LOCKER:
         {
             if(!response) return 0;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
 
             switch(listitem)
             {
@@ -301,7 +301,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             static icsr[855];
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses desk!");
 
             new targetid = NearestPlayer[playerid][listitem];
@@ -316,7 +316,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANSSETRANK:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Tansportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Tansportasi MHRP!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction`= 4 ORDER BY `Char_FactionRank` DESC");
@@ -327,8 +327,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No dapat mengatur jabatan sendiri!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan rank diatasmu!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan",
-                "Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions",
+                "Please select a position to assign (enter numbers only):\
                 \n1. Magang\
                 \n2. Junior\
                 \n3. Senior\
@@ -339,7 +339,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANSKICKMEMBER:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk mengakses Bos Desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 4 ORDER BY `Char_FactionRank` DESC");
@@ -395,7 +395,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             AccountData[i][pUsingUniform] = false;
                         SetPlayerSkin(i, AccountData[i][pSkin]);
                         RefreshFactionMap(i);
-                        ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Transportasi Nexodus!");
+                        ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Transportasi MHRP!");
                     }
                 }
                 mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -404,7 +404,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 \nNama: %s\
                 \nRank: %s\
                 \nLast Online: %s", fckname, TransRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",
                 kckstr, "Close", "");
 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -414,30 +414,30 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_RANK_SET_TRANS:
 		{
 			if(!response) return 1;
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal Rank Kepala Transport untuk akses desk!");
 
-			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
-			"Error: No dapat diisi kosong!\n\
-			Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\
+			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			"Error: Cannot be left empty!\n\
+			Please select a position to assign (enter numbers only):\
 			\n1. Magang\
 			\n2. Junior\
 			\n3. Senior\
 			\n4. Kepala Transport\
 			\n5. Trans CEO", "Set", "Cancel");
 
-			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
-			"Error: Hanya dapat diisi angka!\n\
-			Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\
+			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			"Error: Numbers only!\n\
+			Please select a position to assign (enter numbers only):\
 			\n1. Magang\
 			\n2. Junior\
 			\n3. Senior\
 			\n4. Kepala Transport\
 			\n5. Trans CEO", "Set", "Cancel");
 
-			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
-			"Error: No dapat diisi dibawah 1 atau lebih tinggi dari jabatan anda!\n\
-			Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\
+			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			"Error: Cannot be set below 1 or higher than your position!\n\
+			Please select a position to assign (enter numbers only):\
 			\n1. Magang\
 			\n2. Junior\
 			\n3. Senior\
@@ -462,24 +462,24 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_DEPOSIT_TRANS:
 		{
 			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal Rank Kepala Transport untuk akses desk!");
 			new depocash = strval(inputtext), frmtmny[128];
-			if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No sebanyak itu!");
+			if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No sebanyak itu!");
 			if(depocash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat memasukkan nominal kurang dari $1 untuk deposit!");
 			TakePlayerMoneyEx(playerid, depocash);
 			TransMoneyVault += depocash;
 			mysql_format(g_SQL, frmtmny, sizeof(frmtmny), "UPDATE `stuffs` SET `transmoneyvault` = %d WHERE `ID` = 0", TransMoneyVault);
 			mysql_tquery(g_SQL, frmtmny);
-			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil deposit %s untuk Trans Nexodus", FormatMoney(depocash)));
+			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil deposit %s untuk Trans MHRP", FormatMoney(depocash)));
 		}
 		case DIALOG_WITHDRAW_TRANS:
 		{
 			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal Rank Kepala Transport untuk akses desk!");
 			new withdrawcash = strval(inputtext), frmtmny[128];
-			if(withdrawcash > TransMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang perusahaan No sebanyak itu!");
+			if(withdrawcash > TransMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money perusahaan No sebanyak itu!");
 			if(withdrawcash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat memasukkan nominal kurang dari $1 untuk withdraw!");
 			TransMoneyVault -= withdrawcash;
 			GivePlayerMoneyEx(playerid, withdrawcash);
@@ -489,12 +489,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], withdrawcash, "Trans");
 
-			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil withdraw %s dari Trans Nexodus", FormatMoney(withdrawcash)));
+			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil withdraw %s dari Trans MHRP", FormatMoney(withdrawcash)));
 		}
         case DIALOG_TRANS_GARAGE:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
 
             switch(listitem)
             {
@@ -512,16 +512,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							format(list,sizeof(list),"%s%d\t%s\t%s",list,x+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
 						} else format(list,sizeof(list),"%s%d\t%s\t%s\n",list,x+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Garasi Trans", list, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Garasi Trans", list, "Select", "Cancel");
                 }
                 case 1:// in
 				{
 					new carid = -1, bool: foundnearby = false;
 					if((carid = Vehicle_Nearest(playerid, 10.0)) != -1)
 					{
-						if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle ini bukan milik anda!");
-						if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle rental No dapat disimpan digarasi Faction!");
-						if(PlayerVehicle[carid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut bukan Vehicle Trans Nexodus!");
+						if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
+						if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rental vehicles cannot be stored in faction garages!");
+						if(PlayerVehicle[carid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut bukan Vehicle Trans MHRP!");
 						
 						Vehicle_GetStatus(carid);
 						PlayerVehicle[carid][pVehFactStored] = FACTION_TRANSPORT;
@@ -537,11 +537,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
 						}
 					}
-					if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle dari Transportasi Nexodus milik anda di sekitar!");
+					if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle dari Transportasi MHRP milik anda di sekitar!");
 				}
                 case 2: //buy
                 {
-                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Beli Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Beli Vehicle",
                     "Model\tHarga\
                     \nTaxi\t$8500\
                     \n"GRAY"Cabbie\t"GRAY"$5000\
@@ -567,12 +567,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", list, "Hapus", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", list, "Hapus", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", "Anda No memiliki Vehicle Trans", "Close", "");
+						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", "Anda No memiliki Vehicle Trans", "Close", "");
 					}
 				}
             }
@@ -580,14 +580,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_TAKEOUT:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
 
             new id = GetVehicleIDStoredFactGarage(playerid, listitem, FACTION_TRANSPORT);
             if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
 
             if(!IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Garasi Trans!");
-            if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle ini bukan milik anda!");
+            if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
             PlayerVehicle[id][pVehParked] = -1;
             PlayerVehicle[id][pVehHouseGarage] = -1;
             PlayerVehicle[id][pVehHelipadGarage] = -1;
@@ -612,7 +612,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_BUY:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             if(!IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Garasi Trans!");
 
             // new count = 0;
@@ -627,28 +627,28 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0:// Taxi
                 {
-                    if(AccountData[playerid][pMoney] < 8500) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+                    if(AccountData[playerid][pMoney] < 8500) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi!");
                     TakePlayerMoneyEx(playerid, 8500);
                     VehicleFaction_Create(playerid, 420, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 8500);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
                 }
                 case 1:// Cabbie
                 {
-                    if(AccountData[playerid][pMoney] < 5000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+                    if(AccountData[playerid][pMoney] < 5000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi!");
                     TakePlayerMoneyEx(playerid, 5000);
                     VehicleFaction_Create(playerid, 438, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 5000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
                 }
                 case 2:// Stratum
                 {
-                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi!");
                     TakePlayerMoneyEx(playerid, 15000);
                     VehicleFaction_Create(playerid, 561, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 15000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
                 }
                 case 3:// Sentinel
                 {
-                    if(AccountData[playerid][pMoney] < 8000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No mencukupi!");
+                    if(AccountData[playerid][pMoney] < 8000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi!");
                     TakePlayerMoneyEx(playerid, 8000);
                     VehicleFaction_Create(playerid, 405, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 8000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
@@ -658,7 +658,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_DELETE:
 		{
 			if(!response) return 1;
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda bukan anggota Transportasi Nexodus");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda bukan anggota Transportasi MHRP");
 
 			new frmtdel[158], Cache:execute;
 			mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 4 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -678,7 +678,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "Anda berhasil menghapus Vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", havpid, GetVehicleModelName(havmods));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_TRANSPORT);
 
@@ -710,7 +710,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) 
             {
                 AccountData[playerid][menuShowed] = false;   
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
             }
 			switch(listitem)
 			{
@@ -722,7 +722,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     FactionBrankas[playerid][factionBrankasQuant] = 0;
 
                     new str[1218], amounts, itemname[64], tss[125];
-                    format(str, sizeof(str), "Nama Item\tJumlah\tBerat (-/-)\n");
+                    format(str, sizeof(str), "Nama Item\tamount\tBerat (-/-)\n");
                     mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `inventory` WHERE `ID`=%d", AccountData[playerid][pID]);
                     mysql_query(g_SQL, tss);
                     new rows = cache_num_rows();
@@ -735,20 +735,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                         "Anda No memiliki barang untuk disimpan!", "Close", "");
                     }
                 }
                 case 1: //withdraw
                 {
                     new str[128], amounts, itemname[64];
-                    format(str, sizeof(str), "Nama Item\tJumlah\tBerat (-/-)\n");
+                    format(str, sizeof(str), "Nama Item\tamount\tBerat (-/-)\n");
                     mysql_query(g_SQL, "SELECT * FROM `trans_brankas` WHERE `PID`=0");
                     if(cache_num_rows() > 0)
                     {
@@ -759,13 +759,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
-                        "No ada barang di brankas saat ini!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
+                        "No ada barang di Safe saat ini!", "Close", "");
                     }
                 }
 			}
@@ -794,8 +794,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "invQuantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 new shstr[528];
-                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\nJumlah di Bag: %d\nMohon masukkan berapa jumlah item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
             }
 		}
@@ -811,8 +811,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\nJumlah di Bag: %d\nNo dapat diisi kosong!\nMohon masukkan berapa jumlah item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nCannot be left empty!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -820,8 +820,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\nJumlah di Bag: %d\nHanya dapat diisi angka!\nMohon masukkan berapa jumlah item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nNumbers only!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -829,8 +829,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\nJumlah di Bag: %d\nJumlah No valid!\nMohon masukkan berapa jumlah item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\namount No valid!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -878,15 +878,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Model", FactionBrankas[playerid][factionBrankasModel]);
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
-                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\nJumlah tersimpan: %d\nMohon masukkan berapa jumlah yang ingin anda ambil:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
             }
             else 
             {
                 AccountData[playerid][menuShowed] = false;
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
-                "Brankas ini isinya kosong!", "Close", "");
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
+                "Safe ini isinya kosong!", "Close", "");
             }
 		}
 		case DIALOG_TRANSVAULT_OUT:
@@ -901,8 +901,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\nJumlah tersimpan: %d\nNo dapat diisi kosong!\nMohon masukkan berapa jumlah yang ingin anda ambil:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -910,8 +910,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\nJumlah tersimpan: %d\nHanya dapat diisi angka!\nMohon masukkan berapa jumlah yang ingin anda ambil:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -919,8 +919,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
             {
                 AccountData[playerid][menuShowed] = true;
-                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\nJumlah tersimpan: %d\nJumlah No valid!\nMohon masukkan berapa jumlah yang ingin anda ambil:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Brankas Trans",
+                format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\namount No valid!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Trans",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -966,7 +966,7 @@ public OnTransDeposit(playerid)
 /*DialogPages:TransSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Tansportasi Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Tansportasi MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk akses desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction`= 4 ORDER BY `Char_FactionRank` DESC");
@@ -977,8 +977,8 @@ public OnTransDeposit(playerid)
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No dapat mengatur jabatan sendiri!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan rank diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan",
-		"Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions",
+		"Please select a position to assign (enter numbers only):\
 		\n1. Magang\
 		\n2. Junior\
 		\n3. Senior\
@@ -991,7 +991,7 @@ public OnTransDeposit(playerid)
 DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Transportasi MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Kepala Transport untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 4 ORDER BY `Char_FactionRank` DESC");
@@ -1047,7 +1047,7 @@ DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
 					AccountData[i][pUsingUniform] = false;
 				SetPlayerSkin(i, AccountData[i][pSkin]);
 				RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Transportasi Nexodus!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Transportasi MHRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -1056,7 +1056,7 @@ DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
         \nNama: %s\
         \nRank: %s\
         \nLast Online: %s", fckname, TransRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",
         kckstr, "Close", "");
 
 		AccountData[playerid][pTempSQLFactMemberID] = -1;

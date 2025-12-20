@@ -244,7 +244,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     AccountData[playerid][pTempValue] = id;
                     AccountData[playerid][menuShowed] = true;
-                    ShowPlayerDialog(playerid, DIALOG_GUDANG_OPTION, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+                    ShowPlayerDialog(playerid, DIALOG_GUDANG_OPTION, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
                     "Open Warehouse\n"GRAY"Stop renting warehouse\nCheck rental status", "Select", "Cancel");
                 }
                 else 
@@ -253,7 +253,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     format(shstr, sizeof(shstr), "Rent\t"GREEN"%s / month", FormatMoney(GudangData[id][gudangPrice]));
 
                     AccountData[playerid][pTempValue] = id;
-                    ShowPlayerDialog(playerid, DIALOG_GUDANG_BUY, DIALOG_STYLE_LIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse %s", GudangData[id][gudangName]),
+                    ShowPlayerDialog(playerid, DIALOG_GUDANG_BUY, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse %s", GudangData[id][gudangName]),
                     shstr, "Select", "Cancel");
                 }
             }
@@ -327,12 +327,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             case 0:// Open warehouse
             {
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+                ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
                 "Store Item\n"GRAY"Take Item", "Select", "Cancel");
             }
             case 1: //stop renting
             {
-                Dialog_Show(playerid, GUDANG_STOPCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay",
+                Dialog_Show(playerid, GUDANG_STOPCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay",
                 "Are you sure you want to stop renting the warehouse?\nYour items will be stored safely. They will not be lost", "Yes", "No");
             }
             case 2: //check rental status
@@ -349,7 +349,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 new gdid = GudangNearest(playerid);
                 if(gdid != -1)
                 {
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", GudangData[gdid][gudangName]),
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", GudangData[gdid][gudangName]),
                     shstr, "Close", "");
                 }
             }
@@ -382,12 +382,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse", str, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse", str, "Select", "Cancel");
                 }
                 else
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
                     "You have no items to store!", "Close", "");
                 }
             }
@@ -406,11 +406,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(shstr, sizeof(shstr), "%s%s\t%d\t-\n", shstr, itemname, amounts);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse", shstr, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse", shstr, "Select", "Cancel");
                 }
                 else 
                 {
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
                     "There are no items in the warehouse at the moment!", "Close", "");
                 }
             }
@@ -441,7 +441,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             new shstr[526];
             format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse", shstr, "Input", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse", shstr, "Input", "Cancel");
         }
     }
     else if(dialogid == DIALOG_GUDANGVAULT_IN)
@@ -457,7 +457,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nCannot be empty!\nPlease enter the amount you want to store:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -466,7 +466,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nOnly numbers are allowed!\nPlease enter the amount you want to store:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -475,7 +475,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nInvalid amount!\nPlease enter the amount you want to store:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -525,7 +525,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             cache_get_value_name_int(listitem, "itemQuantity", GudangBrankas[playerid][gudangBrankasQuant]);
 
             format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in warehouse: %d\nPlease enter the amount you want to take:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
         }
     }
@@ -542,7 +542,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in warehouse: %d\nCannot be empty!\nPlease enter the amount you want to take:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -551,7 +551,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in warehouse: %d\nOnly numbers are allowed!\nPlease enter the amount you want to take:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -560,7 +560,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             AccountData[playerid][menuShowed] = true;
             format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in warehouse: %d\nInvalid amount!\nPlease enter the amount you want to take:", GudangBrankas[playerid][gudangBrankasTemp], GudangBrankas[playerid][gudangBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+            ShowPlayerDialog(playerid, DIALOG_GUDANGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -614,7 +614,7 @@ Dialog:GUDANG_STOPCONF(playerid, response, listitem, inputtext[])
     }
     else
     {
-        return ShowPlayerDialog(playerid, DIALOG_GUDANG_OPTION, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Warehouse",
+        return ShowPlayerDialog(playerid, DIALOG_GUDANG_OPTION, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Warehouse",
         "Open Warehouse\n"GRAY"Stop renting warehouse\nCheck rental status", "Select", "Cancel");
     }
     return 1;
@@ -706,7 +706,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.04;
     }
@@ -922,11 +922,11 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.005;
     }
@@ -1058,7 +1058,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.04;
     }
@@ -1274,11 +1274,11 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.005;
     }

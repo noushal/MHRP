@@ -168,7 +168,7 @@ new EmasPrice = 4;
 new BerlianPrice = 100;
 new MaterialPrice = 5;
 new AlumuniumPrice = 13;
-new KaretPrice = 5;
+new RubberPrice = 5;
 new KacaPrice = 10;
 new BajaPrice = 12;
 new AyamKemasPrice = 13;
@@ -183,7 +183,7 @@ new OldEmasPrice;
 new OldBerlianPrice;
 new OldMaterialPrice;
 new OldAlumuniumPrice;
-new OldKaretPrice;
+new OldRubberPrice;
 new OldKacaPrice;
 new OldBajaPrice;
 new OldAyamKemasPrice;
@@ -216,7 +216,7 @@ new bool:IsPlayerChangeSeat[MAX_PLAYERS] = { false, ... },
 new bool: PlayerVoting[MAX_PLAYERS] = { false, ... };
 
 new ListedVehObject[MAX_PLAYERS][MAX_VEHICLE_OBJECT], // Untuk menyimpan index id array vehicle object ke playerid
-    Player_EditingObject[MAX_PLAYERS], // Sebagai flagger untuk menandakan player sedang edit object atau No 
+    Player_EditingObject[MAX_PLAYERS], // Sebagai flagger untuk menandakan player sedang edit object or No 
     Player_EditVehicleObject[MAX_PLAYERS], // Variable Holder
     Player_EditVehicleObjectSlot[MAX_PLAYERS] // Variable Holder
 ;

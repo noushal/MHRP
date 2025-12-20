@@ -25,7 +25,7 @@ task Server_FeatureUpdate[1000]()
                 g_RestartTime = 0;
                 TextDrawHideForAll(gServerTextdraws[0]);
 
-                SendRconCommand("exit");
+                SendRconCommand("Exit");
             }
             case 3:
             {
@@ -188,7 +188,7 @@ ptask PlayerDelay[1000](playerid)
 		{
 			AccountData[playerid][pGunLic] = 0;
 			AccountData[playerid][pGunLicTime] = 0; // The user is expected to input a time, which is not translatable.
-			Info(playerid, "Your Firearms License has expired, please renew it at the Nexodus Police Department!");
+			Info(playerid, "Your Firearms License has expired, please renew it at the MHRP Police Department!");
 		}
 	}
 	if(AccountData[playerid][pHuntingLic] > 0)
@@ -197,7 +197,7 @@ ptask PlayerDelay[1000](playerid)
 		{
 			AccountData[playerid][pHuntingLic] = 0;
 			AccountData[playerid][pHuntingLicTime] = 0; // The user is expected to input a time, which is not translatable.
-			Info(playerid, "Your Hunting License has expired, please renew it at the Nexodus Government!");
+			Info(playerid, "Your Hunting License has expired, please renew it at the MHRP Government!");
 		}
 	}
 	// Sim Expired
@@ -207,7 +207,7 @@ ptask PlayerDelay[1000](playerid)
 		{
 			AccountData[playerid][pSimA] = 0;
 			AccountData[playerid][pSimATime] = 0; // The user is expected to input a time, which is not translatable.
-			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class A Driver's License is no longer valid, you can renew it at the Nexodus Police Department");
+			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class A Driver's License is no longer valid, you can renew it at the MHRP Police Department");
 		}
 	}
 	if(AccountData[playerid][pSimB] > 0)
@@ -216,7 +216,7 @@ ptask PlayerDelay[1000](playerid)
 		{
 			AccountData[playerid][pSimB] = 0;
 			AccountData[playerid][pSimBTime] = 0; // The user is expected to input a time, which is not translatable.
-			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class B Driver's License is no longer valid, you can renew it at the Nexodus Police Department");
+			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class B Driver's License is no longer valid, you can renew it at the MHRP Police Department");
 		}
 	}
 	if(AccountData[playerid][pSimC] > 0)
@@ -225,16 +225,16 @@ ptask PlayerDelay[1000](playerid)
 		{
 			AccountData[playerid][pSimC] = 0;
 			AccountData[playerid][pSimCTime] = 0; // The user is expected to input a time, which is not translatable.
-			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class C Driver's License is no longer valid, you can renew it at the Nexodus Police Department");
+			SendClientMessageEx(playerid, -1, ""YELLOW"INFORMATION:"WHITE" Your Class C Driver's License is no longer valid, you can renew it at the MHRP Police Department");
 		}
 	}
-	// SKS Expired Checking
+	// Credit Hour Expired Checking
 	if(AccountData[playerid][pSKS] > 0)
 	{
 		if(AccountData[playerid][pSKSTime] != 0 && AccountData[playerid][pSKSTime] <= gettime())
 		{
-			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Certificate of Good Health", "Your Certificate of Good Health has expired.\
-			\nYou are required to renew it at a Nexodus EMS Partner if you wish.", "Close", "");
+			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Certificate of Good Health", "Your Certificate of Good Health has expired.\
+			\nYou are required to renew it at a MHRP EMS Partner if you wish.", "Close", "");
 			AccountData[playerid][pSKS] = 0;
 			AccountData[playerid][pSKSTime] = 0; // The user is expected to input a time, which is not translatable.
 			format(AccountData[playerid][pSKSNameDoc], 32, "None");
@@ -242,13 +242,13 @@ ptask PlayerDelay[1000](playerid)
 			format(AccountData[playerid][pSKSReason], 32, "None");
 		}
 	}
-	// SKCK Expired Checking
+	// Police Clearance Certificate Expired Checking
 	if(AccountData[playerid][pSKCK] > 0)
 	{
 		if(AccountData[playerid][pSKCKTime] != 0 && AccountData[playerid][pSKCKTime] <= gettime())
 		{
-			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Police Record Certificate", "Your Police Record Certificate/SKCK has expired.\
-			\nYou are required to renew it at the Nexodus Police Department if you wish.", "Close", "");
+			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Record Certificate", "Your Police Record Certificate/Police Clearance Certificate has expired.\
+			\nYou are required to renew it at the MHRP Police Department if you wish.", "Close", "");
 			AccountData[playerid][pSKCK] = 0;
 			AccountData[playerid][pSKCKTime] = 0; // The user is expected to input a time, which is not translatable.
 			format(AccountData[playerid][pSKCKNamePol], 32, "None");
@@ -261,8 +261,8 @@ ptask PlayerDelay[1000](playerid)
 	{
 		if(AccountData[playerid][pBPJSTime] != 0 && AccountData[playerid][pBPJSTime] <= gettime())
 		{
-			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Nexodus Health Card", "Your Nexodus Health Card/BPJS has expired.\
-			\nYou are required to renew it at a Nexodus EMS Partner if you wish.", "Close", "");
+			Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- MHRP Health Card", "Your MHRP Health Card/BPJS has expired.\
+			\nYou are required to renew it at a MHRP EMS Partner if you wish.", "Close", "");
 			AccountData[playerid][pBPJS] = 0;
 			AccountData[playerid][pBPJSTime] = 0; // The user is expected to input a time, which is not translatable.
 			format(AccountData[playerid][pBPJSLevel], 32, "None");

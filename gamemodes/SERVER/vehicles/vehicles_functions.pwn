@@ -274,13 +274,13 @@ stock ShowPlayerVehicleImpound(playerid, otherid)
 	}
 	if(count == 0)
 	{
-		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Impound", "That player has no vehicles in the impound!", "Close", ""), PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
+		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Impound", "That player has no vehicles in the impound!", "Close", ""), PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
 	}
 	
 	if(AccountData[playerid][pFaction] == FACTION_POLICE)
 	{
-		ShowPlayerDialog(playerid, DIALOG_POLICE_TAKE_IMPOUND, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)), shstr, "Select", "Cancel");
-	} else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)), shstr, "Select", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_POLICE_TAKE_IMPOUND, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)), shstr, "Select", "Cancel");
+	} else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)), shstr, "Select", "Cancel");
 	return 1;
 }
 
@@ -889,7 +889,7 @@ Vehicle_ShowBagasi(playerid, vehid)
 		ItemName[32],
 		ModelID,
 		Quants;
-	format(jljs, sizeof(jljs), "Nama Item\tJumlah\tBerat (%.3f/30 kg)\n", PlayerVehicle[vehid][pVehCapacity]);
+	format(jljs, sizeof(jljs), "Nama Item\tamount\tBerat (%.3f/30 kg)\n", PlayerVehicle[vehid][pVehCapacity]);
 	if(rows)
 	{
 		for(new i; i < rows; ++i)
@@ -1988,7 +1988,7 @@ public OnLoadVehicleMod(vehid)
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], PlayerVehicle[vehid][pVehPhysic], -0.066, -0.400, 0.850, 0.000, -8.509, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, "{ff748c} PESAN MELALUI", 130, "Arial Black", 18, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, "{ff748c} Message MELALUI", 130, "Arial Black", 18, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], PlayerVehicle[vehid][pVehPhysic], 0.000, -1.241, 0.619, 0.100, -64.000, 270.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][4] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][4], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);

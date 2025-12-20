@@ -50,7 +50,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(IsPlayerInRangeOfPoint(playerid, 2.0, 111.3999, -1895.6553, 2.9408) && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
             {
-                Dialog_Show(playerid, FishermanBoatSpawn, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Rent a Boat",
+                Dialog_Show(playerid, FishermanBoatSpawn, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Rent a Boat",
                 "Boat Type\tPrice\
                 \nReefer\t$150\
                 \n"YELLOW"~> Press this when you are done using the rental boat", "Rent", "Cancel");

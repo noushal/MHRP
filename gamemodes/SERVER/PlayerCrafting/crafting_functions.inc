@@ -1095,7 +1095,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(AccountData[playerid][pFamily] < 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a family!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
 
-            ShowPlayerDialog(playerid, DIALOG_CRAFTING, DIALOG_STYLE_LIST, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", 
+            ShowPlayerDialog(playerid, DIALOG_CRAFTING, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Crafting", 
             "Kevlar\
             \n"GRAY"Colt 45\
             \nDesert Eagle\
@@ -1116,10 +1116,10 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
     if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
     if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot craft!");
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+    if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
     "Error: Cannot be empty!\nPlease enter the keyword/password to craft the weapon:", "Input", "Cancel");
 
-    if(IsNumeric(inputtext)) if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+    if(IsNumeric(inputtext)) if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
     "Error: Cannot be a number!\nPlease enter the keyword/password to craft the weapon:", "Input", "Cancel");
     
     new jskc[600];
@@ -1141,7 +1141,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"),
                 Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Berlian"), Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Kaca"), 
                 Inventory_Count(playerid, "Kayu Kemas"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 4: // MP5
             {
@@ -1152,7 +1152,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Aluminum: "ORANGE"%d/75\
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Kayu Kemas"), 
                 Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 5: // AK
             {
@@ -1162,7 +1162,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Steel: "ORANGE"%d/150\
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Kayu Kemas"), 
                 Inventory_Count(playerid, "Baja"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 6: // TEC
             {
@@ -1177,7 +1177,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n\n"YELLOW"( Are you sure you want to craft this item? )",
                 Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Tembaga"),
                 Inventory_Count(playerid, "Emas"), Inventory_Count(playerid, "Berlian"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
         }
     }
@@ -1213,7 +1213,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Clothes: "ORANGE"%d/100\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"),
                     Inventory_Count(playerid, "Kayu Kemas"), Inventory_Count(playerid, "Pakaian"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 1: // Colt
                 {
@@ -1224,7 +1224,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Packed Wood: "ORANGE"%d/8\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Tembaga"),
                     Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Kayu Kemas"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 2: // Desert Eagle
                 {
@@ -1235,26 +1235,26 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Packed Wood: "ORANGE"%d/20\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Baja"),
                     Inventory_Count(playerid, "Kaca"), Inventory_Count(playerid, "Kayu Kemas"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 3: // Shotgun
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 4: // MP5
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 5: // AK47
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 6: // TEC-9
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
             }

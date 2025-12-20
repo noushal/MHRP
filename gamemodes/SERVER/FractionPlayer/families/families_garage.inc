@@ -214,7 +214,7 @@ CMD:editfamgarkot(playerid, params[])
         strunpack(FamiliesGarage[id][gFamName], fgname);
         gFamRefresh(id);
         FamiliesGarkot_Save(id);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah mengatur Garasi Keluarga ID: %d menjadi milik Keluarga ID: %d", GetAdminName(playerid), id, famid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah mengatur Garasi Keluarga ID: %d to milik Keluarga ID: %d", GetAdminName(playerid), id, famid);
     }
     else if(!strcmp(type, "position", true))
     {
@@ -344,7 +344,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                             }
                         }
                     }
-                    Dialog_Show(playerid, DialogFamiliesGarage, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Nexodus Roleplay "WHITE"- Garasi %s", FamiliesGarage[i][gFamName]), twsmk, "Select", "Cancel");
+                    Dialog_Show(playerid, DialogFamiliesGarage, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"MHRP Roleplay "WHITE"- Garasi %s", FamiliesGarage[i][gFamName]), twsmk, "Select", "Cancel");
                 } else ShowTDN(playerid, NOTIFICATION_ERROR, "Hanya anggota keluarga terkait yang dapat menggunakan garasi!");
                 HideShortKey(playerid);
             }

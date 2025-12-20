@@ -5,7 +5,7 @@
 #define index_dbox 125
 #define index_dmodel 143
 #define index_dnama 152
-#define index_djumlah 134
+#define index_damount 134
 
 new NearestItems[MAX_PLAYERS][MAX_LISTED_ITEMS];
 enum droppedItems
@@ -544,7 +544,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	{
 		case DialogDropItem:
 		{
-			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda membatalkan pilihan");
+			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection");
 			new 
 				itemid = AccountData[playerid][pSelectItem],
 				str[32],
@@ -555,12 +555,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				if(isnull(inputtext))
-				return format(str, sizeof str, "Item: %s - Jumlah : %dx\n\nMohon masukan jumlah yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
+				return format(str, sizeof str, "Item: %s - amount : %dx\n\nMohon masukan amount yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
 
 				if(strval(inputtext) < 1 || strval(inputtext) > InventoryData[playerid][itemid][invQuantity])
-				return format(str, sizeof str, "ERROR: Kamu No memiliki barang sebanyak itu\n\nItem: %s - Jumlah : %dx\n\nMohon masukan jumlah yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
+				return format(str, sizeof str, "ERROR: Kamu No memiliki barang sebanyak itu\n\nItem: %s - amount : %dx\n\nMohon masukan amount yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
 
 				DropPlayerItem(playerid, itemid, strval(inputtext));
 			}
@@ -601,7 +601,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
             shstr = "";
 
-            format(shstr, sizeof(shstr), "Nama Item\tJumlah Item\tBerat Item (kg)\n");
+            format(shstr, sizeof(shstr), "Nama Item\tamount Item\tBerat Item (kg)\n");
             for(new i = 0; i < MAX_DROPPED_ITEMS; i++) if (count < MAX_LISTED_ITEMS && DroppedItems[i][droppedModel] && IsPlayerInRangeOfPoint(playerid, 1.5, DroppedItems[i][droppedPos][0], DroppedItems[i][droppedPos][1], DroppedItems[i][droppedPos][2]) && GetPlayerInterior(playerid) == DroppedItems[i][droppedInt] && GetPlayerVirtualWorld(playerid) == DroppedItems[i][droppedWorld])
             {
                 format(shstr, sizeof(shstr), "%s%s\t%d\t%.3f kg\n", shstr, DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity], GetItemWeight(DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity]));
@@ -616,7 +616,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
             }
-            else ShowPlayerDialog(playerid, DIALOG_ITEM_PICKUP, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pickup Item", shstr, "Ambil", "Cancel");
+            else ShowPlayerDialog(playerid, DIALOG_ITEM_PICKUP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pickup Item", shstr, "take", "Cancel");
         }
     }
 	return 1;
@@ -635,7 +635,7 @@ stock OpenDropItemTD(playerid)
         PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_dbox + i]);
         PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][index_dmodel + i]);
         PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][index_dnama + i]);
-        PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][index_djumlah + i]);
+        PlayerTextDrawHide(playerid, Inv_Textdraw[playerid][index_damount + i]);
     }
     id = Item_Nearest(playerid);
     if(id != -1)
@@ -648,13 +648,13 @@ stock OpenDropItemTD(playerid)
 
                 //format(shstr, sizeof(shstr), "%s%s\t%d\t%.3f kg\n", shstr, DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity], GetItemWeight(DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity]));
                 PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][index_dnama + count], sprintf("%s", DroppedItems[i][droppedItem]));
-                PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][index_djumlah + count], sprintf("%d", DroppedItems[i][droppedQuantity]));
+                PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][index_damount + count], sprintf("%d", DroppedItems[i][droppedQuantity]));
                 PlayerTextDrawSetPreviewModel(playerid, Inv_Textdraw[playerid][index_dmodel + count], DroppedItems[i][droppedModel]);
 
                 PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_dbox+ count]);
                 PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_dmodel + count]);
                 PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_dnama + count]);
-                PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_djumlah + count]);
+                PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][index_damount + count]);
 
                 count++;
             }
@@ -700,7 +700,7 @@ FUNC::TakeItems(playerid, listitem)
                 }
                 if (giveAmount > bnk || giveAmount < 1) 
                 {
-                    return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+                    return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
                 }
                 DropPlayerItem(playerid, itemid, giveAmount);
                 AccountData[playerid][pSelectItem] = -1;
@@ -722,7 +722,7 @@ FUNC::TakeItems(playerid, listitem)
             }
             if (giveAmount > bnk || giveAmount < 1) 
             {
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Jumlah item yang anda masukan No cukup sesuai item anda.");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
             }
             DropPlayerItem(playerid, itemid, giveAmount);
             AccountData[playerid][pSelectItem] = -1;

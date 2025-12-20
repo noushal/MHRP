@@ -44,7 +44,7 @@ CMD:modif(playerid, params[])
         if(AccountData[playerid][pFactionRank] < 3) // Dibawah Senior
         {
             format(minsty, sizeof(minsty), ""WHITE"Change Vehicle Color\n");
-            ShowPlayerDialog(playerid, DIALOG_MODIF, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Modification", minsty, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_MODIF, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Modification", minsty, "Select", "Cancel");
         }
         else
         {
@@ -68,7 +68,7 @@ CMD:modif(playerid, params[])
             format(minsty, sizeof(minsty), "%s"WHITE"Upgrade Vehicle\n", minsty);
             format(minsty, sizeof(minsty), "\n%s"RED"> Remove Hydraulic\n", minsty);
             format(minsty, sizeof(minsty), "%s"RED"> Remove Nitro\n", minsty);
-            ShowPlayerDialog(playerid, DIALOG_MODIF, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Modification", minsty, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_MODIF, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Modification", minsty, "Select", "Cancel");
         }
     }
     else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not in the Modif Area!");
@@ -268,7 +268,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInDynamicArea(playerid, Bengkel_Stuff[BengkelLocker]) && AccountData[playerid][pDutyBengkel])
             {
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_LOCKER, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Locker",
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_LOCKER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Locker",
                 "Normal Clothes\ 
                 \n"GRAY"Work Clothes", "Select", "Cancel");
             }
@@ -277,7 +277,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Manager Bengkel untuk dapat Craft!");
                 
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASITEM, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Items",
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASITEM, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Items",
                 "Item Name\tDescription\
                 \nRepair Kits\tTo repair vehicle engines and bodies\
                 \n"GRAY"Tools Kit\t"GRAY"To repair vehicle engines but not bodies", "Select", "Cancel");
@@ -288,14 +288,14 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "A nearby player is opening the safe!");
 
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 "Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
             }
 
             if(IsPlayerInDynamicArea(playerid, Bengkel_Stuff[BengkelDesk]))
             {
                 if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Head rank required to access the desk!");
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BOSDESK, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Boss Desk",
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BOSDESK, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boss Desk",
                 "Invite\
                 \n"GRAY"Manage Position\
                 \nKick\
@@ -307,7 +307,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInRangeOfPoint(playerid, 2.0, Bengkel_Stuff[bengkelgaragePos][0], Bengkel_Stuff[bengkelgaragePos][1], Bengkel_Stuff[bengkelgaragePos][2]) && AccountData[playerid][pDutyBengkel])
             {
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_GARAGE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Garage",
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_GARAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Garage",
                 "Take Out Vehicle\
                 \n"GRAY"Store Vehicle\
                 \nBuy Vehicle\
@@ -343,13 +343,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", "There are no players nearby!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", "There are no players nearby!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_INVITE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
 
                 }
-                case 1:// Kelola Jabatan
+                case 1:// Manage Positions
                 {
                     mysql_query(g_SQL, "SELECT * FROM player_characters WHERE Char_Faction = 5 ORDER BY Char_FactionRank DESC");
 
@@ -367,12 +367,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, BengkelRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_BENGKELSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BENGKELSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", "No Workshop Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "No Workshop Members!", "Close", "");
                     }
                 }
                 case 2:// Kick Offline / Online
@@ -393,12 +393,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, BengkelRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_BENGKELKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BENGKELKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", "No Workshop Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "No Workshop Members!", "Close", "");
                     }
                 }
                 case 3:// Anggota Online
@@ -423,23 +423,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                     format(lstr, sizeof lstr, "%s\n", lstr);
-                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Anggota", lstr, "Close", "");
+                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Anggota", lstr, "Close", "");
                 }
                 case 4:// Saldo Finansial
                 {
                     new frmxt[158];
                     format(frmxt, sizeof(frmxt), "Perusahaan Bengkel MHRP saat ini memiliki saldo sebesar:\
                     \n"DARKGREEN"%s", FormatMoney(BengkelMoneyVault));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bengkel Money", frmxt, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Bengkel Money", frmxt, "Close", "");
                 }
                 case 5:// Deposit Saldo
                 {
-                    ShowPlayerDialog(playerid, DIALOG_DEPOSIT_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bengkel Deposit",
+                    ShowPlayerDialog(playerid, DIALOG_DEPOSIT_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Bengkel Deposit",
                     "Mohon masukkan nominal deposit untuk saldo perusahaan:", "Input", "Cancel");
                 }
                 case 6:// Withdraw Saldo
                 {
-                    ShowPlayerDialog(playerid, DIALOG_WITHDRAW_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bengkel Withdraw",
+                    ShowPlayerDialog(playerid, DIALOG_WITHDRAW_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Bengkel Withdraw",
                     "Mohon masukkan nominal penarikan tunai dari saldo perusahaan:", "Input", "Cancel");
                 }
             }
@@ -450,7 +450,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk akses desk!");
             new depocash = strval(inputtext), frmtmny[128];
-            if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang anda No sebanyak itu!");
+            if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No sebanyak itu!");
             if(depocash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat memasukkan nominal kurang dari $1 untuk deposit!");
             TakePlayerMoneyEx(playerid, depocash);
             BengkelMoneyVault += depocash;
@@ -464,7 +464,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk akses desk!");
             new withdrawcash = strval(inputtext), frmtmny[128];
-            if(withdrawcash > BengkelMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "Uang perusahaan No sebanyak itu!");
+            if(withdrawcash > BengkelMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money perusahaan No sebanyak itu!");
             if(withdrawcash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat memasukkan nominal kurang dari $1 untuk withdraw!");
             BengkelMoneyVault -= withdrawcash;
             GivePlayerMoneyEx(playerid, withdrawcash);
@@ -512,13 +512,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_BENGVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BENGVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                         "You don't have any items to store!", "Close", "");
                     }
                 }
@@ -536,13 +536,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_BENGVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BENGVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -573,7 +573,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -590,7 +590,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nCannot be empty!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -599,7 +599,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nOnly numbers are allowed!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -608,7 +608,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nInvalid amount!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -661,13 +661,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
             }
             else 
             {
                 AccountData[playerid][menuShowed] = false;
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 "This safe is empty!", "Close", "");
             }
         }
@@ -684,7 +684,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nCannot be empty!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -693,7 +693,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nOnly numbers are allowed!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -702,7 +702,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nInvalid amount!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_BENGVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -802,7 +802,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, BengkelRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
                 kckstr, "Close", "");
 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -823,7 +823,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot set a position for a rank higher than yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position",
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position",
                 "Please select the position to be set (enter numbers only):\n\
                 1. Intern\n\
                 2. Junior\n\
@@ -839,7 +839,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Workshop!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Workshop Manager rank required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be empty!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -849,7 +849,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Head\n\
             6. Head of Workshop", "Set", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Only numbers can be entered!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -859,7 +859,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Head\n\
             6. Head of Workshop", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be less than 1 or higher than your position!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -902,7 +902,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_BENGKEL_BRANKASITEM:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP Workshop!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return 1;
             switch(listitem)
@@ -915,7 +915,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Tembaga: "ORANGE"%d/15\
                     \n"WHITE"Petrol: "ORANGE"%d/1\
                     \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Petrol"));
-                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
                 }
                 case 1:// Tools
                 {
@@ -925,7 +925,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Tembaga: "ORANGE"%d/15\
                     \n"WHITE"Pure Oil: "ORANGE"%d/1\
                     \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Pure Oil"));
-                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
                 }
             }
             AccountData[playerid][pTempValue] = listitem;
@@ -933,7 +933,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_BENGKEL_BRANKASCONF:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP Workshop!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             switch(AccountData[playerid][pTempValue])
             {
@@ -963,14 +963,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_BENGKEL_BRANKASREPAIRKIT:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP Workshop!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
 
             new option[128], amount;
             if(sscanf(inputtext, "s[128]d", option, amount))
             {
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASREPAIRKIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe", "Please follow this format:\n[take] [amount] or [depo] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASREPAIRKIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
                 return 1;
             }
             if(!strcmp(option, "take", true))
@@ -988,7 +988,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 ShowItemBox(playerid, sprintf("ADDED %dx", amount), "REPAIR KIT", 19921);
                 BrankasBengkel_Save();
             }
-            if(!strcmp(option, "depo", true))
+            if(!strcmp(option, "deposit", true))
             {
                 new price = 350;
                 new bayar = amount * price;
@@ -1005,14 +1005,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_BENGKEL_BRANKASTOOLSKIT:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP Workshop!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
 
             new option[128], amount;
             if(sscanf(inputtext, "s[128]d", option, amount))
             {
-                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASTOOLSKIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Safe", "Please follow this format:\n[take] [amount] or [depo] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASTOOLSKIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
                 return 1;
             }
             if(!strcmp(option, "take", true))
@@ -1030,7 +1030,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 ShowItemBox(playerid, sprintf("ADDED %dx", amount), "TOOLS KIT", 19918);
                 BrankasBengkel_Save();
             }
-            if(!strcmp(option, "depo", true))
+            if(!strcmp(option, "deposit", true))
             {
                 new price = 200;
                 new bayar = amount * price;
@@ -1048,7 +1048,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_BENGKEL_PANEL:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP Workshop!");
             new targetid = AccountData[playerid][pTarget];
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
             if(!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!");
@@ -1109,7 +1109,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             format(list, sizeof(list), "%s%d\t%s\t%s", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                         } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_BENGKELTAKEVEH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Garage", list, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_BENGKELTAKEVEH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Garage", list, "Select", "Cancel");
                 }
                 case 1:// simpan Vehicle
                 {
@@ -1133,11 +1133,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
                         }
                     }
-                    if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no Nexodus Workshop vehicles of yours nearby!");
+                    if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no MHRP Workshop vehicles of yours nearby!");
                 }
                 case 2:// Beli Vehicle
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BENGKELBUYVEH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Get Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_BENGKELBUYVEH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Get Vehicle",
                     "Model\
                     \nTow Truck\
                     \n"GRAY"Rumpo\
@@ -1163,12 +1163,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(list, sizeof(list), "%s%d\t%s\n", list, hapvid, GetVehicleModelName(hapmod));
                         }
-                        ShowPlayerDialog(playerid, DIALOG_BENGKELDELCAR, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BENGKELDELCAR, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a Workshop vehicle!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a Workshop vehicle!", "Close", "");
                     }
                 }
             }
@@ -1176,7 +1176,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_BENGKELDELCAR:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of Nexodus Workshop!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Workshop!");
             
             new frmtdel[159], Cache:execute;
             mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 5 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -1193,7 +1193,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", hapvid, GetVehicleModelName(hapmods));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_MECHANIC);
 
@@ -1300,7 +1300,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1:
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_CLOTHES, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Workshop Locker",
+                    ShowPlayerDialog(playerid, DIALOG_BENGKEL_CLOTHES, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Locker",
                     "Workshop 1\n"GRAY"Workshop 2\nWorkshop 3", "Select", "Cancel");
                 }
             }
@@ -1321,46 +1321,46 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_COLOROPTION:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
             {
                 case 0:// Ganti Warna
                 {
-                    ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 1", color_string, "Input", "Cancel");
-                    // ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 1", "Please enter the Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 1", color_string, "Input", "Cancel");
+                    // ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 1", "Please enter the Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
                 }
                 case 1:// Paintjob
                 {
-                    ShowPlayerDialog(playerid, DIALOG_MODIF_PAINTJOB, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paint Job", "Please enter the vehicle's Paintjob ID in the field below:\n"YELLOW"(0 - 1 - 2 (3 to Restore to Default))", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_MODIF_PAINTJOB, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paint Job", "Please enter the vehicle's Paintjob ID in the field below:\n"YELLOW"(0 - 1 - 2 (3 to Restore to Default))", "Input", "Cancel");
                 }
             }
         }
         case DIALOG_MODIF_WARNA1:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             
             AccountData[playerid][pMechColor1] = floatround(strval(inputtext));
 
             if(AccountData[playerid][pMechColor1] < 0 || AccountData[playerid][pMechColor1] > 255)
-                return ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 1", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 1", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
             
-            ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 2", color_string, "Input", "Cancel");
-            // ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 2", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 2", color_string, "Input", "Cancel");
+            // ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 2", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
         }
         case DIALOG_MODIF_WARNA2:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
 
             AccountData[playerid][pMechColor2] = floatround(strval(inputtext));
 
             if(AccountData[playerid][pMechColor2] < 0 || AccountData[playerid][pMechColor2] > 255)
-                return ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Color 2", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_MODIF_WARNA2, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Color 2", "Please enter a Color ID from 1 - 255\n"YELLOW"(Enter Below):", "Input", "Cancel");
 
             new vehicleid = GetPlayerVehicleID(playerid);
             foreach(new ii : PvtVehicles)
@@ -1376,14 +1376,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_PAINTJOB:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
 
             AccountData[playerid][pMechColor1] = floatround(strval(inputtext));
 
             if(AccountData[playerid][pMechColor1] < 0 || AccountData[playerid][pMechColor1] > 3)
-                return ShowPlayerDialog(playerid, DIALOG_MODIF_PAINTJOB, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Paint Job", "ERROR: 0 - 1- 2 (3 to restore to default)\n\nPlease enter the vehicle's Paintjob ID in the field below:", "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_MODIF_PAINTJOB, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Paint Job", "ERROR: 0 - 1- 2 (3 to restore to default)\n\nPlease enter the vehicle's Paintjob ID in the field below:", "Input", "Cancel");
 
             new vehicleid = GetPlayerVehicleID(playerid);
             foreach(new ii : PvtVehicles)
@@ -1398,58 +1398,58 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
             {
                 case 0:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_COLOROPTION, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Change Vehicle Color", "Change Vehicle Color\nVehicle Paint Job", "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_COLOROPTION, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Vehicle Color", "Change Vehicle Color\nVehicle Paint Job", "Select", "Cancel");
 				}
 				case 1:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_VELG, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Velg", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED"> Kembalikan Menjadi Standart", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_VELG, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Velg", "Offroad\nMega\nWires\nTwist\nGrove\nImport\nAtomic\nAhab\nVirtual\nAccess\nTrance\nShadow\nRimshine\nClassic\nCutter\nSwitch\nDollar\n"RED"> Kembalikan to Standart", "Confirm", "back");
 				}
 				case 2:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_SPOILER,DIALOG_STYLE_LIST,""NEXODUS"Mallu Hub Roleplay"WHITE" - Spoiler","Wheel Arc. Alien Spoiler\nWheel Arc. X-Flow Spoiler\nTransfender Win Spoiler\nTransfender Fury Spoiler\nTransfender Alpha Spoiler\nTransfender Pro Spoiler\nTransfender Champ Spoiler\nTransfender Race Spoiler\nTransfender Drag Spoiler\n"RED"> Restore to Standard","Choose","back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_SPOILER,DIALOG_STYLE_LIST,""MHRP"Mallu Hub Roleplay"WHITE" - Spoiler","Wheel Arc. Alien Spoiler\nWheel Arc. X-Flow Spoiler\nTransfender Win Spoiler\nTransfender Fury Spoiler\nTransfender Alpha Spoiler\nTransfender Pro Spoiler\nTransfender Champ Spoiler\nTransfender Race Spoiler\nTransfender Drag Spoiler\n"RED"> Restore to Standard","Choose","back");
 				}
 				case 3:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_HOODS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Hoods", "Fury\nChamp\nRace\nWorx\n", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_HOODS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Hoods", "Fury\nChamp\nRace\nWorx\n", "Confirm", "back");
 				}
 				case 4:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_VENTS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Venst", "Oval\nSquare\n", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_VENTS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Venst", "Oval\nSquare\n", "Confirm", "back");
 				}
 				case 5:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_LIGHTS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Lights", "Round\nSquare", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_LIGHTS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Lights", "Round\nSquare", "Confirm", "back");
 				}
 				case 6:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_EXHAUSTS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Exhaust", "Wheel Arc. Alien exhaust\nWheel Arc. X-Flow exhaust\nLow Co. Chromer exhaust\nLow Co. Slamin exhaust\nTransfender Large exhaust\nTransfender Medium exhaust\nTransfender Small exhaust\nTransfender Twin exhaust\nTransfender Upswept exhaust\n"RED"> Restore to Standard", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_EXHAUSTS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Exhaust", "Wheel Arc. Alien exhaust\nWheel Arc. X-Flow exhaust\nLow Co. Chromer exhaust\nLow Co. Slamin exhaust\nTransfender Large exhaust\nTransfender Medium exhaust\nTransfender Small exhaust\nTransfender Twin exhaust\nTransfender Upswept exhaust\n"RED"> Restore to Standard", "Confirm", "back");
 				}
 				case 7:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_FRONT_BUMPERS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Front Bumper", "Wheel Arc. Alien Bumper\nWheel Arc. X-Flow Bumper\nLow co. Chromer Bumper\nLow co. Slamin Bumper\n"RED"> Restore to Standard", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_FRONT_BUMPERS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Front Bumper", "Wheel Arc. Alien Bumper\nWheel Arc. X-Flow Bumper\nLow co. Chromer Bumper\nLow co. Slamin Bumper\n"RED"> Restore to Standard", "Confirm", "back");
 				}
 				case 8:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_REAR_BUMPERS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Rear Bumper", "Wheel Arc. Alien Bumper\nWheel Arc. X-Flow Bumper\nLow co. Chromer Bumper\nLow co. Slamin Bumper\n"RED"> Restore to Standard", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_REAR_BUMPERS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Rear Bumper", "Wheel Arc. Alien Bumper\nWheel Arc. X-Flow Bumper\nLow co. Chromer Bumper\nLow co. Slamin Bumper\n"RED"> Restore to Standard", "Confirm", "back");
 				}
 				case 9:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_ROOFS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Roofs", "Wheel Arc. Alien\nWheel Arc. X-Flow\nLow Co. Hardtop Roof\nLow Co. Softtop Roof\nTransfender Roof Scoop\n"RED"> Restore to Standard", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_ROOFS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Roofs", "Wheel Arc. Alien\nWheel Arc. X-Flow\nLow Co. Hardtop Roof\nLow Co. Softtop Roof\nTransfender Roof Scoop\n"RED"> Restore to Standard", "Confirm", "back");
 				}
 				case 10:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_SIDE_SKIRTS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Side Skirts", "Wheel Arc. Alien Side Skirt\nWheel Arc. X-Flow Side Skirt\nLocos Chrome Strip\nLocos Chrome Flames\nLocos Chrome Arches \nLocos Chrome Trim\nLocos Wheelcovers\nTransfender Side Skirt\n"RED"> Restore to Standard", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_SIDE_SKIRTS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Side Skirts", "Wheel Arc. Alien Side Skirt\nWheel Arc. X-Flow Side Skirt\nLocos Chrome Strip\nLocos Chrome Flames\nLocos Chrome Arches \nLocos Chrome Trim\nLocos Wheelcovers\nTransfender Side Skirt\n"RED"> Restore to Standard", "Confirm", "back");
 				}
 				case 11:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_BULLBARS, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Bullbas", "Locos Chrome Grill\nLocos Chrome Bars\nLocos Chrome Lights \nLocos Chrome Bullbar", "Confirm", "back");
+					ShowPlayerDialog(playerid, DIALOG_MODIF_BULLBARS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Bullbas", "Locos Chrome Grill\nLocos Chrome Bars\nLocos Chrome Lights \nLocos Chrome Bullbar", "Confirm", "back");
 				}
 				case 12:
 				{
@@ -1517,7 +1517,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 16:
 				{
-					ShowPlayerDialog(playerid, DIALOG_MODIF_NEON, DIALOG_STYLE_LIST,""NEXODUS"Mallu Hub Roleplay"WHITE" - Neon",
+					ShowPlayerDialog(playerid, DIALOG_MODIF_NEON, DIALOG_STYLE_LIST,""MHRP"Mallu Hub Roleplay"WHITE" - Neon",
                     "Red\
                     \n"GRAY"Blue\
                     \nGreen\
@@ -1528,7 +1528,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
                 case 17:
                 {
-                    ShowPlayerDialog(playerid, DIALOG_UPGRADE, DIALOG_STYLE_TABLIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Upgrade Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_UPGRADE, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Upgrade Vehicle",
                     "Engine Upgrade\t$10000\
                     \n"GRAY"Body Upgrade\t"GRAY"$5000", "Upgrade", "Cancel");
                 }
@@ -1568,7 +1568,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_VELG:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -1865,7 +1865,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_SPOILER:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -2187,7 +2187,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_HOODS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -2291,7 +2291,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_VENTS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -2362,7 +2362,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_LIGHTS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -2420,7 +2420,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_EXHAUSTS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -2834,7 +2834,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_FRONT_BUMPERS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -3079,7 +3079,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_REAR_BUMPERS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -3324,7 +3324,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_ROOFS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -3541,7 +3541,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_SIDE_SKIRTS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -3859,7 +3859,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_BULLBARS:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -3937,7 +3937,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_UPGRADE:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             switch(listitem)
             {
@@ -3964,7 +3964,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_MODIF_NEON:
         {
-            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of NEXODUS WORKSHOP!");
+            if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of MHRP WORKSHOP!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             switch(listitem)
@@ -4771,7 +4771,7 @@ SavePVComponents(vehicleid, componentid)
 /*DialogPages:BengkelSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 5 ORDER BY `Char_FactionRank` DESC");
@@ -4782,8 +4782,8 @@ SavePVComponents(vehicleid, componentid)
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No dapat mengatur jabatan sendiri!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan rank diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan",
-        "Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\n\
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_BENGKEL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions",
+        "Please select a position to assign (enter numbers only):\n\
         1. Magang\n\
         2. Junior\n\
         3. Senior\n\
@@ -4797,7 +4797,7 @@ SavePVComponents(vehicleid, componentid)
 DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Manager Bengkel untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 5 ORDER BY `Char_FactionRank` DESC");
@@ -4853,7 +4853,7 @@ DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
                     AccountData[i][pUsingUniform] = false;
                 SetPlayerSkin(i, AccountData[i][pSkin]);
                 RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Bengkel Nexodus!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Bengkel MHRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -4862,7 +4862,7 @@ DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
         Nama: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, BengkelRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",
         kckstr, "Close", "");
 
         AccountData[playerid][pTempSQLFactMemberID] = -1;

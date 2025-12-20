@@ -3,7 +3,7 @@ SSCANF:UndergroundMenu(string[])
  	if(!strcmp(string,"create",true)) return 1;
  	else if(!strcmp(string,"delete",true)) return 2;
  	else if(!strcmp(string,"enter",true)) return 3;
- 	else if(!strcmp(string,"exit",true)) return 4;
+ 	else if(!strcmp(string,"Exit",true)) return 4;
  	return 0;
 }
 
@@ -15,7 +15,7 @@ CMD:basement(playerid, params[])
     if(AccountData[playerid][pAdmin] < 6) return PermissionError(playerid);
 
     if(sscanf(params, "k<UndergroundMenu>S()[128]", action, nextParams))
-        return Syntax(playerid, "/basement (create, delete, enter, exit)");
+        return Syntax(playerid, "/basement (create, delete, enter, Exit)");
     
     switch(action)
     {
@@ -55,7 +55,7 @@ CMD:basement(playerid, params[])
             Underground_Save(index);
             SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" changed the entry position for Basement ID "YELLOW"%d", AccountData[playerid][pAdminname], index);
         }
-        case 4: //exit
+        case 4: //Exit
         {
             if(GetPlayerInterior(playerid) > 0 || GetPlayerVirtualWorld(playerid) > 0)
                 return Error(playerid, "Make sure your interior/world ID is 0!");
@@ -71,9 +71,9 @@ CMD:basement(playerid, params[])
 
             Underground_Sync(index);
             Underground_Save(index);
-            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" changed the exit position for Basement ID "YELLOW"%d", AccountData[playerid][pAdminname], index);
+            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" changed the Exit position for Basement ID "YELLOW"%d", AccountData[playerid][pAdminname], index);
         }
-        default: Syntax(playerid, "/basement (create, delete, enter, exit)");
+        default: Syntax(playerid, "/basement (create, delete, enter, Exit)");
     }
     return 1;
 }

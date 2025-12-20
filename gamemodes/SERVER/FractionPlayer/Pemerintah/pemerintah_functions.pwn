@@ -73,7 +73,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInDynamicArea(playerid, PemerStuff[PemerLocker]) && AccountData[playerid][pDutyPemerintah])
             {
-                ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKER, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Locker",
+                ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Locker",
                 "Civilian Clothes\n"GRAY"Duty Uniform", "Select", "Cancel");
             }
 
@@ -81,7 +81,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Regional Secretary rank required to access the boss desk!");
 
-                ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_BOSDESK, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bos Desk",
+                ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_BOSDESK, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Bos Desk",
                 "Invite\
                 \n"GRAY"Manage Position\
                 \nKick\
@@ -96,13 +96,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "A nearby player is opening the safe!");
                 
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 "Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
             }
 
             if(IsPlayerInRangeOfPoint(playerid, 2.0, PemerStuff[PemerGaragePOS][0], PemerStuff[PemerGaragePOS][1], PemerStuff[PemerGaragePOS][2]) && AccountData[playerid][pDutyPemerintah])
             {
-                ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Garage",
+                ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Garage",
                 "Take Out Vehicle\
                 \n"GRAY"Store Vehicle\
                 \nBuy Vehicle\
@@ -140,7 +140,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                         else format(lstr, sizeof(lstr), "%s%d\t%s\t%s\n", lstr, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Garage", lstr, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Garage", lstr, "Select", "Cancel");
                 }
                 case 1:// Store Vehicle
                 {
@@ -168,7 +168,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 2:// Buy Vehicle
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
                     "Model\
                     \nStretch\
                     \n"GRAY"Stratum\
@@ -193,12 +193,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMER_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a Government vehicle.", "Close", "");
+                        return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a Government vehicle.", "Close", "");
                     }
                 }
             }
@@ -252,7 +252,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", hapvid, GetVehicleModelName(hapmods));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_GOVERNMENT);
 
@@ -341,13 +341,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                         "You don't have any items to store!", "Close", "");
                     }
                 }
@@ -365,13 +365,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -402,7 +402,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -419,7 +419,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nCannot be empty!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -428,7 +428,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nOnly numbers are allowed!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -437,7 +437,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nInvalid amount!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -486,13 +486,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
             }
             else 
             {
                 AccountData[playerid][menuShowed] = false;
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 "This safe is empty!", "Close", "");
             }
         }
@@ -509,7 +509,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nCannot be empty!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -518,7 +518,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nOnly numbers are allowed!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -527,7 +527,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nInvalid amount!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Safe",
+                ShowPlayerDialog(playerid, DIALOG_PEMERVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -559,7 +559,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_BOSDESK:
         {
             if(!response) return 0;
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             switch(listitem)
             {
@@ -576,11 +576,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite",
                         "There is no one around you!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_INVITE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
                 }
                 case 1:// Manage Offline / Online Position
                 {
@@ -600,12 +600,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, PemerintahRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEMERSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Position", "No Government Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "No Government Members!", "Close", "");
                     }
                 }
                 case 2:// Kick Offline / Online
@@ -626,12 +626,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, PemerintahRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_PEMERKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member", "No Government Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "No Government Members!", "Close", "");
                     }
                 }
                 case 3:// Check Duty Members
@@ -656,23 +656,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                     format(lstr, sizeof lstr, "%s\n", lstr);
-                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Members", lstr, "Close", "");
+                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Members", lstr, "Close", "");
                 }
                 case 4: // Check Finances
                 {
                     new frmxt[158];
-                    format(frmxt, sizeof(frmxt), "The Nexodus Regional Government currently has a balance of:\
+                    format(frmxt, sizeof(frmxt), "The MHRP Regional Government currently has a balance of:\
                     \n"DARKGREEN"%s", FormatMoney(PemerintahMoneyVault));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Government Money", frmxt, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Money", frmxt, "Close", "");
                 }
                 case 5:// Deposit Money
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pemerintah Deposit",
+                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Pemerintah Deposit",
                     "Please enter the deposit amount for the financial balance:", "Input", "Cancel");
                 }
                 case 6: // Withdraw Money
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pemerintah Withdraw",
+                    ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Pemerintah Withdraw",
                     "Please enter the cash withdrawal amount from the financial balance:", "Input", "Cancel");
                 }
             }
@@ -680,7 +680,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_DEPOSIT:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the Nexodus Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor rank required to access the desk!");
             new depocash = strval(inputtext), frmtmny[128];
             if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much money!");
@@ -689,12 +689,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             PemerintahMoneyVault += depocash;
             mysql_format(g_SQL, frmtmny, sizeof(frmtmny), "UPDATE `stuffs` SET `pemerintahmoneyvault` = %d WHERE `ID` = 0", PemerintahMoneyVault);
             mysql_tquery(g_SQL, frmtmny);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s to the Nexodus Government", FormatMoney(depocash)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s to the MHRP Government", FormatMoney(depocash)));
         } 
         case DIALOG_PEMERINTAH_WITHDRAW:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the Nexodus Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor rank required to access the desk!");
             new withdrawcash = strval(inputtext), frmtmny[128];
             if(withdrawcash > PemerintahMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "The company does not have that much money!");
@@ -707,12 +707,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], withdrawcash, "Pemerintah");
 
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully withdrawn %s from the Nexodus Government", FormatMoney(withdrawcash)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully withdrawn %s from the MHRP Government", FormatMoney(withdrawcash)));
         }
         case DIALOG_PEMERINTAH_INVITE:
         {
             if(!response) return 0;
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor rank required to access the boss desk!");
 
             new targetid = NearestPlayer[playerid][listitem];
@@ -727,7 +727,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERKICKMEMBER:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the Nexodus Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor rank required to access the Boss Desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 2 ORDER BY `Char_FactionRank` DESC");
@@ -783,7 +783,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             AccountData[i][pUsingUniform] = false;
                         SetPlayerSkin(i, AccountData[i][pSkin]);
                         RefreshFactionMap(i);
-                        ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the Nexodus Government faction!");
+                        ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the MHRP Government faction!");
                     }
                 }
                 mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -792,7 +792,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, PemerintahRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
                 kckstr, "Close", "");
 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -802,7 +802,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERSETRANK:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the Nexodus Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor rank required to access the Boss Desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 2 ORDER BY `Char_FactionRank` DESC");
@@ -813,7 +813,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot set a position for a rank higher than yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
                 "Please select the position to be set (enter numbers only):\n\
                 1. Intern\n\
                 2. Staff\n\
@@ -828,10 +828,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_RANK_SET_PEMERINTAH:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the Nexodus Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Government!");
             if(AccountData[playerid][pFactionRank] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Deputy Governor Rank required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be empty!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -843,7 +843,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             7. Deputy Governor\n\
             8. Governor", "Set", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Only numbers can be entered!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -855,7 +855,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             7. Deputy Governor\n\
             8. Governor", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
             "Error: Cannot be set to a rank lower than 1 or higher than your own!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Intern\n\
@@ -886,7 +886,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_PANEL:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             new targetid = AccountData[playerid][pTarget];
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
             if(!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!");
@@ -948,7 +948,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_LOCKER:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             switch(listitem)
             {
@@ -961,9 +961,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 1:// Switch Clothes
                 {
                     if(AccountData[playerid][pGender] == 1) {
-                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERMALE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Government 1\n"GRAY"Government 2\n"WHITE"Government 3", "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERMALE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Government 1\n"GRAY"Government 2\n"WHITE"Government 3", "Select", "Cancel");
                     } else {
-                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERFEMALE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Clothes Dinas", ""WHITE"Pemerintah 1\n"GRAY"Pemerintah 2", "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERFEMALE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Clothes Dinas", ""WHITE"Pemerintah 1\n"GRAY"Pemerintah 2", "Select", "Cancel");
                     }
                 }
             }
@@ -971,7 +971,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_LOCKERMALE:
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             
             switch(listitem)
             {
@@ -985,7 +985,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_PEMERINTAH_LOCKERFEMALE:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the Nexodus City Government!");
+            if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Government!");
             
             switch(listitem)
             {
@@ -1093,7 +1093,7 @@ CMD:makehuntlic(playerid, params[])
 CMD:makektp(playerid, params[])
 {
     if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Pemerintah Kota Nexodus!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Pemerintah Kota MHRP!");
     
     new userid;
     if(sscanf(params, "u", userid))
@@ -1112,7 +1112,7 @@ CMD:makektp(playerid, params[])
 /*DialogPages:PemerintahSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah MHRP!");
     if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Gubernur untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 2 ORDER BY `Char_FactionRank` DESC");
@@ -1123,8 +1123,8 @@ CMD:makektp(playerid, params[])
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu No dapat mengatur jabatan sendiri!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan rank diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kelola Jabatan", \
-        "Silahkan Select jabatan untuk ditetapkan (masukkan angka saja):\n\
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_PEMERINTAH, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+        "Please select a position to assign (enter numbers only):\n\
         1. Magang\n\
         2. Staff\n\
         3. Staff Senior\n\
@@ -1140,7 +1140,7 @@ CMD:makektp(playerid, params[])
 DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-    if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah Nexodus!");
+    if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah MHRP!");
     if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Gubernur untuk mengakses Bos Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 2 ORDER BY `Char_FactionRank` DESC");
@@ -1196,7 +1196,7 @@ DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
 					AccountData[i][pUsingUniform] = false;
 				SetPlayerSkin(i, AccountData[i][pSkin]);
                 RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Pemerintah Nexodus!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Pemerintah MHRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -1205,7 +1205,7 @@ DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
         Nama: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, PemerintahRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Kick Anggota",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",
         kckstr, "Close", "");
 
         AccountData[playerid][pTempSQLFactMemberID] = -1;

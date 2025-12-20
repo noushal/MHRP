@@ -32,27 +32,27 @@ function NotifyLoadings(playerid)
 	}
 	return 1;
 }*/
-ShowTDN(playerid, tipe, const pesan[]) {
+ShowTDN(playerid, tipe, const Message[]) {
     switch(tipe) {
         case NOTIFICATION_INFO: {
             PlayerPlaySound(playerid, 5201, 0.0, 0.0, 0.0);
-            ShowNotify(playerid, pesan, 1);            
+            ShowNotify(playerid, Message, 1);            
         }
         case NOTIFICATION_ERROR: {
             PlayerPlaySound(playerid, 5201, 0.0, 0.0, 0.0);
-            ShowNotify(playerid, pesan, 2);
+            ShowNotify(playerid, Message, 2);
         }
         case NOTIFICATION_SUKSES: {
             PlayerPlaySound(playerid, 5201, 0.0, 0.0, 0.0);
-            ShowNotify(playerid, pesan, 3);
+            ShowNotify(playerid, Message, 3);
         }
         case NOTIFICATION_SYNTAX: {
             PlayerPlaySound(playerid, 5201, 0.0, 0.0, 0.0);
-            ShowNotify(playerid, pesan, 4);
+            ShowNotify(playerid, Message, 4);
         }
 		case NOTIFICATION_WARNING: {
             PlayerPlaySound(playerid, 5201, 0.0, 0.0, 0.0);
-            ShowNotify(playerid, pesan, 4);
+            ShowNotify(playerid, Message, 4);
         }
     }
     return 1;

@@ -398,7 +398,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(IsPlayerInDynamicArea(playerid, PlayerSusuVars[playerid][SusuJobArea]))
             {
-                ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Milk Milker",
+                ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Milk Milker",
                 "Start Milking\nFinish Job", "Select", "Cancel");
             }
 

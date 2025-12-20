@@ -3277,7 +3277,7 @@ stock Item::GetOrientationPos(TRYG3D_ELEMENT_TAG:elementid,Item3D_Type:element_t
 			Tryg3D::VehicleCollisionUsed[vehicleid] = false;
 		}
 		Tryg3D::VehicleCollisionSystem = false;
-		print("[ADM] Info: Vehicle Collision successfully exit.");
+		print("[ADM] Info: Vehicle Collision successfully Exit.");
 		return 1;
 	}
 

@@ -202,7 +202,7 @@ CMD:weapon(playerid, params[])
 		if(IsPlayerInEvent(playerid)) 
 			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently in an event!");
 
-		ShowPlayerDialog(playerid, DIALOG_EDITBONE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Bone", "Spine\nHead\nLeft upper arm\nRight upper arm\nLeft hand\nRight hand\nLeft thigh\nRight thigh\nLeft foot\nRight foot\nRight calf\nLeft calf\nLeft forearm\nRight forearm\nLeft shoulder\nRight shoulder\nNeck\nJaw", "Choose", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_EDITBONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Bone", "Spine\nHead\nLeft upper arm\nRight upper arm\nLeft hand\nRight hand\nLeft thigh\nRight thigh\nLeft foot\nRight foot\nRight calf\nLeft calf\nLeft forearm\nRight forearm\nLeft shoulder\nRight shoulder\nNeck\nJaw", "Choose", "Cancel");
 		EditingWeapon[playerid] = weaponid;
 	}
 	else if (!strcmp(name, "hide", true))

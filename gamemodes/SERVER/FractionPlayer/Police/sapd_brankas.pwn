@@ -23,16 +23,16 @@ CMD:setbpolice(playerid, params[])
     if(AccountData[playerid][pAdmin] < 6)
         return PermissionError(playerid);
     
-    new jumlah, str[512];
-    if(sscanf(params, "d", jumlah))
+    new amount, str[512];
+    if(sscanf(params, "d", amount))
     {
         ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbpolice [amount]");
         return 1;
     }
 
-    format(str, sizeof str, "Successfully filled the police safe with ~g~%s", FormatMoney(jumlah));
+    format(str, sizeof str, "Successfully filled the police safe with ~g~%s", FormatMoney(amount));
     ShowTDN(playerid, NOTIFICATION_SUKSES, str);
-    SapdMoney = jumlah;
+    SapdMoney = amount;
     BrankasPolice_Save();
     return 1;
 }

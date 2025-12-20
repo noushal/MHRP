@@ -71,7 +71,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
             if(!AccountData[playerid][pTrashmasterDelay])
             {
                 SetCameraBehindPlayer(playerid);
-                ShowPlayerDialog(playerid, DIALOG_TRASHMASTER_START, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Trashmaster Sidejob",
+                ShowPlayerDialog(playerid, DIALOG_TRASHMASTER_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Trashmaster Sidejob",
                 ""WHITE"This job involves collecting trash from every garbage bin.\nYou can find trash all over the city. Follow the "RED"radar "WHITE"directions provided.\nThat is the location you need to go to.\n\
                     \n\n"RED"WARNING: "WHITE"Get out of the vehicle to collect the trash and put it in the truck.", "Yes", "No");
             }

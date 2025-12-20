@@ -301,7 +301,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
                 Inventory_Add(playerid, "Jerigen", 1650);
                 ShowItemBox(playerid, "Recieved 1x", "Jerigen", 1650);
-                ShowItemBox(playerid, "Removed $1500", "Uang", 1212);
+                ShowItemBox(playerid, "Removed $1500", "Money", 1212);
             }
         }   
     }

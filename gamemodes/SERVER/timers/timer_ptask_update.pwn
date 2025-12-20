@@ -111,7 +111,7 @@ ptask PlayerUpdate[1000](playerid)
 	        g_WarningCount[playerid]++;
 	        SendClientMessage(playerid, 0xFF0000FF, "[ANTI-CHEAT] You are outside the map area!");
 
-	        // Teleport kembali ke lokasi aman (spawn)
+	        // Teleport Back ke lokasi aman (spawn)
 
 	        SetPlayerPos(playerid, AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ]);
 	        SetPlayerFacingAngle(playerid, AccountData[playerid][pPosA]);
@@ -120,7 +120,7 @@ ptask PlayerUpdate[1000](playerid)
 
 	        if (g_WarningCount[playerid] >= MAX_AREA_WARNINGS)
 	        {
-	            SendStaffMessage(0xFF0000FF, "[ANTICHEAT] Player trying to exit the map detected by %s[%d]!", GetPlayerNameEx(playerid), playerid);
+	            SendStaffMessage(0xFF0000FF, "[ANTICHEAT] Player trying to Exit the map detected by %s[%d]!", GetPlayerNameEx(playerid), playerid);
 	        }
 	    }
 

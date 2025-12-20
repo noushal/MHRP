@@ -1,7 +1,7 @@
 #include <YSI\y_hooks>
 
 new pBenangTimer[MAX_PLAYERS] = {-1, ...};
-new pKainTimer[MAX_PLAYERS] = {-1, ...};
+new pClothTimer[MAX_PLAYERS] = {-1, ...};
 new pJahitTimer[MAX_PLAYERS] = {-1, ...};
 
 enum E_STUFFTAILOR
@@ -84,7 +84,7 @@ stock UnloadVarsTailor(playerid)
 hook OnPlayerConnect(playerid)
 {
     pBenangTimer[playerid] = -1;
-    pKainTimer[playerid] = -1;
+    pClothTimer[playerid] = -1;
     pJahitTimer[playerid] = -1;
     return 1;
 }
@@ -167,7 +167,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(AccountData[playerid][pJob] != JOB_TAILOR) return false;
 
-            Dialog_Show(playerid, DialogOlahTailor, DIALOG_STYLE_TABLIST_HEADERS, "Process Material -"NEXODUS" Mallu Hub Roleplay",
+            Dialog_Show(playerid, DialogOlahTailor, DIALOG_STYLE_TABLIST_HEADERS, "Process Material -"MHRP" Mallu Hub Roleplay",
             "Material\tRequirement\
             \nCloth\t1 Thread\
             \n"LIGHTGREY"Clothes\t1 Cloth", "Process", "Cancel");
@@ -187,7 +187,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
             
             AccountData[playerid][ActivityTime] = 1;
-            pKainTimer[playerid] = SetTimerEx("CollectKain", 1000, true, "d", playerid);
+            pClothTimer[playerid] = SetTimerEx("CollectCloth", 1000, true, "d", playerid);
             PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MAKING CLOTH");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);   
@@ -248,38 +248,38 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 //                 ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
 //             }
 
-//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorKain1]))
+//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth1]))
 //             {
 //                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
-//                 pKainTimer[playerid] = SetTimerEx("BuatKain1", 1000, true, "d", playerid);
-//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT KAIN");
+//                 pClothTimer[playerid] = SetTimerEx("BuatCloth1", 1000, true, "d", playerid);
+//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT Cloth");
 //                 ShowProgressBar(playerid);
 //                 ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
 //             }
 
-//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorKain2]))
+//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth2]))
 //             {
 //                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
-//                 pKainTimer[playerid] = SetTimerEx("BuatKain2", 1000, true, "d", playerid);
-//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT KAIN");
+//                 pClothTimer[playerid] = SetTimerEx("BuatCloth2", 1000, true, "d", playerid);
+//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT Cloth");
 //                 ShowProgressBar(playerid);
 //                 ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
 //             }
 
-//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorKain3]))
+//             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth3]))
 //             {
 //                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
-//                 pKainTimer[playerid] = SetTimerEx("BuatKain3", 1000, true, "d", playerid);
-//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT KAIN");
+//                 pClothTimer[playerid] = SetTimerEx("BuatCloth3", 1000, true, "d", playerid);
+//                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBUAT Cloth");
 //                 ShowProgressBar(playerid);
 //                 ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
 //             }

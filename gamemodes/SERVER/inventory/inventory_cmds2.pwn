@@ -1315,7 +1315,7 @@ Inventory_Show(playerid)
     SendClientMessage(playerid, -1, " ");
 
     ShowInventoryTD(playerid);
-    new str[120], Float:jumlahbar;
+    new str[120], Float:amountbar;
     for(new index; index < MAX_INVENTORY; index ++) 
     {
         if(InventoryData[playerid][index][invExists])
@@ -1337,8 +1337,8 @@ Inventory_Show(playerid)
             }
         }
     }
-    jumlahbar = AccountData[playerid][pBeratItem]*234.000000/50.0;
-    PlayerTextDrawTextSize(playerid, InventoryTD[playerid][2], jumlahbar, 5.000000);
+    amountbar = AccountData[playerid][pBeratItem]*234.000000/50.0;
+    PlayerTextDrawTextSize(playerid, InventoryTD[playerid][2], amountbar, 5.000000);
     PlayerTextDrawShow(playerid, InventoryTD[playerid][2]);
 
     format(str, sizeof(str), "%s", AccountData[playerid][pName]);

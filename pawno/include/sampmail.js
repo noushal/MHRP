@@ -17,7 +17,7 @@ try {
   }
 } catch (e) {
   console.log('Couldn\'t read from config.json');
-  process.exit();
+  process.Exit();
 }
 
 if (!fs.existsSync(templateFolder)) {

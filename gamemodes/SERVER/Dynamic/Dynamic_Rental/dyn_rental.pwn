@@ -220,7 +220,7 @@ CMD:editrent(playerid, params[])
         RentalData[rentid][RentalTimer] = time*60;
         RentalRefresh(rentid);
         RentalSave(rentid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Mengubah Durasi Rental ID: %d menjadi %d menit", rentid, time);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Mengubah Durasi Rental ID: %d to %d menit", rentid, time);
     }
     else if(!strcmp(type, "delete", true))
     {
@@ -297,7 +297,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     if(count >= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot use Rental if there are more than 2 Trans on Duty!");
                     
                     new title[100];
-                    format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- Rental %02d", rentid);
+                    format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Rental %02d", rentid);
                     Dialog_Show(playerid, DialogRents, DIALOG_STYLE_TABLIST_HEADERS, title, 
                     "Vehicle Type\tRental Price\
                     \nFaggio\t$1000\
@@ -307,7 +307,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 case 2: // Boat
                 {
                     new title[100];
-                    format(title, sizeof(title), ""NEXODUS"Mallu Hub Roleplay "WHITE"- Rental %02d", rentid);
+                    format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Rental %02d", rentid);
                     Dialog_Show(playerid, DialogRents, DIALOG_STYLE_TABLIST_HEADERS, title, 
                     "Vehicle Type\tRental Price\
                     \nSpeeder\t$1500\

@@ -164,7 +164,7 @@ Optional plugins:
 			#define _FOREACH_NO_TEST
 			// Actually include the code.
 			#include <foreach>
-			// Mark the include as found and exit.
+			// Mark the include as found and Exit.
 			#define FOREACH_VERSION _FOREACH_LOCAL_VERSION
 			#define _FOREACH_INC_TEST
 			#define _Y_ITERATE_FOUND

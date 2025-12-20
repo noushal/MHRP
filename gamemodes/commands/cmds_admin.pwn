@@ -250,7 +250,7 @@ CMD:ahealth(playerid, params[])
 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
     return 1;
 }
 
@@ -321,11 +321,11 @@ CMD:aweap(playerid, params[])
 	if(!found)
     {
         PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
-        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Weapon Ownership",
+        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Ownership",
         "That player does not have any weapons!", "Close", "");
     }
 
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)),
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)),
 	sha, "Close", "");
 	return 1;
 }
@@ -338,7 +338,7 @@ CMD:setthestars(playerid, params[])
 	new otherid, cQuery[255];
 	if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setthestars [name/ID]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
-	if(AccountData[otherid][pTheStars]) return Error(playerid, "That player already has The Stars status. Use '"YELLOW"/removestars"WHITE"' to revoke the status"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut sudah menjadi The Stars~n~Gunakan ~y~'/removestars'");
+	if(AccountData[otherid][pTheStars]) return Error(playerid, "That player already has The Stars status. Use '"YELLOW"/removestars"WHITE"' to revoke the status"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut sudah to The Stars~n~Use ~y~'/removestars'");
 
 	AccountData[otherid][pTheStars] = 1;
 	AccountData[otherid][pTheStarsTime] = gettime() + (30 * 86400); // 1 month of The Stars time
@@ -394,24 +394,24 @@ CMD:removestars(playerid, params[])
 	return 1;
 }
 
-CMD:makewargaoff(playerid, params[]) 
+CMD:clearroleoff(playerid, params[]) 
 {
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 
 	new playerName[24], playerOnlineName[24];
-	if(sscanf(params, "s[24]", playerName)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makewargaoff [player name]");
+	if(sscanf(params, "s[24]", playerName)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/clearroleoff [player name]");
 	foreach(new i : Player) 
 	{
 		GetPlayerName(i, playerOnlineName, MAX_PLAYER_NAME);
 
 		if(strfind(playerOnlineName, playerName, true) != -1) 
 		{
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is online! Use '/makewarga'");
+			return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is online! Use '/clearroleoff'");
 		}
 	}
 	new query[255];
 	mysql_format(g_SQL, query, sizeof(query), "SELECT `pID` FROM `player_characters` WHERE `Char_Name`='%e'", playerName);
-	mysql_tquery(g_SQL, query, "MakeWargaOffline", "ds", playerid, playerName);
+	mysql_tquery(g_SQL, query, "MakeRoleOffline", "ds", playerid, playerName);
 	return 1;
 }
 
@@ -473,7 +473,7 @@ CMD:fightstyle(playerid, params[])
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	if(!Dialog_Opened(playerid))
 	{
-		Dialog_Show(playerid, DIALOG_SELECT_FSTYLE, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fight Style",
+		Dialog_Show(playerid, DIALOG_SELECT_FSTYLE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Fight Style",
 		"Fight Normal\
 		\n"GRAY"Fight Boxing\
 		\nFight Kungfu\
@@ -565,7 +565,7 @@ CMD:onlinelist(playerid, params[])
 		GetElapsedTime(AccountData[i][OnlineTimer], hours, minutes, seconds);
 		format(string, sizeof(string), "%s"PINK"P%d:"WHITE" %s\t%d Hours %d Minutes\n", string, i, AccountData[i][pName], hours, minutes);
 	}
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Online List", string, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Online List", string, "Close", "");
 	return 1;
 }
 
@@ -581,9 +581,9 @@ CMD:listafk(playerid, params[])
 		find = true;
 	}
 	if(!find)
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- AFK Players", "There are no AFK players", "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- AFK Players", "There are no AFK players", "Close", "");
 	else 
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- AFK Players", string, "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- AFK Players", string, "Close", "");
 	return 1;		
 }
 
@@ -602,21 +602,21 @@ CMD:customnumber(playerid, params[])
 	return 1;
 }
 
-CMD:customrek(playerid, params[])
+CMD:custombankacc(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 6) return PermissionError(playerid);
 
 	new otherid, newrek;
-	if(sscanf(params, "ud", otherid, newrek)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/customrek [name/ID] [new account number]");
+	if(sscanf(params, "ud", otherid, newrek)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/custombankacc [name/ID] [new account number]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 
 	new icsr[255];
 	mysql_format(g_SQL, icsr, sizeof(icsr), "SELECT `Char_BankRek` FROM `player_characters` WHERE `Char_BankRek`=%d", newrek);
-	mysql_tquery(g_SQL, icsr, "RekeningCustom", "iid", playerid, otherid, newrek);
+	mysql_tquery(g_SQL, icsr, "CustomBankACC", "iid", playerid, otherid, newrek);
 	return 1;
 }
 
-FUNC::RekeningCustom(playerid, otherid, rekening)
+FUNC::CustomBankACC(playerid, otherid, rekening)
 {
 	if(cache_num_rows())
 	{
@@ -632,7 +632,7 @@ FUNC::RekeningCustom(playerid, otherid, rekening)
 		SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has changed your account number. Before: "YELLOW"%d"ARWIN1" After: "YELLOW"%d", AccountData[playerid][pAdminname], oldrek, rekening);
 		
 		static tmp[125];
-		format(tmp, sizeof(tmp), "Used cmd /customrek to change %s's account number to %d.", AccountData[otherid][pName], rekening);
+		format(tmp, sizeof(tmp), "Used cmd /custombankacc to change %s's account number to %d.", AccountData[otherid][pName], rekening);
 		AddAdminLog(AccountData[playerid][pName], AccountData[playerid][pUCP], GetStaffRank(playerid), tmp);
 
 		new query[255];
@@ -748,13 +748,13 @@ CMD:masked(playerid, params[])
 	return 1;
 }
 
-CMD:makewarga(playerid, params[])
+CMD:clearrole(playerid, params[])
 {
 	if(CheckAdmin(playerid, 3))
 		return PermissionError(playerid);
 
 	new otherid;
-	if(sscanf(params,"u",otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makewarga [ID/Name]");
+	if(sscanf(params,"u",otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/clearrole [ID/Name]");
 	if(otherid == INVALID_PLAYER_ID || !IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 
 	if(AccountData[otherid][pUsingUniform]) {
@@ -781,7 +781,7 @@ CMD:makewarga(playerid, params[])
 	mysql_tquery(g_SQL, query);
 
 	static tmp[125];
-	format(tmp, sizeof(tmp), "Used cmd /makewarga to make %s a citizen.", AccountData[otherid][pName]);
+	format(tmp, sizeof(tmp), "Used cmd /clearrole to make %s a citizen.", AccountData[otherid][pName]);
 	AddAdminLog(AccountData[playerid][pName], AccountData[playerid][pUCP], GetStaffRank(playerid), tmp);
 	return 1;
 }
@@ -812,9 +812,9 @@ CMD:panel(playerid, params[])
 		return PermissionError(playerid);
 
 	if(g_ServerLocked)
-		Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Server Panel", "Unlock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
+		Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Panel", "Unlock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
 
-	else Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Server Panel", "Lock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
+	else Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Panel", "Lock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
 	return 1;
 }
 Dialog:ServerPanel(playerid, response, listitem, inputtext[])
@@ -835,11 +835,11 @@ Dialog:ServerPanel(playerid, response, listitem, inputtext[])
 					SendRconCommand("password 0");
 					SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has unlocked the Server", GetAdminName(playerid));
 				}
-				else Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Cancel");
+				else Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Cancel");
 			}
-            case 1: Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
-            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/crrp", "Submit", "Cancel");
-			case 3: Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Server Information", "Category\tValue\nDynamic Object:\t%d\nVehicle's Count:\t%d", "Close", "", Streamer_CountItems(STREAMER_TYPE_OBJECT), GetVehiclePoolSize());
+            case 1: Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
+            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/crrp", "Submit", "Cancel");
+			case 3: Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Information", "Category\tValue\nDynamic Object:\t%d\nVehicle's Count:\t%d", "Close", "", Streamer_CountItems(STREAMER_TYPE_OBJECT), GetVehiclePoolSize());
 		}
 	}
 	else ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection!");
@@ -853,7 +853,7 @@ Dialog:LockServer(playerid, response, listitem, inputtext[])
     if(response)
     {
         if(isnull(inputtext) || !strcmp(inputtext, "0"))
-            return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
+            return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
 
         if(strlen(inputtext) > 32)
             return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, "Lock Server", "Error: Please enter less than 32 characters.\n\nPlease enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
@@ -878,7 +878,7 @@ Dialog:SetHostname(playerid, response, listitem, inputtext[])
     if(response)
     {
         if(isnull(inputtext))
-            return Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
+            return Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
 
         static
             str[128];
@@ -898,7 +898,7 @@ Dialog:SetWeburl(playerid, response, listitem, inputtext[])
 
 	if(!response) return callcmd::panel(playerid, "\1");
 
-	if(isnull(inputtext)) return Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Weburl",
+	if(isnull(inputtext)) return Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl",
 	"Error: Cannot be empty!\nPlease enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/crrp", "Submit", "Cancel");
 
 	static frmxt[225];
@@ -1159,13 +1159,13 @@ Function: RespawnVehicleJobs(playerid)
 CMD:ahelp(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 1 && AccountData[playerid][pTheStars] < 1) return PermissionError(playerid);
-	ShowPlayerDialog(playerid, DIALOG_ADMIN_HELP, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Admin Help",
-	"Admin Magang\ 
-	\n"GRAY"Helper\
+	ShowPlayerDialog(playerid, DIALOG_ADMIN_HELP, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Admin Help",
+	"Trainee Admin\
+	\n"GRAY" Helper\
 	\nAdmin I\
-	\n"GRAY"Junior Admin II\
+	\n"GRAY" Junior Admin II\
 	\nSenior Admin III\
-	\n"GRAY"Management\
+	\n"GRAY" Management\
 	\nFounder", "Select", "Cancel");
 	return 1;
 }
@@ -1195,7 +1195,7 @@ CMD:dynhelp(playerid, params[])
 	\n"GRAY"Dynamic Button Door\t"GRAY"Contains commands related to Dynamic Button Door\
 	\nDynamic Object [Mapping]\tContains commands related to Dynamic Object\
 	\n"GRAY"Dynamic Uranium\tContains commands related to Dynamic Uranium");
-	ShowPlayerDialog(playerid, DIALOG_DYNAMIC_HELP, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Help", shstr, "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_DYNAMIC_HELP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Help", shstr, "Select", "Cancel");
 	return 1;
 }
 
@@ -1329,9 +1329,9 @@ CMD:stafflist(playerid, params[])
 		count++;
 	}
 	if(count == 0)
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Staff List", "No administrators are online!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Staff List", "No administrators are online!", "Close", "");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Staff List", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Staff List", shstr, "Close", "");
 	return 1;
 }
 
@@ -1367,7 +1367,7 @@ CMD:checknetwork(playerid, params[])
 		;
 
 		GetNetworkStats(stats, sizeof(stats));
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Network Stats", stats, "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Network Stats", stats, "Close", "");
 	}
 	return 1;
 }
@@ -1406,9 +1406,9 @@ CMD:admins(playerid, params[])
 		}
 	}
 	if(count == 0)
-		Error(playerid, "No administrators are online in the city!"); // ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Online Administrator", "No administrators are online in the city!", "Close", "");
+		Error(playerid, "No administrators are online in the city!"); // ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Online Administrator", "No administrators are online in the city!", "Close", "");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Online Administrators", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Online Administrators", list, "Close", "");
 	return 1;
 }
 
@@ -1429,9 +1429,9 @@ CMD:ajail(playerid, params[])
 		}
 	}
 	if(count == 0)
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Jailed Players", "No players are currently in admin jail!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Jailed Players", "No players are currently in admin jail!", "Close", "");
 	else 
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Jailed Players", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Jailed Players", shstr, "Close", "");
 	return 1;
 }
 
@@ -1638,7 +1638,7 @@ CMD:gotoasur(playerid, params[])
 	return 1;
 }
 
-CMD:gotocarnaval(playerid, params[])
+CMD:gotocarnival(playerid, params[])
 {
 	if(CheckAdmin(playerid, 3)) return PermissionError(playerid);
 	
@@ -1772,7 +1772,7 @@ CMD:sendto(playerid, params[])
 		AccountData[otherid][pInBiz] = -1;
 		AccountData[otherid][pInFamily] = -1;
 	}
-	else if(!strcmp(option, "asuransi", true))
+	else if(!strcmp(option, "insurance", true))
 	{
 		if(GetPlayerState(otherid) == PLAYER_STATE_DRIVER) 
 		{
@@ -1793,7 +1793,7 @@ CMD:sendto(playerid, params[])
 		AccountData[otherid][pInBiz] = -1;
 		AccountData[otherid][pInFamily] = -1;
 	}
-	else if(!strcmp(option, "carnaval", true))
+	else if(!strcmp(option, "carnival", true))
 	{
 		if(GetPlayerState(otherid) == PLAYER_STATE_DRIVER) 
 		{
@@ -1814,7 +1814,7 @@ CMD:sendto(playerid, params[])
 		AccountData[otherid][pInBiz] = -1;
 		AccountData[otherid][pInFamily] = -1;
 	}
-	else if(!strcmp(option, "bandara", true))
+	else if(!strcmp(option, "airport", true))
 	{
 		if(GetPlayerState(otherid) == PLAYER_STATE_DRIVER) 
 		{
@@ -1854,7 +1854,7 @@ CMD:sendto(playerid, params[])
 		AccountData[otherid][pInBiz] = -1;
 		AccountData[otherid][pInFamily] = -1;
 	}
-	else if(!strcmp(option, "balkot", true))
+	else if(!strcmp(option, "cityhall", true))
 	{
 		if(GetPlayerState(otherid) == PLAYER_STATE_DRIVER) 
 		{
@@ -2847,14 +2847,14 @@ CMD:awarn(playerid, params[])
 
 			format(list, sizeof(list), "%s%s\t%s\t%s\t%s\n", list, typename, sender, ReturnDateNoTime(date), reason);
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
 	}
 	else
 	{
 		new list[255];
 		format(list, sizeof(list), "Type\tIssuer\tDate\tReason\n");
 		format(list, sizeof(list), "%sThere are no warnings to display to you.", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
 	}
 	cache_delete(execute);
 	return 1;
@@ -3037,16 +3037,16 @@ CMD:setbone(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 2) return PermissionError(playerid);
 	
-	new jumlah, otherid;
-	if(sscanf(params, "ud", otherid, jumlah)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbone [name/playerid] [value]");
+	new amount, otherid;
+	if(sscanf(params, "ud", otherid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbone [name/playerid] [value]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	
-	AccountData[otherid][pHead] = jumlah;
-	AccountData[otherid][pPerut] = jumlah;
-	AccountData[otherid][pLFoot] = jumlah;
-	AccountData[otherid][pRFoot] = jumlah;
-	AccountData[otherid][pLHand] = jumlah;
-	AccountData[otherid][pRHand] = jumlah;
+	AccountData[otherid][pHead] = amount;
+	AccountData[otherid][pPerut] = amount;
+	AccountData[otherid][pLFoot] = amount;
+	AccountData[otherid][pRFoot] = amount;
+	AccountData[otherid][pLHand] = amount;
+	AccountData[otherid][pRHand] = amount;
 	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the bone condition of player "YELLOW"%s(%d).", AccountData[playerid][pAdminname], AccountData[otherid][pName], otherid);
 	SendClientMessageEx(otherid, -1, ""ARWIN1"Admin "RED"%s"ARWIN1" has set your bone condition", AccountData[playerid][pAdminname]);
 	return 1;
@@ -3056,19 +3056,19 @@ CMD:setboneall(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	
-	new jumlah;
-	if(sscanf(params, "d", jumlah)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setboneall [value]");
+	new amount;
+	if(sscanf(params, "d", amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setboneall [value]");
 	
 	foreach(new i : Player) if (AccountData[i][pSpawned])
 	{
-		AccountData[i][pHead] = jumlah;
-		AccountData[i][pPerut] = jumlah;
-		AccountData[i][pLFoot] = jumlah;
-		AccountData[i][pRFoot] = jumlah;
-		AccountData[i][pLHand] = jumlah;
-		AccountData[i][pRHand] = jumlah;
+		AccountData[i][pHead] = amount;
+		AccountData[i][pPerut] = amount;
+		AccountData[i][pLFoot] = amount;
+		AccountData[i][pRFoot] = amount;
+		AccountData[i][pLHand] = amount;
+		AccountData[i][pRHand] = amount;
 	}
-	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set the bone condition of all online players to %d%%.", AccountData[playerid][pAdminname], jumlah);
+	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set the bone condition of all online players to %d%%.", AccountData[playerid][pAdminname], amount);
 	return 1;
 }
 
@@ -3079,14 +3079,14 @@ CMD:setam(playerid, params[])
 
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	
-	new jumlah, otherid;
-	if(sscanf(params, "ud", otherid, jumlah)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setam [name/playerid] [value]");
+	new amount, otherid;
+	if(sscanf(params, "ud", otherid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setam [name/playerid] [value]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
-	if(jumlah > 99) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot be more than 99!");
+	if(amount > 99) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot be more than 99!");
 
-	SetPlayerArmourEx(otherid, jumlah);
-	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the armor of "YELLOW"%s(%d) to %d.00", GetAdminName(playerid), GetRPName(otherid), otherid, jumlah);
-	SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd]"RED" %s"ARWIN1" has set your armor to %d.00", GetAdminName(playerid), jumlah);
+	SetPlayerArmourEx(otherid, amount);
+	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the armor of "YELLOW"%s(%d) to %d.00", GetAdminName(playerid), GetRPName(otherid), otherid, amount);
+	SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd]"RED" %s"ARWIN1" has set your armor to %d.00", GetAdminName(playerid), amount);
 	return 1;
 }
 
@@ -3388,22 +3388,22 @@ CMD:setlevel(playerid, params[])
 	if(AccountData[playerid][pAdmin] < 4)
         return PermissionError(playerid);
 	
-	new jumlah, otherid;
-	if(sscanf(params, "ud", otherid, jumlah))
+	new amount, otherid;
+	if(sscanf(params, "ud", otherid, amount))
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setlevel [ID/name] <amount>");
 	
 	if(!IsPlayerConnected(otherid))
         return ShowTDN(playerid, NOTIFICATION_ERROR, "Player is not connected!.");
 		
 	if(AccountData[otherid][newCitizen]) {
-		if(jumlah <= 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "The level set must be greater than 1.");
+		if(amount <= 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "The level set must be greater than 1.");
 		AccountData[otherid][newCitizen] = false;
 		AccountData[otherid][newCitizenTimer] = 0;
 		forex(i, 10) PlayerTextDrawHide(playerid, UI_NEWPLAYER[playerid][i]);
 	}
-	AccountData[otherid][pLevel] = jumlah;
-	SetPlayerScore(otherid, jumlah);
-	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the level for "YELLOW"%s(%d) to %d", GetAdminName(playerid), GetRPName(otherid), otherid, jumlah);
+	AccountData[otherid][pLevel] = amount;
+	SetPlayerScore(otherid, amount);
+	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the level for "YELLOW"%s(%d) to %d", GetAdminName(playerid), GetRPName(otherid), otherid, amount);
 	return 1;
 }
 
@@ -3411,14 +3411,14 @@ CMD:setstress(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	
-	new userid, jumlah;
-	if(sscanf(params, "ud", userid, jumlah)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setstress [name/ID] [value]");
+	new userid, amount;
+	if(sscanf(params, "ud", userid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setstress [name/ID] [value]");
 	if(!IsPlayerConnected(userid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	
-	AccountData[userid][pStress] = jumlah;
+	AccountData[userid][pStress] = amount;
 	SetPlayerDrunkLevel(userid, 0);
-	SendClientMessageEx(userid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set your stress to %d%%", AccountData[playerid][pAdminname], jumlah);
-	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the stress of "YELLOW"%s(%d)"ARWIN1" to %d%%", AccountData[playerid][pAdminname], AccountData[userid][pName], userid, jumlah);
+	SendClientMessageEx(userid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set your stress to %d%%", AccountData[playerid][pAdminname], amount);
+	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the stress of "YELLOW"%s(%d)"ARWIN1" to %d%%", AccountData[playerid][pAdminname], AccountData[userid][pName], userid, amount);
 	return 1;
 }
 
@@ -3840,7 +3840,7 @@ CMD:adveh(playerid, params[])
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	// cek apakah pemain di Vehicle atau di tanah
+	// cek apakah pemain di Vehicle or di tanah
 	if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) //if player is on foot
 	{
 		for (new i = 0; i < MAX_VEHICLES; i ++) 
@@ -4129,7 +4129,7 @@ CMD:stopsong(playerid)
 CMD:joblist(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 1) return PermissionError(playerid);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Job List",
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Job List",
 	"0\tUnemployed\
 	\n"GRAY"1\tBus Driver\
 	\n2\tMiner\
@@ -4219,11 +4219,11 @@ CMD:fixes(playerid, params[])
 	if(count == 0)
 	{
 		PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fix Request",
+		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Request",
 		"There are no player fix requests at the moment!", "Close", "");
 	}
 
-	ShowPlayerDialog(playerid, DIALOG_FIXMEACC, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Fix Request", list, "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_FIXMEACC, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Fix Request", list, "Select", "Cancel");
 	return 1;
 }
 
@@ -4343,7 +4343,7 @@ public OfflineStats(playerid, const name[])
 
 
 		new shstr[3015];
-		format(shstr, sizeof(shstr), "Kategori\t\t-	Detail\n");
+		format(shstr, sizeof(shstr), "Category\t\t-	Detail\n");
 		format(shstr, sizeof(shstr), "%sCharacter UID\t\t:	%d\n", shstr, RegID);
 		format(shstr, sizeof(shstr), "%s"GRAY"UCP Name\t\t:	"GRAY"%s\n", shstr, UCPName);
 		format(shstr, sizeof(shstr), "%sFull Name\t\t:	%s\n", shstr, PName);
@@ -4378,7 +4378,7 @@ public OfflineStats(playerid, const name[])
 		format(shstr, sizeof(shstr), "%s"GRAY"Skin ID\t\t:	"GRAY"%d\n", shstr, Skin);
 		format(shstr, sizeof(shstr), "%sAccount Creation Date\t\t:	%s\n", shstr, RegDate);
 		format(shstr, sizeof(shstr), "%s"GRAY"Last Login History\t\t:	"GRAY"%s\n", shstr, LastLogin);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Offline Stats", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Offline Stats", shstr, "Close", "");
 		cache_delete(CheckFamilies);
 	}
 	return 1;

@@ -338,15 +338,15 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText: playertextid)
     }	
 	if(playertextid == VR_ATMTD[playerid][21])// Withdraw
 	{
-		ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount of money you want to withdraw:", "Submit", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount of money you want to withdraw:", "Submit", "Cancel");
 	}
 	if(playertextid == VR_ATMTD[playerid][17])// Deposit
 	{
-		ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount of money you want to deposit:", "Submit", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount of money you want to deposit:", "Submit", "Cancel");
 	}
 	if(playertextid == VR_ATMTD[playerid][22])// Transfer
 	{
-		ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the account number you want to transfer to:", "Submit", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the account number you want to transfer to:", "Submit", "Cancel");
 	}
 	if(playertextid == VR_ATMTD[playerid][48])// Log Out
 	{
@@ -364,10 +364,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			if(!response) return 1;
 
-			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 			"Error: Cannot be empty!\nPlease enter the account number you want to transfer to:", "Submit", "Cancel");
 
-			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 			"Error: Only numbers are allowed!\nPlease enter the account number you want to transfer to:", "Submit", "Cancel");
 
 			new query[128];
@@ -381,19 +381,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(isnull(inputtext)) 
 			{
-				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Cannot be empty!\nPlease enter the amount you want to transfer:", "Submit", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext)) 
 			{
-				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Only numbers are allowed!\nPlease enter the amount you want to transfer:", "Submit", "Cancel");
 			}
 
 			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pBankMoney]) 
 			{
-				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				return ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Invalid amount!\nPlease enter the amount you want to transfer:", "Submit", "Cancel");
 			}
 
@@ -420,14 +420,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			
 			if(isnull(inputtext))
 			{
-				ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Cannot be empty!\nPlease enter the amount of money you want to deposit:", "Submit", "Cancel");
 				return 1;
 			}
 
 			if(!IsNumeric(inputtext))
 			{
-				ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				ShowPlayerDialog(playerid, DIALOG_ATM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Only numbers are allowed!\nPlease enter the amount of money you want to deposit:", "Submit", "Cancel");
 				return 1;
 			}
@@ -452,14 +452,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			if(isnull(inputtext))
 			{
-				ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Cannot be empty!\nPlease enter the amount of money you want to withdraw:", "Submit", "Cancel");
 				return 1;
 			}
 
 			if(!IsNumeric(inputtext))
 			{
-				ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
+				ShowPlayerDialog(playerid, DIALOG_ATM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank",
 				"Error: Only numbers are allowed!\nPlease enter the amount of money you want to withdraw:", "Submit", "Cancel");
 				return 1;
 			}
@@ -494,7 +494,7 @@ FUNC::SearchRekening(playerid, norek)
 		new ownerRek = GetRekeningOwner(norek);
         if(!IsPlayerConnected(ownerRek)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 		AccountData[playerid][pTransferRek] = norek;
-		ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount you want to transfer:", "Submit", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_ATM_TRANSFER1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fleeca Bank", "Please enter the amount you want to transfer:", "Submit", "Cancel");
 	}
 	return 1;
 }

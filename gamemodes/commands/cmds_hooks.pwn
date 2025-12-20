@@ -423,7 +423,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     AccountData[playerid][pTempVehID] = -1;
                     return 1;
                 }
-                case 1: //ambil
+                case 1: //take
                 {
                     if(NearestVehicleID[playerid] == PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPhysic])
                     {
@@ -443,7 +443,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle's holster is empty!"); 
                             return 1;
                         }
-                        ShowPlayerDialog(playerid, DIALOG_VHOLSTER_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, sprintf("Holster %s", PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPlate]), xjjs, "Ambil", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_VHOLSTER_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, sprintf("Holster %s", PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPlate]), xjjs, "take", "Cancel");
                     }
                 }
             }
@@ -555,14 +555,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
                 }
             }
-            case 2: //lihat skck
+            case 2: //lihat Police Clearance Certificate
             {
-                if(!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have SKCK/Expired!");
+                if(!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Police Clearance Certificate/Expired!");
                 DisplaySKCK(playerid, playerid);
             }
-            case 3: //tunjuk skck
+            case 3: //tunjuk Police Clearance Certificate
             {
-                if(!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have SKCK/Expired!");
+                if(!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Police Clearance Certificate/Expired!");
                 foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
                 {   
                     if(IsPlayerNearPlayer(playerid, i, 3.0))
@@ -571,14 +571,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
                 }
             }
-            case 4: //lihat sks
+            case 4: //lihat Credit Hour
             {
-                if(!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Health Certificate/Expired!");
+                if(!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Credit Hours/Expired!");
                 DisplaySKS(playerid, playerid);
             }
-            case 5: //tunjuk sks
+            case 5: //tunjuk Credit Hour
             {
-                if(!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Health Certificate/Expired!");
+                if(!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Credit Hours/Expired!");
                 foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
                 {   
                     if(IsPlayerNearPlayer(playerid, i, 3.0))
@@ -614,12 +614,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
                     else 
                     {
-                        SendRPMeAboveHead(playerid, "Trying to start the vehicle's engine", X11_PLUM1);
+                        SendRPMeAboveHead(playerid, "Trying to start the vehicles engine", X11_PLUM1);
                         AccountData[playerid][pTurningEngine] = true;
                         SetTimerEx("EngineStatus", 2500, false, "id", playerid, vehid);
                     }
                 }
-                else ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No berada didalam Vehicle apapun!");
+                else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not inside any vehicle!");
             }
             case 1: //kunci
             {
@@ -701,7 +701,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                 }
-                // mati atau nyalakan lampu sesuai status yang didapatkan
+                // mati or nyalakan lampu sesuai status yang didapatkan
                 SwitchVehicleLight(vehid, !lightstatus);
             }
             case 3: //hood
@@ -764,7 +764,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[playerid][pTempVehID] = carid;
                         SwitchVehicleBoot(PlayerVehicle[carid][pVehPhysic], true);
                         SendRPMeAboveHead(playerid, "Opens his vehicle's trunk", X11_PLUM1);
-                        ShowPlayerDialog(playerid, DIALOG_BAGASI, DIALOG_STYLE_LIST, sprintf("Bagasi %s", PlayerVehicle[carid][pVehPlate]), "Simpan Barang\n"GRAY"Ambil Barang", "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_BAGASI, DIALOG_STYLE_LIST, sprintf("Trunk %s", PlayerVehicle[carid][pVehPlate]), "Store item\n"GRAY"Take item", "Select", "Cancel");
                     }
                 }
             }
@@ -784,7 +784,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         AccountData[playerid][pTempVehID] = carid;
                         SwitchVehicleBoot(vehid, true);
-                        ShowPlayerDialog(playerid, DIALOG_VHOLSTER, DIALOG_STYLE_LIST, sprintf("Holster %s", PlayerVehicle[carid][pVehPlate]), "Simpan Senjata\n"GRAY"Ambil Senjata", "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_VHOLSTER, DIALOG_STYLE_LIST, sprintf("Holster %s", PlayerVehicle[carid][pVehPlate]), "Store weapon\n"GRAY"Take weapon", "Select", "Cancel");
                     }
                 }
             }
@@ -810,7 +810,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 TrunkVehEntered[vehid] = playerid;
                 
                 AccountData[playerid][pTempVehID] = vehid;
-                Info(playerid, "You entered the trunk of the "YELLOW"%s"WHITE" vehicle, use '"YELLOW"/exittrunk"WHITE"' to exit", GetVehicleName(vehid));
+                Info(playerid, "You entered the trunk of the "YELLOW"%s"WHITE" vehicle, use '"YELLOW"/exittrunk"WHITE"' to Exit", GetVehicleName(vehid));
                 SetPVarInt(playerid, "PlayerInTrunk", 1);
             }
         }
@@ -818,13 +818,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     else if(dialogid == DIALOG_CHANGE_PASSWORD)
     {
         if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled changing the password for your account!");
-        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
         "Error: Cannot be empty!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
-        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
         "Error: Cannot be numbers only!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
-        if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
         "Error: Cannot be less than 7 characters or more than 24 characters!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
         for (new i = 0; i < 16; i++) AccountData[playerid][pSalt][i] = random(94) + 33;
@@ -855,7 +855,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    }
 				case 3:
 				{
-				    if(AccountData[playerid][pVip] < 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Pengguna VIP!");
+				    if(AccountData[playerid][pVip] < 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 				    static 
 				        vehicle;
 				    
@@ -870,7 +870,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 4:
 				{
-				    if(AccountData[playerid][pVip] < 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Pengguna VIP!");
+				    if(AccountData[playerid][pVip] < 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 				    static 
 				        vehicle;
 				    
@@ -962,7 +962,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.04;
     }
@@ -1178,11 +1178,11 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.005;
     }
@@ -1314,7 +1314,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Kain"))
+    else if(!strcmp(item, "Cloth"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.04;
     }
@@ -1530,11 +1530,11 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Karet"))
+    else if(!strcmp(item, "Rubber"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Plastik"))
+    else if(!strcmp(item, "Plastic"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.005;
     }

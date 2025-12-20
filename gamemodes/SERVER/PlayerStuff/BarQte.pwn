@@ -161,14 +161,14 @@ Function: StopBar(playerid)
     return 1;
 }
 
-CMD:pesan(playerid, params[])
+CMD:Message(playerid, params[])
 {
 	//call it BarQTE(playerid, "HKeziiteks", "Callback");
-    BarQTE(playerid, "pesan", "Pesan");
+    BarQTE(playerid, "Message", "Message");
     return 1;
 }
 
-Function:Pesan(playerid)
+Function:Message(playerid)
 {
 	SendClientMessage(playerid, -1, "Test Message");
 	return 1;

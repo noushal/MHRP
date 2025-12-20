@@ -31,7 +31,7 @@ ShowFactionMenu(playerid)
         strcat(sha, ""GRAY"Criminal Record\n");
         strcat(sha, ""WHITE"Create criminal record\n");
         strcat(sha, ""GRAY"Delete criminal record\n");
-        ShowPlayerDialog(playerid, DIALOG_POLICE_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (Police)", sha, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_POLICE_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (Police)", sha, "Select", "Cancel");
     }
     
     if (AccountData[playerid][pFaction] == FACTION_GOVERNMENT)
@@ -45,7 +45,7 @@ ShowFactionMenu(playerid)
         strcat(sha, ""GRAY"Cuff\n");
         strcat(sha, ""WHITE"Uncuff\n");
         strcat(sha, ""GRAY"Check blacklist\n");
-        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (Govt)", sha, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (Govt)", sha, "Select", "Cancel");
     }
 
     if (AccountData[playerid][pFaction] == FACTION_EMS)
@@ -63,7 +63,7 @@ ShowFactionMenu(playerid)
         strcat(str, ""GRAY"Put victim in vehicle\n");
         strcat(str, ""WHITE"Drop victim\n");
         strcat(str, ""GRAY"Check blacklist\n");
-        ShowPlayerDialog(playerid, DIALOG_EMS_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (EMS)", str, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_EMS_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (EMS)", str, "Select", "Cancel");
     }
 
     if (AccountData[playerid][pFaction] == FACTION_MECHANIC)
@@ -75,7 +75,7 @@ ShowFactionMenu(playerid)
         strcat(str, ""GRAY"Check blacklist\n");
         strcat(str, ""WHITE"Tie\n");
         strcat(str, ""GRAY"Untie\n");
-        ShowPlayerDialog(playerid, DIALOG_BENGKEL_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (Workshop)", str, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_BENGKEL_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (Workshop)", str, "Select", "Cancel");
     }
 
     if (AccountData[playerid][pFaction] == FACTION_MERCHANT)
@@ -85,7 +85,7 @@ ShowFactionMenu(playerid)
         strcat(str, ""GRAY"Identity Card\n");
         strcat(str, ""WHITE"Manual Invoice\n");
         strcat(str, ""GRAY"Check blacklist\n");
-        Dialog_Show(playerid, DIALOG_PEDAGANG_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (Trader)", str, "Select", "Cancel");
+        Dialog_Show(playerid, DIALOG_PEDAGANG_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (Trader)", str, "Select", "Cancel");
     }
 
     if (AccountData[playerid][pFaction] == FACTION_RIDE_HAILING)
@@ -100,7 +100,7 @@ ShowFactionMenu(playerid)
         strcat(str, ""WHITE"Unpaid Invoice\n");
         strcat(str, ""GRAY"Check\n");
         strcat(str, ""WHITE"Check Blacklist\n");
-        Dialog_Show(playerid, DIALOG_TENTARA_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Faction Panel (Army)", str, "Select", "Cancel");
+        Dialog_Show(playerid, DIALOG_TENTARA_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Faction Panel (Army)", str, "Select", "Cancel");
     }
 
     if (AccountData[playerid][pFamily] != -1)
@@ -119,7 +119,7 @@ ShowFactionMenu(playerid)
         strcat(str, ""WHITE"Force take money\n");
         strcat(str, ""GRAY"Check Weapon\n");
 
-        ShowPlayerDialog(playerid, DIALOG_FAMILY_PANEL, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Faction Menu (Gang)", str, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_FAMILY_PANEL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE" - Faction Menu (Gang)", str, "Select", "Cancel");
     }
     return 1;
 }
@@ -177,7 +177,7 @@ Dialog:PANEL_NONE(playerid, response, listitem, inputtext[])
             SendRPMeAboveHead(playerid, "Releases the carry", X11_LIGHTGREEN);
         }
         else
-            Dialog_Show(playerid, PANEL_DRAG, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Drag/Undrag Person", frmtx, "Select", "Cancel");
+            Dialog_Show(playerid, PANEL_DRAG, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Drag/Undrag Person", frmtx, "Select", "Cancel");
     } else {
         ShowTDN(playerid, NOTIFICATION_WARNING, "There are no players nearby!");
         for (new i = 0; i < MAX_PLAYERS; i ++) NearestPlayer[playerid][i] = INVALID_PLAYER_ID;
@@ -204,7 +204,7 @@ Dialog:PANEL_DRAG(playerid, response, listitem, inputtext[])
     
     if (!GetPVarInt(playerid, "OnCarry") && IsDragging[playerid] == INVALID_PLAYER_ID)
     {
-        Dialog_Show(targetid, PANEL_DRAGCONF, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Drag/Undrag Person",
+        Dialog_Show(targetid, PANEL_DRAGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Drag/Undrag Person",
         "Someone wants to carry you, do you agree?\nYou can release the carry with '/uncarry'", "Agree", "Decline");
         AccountData[targetid][pDragOffer] = playerid;
         // foreach(new i : Player) if (IsPlayerConnected(i))

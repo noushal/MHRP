@@ -2,7 +2,7 @@ Dialog:HouseSpawn_Option(playerid, response, listitem, inputtext[])
 {
 	if(!response)
 	{
-		ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
+		ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
 		"Spawn Point\tDetails\tLocation\
 		\nMHRP Airport\tYou will spawn at the airport\t-", "Select", "");
 		return 1;
@@ -57,12 +57,12 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     {
 		if (!response) return Kick(playerid);
 	
-		if (strlen(inputtext) <= 5) return ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "NEXODUS"Mallu Hub Roleplay", ""WHITE"Create your password correctly\n"WHITE"NOTE: Password must be at least 5 characters!\n\n"YELLOW"(Please fill and always remember your password below):", "Register", "Decline");
+		if (strlen(inputtext) <= 5) return ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", ""WHITE"Create your password correctly\n"WHITE"NOTE: Password must be at least 5 characters!\n\n"YELLOW"(Please fill and always remember your password below):", "Register", "Decline");
 		
 		if(!IsValidPassword(inputtext))
 		{
 			Error(playerid, "Valid password characters: A-Z, a-z, 0-9, _, [ ], ( )");
-			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "NEXODUS"Mallu Hub Roleplay", ""WHITE"The password you are using contains invalid characters!\n\n"YELLOW"(Please fill and always remember your password below):", "Register", "Decline");
+			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", ""WHITE"The password you are using contains invalid characters!\n\n"YELLOW"(Please fill and always remember your password below):", "Register", "Decline");
 			return 1;
 		}
 		
@@ -103,8 +103,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			else
 			{
-				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"RED"Error: Incorrect Password! Login attempts %d/3\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-				\n"WHITE"Version: "NEXODUS"CRRP nex 1.0\n"YELLOW"(Please enter your password to login):", LoginAttemps[playerid], AccountData[playerid][pUCP]);
+				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"RED"Error: Incorrect Password! Login attempts %d/3\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+				\n"WHITE"Version: "MHRP"CRRP nex 1.0\n"YELLOW"(Please enter your password to login):", LoginAttemps[playerid], AccountData[playerid][pUCP]);
 				ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 			}
 		}
@@ -141,8 +141,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			else
 			{
-				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"RED"Error: Incorrect Password! Login attempts %d/3\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-				\n"WHITE"Version: "NEXODUS"CRRP nex 1.0\n"YELLOW"(Please enter your password to login):", LoginAttemps[playerid], AccountData[playerid][pUCP]);
+				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"RED"Error: Incorrect Password! Login attempts %d/3\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+				\n"WHITE"Version: "MHRP"CRRP nex 1.0\n"YELLOW"(Please enter your password to login):", LoginAttemps[playerid], AccountData[playerid][pUCP]);
 				ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 			}
 		}
@@ -759,8 +759,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 		else
 		{
-			if(PlayerChar[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
-			""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"Before playing, you must create a character first\
+			if(PlayerChar[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
+			""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Before playing, you must create a character first\
 			\nEnter a character name using only an Indonesian name format\ne.g., Dudung_Sutarman, Aldy_Firmansyah", "Input", "");
 			
 			AccountData[playerid][pChar] = listitem;
@@ -778,22 +778,22 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	if(dialogid == DIALOG_MAKE_CHAR)
 	{
 		new shstr[596];
-		format(shstr, sizeof(shstr), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\nBefore playing, you must create a character first\
+		format(shstr, sizeof(shstr), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\nBefore playing, you must create a character first\
 		\nEnter a character name using only an Indonesian name format\n\ne.g., Ucok_Siregar, Dadang_Sucipto");
 		if(!response) return KickEx(playerid);
 
 		if(strlen(inputtext) < 1 || strlen(inputtext) > 24)
 		{
-			ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
-			""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"Error: Name cannot be less than 1 or more than 24 characters\nBefore playing, you must create a character first\
+			ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
+			""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Error: Name cannot be less than 1 or more than 24 characters\nBefore playing, you must create a character first\
 			\nEnter a character name using only an Indonesian name format\n\ne.g., Ucok_Siregar, Dadang_Sucipto", "Input", "Back");
 			return 1;
 		}
 
 		if(!IsValidRoleplayName(inputtext))
 		{
-			ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
-			""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"Error: Invalid name!\nBefore playing, you must create a character first\
+			ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Pembuatan Karakter",
+			""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Error: Invalid name!\nBefore playing, you must create a character first\
 			\nEnter a character name using only an Indonesian name format\n\ne.g., Ucok_Siregar, Dadang_Sucipto", "Input", "Back");
 			return 1;
 		}
@@ -807,7 +807,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     {
 		if(!response) 
 		{
-			return ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
+			return ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
 		}
 		if(response)
 		{
@@ -825,16 +825,16 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					arrMonthDays[] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 			if(sscanf(inputtext, "p</>ddd", iDay, iMonth, iYear)) {
-				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
+				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
 			}
 			else if(iYear < 1900 || iYear > year) {
-				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Year of Birth", "ERROR: Invalid Year of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
+				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Year of Birth", "ERROR: Invalid Year of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
 			}
 			else if(iMonth < 1 || iMonth > 12) {
-				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Month of Birth", "ERROR: Invalid Month of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
+				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Month of Birth", "ERROR: Invalid Month of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
 			}
 			else if(iDay < 1 || iDay > arrMonthDays[iMonth - 1]) {
-				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Date of Birth", "ERROR: Invalid Date of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
+				ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "ERROR: Invalid Date of Birth\nPlease enter your date of birth in dd/mm/yyyy format, e.g., (25/09/2001)", "Input", "");
 			}
 			else 
 			{
@@ -845,7 +845,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(AtmInfo,1000,"%s", inputtext);
 				PlayerTextDrawSetString(playerid, RegisterPixel[playerid][32], AtmInfo);
 				PlayerTextDrawShow(playerid, RegisterPixel[playerid][32]); // The user is expected to input a date, which is not translatable.
-				//ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan kembali negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
+				//ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
 			}
 		}
 		return 1;
@@ -857,19 +857,19 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(isnull(inputtext) || isnumeric(inputtext))
 			{
 				ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot contain numbers!");
-				return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
 			}
 			
 			if (isnull(inputtext) || strlen(inputtext) > 50) 
 			{
 				ShowTDN(playerid, NOTIFICATION_ERROR, "Country of birth is too long!");
-		        return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
+		        return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
 			}
 			else for (new i = 0, len = strlen(inputtext); i != len; i ++) {
 			    if ((inputtext[i] >= 'A' && inputtext[i] <= 'Z') || (inputtext[i] >= 'a' && inputtext[i] <= 'z') || (inputtext[i] >= '0' && inputtext[i] <= '9') || (inputtext[i] == ' ') || (inputtext[i] == ',') || (inputtext[i] == '.'))
 					continue;
 
-				else return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
+				else return ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
 			}
 			new query[512];
 			format(AccountData[playerid][pOrigin], 32, inputtext);
@@ -880,9 +880,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			PlayerTextDrawSetString(playerid, RegisterPixel[playerid][31], AtmInfo);
 			mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Origin` = '%s' WHERE `pID` = '%d'", inputtext, AccountData[playerid][pID]);
 			mysql_tquery(g_SQL, query);
-			//ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Tinggi Badan (cm)", "Mohon masukkan tinggi badan (cm) karakter!\nPerhatian: Format hanya berupa angka satuan cm (cth: 163).", "Input", "");
+			//ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Tinggi Badan (cm)", "Mohon masukkan tinggi badan (cm) karakter!\nPerhatian: Format hanya berupa angka satuan cm (cth: 163).", "Input", "");
 		}
-		else ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
+		else ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Birth", "Please re-enter your character's country of birth.\nNote: Enter a valid country name (e.g., Indonesia).", "Input", "");
 	}
 	if(dialogid == DIALOG_TINGGIBADAN)
 	{
@@ -892,13 +892,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(isnull(inputtext) || !isnumeric(inputtext))
 			{
 				ShowTDN(playerid, NOTIFICATION_ERROR, "Format must be in cm!");
-				return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter your character's height (cm)!\nNote: Format is only numbers in cm (e.g., 163).", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter your character's height (cm)!\nNote: Format is only numbers in cm (e.g., 163).", "Input", "");
 			}
 			
 			if(tinggi <= 150 || tinggi >= 200)
 			{
 				ShowTDN(playerid, NOTIFICATION_ERROR, "Height must be between 150 cm and 200 cm.");
-				return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter your character's height (cm)!\nNote: Format is only numbers in cm (e.g., 163).", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter your character's height (cm)!\nNote: Format is only numbers in cm (e.g., 163).", "Input", "");
 			}
 			AccountData[playerid][pTinggiBadan] = tinggi;
 			SetPVarInt(playerid, "CreateHeight", 1);
@@ -909,9 +909,9 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			new AtmInfo[256];
 			format(AtmInfo,1000,"%s Cm", inputtext);
 			PlayerTextDrawSetString(playerid, RegisterPixel[playerid][29], AtmInfo);
-			//ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
+			//ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
 		}
-		else return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Height", "Please enter your character's height!\nNote: format is a number between 165-180cm (e.g., 160)", "Input", "Back");
+		else return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height", "Please enter your character's height!\nNote: format is a number between 165-180cm (e.g., 160)", "Input", "Back");
 	}
 	if(dialogid == DIALOG_BERATBADAN)
 	{
@@ -919,13 +919,13 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			new berat = floatround(strval(inputtext));
 			if(isnull(inputtext) || !isnumeric(inputtext))
-				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter your character's weight (kg)!\nNote: Format is only numbers in kg (e.g., 75).", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter your character's weight (kg)!\nNote: Format is only numbers in kg (e.g., 75).", "Input", "");
 			
 			if(berat <= 40)
-				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be below 40kg!", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be below 40kg!", "Input", "");
 
 			if(berat >= 95)
-				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be above 95kg!", "Input", "");
+				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be above 95kg!", "Input", "");
 
 			AccountData[playerid][pBeratBadan] = berat;
 			SetPVarInt(playerid, "CreateWeight", 1);
@@ -936,7 +936,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			new AtmInfo[256];
 			format(AtmInfo,1000,"%s Kg", inputtext);
 			PlayerTextDrawSetString(playerid, RegisterPixel[playerid][30], AtmInfo);
-			//ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
+			//ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
 		}
 	}
 	if(dialogid == DIALOG_GENDER)
@@ -949,7 +949,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			ShowTDN(playerid, NOTIFICATION_SUKSES, "Character creation successful!");
 			SetPlayerCameraPos(playerid, 534.065, -2102.218, 98.480);
 			SetPlayerCameraLookAt(playerid, 531.651, -2098.260, 96.606); // The user is expected to input a gender, which is not translatable.
-			// ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+			// ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 			// "Titik Spawn\tDetail\tLokasi\
 			// \nLos Santos International Airport\tAnda mendarat dengan pesawat\tLos Santos\
 			// \n"GRAY"Pelabuhan Merak ( Ocean Docks )\tAnda mendarat dengan kapal laut\tLos Santos", "Select", "");
@@ -981,14 +981,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		
 		if(isnull(inputtext))
 		{
-			ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Vehicle",
+			ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Vehicle",
 			"Error: Cannot be empty!\nSearch Vehicle\n"YELLOW"(Enter the VID of the vehicle you want to find):", "Input", "Cancel");
 			return 1;
 		}
 
 		if(!IsNumeric(inputtext))
 		{
-			ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Track Vehicle",
+			ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Vehicle",
 			"Error: Only numbers are allowed!\nSearch Vehicle\n"YELLOW"(Enter the VID of the vehicle you want to find):", "Input", "Cancel");
 			return 1;
 		}
@@ -1054,7 +1054,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						format(string, sizeof string, "%s"VERONA_ARWIN"Z-Scale:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
 						format(string, sizeof string, "%s"WHITE"Delete\t(Select if you want to permanently delete)\n", string);
 						format(string, sizeof string, "%s"VERONA_ARWIN"%s\t%s\n", string, status, status2);
-						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Fashion (Hat/Helmet)", string, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion (Hat/Helmet)", string, "Select", "Cancel");
 					}
 				}
 				case 1: //slot 2
@@ -1094,7 +1094,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						format(string, sizeof string, "%s"VERONA_ARWIN"Z-Scale:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
 						format(string, sizeof string, "%s"WHITE"Delete\t(Select if you want to permanently delete)\n", string);
 						format(string, sizeof string, "%s"VERONA_ARWIN"%s\t%s\n", string, status, status2);
-						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Fashion (Glasses)", string, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion (Glasses)", string, "Select", "Cancel");
 					}
 				}
 				case 2: //slot 3
@@ -1134,7 +1134,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						format(string, sizeof string, "%s"VERONA_ARWIN"Z-Scale:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
 						format(string, sizeof string, "%s"WHITE"Delete\t(Select if you want to permanently delete)\n", string);
 						format(string, sizeof string, "%s"VERONA_ARWIN"%s\t%s\n", string, status, status2);
-						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Fashion (Accessories)", string, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion (Accessories)", string, "Select", "Cancel");
 					}
 				}
 				case 3: //slot 4
@@ -1174,7 +1174,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 						format(string, sizeof string, "%s"VERONA_ARWIN"Z-Scale:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
 						format(string, sizeof string, "%s"WHITE"Delete\t(Select if you want to permanently delete)\n", string);
 						format(string, sizeof string, "%s"VERONA_ARWIN"%s\t%s\n", string, status, status2);
-						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Fashion (Bag/Suitcase)", string, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion (Bag/Suitcase)", string, "Select", "Cancel");
 					}
 				}
 				case 4:
@@ -1235,7 +1235,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 2: // change bone
 				{
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSISI, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE"- Change Bone",
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSISI, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bone",
 					"Spine\
 					\n"GRAY"Head\
 					\nLeft Upper Arm\
@@ -1259,55 +1259,55 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"X-Axis (current): %f\n"YELLOW"(Enter the new X-Axis):", pToys[playerid][AccountData[playerid][toySelected]][toy_x]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSX, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit X-Axis", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSX, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit X-Axis", mstr, "Edit", "Cancel");
 				}
 				case 4:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Y-Axis (current): %f\n"YELLOW"(Enter the new Y-Axis):", pToys[playerid][AccountData[playerid][toySelected]][toy_y]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Y-Axis", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Y-Axis", mstr, "Edit", "Cancel");
 				}
 				case 5:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Z-Axis (current): %f\n"YELLOW"(Enter the new Z-Axis):", pToys[playerid][AccountData[playerid][toySelected]][toy_z]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSZ, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Z-Axis", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSZ, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Z-Axis", mstr, "Edit", "Cancel");
 				}
 				case 6:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"X-Rotation (current): %f\n"YELLOW"(Enter the new X-Rotation):", pToys[playerid][AccountData[playerid][toySelected]][toy_rx]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSRX, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit X-Rotation", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSRX, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit X-Rotation", mstr, "Edit", "Cancel");
 				}
 				case 7:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Y-Rotation (current): %f\n"YELLOW"(Enter the new Y-Rotation):", pToys[playerid][AccountData[playerid][toySelected]][toy_ry]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSRY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Y-Rotation", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSRY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Y-Rotation", mstr, "Edit", "Cancel");
 				}
 				case 8:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Z-Rotation (current): %f\n"YELLOW"(Enter the new Z-Rotation):", pToys[playerid][AccountData[playerid][toySelected]][toy_rz]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSRZ, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Z-Rotation", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSRZ, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Z-Rotation", mstr, "Edit", "Cancel");
 				}
 				case 9:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"X-Scale (current): %f\n"YELLOW"(Enter the new X-Scale):", pToys[playerid][AccountData[playerid][toySelected]][toy_sx]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSSX, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit X-Scale", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSSX, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit X-Scale", mstr, "Edit", "Cancel");
 				}
 				case 10:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Y-Scale (current): %f\n"YELLOW"(Enter the new Y-Scale):", pToys[playerid][AccountData[playerid][toySelected]][toy_sy]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSSY, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Y-Scale", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSSY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Y-Scale", mstr, "Edit", "Cancel");
 				}
 				case 11:
 				{
 					new mstr[128];
 					format(mstr, sizeof mstr, ""WHITE"Z-Scale (current): %f\n"YELLOW"(Enter the new Z-Scale):", pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
-					ShowPlayerDialog(playerid, DIALOG_TOYPOSSZ, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Z-Scale", mstr, "Edit", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TOYPOSSZ, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Z-Scale", mstr, "Edit", "Cancel");
 				}
 				case 12: // remove toy
 				{
@@ -1387,7 +1387,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			else strcat(string, ""VERONA_ARWIN"Bag/Suitcase\n");
 
-			ShowPlayerDialog(playerid, DIALOG_TOY, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Edit Fashion", string, "Select", "Cancel"); // "Select" and "Cancel" are already in English.
+			ShowPlayerDialog(playerid, DIALOG_TOY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion", string, "Select", "Cancel"); // "Select" and "Cancel" are already in English.
 		}
 		return 1;
 	}
@@ -1550,7 +1550,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -1611,7 +1611,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -1672,7 +1672,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -1733,7 +1733,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -1794,7 +1794,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Koper";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Pengaturan\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Posisi\t(Khusus PC)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Posisi\t(Khusus Android)\n", string);
@@ -1855,7 +1855,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Koper";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Pengaturan\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Posisi\t(Khusus PC)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Posisi\t(Khusus Android)\n", string);
@@ -1917,7 +1917,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -1978,7 +1978,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -2039,7 +2039,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				minsty = "Bag/Suitcase";
 			}
 			new string[1800], toys[128];
-			format(toys, sizeof(toys), ""NEXODUS"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
+			format(toys, sizeof(toys), ""MHRP"Mallu Hub Roleplay"WHITE" - Edit Fashion (%s)", minsty);
 			format(string, sizeof string, "Setting\tParameter\n");
 			format(string, sizeof string, "%s"WHITE"Edit Position\t(PC Only)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Edit Position\t(Android Only)\n", string);
@@ -2084,7 +2084,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			case 0:// Actor
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Actor",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Actor",
 				"Command\tDescription\n\
 				/addactor [skinid] [name]\tCreate an Actor\n\
 				"GRAY"/editactor [id] [model] [new model]\t"GRAY"Change Actor's Skin Model\n\
@@ -2097,7 +2097,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 1: // Dynamic Rental
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Rents",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Rents",
 				"Command\tDescription\n\
 				/addrent\tAdd Dynamic Rents\n\
 				"GRAY"/editrent [id] [location]\t"GRAY"Change the position of Dynamic Rents\n\
@@ -2123,11 +2123,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				"GRAY"/editdoor [id] [garage] [0 - 1]\t"GRAY"Make a Door access a Garage\n\
 				/editdoor [id] [iconmap] [0 - 63]\tCreate a Dynamic Door Icon on the Map\n\
 				"GRAY"/editdoor [id] [delete]\t"GRAY"Delete a Dynamic Door");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Door", str, "Close", "");
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Door", str, "Close", "");
 			}
 			case 3: // Fivem Label
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Label",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Label",
 				"Command\tDescription\n\
 				/addlabel [text]\tAdd a label using Text\n\
 				"GRAY"/gotolabel [id]\t"GRAY"Teleport to a Dynamic Label\n\
@@ -2135,7 +2135,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 4: //public garage
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Public Garage",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Public Garage",
 				"Command\tDescription\n\
 				/addgarkot\tAdd a Dynamic Public Garage\n\
 				"GRAY"/editgarkot [id] [name]\t"GRAY"Change the name of a Public Garage\n\
@@ -2144,7 +2144,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 5: //Tong Sampah
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Trash",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Trash",
 				"Command\tDescription\n\
 				/addtrash\tCreate a Dynamic Trash Can\n\
 				"GRAY"/edittrash [id] [model] [model id]\t"GRAY"Change the Object ID of a Dynamic Trash Can\n\
@@ -2154,7 +2154,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 6: //Dynamic ATM
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic ATM",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic ATM",
 				"Command\tDescription\n\
 				/createatm\tCreate a Dynamic ATM\n\
 				"GRAY"/editatm [id]\t"GRAY"Edit the position of a Dynamic ATM\n\
@@ -2163,7 +2163,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 7: //Kanabis
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Ladang",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Ladang",
 				"Command\tDescription\n\
 				/addkanabis\tCreate a Dynamic Cannabis Field\n\
 				"GRAY"/editkanabis [id]\t"GRAY"Edit the position of a Dynamic Cannabis Field\n\
@@ -2172,7 +2172,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 8: //Rampok Warung
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Robbery",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Robbery",
 				"Command\tDescription\n\
 				/createrobber\tCreate a Dynamic Store Robbery\n\
 				"GRAY"/editrobbery [id]\t"GRAY"Edit the position of a Dynamic Store Robbery\n\
@@ -2181,7 +2181,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 9: //Warung
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Robbery",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Robbery",
 				"Command\tDescription\n\
 				/addwarung [type 1 - 3]\tCreate a Dynamic Store with a choice of Type\n\
 				"GRAY"/gotowarung [id]\t"GRAY"Teleport to a Dynamic Store\n\
@@ -2189,7 +2189,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 10: //Hunting
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Hunting",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Hunting",
 				"Command\tDescription\n\
 				/adddeer\tCreate a Dynamic Deer\n\
 				"GRAY"/editdeer [id]\t"GRAY"Edit the position of a Dynamic Deer\n\
@@ -2198,7 +2198,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 11: //Gudang
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Gudang",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Gudang",
 				"Command\tDescription\n\
 				/addgudang [warehouse name] [30-day rental price]\tAdd a Dynamic Warehouse\n\
 				"GRAY"/gotogudang [id]\t"GRAY"Teleport to a Dynamic Warehouse\n\
@@ -2206,7 +2206,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 12: //Garasi Families
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Gudang",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Gudang",
 				"Command\tDescription\n\
 				/addfamgarkot\tAdd a Dynamic Family Garage\n\
 				"GRAY"/editfamgarkot [id] [famid] [id families]\t"GRAY"Set the Garage to belong to a specific Family ID\n\
@@ -2217,7 +2217,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 13: //Dynamic Rumah
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Houses",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Houses",
 				"Command\tDescription\n\
 				/addhouse [type]\tAdd a Dynamic House based on Type\n\
 				"GRAY"/edithouse [id] [garage]\t"GRAY"Add a Garage to a Dynamic House\n\
@@ -2229,14 +2229,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 14: //Dynamic Map Icon
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Icon",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Icon",
 				"Command\tDescription\n\
 				/addicon [icon id]\tAdd a Dynamic Map Icon based on Icon ID\n\
 				"GRAY"/destroyicon [id]\t"GRAY"Remove a Dynamic Map Icon", "Close", "");
 			}
 			case 15: //Dynamic Button
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Buttons",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Buttons",
 				"Command\tDescription\n\
 				/addbutton\tAdd a Dynamic Button\n\
 				"GRAY"/editbutton [id] [buttonpos]\t"GRAY"Change the position of a Dynamic Button\n\
@@ -2250,7 +2250,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 16: // Object
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Object",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Object",
 				"Command\tDescription\n\
 				/createobject [model id]\tAdd an object based on the model you input\n\
 				"GRAY"/editobject [id object]\t"GRAY"To edit the position of the object\n\
@@ -2260,7 +2260,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 17: // Uranium
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dynamic Object",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Object",
 				"Command\tDescription\n\
 				/adduranium\tTo add Dynamic Uranium\
 				\n"GRAY"/edituranium [id] [delete]\t"GRAY"To delete Dynamic Uranium\
@@ -2277,7 +2277,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				if(AccountData[playerid][pAdmin] < 1 && AccountData[playerid][pTheStars] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Trial Admins and The Stars only!");
 
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Trial Admin",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Trial Admin",
 				"Command\tDescription\n\
 				/a\tAccess Staff Chat\n\
 				"GRAY"/aduty\t"GRAY"Go On Duty as Admin / The Stars\n\
@@ -2311,7 +2311,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				if(AccountData[playerid][pAdmin] < 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Helpers only!");
 				
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Helper",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Helper",
 				"Command\tDescription\n\
 				/makequiz\tCreate a server quiz\n\
 				"GRAY"/togooc\t"GRAY"Open Global Server Chat\n\
@@ -2327,10 +2327,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			case 2:// AL3
 			{
 				if(AccountData[playerid][pAdmin] < 3) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Admin I only!");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Admin I",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Admin I",
 				"Command\tDescription\n\
-				/makewargaoff\tSet Faction and Family status to citizen (offline)\n\
-				"GRAY"/makewarga\t"GRAY"Set Faction and Family status to citizen\n\
+				/clearroleoff\tSet Faction and Family status to citizen (offline)\n\
+				"GRAY"/clearrole\t"GRAY"Set Faction and Family status to citizen\n\
 				/near\tView nearby Dynamic Object IDs\n\
 				"GRAY"/peject\t"GRAY"Forcefully eject a player from a vehicle\n\
 				/acuff\tHandcuff a player\n\
@@ -2355,7 +2355,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			case 3: //AL4
 			{
 				if(AccountData[playerid][pAdmin] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Admin II only!");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Admin II",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Admin II",
 				"Command\tDescription\n\
 				/ntag\tShow Name Tag with Name, UCP, ID, Health, Armor\n\
 				"GRAY"/aduty\t"GRAY"To start duty as an administrator\n\
@@ -2387,7 +2387,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			case 4: // AL5
 			{
 				if(AccountData[playerid][pAdmin] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Admin III only!");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Admin III",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Admin III",
 				"Command\tDescription\n\
 				/setfaction\tSet a player's status to a specific Faction\n\
 				"GRAY"/playnearsong\t"GRAY"Play music for nearby players to hear\n\
@@ -2404,7 +2404,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			case 5: //
 			{
 				if(AccountData[playerid][pAdmin] < 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Staff only!");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pengurus",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pengurus",
 				"Command\tDescription\n\
 				/setadminname\tChange a player's Administrator name\n\
 				"GRAY"/setadmin\t"GRAY"Set a player's Administrator level\n\
@@ -2416,7 +2416,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			case 6: //management
 			{
 				if(AccountData[playerid][pAdmin] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is for Management only!");
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Management",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Management",
 				"Command\tDescription\n\
 				/dynhelp\tYou can access everything", "Close", "");
 			}
@@ -2428,21 +2428,21 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 		if(isnull(inputtext))
 		{
-			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Amount",
+			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Amount",
 			"Error: Cannot be empty!\nPlease enter the number of items to be given:", "Set", "Cancel");
 			return 1;
 		}
 
 		if(!IsNumeric(inputtext))
 		{
-			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Amount",
+			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Amount",
 			"Error: Only numbers are allowed!\nPlease enter the number of items to be given:", "Set", "Cancel");
 			return 1;
 		}
 
 		if(strval(inputtext) < 1) 
 		{
-			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Set Amount",
+			ShowPlayerDialog(playerid, DIALOG_SETAMOUNT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Amount",
 			"Error: Invalid amount!\nPlease enter the number of items to be given:", "Set", "Cancel");
 			return 1;
 		}
@@ -2481,8 +2481,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	{
 		if(!response) return true;
 		new amount = floatround(strval(inputtext));
-		if(amount > AccountData[playerid][pSaldoGopay]) return ShowPlayerDialog(playerid, DIALOG_GOPAYWITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Withdraw Gopay Balance", "ERROR: You do not have that much balance\n\nInput the amount of Gopay balance you want to withdraw:", "Submit", "Cancel");
-		if(amount < 1) return ShowPlayerDialog(playerid, DIALOG_GOPAYWITHDRAW, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay"WHITE" - Withdraw Gopay Balance", "ERROR: You entered an invalid number!\n\nInput the amount of Gopay balance you want to withdraw:", "Submit", "Cancel");
+		if(amount > AccountData[playerid][pSaldoGopay]) return ShowPlayerDialog(playerid, DIALOG_GOPAYWITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay"WHITE" - Withdraw Gopay Balance", "ERROR: You do not have that much balance\n\nInput the amount of Gopay balance you want to withdraw:", "Submit", "Cancel");
+		if(amount < 1) return ShowPlayerDialog(playerid, DIALOG_GOPAYWITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay"WHITE" - Withdraw Gopay Balance", "ERROR: You entered an invalid number!\n\nInput the amount of Gopay balance you want to withdraw:", "Submit", "Cancel");
 
 		else
 		{
@@ -2521,11 +2521,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					strcat(str, "dj\ndj2\ndj3\nnodong\nnodong2\nnodong3\nnodong4\nkungfu\nnunduk\nnunjuk\nmabuk\nnangis\nlelah\nlelah2\n");
 					strcat(str, "duduk\nduduk2\nduduk3\nduduk4\nduduk5\nduduk6\njarteng\n"); // These are animation names, they should not be translated.
 					strcat(str, "pusing\nped\nped2\nped3\nped4\nped5\nped6\nped7\nped8\nped9\nped10\nped11\nped12\nped13\nped14\nped15\nped15\nkencing\nx\n");
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay"WHITE" - List Animasi", str, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - List Animasi", str, "Close", "");
 				}
 				case 1:
 				{
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Emote Property",
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Emote Property",
 					"TV\
 					\nBan\
 					\nBesbol\
@@ -2552,7 +2552,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				{
 					new str[512];
 					format(str, sizeof(str), "Hug\n"GRAY"Greet\n");
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- List Animasi Interaksi", str, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- List Animasi Interaksi", str, "Close", "");
 				}
 			}
 		}
@@ -2564,40 +2564,40 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		new shstr[525];
 		if(isnull(inputtext))
 		{
-			format(shstr, sizeof(shstr), ""WHITE"Error: Cannot be empty!\n"WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-			\n"WHITE"Version: "NEXODUS"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the Nexodus Bot to your Discord below):", AccountData[playerid][pUCP]);
-			ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
+			format(shstr, sizeof(shstr), ""WHITE"Error: Cannot be empty!\n"WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+			\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
+			ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
 			shstr, "Input", "Cancel");
 			return 1;
 		}
 		
 		if(!IsNumeric(inputtext))
 		{
-			format(shstr, sizeof(shstr), ""WHITE"Error: Only numbers are allowed!\n"WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-			\n"WHITE"Version: "NEXODUS"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the Nexodus Bot to your Discord below):", AccountData[playerid][pUCP]);
-			ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
+			format(shstr, sizeof(shstr), ""WHITE"Error: Only numbers are allowed!\n"WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+			\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
+			ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
 			shstr, "Input", "Cancel");
 			return 1;
 		}
 
 		if(strval(inputtext) == AccountData[playerid][pVerifyCode])
 		{
-			format(shstr, sizeof(shstr), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay"WHITE"\nThis UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\n"WHITE"Version: "NEXODUS"CRRP 2025\n"YELLOW"(Please create a new password below):", AccountData[playerid][pUCP]);
-			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Pembuatan Password",
+			format(shstr, sizeof(shstr), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay"WHITE"\nThis UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please create a new password below):", AccountData[playerid][pUCP]);
+			ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Pembuatan Password",
 			shstr, "Input", "Cancel");
 			printf("[debug] OnPlayerVerifyCode(PID: %d UCP: %s) terpanggil", playerid, ReturnName(playerid));
 			return 1;
 		}
 
-		format(shstr, sizeof(shstr), ""WHITE"Welcome to "NEXODUS"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-		\n"WHITE"Version: "NEXODUS"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
-		return ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
+		format(shstr, sizeof(shstr), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+		\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
+		return ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Verifikasi Akun",
 		shstr, "Input", "Cancel");
 	}
 	/*if(dialogid == DialogMyVeh)
 	{
 		if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-		ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lacak Vehicle",
+		ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lacak Vehicle",
 		""WHITE"Cari Vehicle\n"YELLOW"(Masukkan VID Vehicle yang ingin anda cari):", "Input", "Cancel");
 		return 1;
 	}*/
@@ -2606,7 +2606,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		if(!response) return Info(playerid, "You have canceled the selection");
 		SetPVarInt(playerid, "ClickVehicle", ReturnPlayerVehID(playerid, (listitem+1)));
 
-		ShowPlayerDialog(playerid, DIALOG_MYV_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vehicle Saya",
+		ShowPlayerDialog(playerid, DIALOG_MYV_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Saya",
 		"Find Vehicle\
 		\n"GRAY"Vehicle Details", "Select", "Cancel");
 		return 1;
@@ -2618,7 +2618,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		{
 			case 0: // cari Vehicle
 			{
-				ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Lacak Vehicle",
+				ShowPlayerDialog(playerid, DialogTrackMyVeh, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lacak Vehicle",
 				""WHITE"Find vehicle\n"YELLOW"(Enter the VID of the vehicle you want to find):", "Input", "Cancel");
 			}
 			case 1: // Detail Vehicle
@@ -2644,7 +2644,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				\n\nEnter Player ID or Name to show this information to them"LIGHTGREEN" (Input)", PlayerVehicle[vehid][pVehID], GetVehicleName(PlayerVehicle[vehid][pVehPhysic]), PlayerVehicle[vehid][pVehPlate],
 				(PlayerVehicle[vehid][pVehEngineUpgrade] != 1) ? ""RED"None" : ""GREEN"Upgrade", (PlayerVehicle[vehid][pVehBodyUpgrade] != 3) ? ""RED"None" : ""GREEN"Upgrade",
 				GetFuel(PlayerVehicle[vehid][pVehPhysic]), vHealth, (PlayerVehicle[vehid][pVehEngineUpgrade] != 1) ? "1000.0" : "2000.0", PlayerVehicle[vehid][pVehBodyRepair]);
-				ShowPlayerDialog(playerid, DIALOG_VEHICLE_DETAIL, DIALOG_STYLE_INPUT, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s Vehicle Details", AccountData[playerid][pName]), strings, "Submit", "Cancel");
+				ShowPlayerDialog(playerid, DIALOG_VEHICLE_DETAIL, DIALOG_STYLE_INPUT, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s Vehicle Details", AccountData[playerid][pName]), strings, "Submit", "Cancel");
 			}
 		}
 	}
@@ -2675,14 +2675,14 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		\n"WHITE"Vehicle Body Health:"YELLOW" %.1f/1000.0", PlayerVehicle[vehid][pVehID], GetVehicleName(PlayerVehicle[vehid][pVehPhysic]), PlayerVehicle[vehid][pVehPlate],
 		(PlayerVehicle[vehid][pVehEngineUpgrade] != 1) ? ""RED"None" : ""GREEN"Upgrade", (PlayerVehicle[vehid][pVehBodyUpgrade] != 3) ? ""RED"None" : ""GREEN"Upgrade",
 		GetFuel(PlayerVehicle[vehid][pVehPhysic]), vHealth, (PlayerVehicle[vehid][pVehEngineUpgrade] != 1) ? "1000.0" : "2000.0", PlayerVehicle[vehid][pVehBodyRepair]);
-		ShowPlayerDialog(otherid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- %s Vehicle Details", AccountData[playerid][pName]), strings, "Close", "");
+		ShowPlayerDialog(otherid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s Vehicle Details", AccountData[playerid][pName]), strings, "Close", "");
 	}
 	if(dialogid == DIALOG_SELECT_SPAWNEXPIRED)
 	{
 		if(!response) 
 		{
 			ShowTDN(playerid, NOTIFICATION_ERROR, "You must set a spawn location!");
-			ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+			ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 			"Spawn Point\tDetails\tLocation\
 			\nNexodus Airport\tYou will spawn at the airport\t-", "Select", "");
 			return 1;
@@ -2744,7 +2744,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(AccountData[playerid][pOwnedHouse] == -1 && AccountData[playerid][pFriendHouseID] == -1)
 					{
 						ShowTDN(playerid, NOTIFICATION_ERROR, "You don't own a house!");
-						ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+						ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 						"Spawn Point\tDetails\tLocation\
 						\nInternational Airport\tYou will spawn at the airport\tLos Santos\
 						\nMerak Harbor\tYou will spawn at the harbor\tOcean Docks\
@@ -2781,7 +2781,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					else if(AccountData[playerid][pOwnedHouse] != -1 && AccountData[playerid][pFriendHouseID] != -1)
 					{
-						Dialog_Show(playerid, HouseSpawn_Option, DIALOG_STYLE_TABLIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- House Options", "Private House\n"GRAY"Friend's House", "Select", "Cancel");
+						Dialog_Show(playerid, HouseSpawn_Option, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- House Options", "Private House\n"GRAY"Friend's House", "Select", "Cancel");
 					}
 				}
 			}
@@ -2790,7 +2790,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				if(AccountData[playerid][pOwnedRusun] == -1) 
 				{
 					ShowTDN(playerid, NOTIFICATION_ERROR, "You don't own an apartment!");
-					ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+					ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 					"Spawn Point\tDetails\tLocation\
 					\nNexodus Airport\tYou will spawn at the airport\t-", "Select", "");
 					return 1;
@@ -2820,7 +2820,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	// 	if(!response)
 	// 	{
 	// 		ShowTDN(playerid, NOTIFICATION_ERROR, "You must set a spawn location!");
-	// 		ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+	// 		ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 	// 		"Titik Spawn\tDetail\tLokasi\
 	// 		\nBandara International\tAnda akan spawn di bandara\tLos Santos\
 	// 		\nPelabuhan Merak\tAnda akan spawn di pelabuhan\tOcean Docs", "Select", "");
@@ -2859,7 +2859,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		if(!response)
 		{
 			ShowTDN(playerid, NOTIFICATION_ERROR, "You must set a spawn location!");
-			ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+			ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWN, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
 			"Spawn Point\tDetails\tLocation\nInternational Airport\tYou will spawn at the airport\tLos Santos\n", "Select", "");
 			return 1;
 		}
@@ -3064,8 +3064,8 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		} else {
 			format(Status, sizeof(Status), "Permanent");
 		}
-		// format(shstr, sizeof(shstr), "**Admin:** %s\n**UCP Banned:** %s\n**Durasi Banned:** %s\n**Tanggal Banned:** %s\n**Alasan:** %s", AccountData[playerid][pAdminname], AccountData[ClickPlayerID[playerid]][pUCP], Status, ReturnDate(gettime()), inputtext);
-		// SendEmbedMessage("Mallu Hub Roleplay", shstr, "Kemanan Nexodus #1", "", "", "1152229209498980392", 0xff8fd5);
+		// format(shstr, sizeof(shstr), "**Admin:** %s\n**UCP Banned:** %s\n**Durasi Banned:** %s\n**Date Banned:** %s\n**Alasan:** %s", AccountData[playerid][pAdminname], AccountData[ClickPlayerID[playerid]][pUCP], Status, ReturnDate(gettime()), inputtext);
+		// SendEmbedMessage("Mallu Hub Roleplay", shstr, "Kemanan MHRP #1", "", "", "1152229209498980392", 0xff8fd5);
 		KickEx(ClickPlayerID[playerid]);
 
 		SetPVarInt(playerid, "BannedTime", -1);
@@ -3076,7 +3076,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		if(!response) return 1;
 		if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 
-		if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
+		if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
 		"Error: Cannot be empty!\nUse the format below to add colors\
 		\n- (b) = Blue\
 		\n- (p) = Pink\
@@ -3115,7 +3115,7 @@ Dialog:RadialGeneral(playerid, response, listitem, inputtext[]) {
 			PlayerPlaySound(playerid, 1039, 0.0, 0.0, 0.0);
 		}
 		case 1: {
-			Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Dokument",
+			Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Dokument",
 			""YELLOW"Identitas:\
 			\n\n> Lihat KTP\
 			\n"GRAY"> Tunjukan KTP\
@@ -3126,10 +3126,10 @@ Dialog:RadialGeneral(playerid, response, listitem, inputtext[]) {
 			\n\n"YELLOW"Dokument:\
 			\n\n> Lihat BPJS\
 			\n"GRAY"> Perlihatkan BPJS\
-			\n> Lihat SKCK\
-			\n"GRAY"> Perlihatkan SKCK\
-			\n> Lihat SKS\
-			\n"GRAY"> Perlihatkan SKS", "Select", "Cancel");
+			\n> Lihat Police Clearance Certificate\
+			\n"GRAY"> Perlihatkan Police Clearance Certificate\
+			\n> Lihat Credit Hour\
+			\n"GRAY"> Perlihatkan Credit Hour", "Select", "Cancel");
 		}
 		case 2: {
 			ShowingSmartphone(playerid);

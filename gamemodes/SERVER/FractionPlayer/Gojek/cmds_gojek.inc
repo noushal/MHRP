@@ -26,17 +26,17 @@ ShowMenuOrderan(playerid, targetid)
     AccountData[targetid][pPhone],
     GetLocation(X, Y, Z),
     FormatMoney(TotalHarga[targetid]),
-    JumlahKeranjang[targetid][0],
-    JumlahKeranjang[targetid][1],
-    JumlahKeranjang[targetid][2],
-    JumlahKeranjang[targetid][3],
-    JumlahKeranjang[targetid][4],
-    JumlahKeranjang[targetid][5],
-    JumlahKeranjang[targetid][6],
-    JumlahKeranjang[targetid][7],
+    amountKeranjang[targetid][0],
+    amountKeranjang[targetid][1],
+    amountKeranjang[targetid][2],
+    amountKeranjang[targetid][3],
+    amountKeranjang[targetid][4],
+    amountKeranjang[targetid][5],
+    amountKeranjang[targetid][6],
+    amountKeranjang[targetid][7],
     notes,
     targetid);
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", frmtmenu, "Close", "");
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", frmtmenu, "Close", "");
     return 1;
 }
 
@@ -55,17 +55,17 @@ ShowGofoodMenu(playerid)
     \n"GRAY"Choco Matcha\t"GRAY"$30/pcs\t%dx\ 
     \nBill\t"GREEN"%s\t"WHITE"%dx\ 
     \n"GRAY"Complete Order",
-    JumlahKeranjang[playerid][0],
-    JumlahKeranjang[playerid][1],
-    JumlahKeranjang[playerid][2],
-    JumlahKeranjang[playerid][3],
-    JumlahKeranjang[playerid][4],
-    JumlahKeranjang[playerid][5],
-    JumlahKeranjang[playerid][6],
-    JumlahKeranjang[playerid][7],
+    amountKeranjang[playerid][0],
+    amountKeranjang[playerid][1],
+    amountKeranjang[playerid][2],
+    amountKeranjang[playerid][3],
+    amountKeranjang[playerid][4],
+    amountKeranjang[playerid][5],
+    amountKeranjang[playerid][6],
+    amountKeranjang[playerid][7],
     FormatMoney(TotalHarga[playerid]),
     TotalKeranjang[playerid]);
-    ShowPlayerDialog(playerid, DIALOG_GOFOOD_PESAN, DIALOG_STYLE_TABLIST_HEADERS, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", frmtmenu, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_GOFOOD_PESAN, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", frmtmenu, "Select", "Cancel");
     return 1;
 }
 
@@ -239,27 +239,27 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay"WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Gojek App", 
                 "ERROR: Cannot be empty!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay"WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Gojek App", 
                 "ERROR: Cannot be numbers!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay"WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Gojek App", 
                 "ERROR: Must be between 1 and 128 characters!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             strpack(AccountData[playerid][pEditingItem], inputtext, 64);
-            ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
             sprintf("Alright, you want to go to %s\nPlease enter the fare you want to offer:", inputtext), "Submit", "Cancel");
         }
         case DIALOG_PESANGORIDECONF:
@@ -273,7 +273,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Cannot be empty!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -281,7 +281,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Only numbers can be entered!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -289,7 +289,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pSaldoGopay])
             {
                 format(shstr, sizeof(shstr), "Error: Invalid amount or insufficient Gopay balance!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -325,20 +325,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "ERROR: Cannot be empty!\n\nHi, you are about to order a GoCar. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "ERROR: Cannot be numbers!\n\nHi, you are about to order a GoCar. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             strpack(AccountData[playerid][pEditingItem], inputtext, 64);
-            ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
             "Enter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
         }
         case DIALOG_PESANGOCARPENUMPANG:
@@ -349,21 +349,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 "Error: Cannot be empty!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext)) 
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 "Error: Only numbers can be entered!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > 3)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 "Error: Minimum 1 person and maximum 3 people!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
@@ -372,7 +372,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             strpack(AccountData[playerid][pEditingPenumpang], inputtext, 32);
 
             format(twsmk, sizeof(twsmk), "Alright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, inputtext);
-            ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
             twsmk, "Submit", "Cancel");
         }
         case DIALOG_PESANGOCARCONF:
@@ -387,7 +387,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Cannot be empty!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -395,7 +395,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Only numbers can be entered!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -403,7 +403,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pSaldoGopay])
             {
                 format(shstr, sizeof(shstr), "Error: Invalid amount or insufficient Gopay balance!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -437,7 +437,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!response) 
             {
                 for(new i = 0; i < 8; i ++) {
-                    JumlahKeranjang[playerid][i] = 0;
+                    amountKeranjang[playerid][i] = 0;
                     HargaKeranjang[playerid][i] = 0;
                 }
                 TotalHarga[playerid] = 0;
@@ -449,35 +449,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: //Nasi Goreng
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 1: //Bakso
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 2: //Pecel
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 3: //Bubur
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 4: //susu
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 5: //ESTEH
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 6: //Kopi
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 7: //Choco
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 8: // 
                 {
@@ -494,7 +494,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(AccountData[playerid][pSaldoGopay] < TotalHarga[playerid]) 
                     {
                         for(new i = 0; i < 8; i ++) {
-                            JumlahKeranjang[playerid][i] = 0;
+                            amountKeranjang[playerid][i] = 0;
                             HargaKeranjang[playerid][i] = 0;
                         }
                         TotalHarga[playerid] = 0;
@@ -502,7 +502,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         return ShowTDN(playerid, NOTIFICATION_ERROR, "Your Gopay balance is insufficient!");
                     }
                     
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", "Where should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", "Where should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 }
             }
         }
@@ -512,35 +512,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][0] = quantity;
+            amountKeranjang[playerid][0] = quantity;
             HargaKeranjang[playerid][0] = quantity * 40; // Order quantity multiplied by price
 
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -550,35 +550,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][1] = quantity;
+            amountKeranjang[playerid][1] = quantity;
             HargaKeranjang[playerid][1] = quantity * 20; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -588,35 +588,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][2] = quantity;
+            amountKeranjang[playerid][2] = quantity;
             HargaKeranjang[playerid][2] = quantity * 35; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -626,35 +626,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][3] = quantity;
+            amountKeranjang[playerid][3] = quantity;
             HargaKeranjang[playerid][3] = quantity * 30; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -664,35 +664,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][4] = quantity;
+            amountKeranjang[playerid][4] = quantity;
             HargaKeranjang[playerid][4] = quantity * 80; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -702,35 +702,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][5] = quantity;
+            amountKeranjang[playerid][5] = quantity;
             HargaKeranjang[playerid][5] = quantity * 50; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -740,35 +740,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][6] = quantity;
+            amountKeranjang[playerid][6] = quantity;
             HargaKeranjang[playerid][6] = quantity * 35; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -778,35 +778,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             new quantity = strval(inputtext);
 
-            JumlahKeranjang[playerid][7] = quantity;
+            amountKeranjang[playerid][7] = quantity;
             HargaKeranjang[playerid][7] = quantity * 30; // Order quantity multiplied by price
             
             TotalHarga[playerid] = 0;
             TotalKeranjang[playerid] = 0;
             for (new i = 0; i < 8; i ++) {
                 TotalHarga[playerid] += HargaKeranjang[playerid][i];
-                TotalKeranjang[playerid] += JumlahKeranjang[playerid][i];
+                TotalKeranjang[playerid] += amountKeranjang[playerid][i];
             }
             ShowGofoodMenu(playerid);
         }
@@ -819,21 +819,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be empty!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Cannot be numbers!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }
 
             if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""NEXODUS"Nexodus Roleplay "WHITE"- Gojek App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Gojek App", 
                 "Error: Must be between 1 and 128 characters!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }

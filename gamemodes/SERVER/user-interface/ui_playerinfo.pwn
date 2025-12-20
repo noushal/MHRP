@@ -6,7 +6,7 @@ new Text: PLAYERINFOTD[12];
 new PlayerText: JOB[MAX_PLAYERS];
 new PlayerText: NAMA[MAX_PLAYERS];
 new PlayerText: PING[MAX_PLAYERS];
-new PlayerText: UANG[MAX_PLAYERS];
+new PlayerText: Money[MAX_PLAYERS];
 new TextdrawUpdateTimer[MAX_PLAYERS];
 hook OnPlayerConnect(playerid)
 {
@@ -188,15 +188,15 @@ stock CreateTdPlayerInfo(playerid)
 	PlayerTextDrawFont(playerid, PING[playerid], 1);
 	PlayerTextDrawSetProportional(playerid, PING[playerid], 1);
 
-	UANG[playerid] = CreatePlayerTextDraw(playerid, 594.000, 105.000, "$1,200,000"); // Already in English
-	PlayerTextDrawLetterSize(playerid, UANG[playerid], 0.158, 0.799);
-	PlayerTextDrawAlignment(playerid, UANG[playerid], 1);
-	PlayerTextDrawColor(playerid, UANG[playerid], -1);
-	PlayerTextDrawSetShadow(playerid, UANG[playerid], 0);
-	PlayerTextDrawSetOutline(playerid, UANG[playerid], 0);
-	PlayerTextDrawBackgroundColor(playerid, UANG[playerid], 150);
-	PlayerTextDrawFont(playerid, UANG[playerid], 1);
-	PlayerTextDrawSetProportional(playerid, UANG[playerid], 1);
+	Money[playerid] = CreatePlayerTextDraw(playerid, 594.000, 105.000, "$1,200,000"); // Already in English
+	PlayerTextDrawLetterSize(playerid, Money[playerid], 0.158, 0.799);
+	PlayerTextDrawAlignment(playerid, Money[playerid], 1);
+	PlayerTextDrawColor(playerid, Money[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, Money[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, Money[playerid], 0);
+	PlayerTextDrawBackgroundColor(playerid, Money[playerid], 150);
+	PlayerTextDrawFont(playerid, Money[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, Money[playerid], 1);
 	return 1;
 }
 showinfoplayerid(playerid)
@@ -205,7 +205,7 @@ showinfoplayerid(playerid)
 	PlayerTextDrawShow(playerid, JOB[playerid]);
 	PlayerTextDrawShow(playerid, NAMA[playerid]);
 	PlayerTextDrawShow(playerid, PING[playerid]);
-	PlayerTextDrawShow(playerid, UANG[playerid]);
+	PlayerTextDrawShow(playerid, Money[playerid]);
     TextdrawUpdateTimer[playerid] = SetTimerEx("LoopTextdrawUpdate", 1000, true, "d", playerid);
 	return 1;
 }
@@ -215,7 +215,7 @@ hideinfo(playerid)
 	PlayerTextDrawHide(playerid, JOB[playerid]);
 	PlayerTextDrawHide(playerid, NAMA[playerid]);
 	PlayerTextDrawHide(playerid, PING[playerid]);
-	PlayerTextDrawHide(playerid, UANG[playerid]);
+	PlayerTextDrawHide(playerid, Money[playerid]);
 	return 1;
 }
 // HUD Update Function
@@ -233,7 +233,7 @@ stock UpdatePlayerHUD(playerid)
     PlayerTextDrawSetString(playerid, PING[playerid], sprintf("%d", GetPlayerPing(playerid)));
 
     // Update MONEY
-    PlayerTextDrawSetString(playerid, UANG[playerid], sprintf("%s", FormatMoney(AccountData[playerid][pMoney])));
+    PlayerTextDrawSetString(playerid, Money[playerid], sprintf("%s", FormatMoney(AccountData[playerid][pMoney])));
 }
 
 // Timer loop every second

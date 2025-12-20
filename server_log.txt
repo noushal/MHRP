@@ -128,33 +128,33 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [13:33:23] Mallu Hub Roleplay: Database successfully connected to MySQL.
 [13:33:23] EnableTirePopping() function is removed.
-[13:33:23] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[13:33:23] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [13:33:23] Number of vehicle models: 4
-[13:33:24] [Dynamic Speed Camera]: Jumlah total dynamic speed camera yang dimuat 22.
+[13:33:24] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [13:33:24] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
 [13:33:24] [Brankas] Loaded Data Kedokteran...
 [13:33:24] [Brankas] Loaded Data Brankas Bengkel...
 [13:33:24] [Brankas] Loaded Data Lounges...
-[13:33:24] [Dynamic Buttons]: Jumlah total Dynamic Button yang dimuat 13
-[13:33:24] [Dynamic Door]: Jumlah total Doors yang dimuat 13.
-[13:33:24] [Dynamic House]: Jumlah total Rumah yang dimuat 2.
+[13:33:24] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
+[13:33:24] [Dynamic Door]: amount total Doors yang dimuat 13.
+[13:33:24] [Dynamic House]: amount total Rumah yang dimuat 2.
 [13:33:24] [Dynamic Actor] Loaded 10 Dynamic Actor from database
-[13:33:24] [Dynamic Public Garage]: Jumlah total Public Garage yang dimuat 6
-[13:33:24] [Dynamic Warung]: Jumlah total Warung yang dimuat 33.
-[13:33:24] [Dynamic PASAR]: Jumlah total Pasar yang dimuat 10
-[13:33:24] [Dynamic Robbery]: Jumlah total dynamic robbery yang dimuat 21
-[13:33:24] [Dynamic ATM]: Jumlah total ATM yang dimuat 1
-[13:33:24] [Dynamic Trash]: Jumlah total Trash yang dimuat 72
-[13:33:24] [Saldo Goodside]: Jumlah total Saldo Faction yang dimuat 5.
-[13:33:24] [Dynamic Kanabis]: Jumlah total Kanabis yang dimuat 24
-[13:33:24] [Dynamic Map Icon]: Jumlah total Icon Map yang dimuat 15.
-[13:33:24] [Dynamic Label Fivem]: Jumlah total Label yang dimuat 8.
-[13:33:24] [Dynamic Deer]: Jumlah total Rusa yang dimuat 22
-[13:33:24] [Ladang Petani]: Jumlah Tanaman ladang petani yang dimuat 37
+[13:33:24] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
+[13:33:24] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[13:33:24] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[13:33:24] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
+[13:33:24] [Dynamic ATM]: amount total ATM yang dimuat 1
+[13:33:24] [Dynamic Trash]: amount total Trash yang dimuat 72
+[13:33:24] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
+[13:33:24] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[13:33:24] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
+[13:33:24] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
+[13:33:24] [Dynamic Deer]: amount total Rusa yang dimuat 22
+[13:33:24] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
 [13:33:24] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
-[13:33:24] [Dynamic Object Text]: Jumlah total dynamic object text yang dimuat 0.
+[13:33:24] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [13:33:24] [koran]: 1 Loaded.
-[13:33:24] [Dynamic Uranium]: Jumlah total Uranium yang dimuat 31
+[13:33:24] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [13:34:45] [connection] 127.0.0.1:63835 requests connection cookie.
 [13:34:45] [connection] incoming connection: 127.0.0.1:63835 id: 0
 [13:34:45] [sv:dbg:network:connect] : connecting player (0) with address (127.0.0.1) ...
@@ -325,33 +325,33 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [09:13:38] Mallu Hub Roleplay: Database successfully connected to MySQL.
 [09:13:38] EnableTirePopping() function is removed.
-[09:13:38] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[09:13:38] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [09:13:38] Number of vehicle models: 4
 [09:13:38] [Pool Tables] Rows - 1. Load - 1. Time: 1 ms.
-[09:13:38] [Dynamic Speed Camera]: Jumlah total dynamic speed camera yang dimuat 22.
+[09:13:38] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [09:13:39] [Brankas] Loaded Data Kedokteran...
 [09:13:39] [Brankas] Loaded Data Brankas Bengkel...
 [09:13:39] [Brankas] Loaded Data Lounges...
-[09:13:39] [Dynamic Buttons]: Jumlah total Dynamic Button yang dimuat 13
-[09:13:39] [Dynamic Door]: Jumlah total Doors yang dimuat 13.
-[09:13:39] [Dynamic House]: Jumlah total Rumah yang dimuat 2.
+[09:13:39] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
+[09:13:39] [Dynamic Door]: amount total Doors yang dimuat 13.
+[09:13:39] [Dynamic House]: amount total Rumah yang dimuat 2.
 [09:13:39] [Dynamic Actor] Loaded 10 Dynamic Actor from database
-[09:13:39] [Dynamic Public Garage]: Jumlah total Public Garage yang dimuat 6
-[09:13:39] [Dynamic Warung]: Jumlah total Warung yang dimuat 33.
-[09:13:39] [Dynamic PASAR]: Jumlah total Pasar yang dimuat 10
-[09:13:39] [Dynamic Robbery]: Jumlah total dynamic robbery yang dimuat 21
-[09:13:39] [Dynamic ATM]: Jumlah total ATM yang dimuat 1
-[09:13:40] [Dynamic Trash]: Jumlah total Trash yang dimuat 72
-[09:13:40] [Saldo Goodside]: Jumlah total Saldo Faction yang dimuat 5.
-[09:13:40] [Dynamic Kanabis]: Jumlah total Kanabis yang dimuat 24
-[09:13:40] [Dynamic Map Icon]: Jumlah total Icon Map yang dimuat 15.
-[09:13:40] [Dynamic Label Fivem]: Jumlah total Label yang dimuat 8.
-[09:13:40] [Dynamic Deer]: Jumlah total Rusa yang dimuat 22
-[09:13:40] [Ladang Petani]: Jumlah Tanaman ladang petani yang dimuat 37
+[09:13:39] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
+[09:13:39] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[09:13:39] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[09:13:39] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
+[09:13:39] [Dynamic ATM]: amount total ATM yang dimuat 1
+[09:13:40] [Dynamic Trash]: amount total Trash yang dimuat 72
+[09:13:40] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
+[09:13:40] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[09:13:40] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
+[09:13:40] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
+[09:13:40] [Dynamic Deer]: amount total Rusa yang dimuat 22
+[09:13:40] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
 [09:13:40] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
-[09:13:40] [Dynamic Object Text]: Jumlah total dynamic object text yang dimuat 0.
+[09:13:40] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [09:13:40] [koran]: 1 Loaded.
-[09:13:40] [Dynamic Uranium]: Jumlah total Uranium yang dimuat 31
+[09:13:40] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [09:21:14] [connection] 127.0.0.1:57854 requests connection cookie.
 [09:21:14] [connection] incoming connection: 127.0.0.1:57854 id: 0
 [09:21:15] [sv:dbg:network:connect] : connecting player (0) with address (127.0.0.1) ...
@@ -567,7 +567,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [23:50:26] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [23:50:26] EnableTirePopping() function is removed.
-[23:50:26] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[23:50:26] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [23:50:26] Number of vehicle models: 4
 [23:50:26] --- Server Shutting Down.
 [23:50:26] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -758,7 +758,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [23:50:44] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [23:50:44] EnableTirePopping() function is removed.
-[23:50:44] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[23:50:44] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [23:50:44] Number of vehicle models: 4
 [23:50:44] --- Server Shutting Down.
 [23:50:44] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -949,7 +949,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:16:20] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:16:20] EnableTirePopping() function is removed.
-[00:16:20] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:16:20] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:16:20] Number of vehicle models: 4
 [00:16:20] --- Server Shutting Down.
 [00:16:20] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -1140,7 +1140,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:16:34] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:16:34] EnableTirePopping() function is removed.
-[00:16:34] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:16:34] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:16:34] Number of vehicle models: 4
 [00:16:34] --- Server Shutting Down.
 [00:16:34] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -1331,7 +1331,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:22:29] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:22:29] EnableTirePopping() function is removed.
-[00:22:29] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:22:29] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:22:29] Number of vehicle models: 4
 [00:22:29] --- Server Shutting Down.
 [00:22:29] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -1522,7 +1522,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:22:52] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:22:52] EnableTirePopping() function is removed.
-[00:22:52] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:22:52] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:22:52] Number of vehicle models: 4
 [00:22:52] --- Server Shutting Down.
 [00:22:52] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -1713,7 +1713,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:23:06] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:23:06] EnableTirePopping() function is removed.
-[00:23:06] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:23:06] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:23:06] Number of vehicle models: 4
 [00:23:06] --- Server Shutting Down.
 [00:23:06] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -1904,7 +1904,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:26:17] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
 [00:26:17] EnableTirePopping() function is removed.
-[00:26:17] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:26:17] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:26:17] Number of vehicle models: 4
 [00:26:17] --- Server Shutting Down.
 [00:26:17] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
@@ -2095,33 +2095,33 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [00:29:54] Mallu Hub Roleplay: Database successfully connected to MySQL.
 [00:29:54] EnableTirePopping() function is removed.
-[00:29:54] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[00:29:54] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [00:29:54] Number of vehicle models: 4
 [00:29:55] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
 [00:29:55] [Brankas] Loaded Data Kedokteran...
 [00:29:55] [Brankas] Loaded Data Brankas Bengkel...
-[00:29:55] [Dynamic Speed Camera]: Jumlah total dynamic speed camera yang dimuat 22.
+[00:29:55] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [00:29:55] [Brankas] Loaded Data Lounges...
-[00:29:55] [Dynamic Buttons]: Jumlah total Dynamic Button yang dimuat 13
-[00:29:55] [Dynamic Door]: Jumlah total Doors yang dimuat 13.
-[00:29:55] [Dynamic House]: Jumlah total Rumah yang dimuat 2.
+[00:29:55] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
+[00:29:55] [Dynamic Door]: amount total Doors yang dimuat 13.
+[00:29:55] [Dynamic House]: amount total Rumah yang dimuat 2.
 [00:29:55] [Dynamic Actor] Loaded 10 Dynamic Actor from database
-[00:29:55] [Dynamic Public Garage]: Jumlah total Public Garage yang dimuat 6
-[00:29:55] [Dynamic Warung]: Jumlah total Warung yang dimuat 33.
-[00:29:55] [Dynamic PASAR]: Jumlah total Pasar yang dimuat 10
-[00:29:55] [Dynamic Robbery]: Jumlah total dynamic robbery yang dimuat 21
-[00:29:55] [Dynamic ATM]: Jumlah total ATM yang dimuat 1
-[00:29:55] [Dynamic Trash]: Jumlah total Trash yang dimuat 72
-[00:29:55] [Saldo Goodside]: Jumlah total Saldo Faction yang dimuat 5.
-[00:29:55] [Dynamic Kanabis]: Jumlah total Kanabis yang dimuat 24
-[00:29:55] [Dynamic Map Icon]: Jumlah total Icon Map yang dimuat 15.
-[00:29:55] [Dynamic Label Fivem]: Jumlah total Label yang dimuat 8.
-[00:29:55] [Dynamic Deer]: Jumlah total Rusa yang dimuat 22
-[00:29:55] [Ladang Petani]: Jumlah Tanaman ladang petani yang dimuat 37
+[00:29:55] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
+[00:29:55] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[00:29:55] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[00:29:55] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
+[00:29:55] [Dynamic ATM]: amount total ATM yang dimuat 1
+[00:29:55] [Dynamic Trash]: amount total Trash yang dimuat 72
+[00:29:55] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
+[00:29:55] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[00:29:55] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
+[00:29:55] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
+[00:29:55] [Dynamic Deer]: amount total Rusa yang dimuat 22
+[00:29:55] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
 [00:29:55] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
-[00:29:55] [Dynamic Object Text]: Jumlah total dynamic object text yang dimuat 0.
+[00:29:55] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [00:29:55] [koran]: 1 Loaded.
-[00:29:55] [Dynamic Uranium]: Jumlah total Uranium yang dimuat 31
+[00:29:55] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [00:31:18] [connection] 127.0.0.1:58096 requests connection cookie.
 [00:31:19] [connection] 127.0.0.1:58096 requests connection cookie.
 [00:31:20] [connection] incoming connection: 127.0.0.1:58096 id: 0
@@ -2389,33 +2389,33 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 
 [20:16:47] Mallu Hub Roleplay: Database successfully connected to MySQL.
 [20:16:47] EnableTirePopping() function is removed.
-[20:16:47] [Counting Object Server]: Jumlah total Object Server yang dimuat 54077.
+[20:16:47] [Counting Object Server]: amount total Object Server yang dimuat 54077.
 [20:16:47] Number of vehicle models: 4
 [20:16:47] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
-[20:16:47] [Dynamic Speed Camera]: Jumlah total dynamic speed camera yang dimuat 22.
+[20:16:47] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [20:16:47] [Brankas] Loaded Data Kedokteran...
 [20:16:47] [Brankas] Loaded Data Brankas Bengkel...
 [20:16:47] [Brankas] Loaded Data Lounges...
-[20:16:47] [Dynamic Buttons]: Jumlah total Dynamic Button yang dimuat 13
-[20:16:47] [Dynamic Door]: Jumlah total Doors yang dimuat 13.
-[20:16:47] [Dynamic House]: Jumlah total Rumah yang dimuat 2.
+[20:16:47] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
+[20:16:47] [Dynamic Door]: amount total Doors yang dimuat 13.
+[20:16:47] [Dynamic House]: amount total Rumah yang dimuat 2.
 [20:16:47] [Dynamic Actor] Loaded 10 Dynamic Actor from database
-[20:16:47] [Dynamic Public Garage]: Jumlah total Public Garage yang dimuat 6
-[20:16:47] [Dynamic Warung]: Jumlah total Warung yang dimuat 33.
-[20:16:47] [Dynamic PASAR]: Jumlah total Pasar yang dimuat 10
-[20:16:47] [Dynamic Robbery]: Jumlah total dynamic robbery yang dimuat 21
-[20:16:47] [Dynamic ATM]: Jumlah total ATM yang dimuat 1
-[20:16:47] [Dynamic Trash]: Jumlah total Trash yang dimuat 72
-[20:16:47] [Saldo Goodside]: Jumlah total Saldo Faction yang dimuat 5.
-[20:16:47] [Dynamic Kanabis]: Jumlah total Kanabis yang dimuat 24
-[20:16:47] [Dynamic Map Icon]: Jumlah total Icon Map yang dimuat 15.
-[20:16:47] [Dynamic Label Fivem]: Jumlah total Label yang dimuat 8.
-[20:16:47] [Dynamic Deer]: Jumlah total Rusa yang dimuat 22
-[20:16:47] [Ladang Petani]: Jumlah Tanaman ladang petani yang dimuat 37
+[20:16:47] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
+[20:16:47] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[20:16:47] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[20:16:47] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
+[20:16:47] [Dynamic ATM]: amount total ATM yang dimuat 1
+[20:16:47] [Dynamic Trash]: amount total Trash yang dimuat 72
+[20:16:47] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
+[20:16:47] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[20:16:47] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
+[20:16:47] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
+[20:16:47] [Dynamic Deer]: amount total Rusa yang dimuat 22
+[20:16:47] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
 [20:16:47] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
-[20:16:47] [Dynamic Object Text]: Jumlah total dynamic object text yang dimuat 0.
+[20:16:47] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [20:16:47] [koran]: 1 Loaded.
-[20:16:47] [Dynamic Uranium]: Jumlah total Uranium yang dimuat 31
+[20:16:47] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [20:18:29] [connection] 127.0.0.1:65054 requests connection cookie.
 [20:18:30] [connection] 127.0.0.1:65054 requests connection cookie.
 [20:18:31] [connection] incoming connection: 127.0.0.1:65054 id: 0

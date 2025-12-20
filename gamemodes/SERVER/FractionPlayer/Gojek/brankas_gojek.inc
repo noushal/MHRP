@@ -21,16 +21,16 @@ CMD:setbgojek(playerid, params[])
 {
     if(AccountData[playerid][pAdmin] >= 7)
     {
-        new jumlah, str[512];
-        if(sscanf(params, "d", jumlah))
+        new amount, str[512];
+        if(sscanf(params, "d", amount))
         {
             ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbgojek [amount]");
             return 1;
         }
 
-        MoneyGojek = jumlah;
+        MoneyGojek = amount;
         BrankasGojek_Save();
-        format(str, sizeof str, "You have set the Gojek safe amount to %s", FormatMoney(jumlah));
+        format(str, sizeof str, "You have set the Gojek safe amount to %s", FormatMoney(amount));
         ShowTDN(playerid, NOTIFICATION_SUKSES, str);
     }
     return 1;

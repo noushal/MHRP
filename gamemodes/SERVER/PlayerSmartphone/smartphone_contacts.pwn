@@ -285,7 +285,7 @@ ShowWhatsappList(playerid)
 // 				ContactData[playerid][i][contactName],
 // 				ContactData[playerid][i][contactNumber],
 // 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
-// 				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+// 				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 			
 // 			strcat(sha, shstr);
 // 		}
@@ -296,7 +296,7 @@ ShowWhatsappList(playerid)
 // 				ContactData[playerid][i][contactNumber],
 // 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
 // 				ContactData[playerid][i][contactUnread],
-// 				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+// 				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 			
 // 			strcat(sha, shstr);
 // 		}
@@ -305,12 +305,12 @@ ShowWhatsappList(playerid)
 
 // 	if(count)
 // 	{
-// 		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Halaman Selanjutnya\t\n");
-// 		if(page != 0) strcat(sha, ""RED"<< Halaman Sebelumnya\t\n");
-// 		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
+// 		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
+// 		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
+// 		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
 // 		return 1;
 // 	}
-// 	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), "Anda No memiliki kontak tersimpan!", "Close", ""), PlayerContactPage[playerid] = 0;
+// 	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 // 	return 1;
 // }
 
@@ -353,7 +353,7 @@ ShowWhatsappList(playerid)
 				ContactData[playerid][i][contactName],
 				ContactData[playerid][i][contactNumber],
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
-				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 			
 			strcat(sha, shstr);
 		}
@@ -364,7 +364,7 @@ ShowWhatsappList(playerid)
 				ContactData[playerid][i][contactNumber],
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",
 				ContactData[playerid][i][contactUnread],
-				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				(ContactData[playerid][i][contactBlocked] == 1) ? ""RED"Blocked" : ""LIGHTGREEN"-");
 			
 			strcat(sha, shstr);
 		}
@@ -374,12 +374,12 @@ ShowWhatsappList(playerid)
 	if(count)
 	{
 		cache_delete(result);
-		if(rowcount == 15) strcat(sha, ""LIGHTGREEN">> Halaman Selanjutnya\t\n");
-		if(page != 0) strcat(sha, ""RED"<< Halaman Sebelumnya\t\n");
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak | Halaman (%d)", PlayerContactPage[playerid] + 1), sha, "Select", "Cancel");
+		if(rowcount == 15) strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
+		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), sha, "Select", "Cancel");
 		return 1;
 	}
-	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak | Halaman (%d)", PlayerContactPage[playerid] + 1), "Anda No memiliki kontak tersimpan!", "Close", ""), PlayerContactPage[playerid] = 0;
+	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 	return 1;
 }
 
@@ -404,7 +404,7 @@ ShowContactList(playerid)
 				ContactData[playerid][i][contactName], 
 				ContactData[playerid][i][contactNumber], 
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)", 
-				ContactData[playerid][i][contactBlocked] ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				ContactData[playerid][i][contactBlocked] ? ""RED"Blocked" : ""LIGHTGREEN"-");
 		}
 		else
 		{
@@ -413,14 +413,14 @@ ShowContactList(playerid)
 				ContactData[playerid][i][contactNumber], 
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)", 
 				ContactData[playerid][i][contactUnread], 
-				ContactData[playerid][i][contactBlocked] ? ""RED"Diblokir" : ""LIGHTGREEN"-");
+				ContactData[playerid][i][contactBlocked] ? ""RED"Blocked" : ""LIGHTGREEN"-");
 		}
 		ListedContacts[playerid][count ++] = i;
 	}
 	if(count != 0)
-		ShowPlayerDialogPages(playerid, "ContactListDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), "Select", "Cancel", 15, ""LIGHTGREEN">> Next Page", ""RED"<< Previous Page");
+		ShowPlayerDialogPages(playerid, "ContactListDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "Select", "Cancel", 15, ""LIGHTGREEN">> Next Page", ""RED"<< Previous Page");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (0/100)", "Anda No memiliki kontak tersimpan!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
 	return 1;
 }*/
 
@@ -434,26 +434,26 @@ ShowContactList(playerid)
 	AccountData[playerid][CurrentlyReadWA] = false;
 	AccountData[playerid][pContact] = -1;
 
-	format(shstr, sizeof(shstr), "Nama\tNomor\tStatus | Pesan\tBlokir\n");
+	format(shstr, sizeof(shstr), "Nama\tNomor\tStatus | Message\tBlokir\n");
 	for (new i; i < MAX_CONTACTS; i++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 	{
 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
 		if(!ContactData[playerid][i][contactUnread])
 		{
-			format(shstr, sizeof(shstr), "%s%s\t%s\t%s\t%s\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)", ContactData[playerid][i][contactBlocked] ? ""RED"Diblokir" : ""GREEN"-");
+			format(shstr, sizeof(shstr), "%s%s\t%s\t%s\t%s\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)", ContactData[playerid][i][contactBlocked] ? ""RED"Blocked" : ""GREEN"-");
 			// format(shstr, sizeof(shstr), "%s%s | %s %s\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)");
 		}
 		else
 		{
-			format(shstr, sizeof(shstr), "%s%s\t%s\t%s "LIGHTGREY"[%d belum dibaca]\t%s\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)", ContactData[playerid][i][contactUnread], ContactData[playerid][i][contactBlocked] ? ""RED"Diblokir" : ""GREEN"-");
+			format(shstr, sizeof(shstr), "%s%s\t%s\t%s "LIGHTGREY"[%d belum dibaca]\t%s\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)", ContactData[playerid][i][contactUnread], ContactData[playerid][i][contactBlocked] ? ""RED"Blocked" : ""GREEN"-");
 			// format(shstr, sizeof(shstr), "%s%s | %s %s "LIGHTGREY"[%d belum dibaca]\n", shstr, ContactData[playerid][i][contactName], ContactData[playerid][i][contactNumber], IsPlayerConnected(numberowner) ? ""GREEN"(Online)" : ""ORANGE"(Offline)", ContactData[playerid][i][contactUnread]);
 		}
 		ListedContacts[playerid][count ++] = i;
 	}
 	if(count > 0)
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (%d/100)", CountPlayerContact(playerid)), shstr, "Select", "Cancel");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), shstr, "Select", "Cancel");
 	else 
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""NEXODUS"Mallu Hub Roleplay "WHITE"- Daftar Kontak (0/100)", "Anda No memiliki kontak tersimpan!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
 	return 1;
 }*/
 
@@ -475,7 +475,7 @@ public OnContactEditName(playerid, contactIndex, const newname[])
 	static oldname[125];
 	format(oldname, sizeof(oldname), ContactData[playerid][contactIndex][contactName]);
 	strcpy(ContactData[playerid][contactIndex][contactName], newname);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nama kontak %s menjadi %s", oldname, newname));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nama kontak %s to %s", oldname, newname));
 	
 	mysql_tquery(g_SQL, sprintf("UPDATE `contacts` SET `contactName`='%s' WHERE `contactID`=%d", newname, ContactData[playerid][contactIndex][contactID]));
 	return 1;
@@ -487,7 +487,7 @@ public OnContactEditNumber(playerid, contactIndex, const newnumber[])
 	static oldnum[125];
 	format(oldnum, sizeof(oldnum), ContactData[playerid][contactIndex][contactNumber]);
 	strcpy(ContactData[playerid][contactIndex][contactNumber], newnumber);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nomor kontak %s menjadi %s", ContactData[playerid][contactIndex][contactName], newnumber));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nomor kontak %s to %s", ContactData[playerid][contactIndex][contactName], newnumber));
 	
 	mysql_tquery(g_SQL, sprintf("UPDATE `contacts` SET `contactNumber`='%s' WHERE `contactID`=%d", newnumber, ContactData[playerid][contactIndex][contactID]));
 	return 1;
