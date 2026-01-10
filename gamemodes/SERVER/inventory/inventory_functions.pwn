@@ -20,7 +20,7 @@ enum e_InventoryItems
     e_InventoryModel
 };
 
-// Nama Dan Model Barang
+// Name Dan Model Barang
 new const g_aInventoryItems[][e_InventoryItems] = 
 {
     {"Nasi Goreng", 2355},
@@ -103,8 +103,8 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Alumunium", 2937},
     {"Backpack", 3026},
     {"Masker", 19036},
-    {"Plat Besi", 3117},
-    {"Korek Api", 19998},
+    {"Metal Plate", 3117},
+    {"Lighter", 19998},
     {"Bibit Cabe", 2663},
     {"Bibit Padi", 2663},
     {"Bibit Tebu", 2663},
@@ -142,7 +142,7 @@ GetItemWeight(const item[])
         }
     }
 
-    //jika nama item No ditemukan, kembalikan nilai 0
+    //jika Item Name No ditemukan, kembalikan nilai 0
     return 0;
 }*/
 
@@ -1446,7 +1446,7 @@ public OpenInventory(playerid)
         shstr[255],
         count = 0;
     
-    strcat(shstr, "Nama Item\tamount\tBerat (-)\n");
+    strcat(shstr, "Item Name\tamount\tBerat (-)\n");
     for (new i = 0; i < MAX_INVENTORY; i ++) if (InventoryData[playerid][i][invExists])
     {
         strunpack(itemname, InventoryData[playerid][i][invItem]);
@@ -1989,7 +1989,6 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
     }
     else if(!strcmp(itemname, "Alprazolam", true))
     {
-        if(AccountData[playerid][pStress] < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are not stressed!");
         if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are busy, please wait!");
         
         ApplyAnimation(playerid, "FOOD", "EAT_Burger", 4.1, 0, 0, 0, 0, 0, 1);
@@ -2000,7 +1999,6 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "USING");
         ShowProgressBar(playerid);
 
-        AccountData[playerid][pStress] -= 25;
         Inventory_Remove(playerid, "Alprazolam");
         ShowItemBox(playerid, "Removed 1x", "Alprazolam", 1241);
         Inventory_Close(playerid);
@@ -2021,7 +2019,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
     }
     else if(!strcmp(itemname, "Uranium", true))
     {
-        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
         
         AccountData[playerid][ActivityTime] = 1;
         pUseItemTimer[playerid] = SetTimerEx("UseUranium", 1000, true, "i", playerid);
@@ -2035,7 +2033,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
     }
     else if(!strcmp(itemname, "Kevlar", true))
     {
-        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
         new Float:AM;
         GetPlayerArmour(playerid, AM);
         if(AM >= 95) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your Kevlar is still at 95%, you can't use it again!");
@@ -2277,7 +2275,7 @@ CMD:setitem(playerid, params[])
         return PermissionError(playerid);
     
     if(sscanf(params,"uds[32]", userid, amount, item))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setitem [playerid/Name] [amount] [nama item]");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setitem [playerid/Name] [amount] [Item Name]");
 
     for(new i = 0; i < sizeof(g_aInventoryItems); i ++) if (!strcmp(g_aInventoryItems[i][e_InventoryItem], item, true))
     {
@@ -2519,8 +2517,6 @@ public UseMarijuana(playerid)
         }
 
 		Inventory_Remove(playerid, "Marijuana");
-		AccountData[playerid][pStress] -= 25;
-        TextDrawHideForPlayer(playerid, StressPurple[0]);
 	}
 	else
 	{
@@ -2665,7 +2661,7 @@ public UsingRepairKit(playerid, vehicleid)
 
 	if(vehicleid == INVALID_VEHICLE_ID)
 	{
-		ShowTDN(playerid, NOTIFICATION_ERROR, "Anda terlalu jauh dari Vehicle!");
+		ShowTDN(playerid, NOTIFICATION_ERROR, "You are too far from the vehicle!");
 		KillTimer(pUseItemTimer[playerid]);
 		pUseItemTimer[playerid] = -1;
 		AccountData[playerid][ActivityTime] = 0;
@@ -2762,7 +2758,7 @@ public UsingToolkit(playerid, vehicleid)
 
     if(AccountData[playerid][pInjured])
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         KillTimer(pUseItemTimer[playerid]);
         pUseItemTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;

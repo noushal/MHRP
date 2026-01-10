@@ -214,7 +214,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 //         {
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorBenang1]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -226,7 +226,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorBenang2]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -238,7 +238,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorBenang3]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -250,7 +250,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth1]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -262,7 +262,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth2]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -274,7 +274,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorCloth3]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -286,7 +286,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorJahit1]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -298,7 +298,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorJahit2]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;
@@ -310,7 +310,7 @@ Dialog:DialogOlahTailor(playerid, response, listitem, inputtext[])
 
 //             if(IsPlayerInDynamicArea(playerid, PlayerTailorVars[playerid][TailorJahit3]))
 //             {
-//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, harap tunggu!");
+//                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
 //                 if(AccountData[playerid][pInjured]) return 0;
 
 //                 AccountData[playerid][ActivityTime] = 1;

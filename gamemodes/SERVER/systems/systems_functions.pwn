@@ -33,8 +33,6 @@ public EndVape(playerid)
 	if(!IsPlayerConnected(playerid)) return 0;
 	if(!AccountData[playerid][pIsSmoking]) return 0;
 	if(!AccountData[playerid][pIsSmokeBlowing]) return 0;
-
-    AccountData[playerid][pStress] --;
     
 	if(AccountData[playerid][pSmokedTimes] >= 6)
 	{
@@ -529,7 +527,6 @@ Function: LoadPlayerData(playerid)
 	cache_get_value_name_float(0, "Char_Armour", AccountData[playerid][pArmour]);
 	cache_get_value_name_int(0, "Char_Hunger", AccountData[playerid][pHunger]);
 	cache_get_value_name_int(0, "Char_Thirst", AccountData[playerid][pThirst]);
-	cache_get_value_name_int(0, "Char_Stress", AccountData[playerid][pStress]);
 	cache_get_value_name_int(0, "Char_KnockDown", AccountData[playerid][pInjured]);
 	cache_get_value_name_int(0, "Char_OnDuty", AccountData[playerid][pOnDuty]);
 	cache_get_value_name_int(0, "Char_Faction", AccountData[playerid][pFaction]);
@@ -559,12 +556,12 @@ Function: LoadPlayerData(playerid)
 		format(zquery, sizeof(zquery), "Ammo%d", i + 1);
 		cache_get_value_name_int(0, zquery, AccountData[playerid][pAmmo][i]);
 	}
-	cache_get_value_name_int(0, "Char_Head", AccountData[playerid][pHead]);
-	cache_get_value_name_int(0, "Char_Stomach", AccountData[playerid][pPerut]);
-	cache_get_value_name_int(0, "Char_LeftArm", AccountData[playerid][pLHand]);
-	cache_get_value_name_int(0, "Char_RightArm", AccountData[playerid][pRHand]);
-	cache_get_value_name_int(0, "Char_LeftFoot", AccountData[playerid][pLFoot]);
-	cache_get_value_name_int(0, "Char_RightFoot", AccountData[playerid][pRFoot]);
+	// cache_get_value_name_int(0, "Char_Head", AccountData[playerid][pHead]);
+	// cache_get_value_name_int(0, "Char_Stomach", AccountData[playerid][pPerut]);
+	// cache_get_value_name_int(0, "Char_LeftArm", AccountData[playerid][pLHand]);
+	// cache_get_value_name_int(0, "Char_RightArm", AccountData[playerid][pRHand]);
+	// cache_get_value_name_int(0, "Char_LeftFoot", AccountData[playerid][pLFoot]);
+	// cache_get_value_name_int(0, "Char_RightFoot", AccountData[playerid][pRFoot]);
 	cache_get_value_name_float(0, "Char_BackpackWeight", AccountData[playerid][pBeratItem]);
 	cache_get_value_name_float(0, "Char_RusunStorage", AccountData[playerid][pRusunCapacity]);
 	cache_get_value_name_float(0, "Char_GudangStorage", AccountData[playerid][pGudangCapacity]);
@@ -896,7 +893,6 @@ public OnPlayerRegister(playerid)
 	AccountData[playerid][pLevelUp] = 1;
 	AccountData[playerid][pHunger] = 100;
 	AccountData[playerid][pThirst] = 100;
-	AccountData[playerid][pStress] = 0;
 	AccountData[playerid][pMoney] = 6000;
 	AccountData[playerid][pBankMoney] = 2000;
 	AccountData[playerid][Ktp] = 0;
@@ -935,12 +931,12 @@ public OnPlayerRegister(playerid)
 	format(AccountData[playerid][TwitterName], 64, "");
 	format(AccountData[playerid][TwitterPassword], 64, "");
 
-	AccountData[playerid][pHead] = 100;
-	AccountData[playerid][pPerut] = 100;
-	AccountData[playerid][pLHand] = 100;
-	AccountData[playerid][pRHand] = 100;
-	AccountData[playerid][pLFoot] = 100;
-	AccountData[playerid][pRFoot] = 100;
+	// AccountData[playerid][pHead] = 100;
+	// AccountData[playerid][pPerut] = 100;
+	// AccountData[playerid][pLHand] = 100;
+	// AccountData[playerid][pRHand] = 100;
+	// AccountData[playerid][pLFoot] = 100;
+	// AccountData[playerid][pRFoot] = 100;
 
 	SendClientMessage(playerid, -1, "");
 	SendClientMessage(playerid, -1, "");

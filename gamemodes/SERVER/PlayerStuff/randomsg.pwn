@@ -16,7 +16,6 @@ new RandomMSG[18][] =
     "{FBFF00}Tips:{FFFFFF} Call a mechanic if your vehicle is damaged!",
     "{FBFF00}Tips:{FFFFFF} Call a medic if your friend is in a coma!",
     "{FBFF00}Tips:{FFFFFF} Call a taxi if you need one!",
-    "{FBFF00}Tips:{FFFFFF} If you are stressed, please go to the carnival, which is near the old market!",
     "{FBFF00}Tips:{FFFFFF} If you want to donate, please check {E5FF00}MHRP's {FFFFFF}Discord!"
 };
 

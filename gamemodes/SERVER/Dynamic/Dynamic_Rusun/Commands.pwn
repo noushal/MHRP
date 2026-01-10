@@ -335,7 +335,7 @@ Dialog:RUSUNVAULT_DEPOSIT(playerid, response, listitem, inputtext[])
 
     if(!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     if(listitem == -1)
@@ -373,13 +373,13 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
 
     if(!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     new shstr[512];
     if(isnull(inputtext))
     {
-        format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
@@ -387,7 +387,7 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
 
     if(!IsNumeric(inputtext))
     {
-        format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
@@ -395,7 +395,7 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
 
     if(strval(inputtext) < 1 || strval(inputtext) > RusunBrankas[playerid][rusunbrankasQuant])
     {
-        format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\namount No valid!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\namount No valid!\nMohon masukkan berapa amount yang ingin di simpan:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
@@ -436,7 +436,7 @@ Dialog:RUSUNVAULT_WITHDRAW(playerid, response, listitem, inputtext[])
 
     if(!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     if(listitem == -1)
@@ -475,13 +475,13 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
 
     if(!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     new shstr[512];
     if(isnull(inputtext))
     {
-        format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount di Safe: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\namount di Safe: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
@@ -489,7 +489,7 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
 
     if(!IsNumeric(inputtext))
     {
-        format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount di Safe: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\namount di Safe: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
@@ -497,14 +497,14 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
 
     if(strval(inputtext) < 1 || strval(inputtext) > RusunBrankas[playerid][rusunbrankasQuant])
     {
-        format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount di Safe: %d\namount No valid!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
+        format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\namount di Safe: %d\namount No valid!\nMohon masukkan berapa amount yang ingin anda take dari Safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
         Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
 
     new quantity = strval(inputtext), tss[155];
-    if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+    if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
 
     RusunBrankas[playerid][rusunbrankasQuant] -= quantity;
     if(RusunBrankas[playerid][rusunbrankasQuant] > 0)

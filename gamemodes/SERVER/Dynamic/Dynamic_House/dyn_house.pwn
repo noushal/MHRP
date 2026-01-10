@@ -2404,11 +2404,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.010;
     }
@@ -2754,11 +2754,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.010;
     }

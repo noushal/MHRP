@@ -275,7 +275,7 @@ ShowWhatsappList(playerid)
 // 	new start_index = page * 15;
 // 	new end_index = start_index + 15;
 
-// 	strcat(sha, "Nama\tNomor\tStatus\tBlokir\n");
+// 	strcat(sha, "Name\tNomor\tStatus\tBlokir\n");
 // 	for (new i = start_index; i < end_index && i < MAX_CONTACTS; i ++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 // 	{
 // 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
@@ -343,7 +343,7 @@ ShowWhatsappList(playerid)
 		}
 	}
 
-	strcat(sha, "Nama\tNomor\tStatus\tBlokir\n");
+	strcat(sha, "Name\tNomor\tStatus\tBlokir\n");
 	for (new i = 0; i < MAX_CONTACTS; i ++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 	{
 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
@@ -394,7 +394,7 @@ ShowContactList(playerid)
 
 	ClearDialogListitems(playerid);
 
-	AddDialogListitem(playerid, "Nama\tNomor\tStatus\tBlokir");
+	AddDialogListitem(playerid, "Name\tNomor\tStatus\tBlokir");
 	for (new i; i < MAX_CONTACTS; i ++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 	{
 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
@@ -434,7 +434,7 @@ ShowContactList(playerid)
 	AccountData[playerid][CurrentlyReadWA] = false;
 	AccountData[playerid][pContact] = -1;
 
-	format(shstr, sizeof(shstr), "Nama\tNomor\tStatus | Message\tBlokir\n");
+	format(shstr, sizeof(shstr), "Name\tNomor\tStatus | Message\tBlokir\n");
 	for (new i; i < MAX_CONTACTS; i++) if (ContactData[playerid][i][contactExists] && ContactData[playerid][i][contactOwnerID] == AccountData[playerid][pID])
 	{
 		new numberowner = GetNumberOwner(ContactData[playerid][i][contactNumber]);
@@ -475,7 +475,7 @@ public OnContactEditName(playerid, contactIndex, const newname[])
 	static oldname[125];
 	format(oldname, sizeof(oldname), ContactData[playerid][contactIndex][contactName]);
 	strcpy(ContactData[playerid][contactIndex][contactName], newname);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nama kontak %s to %s", oldname, newname));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit Name kontak %s to %s", oldname, newname));
 	
 	mysql_tquery(g_SQL, sprintf("UPDATE `contacts` SET `contactName`='%s' WHERE `contactID`=%d", newname, ContactData[playerid][contactIndex][contactID]));
 	return 1;

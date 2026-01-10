@@ -9,10 +9,10 @@
 // #define		MYSQL_PASSWORD 		""
 // #define		MYSQL_DATABASE 		"mhrp"
 
-#define		MYSQL_HOST 			"game.auxeacloud.online"
-#define		MYSQL_USER 			"u22_ouRMvfYNKb"
-#define		MYSQL_PASSWORD 		"Z=3ony=+YrNZR^EKfbHCek+a"
-#define		MYSQL_DATABASE 		"s22_mhrp"
+#define		MYSQL_HOST 			"in.eternalshosting.shop"
+#define		MYSQL_USER 			"u68_wBxsXYMckp"
+#define		MYSQL_PASSWORD 		"8m@5KaAymZ@i5eAK@DAxE7Th"
+#define		MYSQL_DATABASE 		"s68_mhrp"
 
 #define Loop(%0,%1,%2) for(new %0 = %2; %0 < %1; %0++)
 #define GetUCPSQLID(%0)                 AccountData[%0][pID]

@@ -2,14 +2,13 @@
 new 
     MoneySamd,
     Medkit,
-    PillStress,
     Bandage;
 
 BrankasEms_Save()
 {
     new sstr[1056];
-    format(sstr, sizeof sstr, "UPDATE brankas_ems SET moneysamd='%d',medkit='%d',pillstress='%d',bandage='%d' WHERE id=0",
-    MoneySamd, Medkit, PillStress, Bandage);
+    format(sstr, sizeof sstr, "UPDATE brankas_ems SET moneysamd='%d',medkit='%d',bandage='%d' WHERE id=0",
+    MoneySamd, Medkit, Bandage);
     return mysql_tquery(g_SQL, sstr);
 }
 
@@ -17,7 +16,6 @@ function LoadBrankasEms()
 {
     cache_get_value_name_int(0, "moneysamd", MoneySamd);
     cache_get_value_name_int(0, "medkit", Medkit);
-    cache_get_value_name_int(0, "pillstress", PillStress);
     cache_get_value_name_int(0, "bandage", Bandage);
 	printf("[Safe] Loaded Medical Data...");
 }
@@ -35,7 +33,6 @@ CMD:setbems(playerid, params[])
 
         MoneySamd = amount;
         Medkit = amount;
-        PillStress = amount;
         Bandage = amount;
         BrankasEms_Save();
 

@@ -297,7 +297,7 @@ ptask Race_Countdown[1000](playerid)
 
             // Setiap 50 checkpoint, Send query batch ke database
             if(batch_size >= 50) {
-                query_batch[strlen(query_batch)-1] = '\0'; // Menghapus koma terakhir
+                query_batch[strlen(query_batch)-1] = '\0'; // MengDelete koma terakhir
                 mysql_format(string, sizeof(string), "INSERT INTO `race_checkpoints` (`RaceID`, `Type`, `PosX`, `PosY`, `PosZ`, `CPIndex`) VALUES %s", query_batch);
                 mysql_tquery(g_SQL, string);
                 batch_size = 0; // Reset batch size
@@ -308,7 +308,7 @@ ptask Race_Countdown[1000](playerid)
 
     // Send sisa data jika ada
     if(batch_size > 0) {
-        query_batch[strlen(query_batch)-1] = '\0'; // Menghapus koma terakhir
+        query_batch[strlen(query_batch)-1] = '\0'; // MengDelete koma terakhir
         mysql_format(string, sizeof(string), "INSERT INTO `race_checkpoints` (`RaceID`, `Type`, `PosX`, `PosY`, `PosZ`, `CPIndex`) VALUES %s", query_batch);
         mysql_tquery(g_SQL, string);
     }
@@ -355,7 +355,7 @@ CMD:race(playerid, params[], help) {
             return Info(playerid, "/race [save] <name>");
 
         if(strlen(string) > 24)
-            return Info(playerid, "Nama map balapan No boleh lebih dari 24 huruf.");
+            return Info(playerid, "Name map balapan No boleh lebih dari 24 huruf.");
 
         new query[156];
         mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `races` WHERE `RaceName` = '%s'", string);
@@ -409,7 +409,7 @@ CMD:race(playerid, params[], help) {
             return Info(playerid, "You are not in any race.");
 
         if(RaceWith[playerid] == playerid)
-            return Info(playerid, "Kamu adalah pemilik balapan dan No bisa Exit sendiri. Use /race cancel jika ingin membatalkan.");
+            return Info(playerid, "Kamu adalah Owner balapan dan No bisa Exit sendiri. Use /race cancel jika ingin membatalkan.");
 
         new host = RaceWith[playerid];
 

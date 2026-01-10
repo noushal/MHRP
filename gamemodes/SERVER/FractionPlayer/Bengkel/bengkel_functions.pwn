@@ -446,7 +446,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_DEPOSIT_BENGKEL:
         {
-            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk akses desk!");
             new depocash = strval(inputtext), frmtmny[128];
@@ -460,7 +460,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case DIALOG_WITHDRAW_BENGKEL:
         {
-            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk akses desk!");
             new withdrawcash = strval(inputtext), frmtmny[128];
@@ -765,7 +765,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[i][pFaction] = 0;
                         AccountData[i][pFactionRank] = 0;
 
-                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                         foreach(new pvid : PvtVehicles)
                         {
                             if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1135,7 +1135,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
                     if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no MHRP Workshop vehicles of yours nearby!");
                 }
-                case 2:// Beli Vehicle
+                case 2:// Buy Vehicle
                 {
                     ShowPlayerDialog(playerid, DIALOG_BENGKELBUYVEH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Get Vehicle",
                     "Model\
@@ -1144,7 +1144,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSanchez\
                     \n"GRAY"Bloody Banger", "Select", "Cancel");
                 }
-                case 3:// Hapus Vehicle
+                case 3:// Delete Vehicle
                 {
                     new frmtdel[151];
                     mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 5 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -4770,7 +4770,7 @@ SavePVComponents(vehicleid, componentid)
 
 /*DialogPages:BengkelSetRank(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Bengkel untuk mengakses Bos Desk!");
 
@@ -4796,7 +4796,7 @@ SavePVComponents(vehicleid, componentid)
 
 DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_MECHANIC) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Bengkel MHRP!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Manager Bengkel untuk mengakses Bos Desk!");
 
@@ -4825,7 +4825,7 @@ DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -4859,7 +4859,7 @@ DialogPages:BengkelKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n\
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, BengkelRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",

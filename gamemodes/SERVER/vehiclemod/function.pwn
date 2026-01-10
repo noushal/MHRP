@@ -410,7 +410,7 @@ Vehicle_ObjectUpdate(vehicleid, slot)
     return 0;
 }
 
-// Function ini berguna untuk menghapus object pada Vehicle, berdasarkan slot!
+// Function ini berguna untuk mengDelete object pada Vehicle, berdasarkan slot!
 Vehicle_ObjectDelete(vehicleid, slot)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -435,7 +435,7 @@ Vehicle_ObjectDelete(vehicleid, slot)
     return 1;
 }
 
-// Function ini berguna untuk menghapus object pada Vehicle secara keseluruhan!
+// Function ini berguna untuk mengDelete object pada Vehicle secara keseluruhan!
 Vehicle_ObjectDestroy(vehicleid)
 {
     if(!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))

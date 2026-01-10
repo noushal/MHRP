@@ -75,6 +75,6 @@ CMD:xmas(playerid, params[])
 		}
 	}	
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully claimed your Christmas gift!");
-	AccountData[playerid][pXmasTime] = gettime() + 43200; // 12 jam 
+	AccountData[playerid][pXmasTime] = gettime() + 43200; // 12 Hour 
 	return 1;
 }

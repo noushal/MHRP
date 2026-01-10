@@ -1058,8 +1058,6 @@ function OnPlayerApplyAnimation(playerid, aname[])
 	}
 	else if(strcmp(aname,"x",true) == 0)
 	{
-		if(GetPVarInt(playerid, "DurringGym"))
-			return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing a GYM activity!");
 
 		if(!AccountData[playerid][pFreeze])
 		{

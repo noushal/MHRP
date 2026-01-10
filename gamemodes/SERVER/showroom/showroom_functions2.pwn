@@ -60,7 +60,7 @@ Dialog:CardealerCatalog(playerid, response, listitem, inputtext[])
             SetPlayerCameraPos(playerid,387.067169,-1320.811645,17.537054);
             SetPlayerCameraLookAt(playerid,381.067199,-1330.242065,14.817038);
         }
-        case 1: //truk berat
+        case 1: //truk Weight
         {
             ShowroomIndex_ID[playerid] = 0;
             ShowroomBuyType[playerid] = listitem;
@@ -593,7 +593,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
         }
 
     }
-    else if(clickedid == CarDealerTD[21]) //beli
+    else if(clickedid == CarDealerTD[21]) //Buy
     {
         new counting = 0;
 

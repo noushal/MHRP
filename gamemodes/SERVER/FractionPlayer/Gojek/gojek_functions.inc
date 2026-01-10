@@ -232,7 +232,7 @@ DialogPages:GojekKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -557,7 +557,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					}
 					if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no Gojek vehicles of yours nearby!");
 				}
-				case 2://Beli Vehicle
+				case 2://Buy Vehicle
 				{
 					ShowPlayerDialog(playerid, DIALOG_GOJEK_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Buy Vehicle",
 					"Model\tPrice\ 
@@ -566,7 +566,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					\nBF-400\t$5000\ 
 					\n"GRAY"Stratum\t"GRAY"$8000", "Select", "Cancel");	
 				}
-				case 3:// Hapus Vehicle
+				case 3:// Delete Vehicle
 				{
 					new frmtdel[158];
 					mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 7 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);

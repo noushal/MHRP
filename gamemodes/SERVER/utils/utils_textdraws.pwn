@@ -1,5 +1,4 @@
 //Info textdraw
-new Text:StressPurple[1]; 
 new PlayerText: UI_NEWPLAYER[MAX_PLAYERS][10];
 new Text: RobberyGlobalTD[5];
 new Text: gServerTextdraws[1];
@@ -11575,17 +11574,6 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawBackgroundColor(playerid, HbeStuffs[playerid][43], 150);
     PlayerTextDrawFont(playerid, HbeStuffs[playerid][43], 1);
     PlayerTextDrawSetProportional(playerid, HbeStuffs[playerid][43], 1);
-
-    HbeStuffs[playerid][44] = CreatePlayerTextDraw(playerid, 358.000, 420.000, "72"); //stress
-    PlayerTextDrawLetterSize(playerid, HbeStuffs[playerid][44], 0.140, 0.699);
-    PlayerTextDrawTextSize(playerid, HbeStuffs[playerid][44], 1280.000, 1280.000);
-    PlayerTextDrawAlignment(playerid, HbeStuffs[playerid][44], 2);
-    PlayerTextDrawColor(playerid, HbeStuffs[playerid][44], -1);
-    PlayerTextDrawSetShadow(playerid, HbeStuffs[playerid][44], 0);
-    PlayerTextDrawSetOutline(playerid, HbeStuffs[playerid][44], 0);
-    PlayerTextDrawBackgroundColor(playerid, HbeStuffs[playerid][44], 150);
-    PlayerTextDrawFont(playerid, HbeStuffs[playerid][44], 1);
-    PlayerTextDrawSetProportional(playerid, HbeStuffs[playerid][44], 1);
     */
         	//death // Already in English
 /*	DeathTextdraw[playerid][0] = CreatePlayerTextDraw(playerid, -1.000, -1.000, "LD_SPAC:white");
@@ -12667,7 +12655,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, KTAtextdraws[playerid][6], 4);
     PlayerTextDrawSetProportional(playerid, KTAtextdraws[playerid][6], 1);
 
-    KTAtextdraws[playerid][7] = CreatePlayerTextDraw(playerid, 351.000, 211.000, "KTA Polisi");
+    KTAtextdraws[playerid][7] = CreatePlayerTextDraw(playerid, 351.000, 211.000, "KTA Police");
     PlayerTextDrawLetterSize(playerid, KTAtextdraws[playerid][7], 0.170, 1.098);
     PlayerTextDrawAlignment(playerid, KTAtextdraws[playerid][7], 1);
     PlayerTextDrawColor(playerid, KTAtextdraws[playerid][7], -1);
@@ -12687,7 +12675,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, KTAtextdraws[playerid][8], 4);
     PlayerTextDrawSetProportional(playerid, KTAtextdraws[playerid][8], 1);
 
-    KTAtextdraws[playerid][9] = CreatePlayerTextDraw(playerid, 388.000, 232.000, "Nama");
+    KTAtextdraws[playerid][9] = CreatePlayerTextDraw(playerid, 388.000, 232.000, "Name");
     PlayerTextDrawLetterSize(playerid, KTAtextdraws[playerid][9], 0.128, 0.799);
     PlayerTextDrawAlignment(playerid, KTAtextdraws[playerid][9], 1);
     PlayerTextDrawColor(playerid, KTAtextdraws[playerid][9], 1515542527);
@@ -17967,21 +17955,6 @@ CreateTextDraw()
     TextDrawBackgroundColor(RobberyGlobalTD[4], 150);
     TextDrawFont(RobberyGlobalTD[4], 1);
     TextDrawSetProportional(RobberyGlobalTD[4], 1);
-        
-    //Stress Purple
-    StressPurple[0] = TextDrawCreate(314.000000, 1.000000, "_");
-	TextDrawFont(StressPurple[0], 1);
-	TextDrawLetterSize(StressPurple[0], 0.600000, 51.049999);
-	TextDrawTextSize(StressPurple[0], 298.500000, 676.500000);
-	TextDrawSetOutline(StressPurple[0], 1);
-	TextDrawSetShadow(StressPurple[0], 0);
-	TextDrawAlignment(StressPurple[0], 2);
-	TextDrawColor(StressPurple[0], -1);
-	TextDrawBackgroundColor(StressPurple[0], 255);
-	TextDrawBoxColor(StressPurple[0], -2147450812);
-	TextDrawUseBox(StressPurple[0], 1);
-	TextDrawSetProportional(StressPurple[0], 1);
-	TextDrawSetSelectable(StressPurple[0], 0);
 }
 
 

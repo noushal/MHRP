@@ -2200,7 +2200,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Beras", true) == 0)
@@ -2238,7 +2238,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Garam", true) == 0)
@@ -2257,7 +2257,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }
@@ -2278,7 +2278,7 @@ CMD:setlumbung(playerid, params[])
     static
         sstr[10000];
 
-    format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+    format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
     UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
     return 1;
 }
@@ -2292,7 +2292,7 @@ CMD:sellplant(playerid, params[])
     if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PetaniStore]))
     {
         if(sscanf(params, "s[32]", name))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellplant [nama tanaman]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellplant [Name tanaman]");
 
         if(strcmp(name, "Gula", true) == 0)
         {
@@ -2308,7 +2308,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Beras", true) == 0)
@@ -2325,7 +2325,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Garam", true) == 0)
@@ -2342,7 +2342,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Sambal", true) == 0)
@@ -2359,7 +2359,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Beli tanaman.\n"YELLOW"[Harga Beli];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }

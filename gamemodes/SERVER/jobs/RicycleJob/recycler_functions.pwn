@@ -563,7 +563,7 @@ public RecyclerOlah(playerid, t)
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
                 Inventory_Add(playerid, "Baja", 19772, randbaja);
-                Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
+                Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randbaja), "Steel", 19772);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
@@ -571,7 +571,7 @@ public RecyclerOlah(playerid, t)
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
                 Inventory_Add(playerid, "Plastic", 1264, randPlastic);
-                Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
+                Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randPlastic), "Plastic", 1264);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
@@ -579,7 +579,7 @@ public RecyclerOlah(playerid, t)
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
                 Inventory_Add(playerid, "Rubber", 1316, randRubber);
-                Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
+                Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randRubber), "Rubber", 1316);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
@@ -587,7 +587,7 @@ public RecyclerOlah(playerid, t)
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
                 Inventory_Add(playerid, "Alumunium", 2937, randalumu);
-                Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
+                Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randalumu), "Aluminum", 2937);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }
@@ -595,7 +595,7 @@ public RecyclerOlah(playerid, t)
             {
                 Inventory_Remove(playerid, "Boxmats", 5);
                 Inventory_Add(playerid, "Kaca", 1649, randkaca);
-                Inventory_Add(playerid, "Plat Besi", 3117, randplatbesi);
+                Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randkaca), "Glass", 1649);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "Iron Plate", 3117);
             }

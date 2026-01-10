@@ -43,7 +43,7 @@ CMD:unblacklist(playerid, params[])
     if(!IsPlayerNearPlayer(playerid, otherid, 3.5)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player must be near you!");
     switch(AccountData[playerid][pFaction])
     {
-        case 1:// Polisi
+        case 1:// Police
         {
             if(BlackListInfo[otherid][PDDur] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not blacklisted by the police!");
 
@@ -139,7 +139,7 @@ CMD:blacklist(playerid, params[])
     if(strlen(reason) > 128) return ShowTDN(playerid, NOTIFICATION_ERROR, "Max Reason 128 Characters!");
     switch(AccountData[playerid][pFaction])
     {
-        case 1:// polisi
+        case 1:// Police
         {
             if(BlackListInfo[otherid][PDDur] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already blacklisted by the police!");
 

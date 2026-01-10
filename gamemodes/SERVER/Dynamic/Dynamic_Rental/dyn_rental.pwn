@@ -220,7 +220,7 @@ CMD:editrent(playerid, params[])
         RentalData[rentid][RentalTimer] = time*60;
         RentalRefresh(rentid);
         RentalSave(rentid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Mengubah Durasi Rental ID: %d to %d menit", rentid, time);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Mengubah Durasi Rental ID: %d to %d Minutes", rentid, time);
     }
     else if(!strcmp(type, "delete", true))
     {

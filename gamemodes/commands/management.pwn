@@ -170,28 +170,28 @@ CMD:schedulemt(playerid, params[])
 		return SendClientMessageToAllEx(X11_RED, "[AdmCmd] %s"ARWIN1" has canceled the maintenance schedule.", AccountData[playerid][pAdminname]);
 	}
 
-	if(sscanf(params, "s[24]S()[128]", option, nextParams)) return Syntax(playerid, "/schedulemt [option] (jam, menit)");
-	if(!strcmp(option, "jam", true))
+	if(sscanf(params, "s[24]S()[128]", option, nextParams)) return Syntax(playerid, "/schedulemt [option] (Hour, Minutes)");
+	if(!strcmp(option, "Hour", true))
 	{
 		new time;
 		if(sscanf(nextParams, "d", time)) return Syntax(playerid, "/schedulemt [hour] [how many hours until mt [hour]]");
 		if(time < 1) return Error(playerid, "Cannot be less than 1 hour!");
 		
 		g_Schedule = 1;
-		g_ScheduleTime = gettime() + time*3600; // Waktu Input Dikalikan 1 Jam dalam Detik
+		g_ScheduleTime = gettime() + time*3600; // Waktu Input Dikalikan 1 Hour dalam Detik
 		SendClientMessageToAllEx(X11_RED, "[AdmCmd] "ARWIN1"The server has been scheduled for maintenance on %s", ReturnDate(g_ScheduleTime));
 	}
-	else if(!strcmp(option, "menit", true))
+	else if(!strcmp(option, "Minutes", true))
 	{
 		new time;
 		if(sscanf(nextParams, "d", time)) return Syntax(playerid, "/schedulemt [minute] [how many minutes until mt [minute]]");
 		if(time < 1) return Error(playerid, "Cannot be less than 1 minute!");
 		
 		g_Schedule = 1;
-		g_ScheduleTime = gettime() + time*60; // Waktu Input Dikalikan 1 menit dalam Detik
+		g_ScheduleTime = gettime() + time*60; // Waktu Input Dikalikan 1 Minutes dalam Detik
 		SendClientMessageToAllEx(X11_RED, "[AdmCmd] "ARWIN1"The server has been scheduled for maintenance on %s", ReturnDate(g_ScheduleTime));
 	}
-	else Syntax(playerid, "/schedulemt [option] (jam, menit)");
+	else Syntax(playerid, "/schedulemt [option] (Hour, Minutes)");
 	return 1;
 }
 

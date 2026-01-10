@@ -47,7 +47,7 @@ stock ShowPlayerCircleProgress(playerid, value, Float:pos_x, Float:pos_y, color 
     value = value > 100 ? 100 : value;
     percent = (120 * value) / 100;
 
-    // Hapus hanya text draw yang telah dibuat sebelumnya
+    // Delete hanya text draw yang telah dibuat sebelumnya
     for (new i = 0; i < count; i++)
     {
         PlayerTextDrawDestroy(playerid, __ctd[playerid][ctd_][i]);

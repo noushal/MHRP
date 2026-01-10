@@ -259,7 +259,7 @@ CMD:achangename(playerid, params[])
 	if(sscanf(params, "us[24]", otherid, frmtname)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/achangename [name/playerid] [new name]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(strlen(frmtname) < 4 || strlen(frmtname) > 24) return ShowTDN(playerid, NOTIFICATION_ERROR, "Name cannot be less than 4 characters or more than 24 characters!");
-	if(!IsValidName(frmtname)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Format nama No valid!");
+	if(!IsValidName(frmtname)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Format Name No valid!");
 
 	new query[255];
 	mysql_format(g_SQL, query, sizeof(query), "SELECT `Char_Name` FROM `player_characters` WHERE `Char_Name`='%s'", frmtname);

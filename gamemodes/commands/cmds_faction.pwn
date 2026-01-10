@@ -234,8 +234,8 @@ CMD:trace(playerid, params[])
 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("You have already tracked, wait %d seconds to track again", AccountData[playerid][pTraceTime] - gettime()));
 	
 	new type, strings[128];
-	if(sscanf(params, "ds[128]", type, strings)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/trace [1. NO HP | 2. Plat Vehicle] [Nomor HP/Plat Vehicle]");
-	if(type < 1 || type > 2) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/trace [1. NO HP | 2. Plat Vehicle] [Nomor HP/Plat Vehicle]");
+	if(sscanf(params, "ds[128]", type, strings)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/trace [1. NO HP | 2. Vehicle Plate] [Nomor HP/Vehicle Plate]");
+	if(type < 1 || type > 2) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/trace [1. NO HP | 2. Vehicle Plate] [Nomor HP/Vehicle Plate]");
 	switch(type)
 	{
 		case 1: // HP
@@ -266,7 +266,7 @@ CMD:trace(playerid, params[])
 			}
 			if(!find) return ShowTDN(playerid, NOTIFICATION_ERROR, "Phone number is inactive/incorrect!");
 		}
-		case 2: // Plat Vehicle
+		case 2: // Vehicle Plate
 		{
 			static Float:x, Float:y, Float:z, bool: find;
 			foreach(new iterid : PvtVehicles)
@@ -504,20 +504,20 @@ CMD:makeskck(playerid, params[])
 /*CMD:takeradio(playerid, params[])
 {
 	if(!IsPlayerConnected(playerid) || !AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus terkoneksi kedalam server!");
-	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian Kota MHRP!");
-	if(IsPlayerInjured(playerid) == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City Police!");
+	if(IsPlayerInjured(playerid) == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
 	new otherid;
 	if(sscanf(params, "u", otherid))
 		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/takeradio [playerid/Name]");
 	
 	if(AccountData[otherid][pRadio] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Radio!");
-	if(otherid == INVALID_PLAYER_ID || !IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi kedalam server!");
+	if(otherid == INVALID_PLAYER_ID || !IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(!IsPlayerNearPlayer(playerid, otherid, 5.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No dekat dengan anda!");
 
 	AccountData[otherid][pRadio] = 0;
 	ShowTDN(playerid, NOTIFICATION_INFO, sprintf("Berhasil mengambil radio milik %s", ReturnName(otherid)));
-	ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Officer %s menyita radio anda", ReturnName(playerid)));
+	ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Officer %s SEIZE radio anda", ReturnName(playerid)));
 	
 	new query[255];
 	mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Radio`=0 WHERE `pID`=%d", AccountData[otherid][pID]);

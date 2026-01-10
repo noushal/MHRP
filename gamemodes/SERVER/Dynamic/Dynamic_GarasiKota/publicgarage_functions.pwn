@@ -259,7 +259,7 @@ Dialog:DIALOG_GOTO_GARKOT(playerid, response, listitem, inputtext[])
         AccountData[playerid][pInRusun] = -1;
         SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" teleportasi ke Public Garage ID: "YELLOW"%d - %s.", GetAdminName(playerid), listitem, PublicGarage[listitem][pgName]);
     }
-    else Info(playerid, "Anda telah membatalkan pilihan");
+    else Info(playerid, "You have canceled the selection");
     return 1;
 }*/
 
@@ -289,7 +289,7 @@ CMD:gotogarkot(playerid, params[])
 forward OnPublicGarageAdded(playerid, pgid);
 public OnPublicGarageAdded(playerid, pgid)
 {
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah membuat Public Garage ID: %d dengan nama %s.", GetAdminName(playerid), pgid, PublicGarage[pgid][pgName]);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah membuat Public Garage ID: %d dengan Name %s.", GetAdminName(playerid), pgid, PublicGarage[pgid][pgName]);
     PublicGarage_Save(pgid);
 
     new shstr[125];

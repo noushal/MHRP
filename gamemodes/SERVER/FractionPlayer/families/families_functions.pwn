@@ -224,7 +224,7 @@ stock Families_GedelahFiture(playerid, targetid)
         str[512],
         string[256],
         count2 = 0;
-    //Nama Barang = Item Name, amount = Amount
+    //Name Barang = Item Name, amount = Amount
     format(str, sizeof(str), "Item Name\tAmount\n");
     forex(i, MAX_INVENTORY)
     {
@@ -845,7 +845,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(CountPlayerVehicleFamilies(playerid, gid) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You do not have any vehicles stored in this garage!");
             
             new vehid, count = CountPlayerVehicleFamilies(playerid, gid), list[598];
-            format(list, sizeof(list), "No\tModel Vehicle\tNomor Plat\n");
+            format(list, sizeof(list), "No\tVehicle Model\tNumber Plate\n");
             for(new itt; itt < count; itt ++)
             {
                 vehid = ReturnAnyVehicleFamilies(playerid, itt, gid);
@@ -872,7 +872,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(countpd <= 4 && countems <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "A minimum of 4 on-duty police officers and 2 on-duty EMS personnel are required!");
 
             if(AccountData[playerid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Money RED!");
-            if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
+            if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
 
             AccountData[playerid][ActivityTime] = 1;
             PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "WASHING");
@@ -996,7 +996,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Deposit\
                     \nWithdraw", "Select", "Cancel");
                 }
-                case 1: //Senjata
+                case 1: //Weapon
                 {
                     ShowFamiliesWeapon(playerid, famid);
                 }
@@ -1558,7 +1558,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(GetTotalWeightFloat(playerid) >= 50) 
             {
                 AccountData[playerid][menuShowed] = false; //
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             }
             
             FactionBrankas[playerid][factionBrankasQuant] -= quantity;
@@ -1840,7 +1840,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
                     SetPVarInt(playerid, "TargetFamsID", targetid);
                 }
-                case 11: // Cek Senjata
+                case 11: // Cek Weapon
                 {
                     CheckTargetWeapon(playerid, targetid);
                 }
@@ -1865,7 +1865,7 @@ Dialog:FamiliesKantongList(playerid, response, listitem, inputtext[])
         for (new i = 0; i < MAX_PLAYERS; i ++)
             NearestPlayer[playerid][i] = INVALID_PLAYER_ID;
         
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     }
 
     if (targetid != INVALID_PLAYER_ID)
@@ -2253,7 +2253,7 @@ public WashingRedMoney(playerid)
     new famid = AccountData[playerid][pFamily];
     if(famid == -1) return false;
 
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari keluarga ini!");
     if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No tergabung dengan keluarga manapun!");
 
@@ -2282,7 +2282,7 @@ DialogPages:FamiliesKickMember(playerid, response, listitem, inputtext[])
     new famid = AccountData[playerid][pFamily];
     if(famid == -1) return false;
 
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari keluarga ini!");
     if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No tergabung dengan keluarga manapun!");
 
@@ -2312,7 +2312,7 @@ DialogPages:FamiliesKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Family`=-1, `Char_FamilyRank`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n\
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, FamiliesRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",

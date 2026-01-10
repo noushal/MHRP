@@ -710,7 +710,6 @@ UpdatePlayerData(playerid)
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Armour` = '%f', ", cQuery, AccountData[playerid][pArmour]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Hunger` = '%d', ", cQuery, AccountData[playerid][pHunger]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Thirst` = '%d', ", cQuery, AccountData[playerid][pThirst]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Stress` = '%d', ", cQuery, AccountData[playerid][pStress]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_KnockDown` = '%d', ", cQuery, AccountData[playerid][pInjured]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_OnDuty` = '%d', ", cQuery, AccountData[playerid][pOnDuty]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Faction` = '%d', ", cQuery, AccountData[playerid][pFaction]);
@@ -731,12 +730,12 @@ UpdatePlayerData(playerid)
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_TogPM` = '%d', ", cQuery, AccountData[playerid][pTogPM]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_TogGlobal` = '%d', ", cQuery, AccountData[playerid][pTogGlobal]);
 	
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Head` = '%d', ", cQuery, AccountData[playerid][pHead]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Stomach` = '%d', ", cQuery, AccountData[playerid][pPerut]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_LeftArm` = '%d', ", cQuery, AccountData[playerid][pLHand]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RightArm` = '%d', ", cQuery, AccountData[playerid][pRHand]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_LeftFoot` = '%d', ", cQuery, AccountData[playerid][pLFoot]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RightFoot` = '%d', ", cQuery, AccountData[playerid][pRFoot]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Head` = '%d', ", cQuery, AccountData[playerid][pHead]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Stomach` = '%d', ", cQuery, AccountData[playerid][pPerut]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_LeftArm` = '%d', ", cQuery, AccountData[playerid][pLHand]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RightArm` = '%d', ", cQuery, AccountData[playerid][pRHand]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_LeftFoot` = '%d', ", cQuery, AccountData[playerid][pLFoot]);
+	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RightFoot` = '%d', ", cQuery, AccountData[playerid][pRFoot]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_BackpackWeight` = '%.3f', ", cQuery, AccountData[playerid][pBeratItem]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RusunStorage` = '%f', ", cQuery, AccountData[playerid][pRusunCapacity]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_GudangStorage` = '%f', ", cQuery, AccountData[playerid][pGudangCapacity]);
@@ -1002,26 +1001,6 @@ FixText(text[])
 }*/
 
 //----------[ Anti-Cheat Native ]------
-IsAUnstressArea(playerid)
-{
-	// LS Bahamas
-	if(IsPlayerInRangeOfPoint(playerid, 100.00, 1211.6067, -7.8026, 1000.9219) && GetPlayerVirtualWorld(playerid) == 55 && GetPlayerInterior(playerid) == 2)
-		return 1;
-
-	// Pantai
-	if(IsPlayerInDynamicArea(playerid, PantaiArea[playerid]) && GetPlayerVirtualWorld(playerid) == 0 && GetPlayerInterior(playerid) == 0)
-		return 1;
-	
-	// LV BAHAMAS // "LV BAHAMAS" is already in English.
-	if(IsPlayerInRangeOfPoint(playerid, 150.0, -2659.7283, 1409.9412, 910.1703) && GetPlayerVirtualWorld(playerid) == 100 && GetPlayerInterior(playerid) == 3)
-		return 1;
-	
-	// BAHAMAS SF // "BAHAMAS SF" is already in English.
-	if(IsPlayerInRangeOfPoint(playerid, 150.0, 487.1639, -13.7924, 1000.6797) && GetPlayerInterior(playerid) == 17 && GetPlayerVirtualWorld(playerid) == 55)
-		return 1;
-	
-	return 0;
-}
 
 IsPlayerInWater(playerid)
 {
@@ -1498,7 +1477,7 @@ GetFactRank(faction, factionrank)
 	new rank[64];
 	switch(faction) // The user is expected to input a number, which is not translatable.
 	{
-		case 1: // Polisi
+		case 1: // Police
 		{ // The user is expected to input a name, which is not translatable.
 			if(factionrank == 1)
 			{
@@ -2785,7 +2764,6 @@ Player_Stats(playerid, targetid)
 	format(shstr, sizeof(shstr), "%sArmor\t\t:	%d.00\n", shstr, GetArmor(targetid));
 	format(shstr, sizeof(shstr), "%s"GRAY"Hunger\t\t:	"GRAY"%d%%\n", shstr, AccountData[targetid][pHunger]);
 	format(shstr, sizeof(shstr), "%sThirst\t\t:	%d%%\n", shstr, AccountData[targetid][pThirst]);
-	format(shstr, sizeof(shstr), "%s"GRAY"Stress\t\t:	"GRAY"%d%%\n", shstr, AccountData[targetid][pStress]);
 	format(shstr, sizeof(shstr), "%sTotal Warnings\t\t:	"YELLOW"%d/20\n", shstr, AccountData[targetid][pWarn]);
 	format(shstr, sizeof(shstr), "%s"GRAY"Level\t\t:	"GRAY"%d - %s\n", shstr, AccountData[targetid][pLevel], GetPlayerLevelName(targetid));
 	format(shstr, sizeof(shstr), "%sXP\t\t:	%d/%d\n", shstr, AccountData[targetid][pLevelUp], scoremath);
@@ -2991,27 +2969,27 @@ DisplaySKS(playerid, p2)
 	return 1;
 }
 
-GetBoneStatus(playerid, p2)
-{
-	new string[400];
-	new hh = AccountData[p2][pHead];
-	new hp = AccountData[p2][pPerut];
-	new htk = AccountData[p2][pRHand];
-	new htka = AccountData[p2][pLHand];
-	new hkk = AccountData[p2][pRFoot];
-	new hkka = AccountData[p2][pLFoot];
-	format(string, sizeof string, "Body Part\tCondition\n");
-	format(string, sizeof string, "%s Head\t%d.0%%\n", string, hh);
-	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
-	format(string, sizeof string, "%s Right Arm\t%d.0%%\n", string, htk);
-	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
-	format(string, sizeof string, "%s Right Leg\t%d.0%%\n", string, hkk);
-	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-	format(string, sizeof string, "%s Hunger\t%d%%\n", string, AccountData[p2][pHunger]);
-	format(string, sizeof string, "%s "GRAY"Thirst\t%d%%\n", string, AccountData[p2][pThirst]);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
-    return 1;
-}
+// GetBoneStatus(playerid, p2)
+// {
+// 	new string[400];
+// 	new hh = AccountData[p2][pHead];
+// 	new hp = AccountData[p2][pPerut];
+// 	new htk = AccountData[p2][pRHand];
+// 	new htka = AccountData[p2][pLHand];
+// 	new hkk = AccountData[p2][pRFoot];
+// 	new hkka = AccountData[p2][pLFoot];
+// 	format(string, sizeof string, "Body Part\tCondition\n");
+// 	format(string, sizeof string, "%s Head\t%d.0%%\n", string, hh);
+// 	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
+// 	format(string, sizeof string, "%s Right Arm\t%d.0%%\n", string, htk);
+// 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
+// 	format(string, sizeof string, "%s Right Leg\t%d.0%%\n", string, hkk);
+// 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
+// 	format(string, sizeof string, "%s Hunger\t%d%%\n", string, AccountData[p2][pHunger]);
+// 	format(string, sizeof string, "%s "GRAY"Thirst\t%d%%\n", string, AccountData[p2][pThirst]);
+// 	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+//     return 1;
+// }
 
 SendFactionMessage(factionid, color, const str[], {Float,_}:...)
 {
@@ -4303,7 +4281,7 @@ stock FormatText(text[])
 Player_Item(playerid, targetid)
 {
 	new shstr[1218], itemname[64];
-	format(shstr, sizeof(shstr), "Nama Item\tamount Item\n");
+	format(shstr, sizeof(shstr), "Item Name\tamount Item\n");
 	for(new i = 0; i < MAX_INVENTORY; i++)
 	{
 		if(InventoryData[targetid][i][invExists])
@@ -5006,19 +4984,6 @@ ShowSpectatorInfo(playerid, bool:mode)
 	return 1;
 }
 
-ShowGymTextdraw(playerid, bool:mode)
-{
-	if(!mode)
-	{
-		for (new i = 0; i < 3; i ++) PlayerTextDrawHide(playerid, TDGym[playerid][i]); // The user is expected to input a number, which is not translatable.
-	}
-	else
-	{
-		for (new i = 0; i < 3; i ++) PlayerTextDrawShow(playerid, TDGym[playerid][i]); // The user is expected to input a number, which is not translatable.
-	}
-	return 1;
-}
-
 ShowHbeTextdraws(playerid)
 {
  	tHBEDITZY(playerid, true);
@@ -5710,7 +5675,7 @@ RemainingTimelapse(time)
     new minutes = (currentTime % 3600) / 60;
 
 	new shstr[258];
-	format(shstr, sizeof(shstr), "%d Hari %d Jam %d Menit", days, hours, minutes);
+	format(shstr, sizeof(shstr), "%d Hari %d Hour %d Minutes", days, hours, minutes);
 	return shstr;
 } // The user is expected to input a time, which is not translatable.
 /*

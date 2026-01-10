@@ -406,8 +406,6 @@ enum E_PLAYERS
     pThirst,
     pHungerTime,
     pThirstTime,
-    pStress,
-    pStressTime,
     pInjured,
     pInjuredTime,
     LastDokterLokal,
@@ -517,12 +515,12 @@ enum E_PLAYERS
     pTransferName[128],
     gEditID,
     gEdit,
-    pHead,
-    pPerut,
-    pLHand,
-    pRHand,
-    pLFoot,
-    pRFoot,
+    // pHead,
+    // pPerut,
+    // pLHand,
+    // pRHand,
+    // pLFoot,
+    // pRFoot,
     pDutyTimer,
     pPark,
     pACWarns,
@@ -1631,7 +1629,6 @@ new Strcmd[1028];
 #include "SERVER/PlayerStuff/asap.pwn"
 #include "SERVER/PlayerStuff/BarQte.pwn"
 #include "SERVER/PlayerStuff/randomsg.pwn"
-#include "SERVER/Gym/gym_functions.pwn"
 
 #include "SERVER/Dynamic/Dynamic_SpeedCam/core.pwn"
 #include "SERVER/Dynamic/Dynamic_SpeedCam/funcs.pwn"
@@ -2506,12 +2503,12 @@ public OnPlayerConnect(playerid)
 
     GetPlayerName(playerid, AccountData[playerid][pUCP], MAX_PLAYER_NAME + 1);
 
-    if (AccountData[playerid][pHead] < 0) return AccountData[playerid][pHead] = 20;
-    if (AccountData[playerid][pPerut] < 0) return AccountData[playerid][pPerut] = 20;
-    if (AccountData[playerid][pRFoot] < 0) return AccountData[playerid][pRFoot] = 20;
-    if (AccountData[playerid][pLFoot] < 0) return AccountData[playerid][pLFoot] = 20;
-    if (AccountData[playerid][pLHand] < 0) return AccountData[playerid][pLHand] = 20;
-    if (AccountData[playerid][pRHand] < 0) return AccountData[playerid][pRHand] = 20;
+    // if (AccountData[playerid][pHead] < 0) return AccountData[playerid][pHead] = 20;
+    // if (AccountData[playerid][pPerut] < 0) return AccountData[playerid][pPerut] = 20;
+    // if (AccountData[playerid][pRFoot] < 0) return AccountData[playerid][pRFoot] = 20;
+    // if (AccountData[playerid][pLFoot] < 0) return AccountData[playerid][pLFoot] = 20;
+    // if (AccountData[playerid][pLHand] < 0) return AccountData[playerid][pLHand] = 20;
+    // if (AccountData[playerid][pRHand] < 0) return AccountData[playerid][pRHand] = 20;
     //rock textures
     rock1[playerid] = CreatePlayerObject(playerid, 18751, 937.01, -2220.65, -1.94,   0.00, 0.00, 305.44);
    	SetPlayerObjectMaterial(playerid, rock1[playerid], 0, 10166, "p69_rocks", "sfe_rock1",0);
@@ -3280,7 +3277,6 @@ Dialog:DeathRespawnConf(playerid, response, listitem, inputtext[])
     SetPlayerHealthEx(playerid, 100.0);
     AccountData[playerid][pHunger] = 100;
     AccountData[playerid][pThirst] = 100;
-    AccountData[playerid][pStress] = 0;
     AccountData[playerid][pInjured] = 0;
     AccountData[playerid][pInjuredTime] = 0;
     Inventory_Clear(playerid);
@@ -3546,13 +3542,13 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     
     /* Voting Systemm */
-    if (newkeys & KEY_JUMP && !(oldkeys & KEY_JUMP) && !AccountData[playerid][pInjured])
-    {
-        if (AccountData[playerid][pRFoot] < 50 || AccountData[playerid][pLFoot] < 50)
-        {
-            ApplyAnimation(playerid, "GYMNASIUM", "gym_jog_falloff", 4.1, 0, 1, 1, 0, 0);
-        }
-    }
+    // if (newkeys & KEY_JUMP && !(oldkeys & KEY_JUMP) && !AccountData[playerid][pInjured])
+    // {
+    //     if (AccountData[playerid][pRFoot] < 50 || AccountData[playerid][pLFoot] < 50)
+    //     {
+    //         ApplyAnimation(playerid, "GYMNASIUM", "gym_jog_falloff", 4.1, 0, 1, 1, 0, 0);
+    //     }
+    // }
     /* Job Mixer */
 	if(PRESSED(KEY_YES) && IsPlayerInRangeOfPoint(playerid, 2.0, 641.2187,1238.3390,11.6796))
     {
@@ -4282,37 +4278,37 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
     bar3D = Create3DTextLabel(damageStr, COLOR_BAR, 0.0, 0.0, 0.0, HEALTH_DRAW, 0);
     Attach3DTextLabelToPlayer(bar3D, playerid, 0.0, 0.0, HEALTH_OFFSET);
     SetTimerEx("UpdateDamageBar", TIME_FIRST, 0, "iiffii", playerid, _:bar3D, amount, HEALTH_OFFSET, 16, COLOR_BAR);
-    if (!IsPlayerInEvent(playerid))
-    {
-        new sakit = RandomEx(1, 4);
-        new asakit = RandomEx(1, 5);
-        new bsakit = RandomEx(1, 7);
-        new csakit = RandomEx(1, 4);
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 9)
-        {
-            AccountData[playerid][pHead] -= 20;
-        }
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 3)
-        {
-            AccountData[playerid][pPerut] -= sakit;
-        }
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 6)
-        {
-            AccountData[playerid][pRHand] -= bsakit;
-        }
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 5)
-        {
-            AccountData[playerid][pLHand] -= asakit;
-        }
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 8)
-        {
-            AccountData[playerid][pRFoot] -= csakit;
-        }
-        if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 7)
-        {
-            AccountData[playerid][pLFoot] -= bsakit;
-        }
-    }
+    // if (!IsPlayerInEvent(playerid))
+    // {
+    //     new sakit = RandomEx(1, 4);
+    //     new asakit = RandomEx(1, 5);
+    //     new bsakit = RandomEx(1, 7);
+    //     new csakit = RandomEx(1, 4);
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 9)
+    //     {
+    //         AccountData[playerid][pHead] -= 20;
+    //     }
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 3)
+    //     {
+    //         AccountData[playerid][pPerut] -= sakit;
+    //     }
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 6)
+    //     {
+    //         AccountData[playerid][pRHand] -= bsakit;
+    //     }
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 5)
+    //     {
+    //         AccountData[playerid][pLHand] -= asakit;
+    //     }
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 8)
+    //     {
+    //         AccountData[playerid][pRFoot] -= csakit;
+    //     }
+    //     if (issuerid != INVALID_PLAYER_ID && GetPlayerWeapon(issuerid) && bodypart == 7)
+    //     {
+    //         AccountData[playerid][pLFoot] -= bsakit;
+    //     }
+    // }
     if (issuerid != INVALID_PLAYER_ID && bodypart == 3 && weaponid >= 22 && weaponid <= 45)
     {
         static Float:x, Float:y, Float:z;
@@ -4321,7 +4317,7 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
                 {
                     if (AccountData[i][pFaction] == FACTION_POLICE && AccountData[i][pDutyPD])
                     {
-                        SendClientMessageEx(i, X11_ORANGE1, "[WAR ALERT]"WHITE" Terdeteksi penembakan di daerah %s.", GetLocation(x, y, z));
+                        SendClientMessageEx(i, X11_ORANGE1, "[WAR ALERT]"WHITE" Shooting detected in the area %s.", GetLocation(x, y, z));
                         new atext[20];
 						if(AccountData[issuerid][pGender] == 1) atext = "Male";
 						else atext = "Female";
@@ -4511,7 +4507,7 @@ public OnVehicleSpawn(vehicleid)
         }
     }
 
-    //ini untuk menghapus Vehicle yang dispawn oleh admin
+    //ini untuk mengDelete Vehicle yang dispawn oleh admin
     if (VehicleCore[vehicleid][vehAdmin])
     {
         DestroyVehicle(VehicleCore[vehicleid][vehAdminPhysic]);
@@ -4896,7 +4892,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 		    return 1;
 		}
     }
-    if(clickedid == ClothesSelect[54]) // Beli Clothes
+    if(clickedid == ClothesSelect[54]) // Buy Clothes
     {
         for(new txd = 0; txd < 8; txd++)
 		{
@@ -4955,7 +4951,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5018,7 +5014,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5082,7 +5078,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5146,7 +5142,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6413,7 +6409,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			}
 		}
     }
-    if(playertextid == ConfirmBuyTD[playerid][3]) // Beli Clothes
+    if(playertextid == ConfirmBuyTD[playerid][3]) // Buy Clothes
     {
         if (BuyClothes[playerid] == 1)
         {
@@ -6530,7 +6526,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6594,7 +6590,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6658,7 +6654,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -7048,10 +7044,10 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 /*
     if(playertextid == RegisterTD[playerid][12])//daftar select
 	{
-	    if(AccountData[playerid][pBetulNama] == 0) return Error(playerid, "Anda belum memasukkan nama karakter");
+	    if(AccountData[playerid][pBetulNama] == 0) return Error(playerid, "Anda belum memasukkan Name karakter");
 	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan Date lahir");
 	    if(AccountData[playerid][pBetulHeight] == 0) return Error(playerid, "Anda belum memasukkan tinggi badan");
-	    if(AccountData[playerid][pBetulWeight] == 0) return Error(playerid, "Anda belum memasukkan berat badan");
+	    if(AccountData[playerid][pBetulWeight] == 0) return Error(playerid, "Anda belum memasukkan Weight badan");
 	    if(AccountData[playerid][pBetulGender] == 0) return Error(playerid, "Anda belum memilih jenis kelamin");
 	    if(AccountData[playerid][pBetulAge] == 0) return Error(playerid, "Anda belum memasukkan Date lahir");
         if(AccountData[playerid][pBetulOrigin] == 0) return Error(playerid, "Anda belum memasukkan negara anda");
@@ -7093,11 +7089,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	    AccountData[playerid][pGender] = 2;
 	    AccountData[playerid][pBetulGender] = 1;
 	}
-	if(playertextid == RegisterTD[playerid][24])//nama
+	if(playertextid == RegisterTD[playerid][24])//Name
 	{
 	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Pembuatan Karakter",
-		""WHITE"Selamat Datang di "MHRP"MHRP\n"WHITE"Sebelum bermain anda harus membuat karakter terlebih dahulu\
-		\nMasukkan nama karakter hanya dengan nama orang Indonesia\nCth: Dudung_Sutarman, Aldy_Firmansyah", "Input", "");
+		""WHITE"Selamat Datang di "MHRP"MHRP\n"WHITE"Sebelum Playing anda harus membuat karakter terlebih dahulu\
+		\nMasukkan Name karakter hanya dengan Name orang Indonesia\nCth: Dudung_Sutarman, Aldy_Firmansyah", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][25])//Date lahir
 	{
@@ -7105,13 +7101,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	}
 	if(playertextid == RegisterTD[playerid][26])//negara
 	{
-	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan Name negara yang valid (cth: Indonesia).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][27])//tinggi
 	{
-	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight Badan (kg)", "Mohon masukkan Weight badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
 	}
-	if(playertextid == RegisterTD[playerid][28])//berat badan
+	if(playertextid == RegisterTD[playerid][28])//Weight badan
 	{
 	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
 	}*/
@@ -9594,7 +9590,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             RemovePlayerAttachedObject(playerid, 9);
         }
     }
-    if (playertextid == P_CLOTHESSELECT[playerid][13]) // Beli Clothes
+    if (playertextid == P_CLOTHESSELECT[playerid][13]) // Buy Clothes
     {
         if (BuyClothes[playerid] == 1)
         {
@@ -9635,7 +9631,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9686,7 +9682,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9737,7 +9733,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9788,7 +9784,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Ubah Tulang(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9962,15 +9958,15 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             {
             	if(id != -1)
 	            {
-                    	if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-	                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+                    	if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+	                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
 
 	                    if(PickupItem(playerid, id))
 	                    {
 	                        SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
 	                        ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
 	                    }
-	                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+	                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
 
 	            }
 	            else
@@ -10209,15 +10205,15 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             
             if(id != -1)
             {
-                    if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+                    if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+                    if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
                     
                     if(PickupItem(playerid, id))
                     {
                         SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
                         ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
                     }
-                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             }
             else
             {
@@ -10455,8 +10451,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 150);
-		Inventory_Add(playerid, "Korek Api", 19998);
-		ShowItemBox(playerid, "Received 1x", "Korek Api", 19998);
+		Inventory_Add(playerid, "Lighter", 19998);
+		ShowItemBox(playerid, "Received 1x", "Lighter", 19998);
 		Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][16])
@@ -10941,8 +10937,8 @@ Dialog:ListEmotes(playerid, response, listitem, inputext[])
 
 	SendPlayerOffer(playerid, to_player, OFFER_TYPE_DICE, money);
 
-	SCMF(playerid, 0x6BB3FFAA, "Anda menyarankan %s bermain dadu denganmu. Tawaran: $%i", GetPlayerNameEx(to_player), money);
-	SCMF(to_player, 0x6BB3FFAA, "%s mengundang Anda untuk bermain dadu. Tawaran: $%i", GetPlayerNameEx(playerid), money);
+	SCMF(playerid, 0x6BB3FFAA, "Anda menyarankan %s Playing dadu denganmu. Tawaran: $%i", GetPlayerNameEx(to_player), money);
+	SCMF(to_player, 0x6BB3FFAA, "%s mengundang Anda untuk Playing dadu. Tawaran: $%i", GetPlayerNameEx(playerid), money);
 
     return SCM(to_player, -1, "Untuk menyetujui, (/accept) or untuk penolakan(/cancel)");
 }
@@ -11219,7 +11215,6 @@ stock tHBEDITZY(playerid, bool:opsi){
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][4], 14.500000, armour * (-18.000000/100));
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][7], 14.500000, AccountData[playerid][pHunger] * (-18.000000/100));
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][10], 14.500000, AccountData[playerid][pThirst] * (-18.000000/100));
-	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][13], 14.500000, AccountData[playerid][pStress] * (-18.000000/100));
 	if(opsi){
 		for(new i; i < 43; i++){
 			PlayerTextDrawShow(playerid, HBEDITZY[playerid][i]);

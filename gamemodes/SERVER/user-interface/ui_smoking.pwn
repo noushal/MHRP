@@ -24,9 +24,6 @@ public SmokeCigar(playerid)
         IsPlayerSmoking[playerid] = false;
         CountSmoking[playerid] = 0;
         SmokingDelayTime[playerid] = 0;
-
-        AccountData[playerid][pStress] -= 5;
-        SendClientMessage(playerid, -1, "[i] You have finished a cigarette. Your stress decreased by "RED"5%%");
     }
     return 1;
 }

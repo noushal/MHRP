@@ -476,7 +476,7 @@ CMD:delay(playerid, params[])
 		return 0;
 	
 	new shstr[255];
-	format(shstr, sizeof(shstr), "Kegiatan\tWaktu (Menit)\
+	format(shstr, sizeof(shstr), "Kegiatan\tWaktu (Minutes)\
 	\nMower Sidejob\t%d\
 	\n"GRAY"Delivery Sidejob\t"GRAY"%d\
 	\nSweeper Sidejob\t%d\
@@ -963,7 +963,7 @@ CMD:accept(playerid, params[])
 	{
 		new otherid;
 		if(sscanf(nextParams, "d", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/accept boxing [boxing id]");
-		if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+		if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 		if(AreaIsFull) return ShowTDN(playerid, NOTIFICATION_ERROR, "Sedang ada yang menggunakan arena, harap tunggu hingga selesai!");
 		if(!IsPlayerInRangeOfPoint(playerid, 100.0, 771.8782, -68.1927, 1000.6563)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada di area boxing!");
 		if(BoxingOffer[playerid] == otherid)
@@ -1456,18 +1456,13 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			{
 				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay"WHITE" - Hunger & Thirst Instructions",
 				""WHITE"Because "MHRP"Mallu Hub Roleplay"WHITE" is a Roleplay mode server, your character can certainly\
-				\nfeel hunger and thirst to the point of stress.\
+				\nfeel hunger and thirst.\
 				\nHow to distinguish them and find them on your monitor screen?\
 				\n\nIn general, all three are located at the bottom left of your monitor,\
 				\nHunger ~> Indicated by a "YELLOW"Yellow"WHITE" bar with a food icon\
 				\nThirst ~> Indicated by a "SKYBLUE"Blue"WHITE" bar.\
-				\n"WHITE"Stress ~> Indicated by a "RED"Red"WHITE" bar.\
 				\n\n"WHITE"You must use food & drink items to fill your hunger & thirst needs,\
-				\nif it is completely "ORANGE"empty"WHITE" then your character will automatically faint. The amount on the stress bar\
-				\nitself is designed quite uniquely where you actually prevent it from being full, if stress reaches the highest bar\
-				\nthen your character will experience "ORANGE"dizziness"WHITE" and your screen will turn purplish.\
-				\nTo reduce stress you can go to "ORANGE"Bahamas"WHITE" or "ORANGE"Carnival"WHITE" or consume marijuana if\n\
-				\nyou have it or consume Alprazolam.", "Close", "");
+				\nif it is completely "ORANGE"empty"WHITE" then your character will automatically faint.", "Close", "");
 			}
 		}
 	}
@@ -1524,25 +1519,25 @@ CMD:mypos(playerid, params[])
 	return 1;
 }
 
-CMD:health(playerid, params[])
-{
-	new string[400];
-	new hh = AccountData[playerid][pHead];
-	new hp = AccountData[playerid][pPerut];
-	new htk = AccountData[playerid][pRHand];
-	new htka = AccountData[playerid][pLHand];
-	new hkk = AccountData[playerid][pRFoot];
-	new hkka = AccountData[playerid][pLFoot];
-	format(string, sizeof string, "Body Part\tCondition\n");
-	format(string, sizeof string, "%s "WHITE"Head\t%d.0%%\n", string, hh);
-	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
-	format(string, sizeof string, "%s "WHITE"Right Arm\t%d.0%%\n", string, htk);
-	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
-	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
-	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
-    return 1;
-}
+// CMD:health(playerid, params[])
+// {
+// 	new string[400];
+// 	new hh = AccountData[playerid][pHead];
+// 	new hp = AccountData[playerid][pPerut];
+// 	new htk = AccountData[playerid][pRHand];
+// 	new htka = AccountData[playerid][pLHand];
+// 	new hkk = AccountData[playerid][pRFoot];
+// 	new hkka = AccountData[playerid][pLFoot];
+// 	format(string, sizeof string, "Body Part\tCondition\n");
+// 	format(string, sizeof string, "%s "WHITE"Head\t%d.0%%\n", string, hh);
+// 	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
+// 	format(string, sizeof string, "%s "WHITE"Right Arm\t%d.0%%\n", string, htk);
+// 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
+// 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
+// 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
+// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+//     return 1;
+// }
 
 
 
@@ -1715,7 +1710,6 @@ CMD:stats(playerid, params[])
 	format(shstr, sizeof(shstr), "%sArmor\t\t:	%d.00\n", shstr, GetArmor(playerid));
 	format(shstr, sizeof(shstr), "%s"GRAY"Hunger\t\t:	"GRAY"%d%%\n", shstr, AccountData[playerid][pHunger]);
 	format(shstr, sizeof(shstr), "%sThirst\t\t:	%d%%\n", shstr, AccountData[playerid][pThirst]);
-	format(shstr, sizeof(shstr), "%s"GRAY"Stress\t\t:	"GRAY"%d%%\n", shstr, AccountData[playerid][pStress]);
 	format(shstr, sizeof(shstr), "%sTotal Warnings\t\t:	"YELLOW"%d/20\n", shstr, AccountData[playerid][pWarn]);
 	format(shstr, sizeof(shstr), "%s"GRAY"Level\t\t:	"GRAY"%d - %s\n", shstr, AccountData[playerid][pLevel], GetPlayerLevelName(playerid));
 	format(shstr, sizeof(shstr), "%sXP\t\t:	%d/%d\n", shstr, AccountData[playerid][pLevelUp], scoremath);

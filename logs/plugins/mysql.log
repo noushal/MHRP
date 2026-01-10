@@ -46,3 +46,17 @@
 [12/03/25 01:06:22] [WARNING] mysql_connect: no password specified
 [12/03/25 01:06:22] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')
 [12/03/25 01:06:22] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')
+[01/01/26 01:45:27] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:45:27] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:45:27] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:45:28] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:46:06] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:46:06] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:46:06] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:46:06] [ERROR] CConnection::CConnection - establishing connection to MySQL database failed: #1045 'Access denied for user 'u22_ouRMvfYNKb'@'103.104.44.51' (using password: YES)'
+[01/01/26 01:49:17] [WARNING] mysql_connect: no password specified
+[01/01/26 01:49:18] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')
+[01/01/26 01:49:18] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')
+[01/01/26 12:14:41] [WARNING] mysql_connect: no password specified
+[01/01/26 12:14:42] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')
+[01/01/26 12:14:42] [ERROR] cache_get_value_name_int: invalid row index '0' (number of rows: '0')

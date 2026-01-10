@@ -259,7 +259,7 @@ CMD:editactor(playerid, params[])
         Actor_Refresh(id);
         Actor_Save(id);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah mengubah nama Dynamic Actor ID: %d to %s", GetAdminName(playerid), id, string);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah mengubah Name Dynamic Actor ID: %d to %s", GetAdminName(playerid), id, string);
     }
     else if(!strcmp(type, "anim", true))
     {

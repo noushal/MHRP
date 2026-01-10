@@ -1843,7 +1843,7 @@ stock ShowInventory(playerid)
             strunpack(string, InventoryData[playerid][i][invItem]);
             format(str, sizeof(str), "%s", string);
             PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + nama_index], str);
-            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + nama_index]); // nama barang
+            PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + nama_index]); // Name barang
             format(str, sizeof(str), "%d", InventoryData[playerid][i][invQuantity]);
             PlayerTextDrawSetString(playerid, Inv_Textdraw[playerid][i + amount_index], str);
             PlayerTextDrawShow(playerid, Inv_Textdraw[playerid][i + amount_index]);

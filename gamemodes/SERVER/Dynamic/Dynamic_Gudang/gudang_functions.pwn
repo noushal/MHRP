@@ -942,11 +942,11 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.010;
     }
@@ -1294,11 +1294,11 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.010;
     }

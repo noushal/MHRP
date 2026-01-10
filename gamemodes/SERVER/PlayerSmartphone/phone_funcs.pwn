@@ -10352,7 +10352,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Phone", //"Phone"
             "Error: Can only be filled with numbers!\nPlease enter the phone number you want to call:", "Input", "Cancel");
 
-            if(!strcmp(inputtext, "110", true)) // Polisi
+            if(!strcmp(inputtext, "110", true)) // Police
             {
                 Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Emergency Call", //"Police Emergency Call"
                 "Enter your problem that you want to report to the police below\
@@ -10791,7 +10791,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully sent location to %s", ReturnName(ownernumber))); //"%s sent you a shareloc"
                     Syntax(ownernumber, "%s sent you a shareloc", GetMySavedContactName(ownernumber, AccountData[playerid][pPhone]));
                 }
-                case 3: // Edit Nama Kontak
+                case 3: // Edit Name Kontak
                 {
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
@@ -10823,7 +10823,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                 }
-                case 6:// Hapus Kontak
+                case 6:// Delete Kontak
                 {
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have deleted %s from your contact list!", ContactData[playerid][cidt][contactName]));
                     
@@ -10892,7 +10892,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully sent location to %s", ReturnName(ownernumber))); //"%s sent you a shareloc"
                     Syntax(ownernumber, "%s sent you a shareloc", GetMySavedContactName(ownernumber, AccountData[playerid][pPhone]));
                 }
-                case 2: // Edit Nama Kontak
+                case 2: // Edit Name Kontak
                 {
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
@@ -10924,9 +10924,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                 }
-                case 5:// Hapus Kontak
+                case 5:// Delete Kontak
                 {
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda telah menghapus %s dari Contact List!", ContactData[playerid][cidt][contactName]));
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda telah mengDelete %s dari Contact List!", ContactData[playerid][cidt][contactName]));
 
                     static frmtx[188];
                     mysql_format(g_SQL, frmtx, sizeof(frmtx), "DELETE FROM `contacts` WHERE `ID` = '%d' AND `contactID` = '%d'", AccountData[playerid][pID], ContactData[playerid][cidt][contactID]);
@@ -11833,7 +11833,7 @@ Dialog:SettingPhone(playerid, response, listitem, inputtext[])
                 "Please enter the mp3 link that you have uploaded anywhere to be used as a ringtone for incoming calls\
                 \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
             }
-            case 2: // Hapus Nada Dering
+            case 2: // Delete Nada Dering
             {
                 AccountData[playerid][phoneCallRingtone][0] = EOS;
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully deleted ringtone!");

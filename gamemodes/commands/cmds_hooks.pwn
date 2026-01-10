@@ -1198,11 +1198,11 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.010;
     }
@@ -1550,11 +1550,11 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Plat Besi"))
+    else if(!strcmp(item, "Metal Plate"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Korek Api"))
+    else if(!strcmp(item, "Lighter"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.010;
     }

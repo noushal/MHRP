@@ -42,7 +42,7 @@ GetFactNameGarage(id)
     new frmtname[125];
     if(id != -1)
     {
-        if(FactionGarage[id][fgType] == 1) //polisi
+        if(FactionGarage[id][fgType] == 1) //Police
         {
             format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[MHRP Police Department]");
         }
@@ -75,7 +75,7 @@ GetFactGarageType(id)
     new frmtname[125];
     if(id != -1)
     {
-        if(FactionGarage[id][fgType] == 1) //polisi
+        if(FactionGarage[id][fgType] == 1) //Police
         {
             format(frmtname, sizeof(frmtname), "Police");
         }
@@ -357,7 +357,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     switch(FactionGarage[fgid][fgType])
                     {
-                        case 1: //polisi
+                        case 1: //Police
                         {
                             ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE1, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
                             "Sultan Patrol\

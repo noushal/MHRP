@@ -575,14 +575,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					Inventory_Update(playerid);
 					ShowItemBox(playerid, "Received 12x", "Rokok", 19896);
 				}
-				case 3: //Korek api
+				case 3: //Lighter
 				{
 					if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 150);
 
                     Inventory_Update(playerid);
-					Inventory_Add(playerid, "Korek Api", 19998);
-					ShowItemBox(playerid, "Received 1x", "Korek Api", 19998);
+					Inventory_Add(playerid, "Lighter", 19998);
+					ShowItemBox(playerid, "Received 1x", "Lighter", 19998);
 				}
 				case 4: // Pancingan
 				{
@@ -642,7 +642,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(isnull(inputtext))
 			{
 				return ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: Cannot be left empty!\nAnda akan membeli nasi uduk seharga "GREEN"$250/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				"Error: Cannot be left empty!\nAnda akan membeli nasi uduk seharga "GREEN"$250/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda Buy):", "Buy", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))
@@ -677,7 +677,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(isnull(inputtext))
 			{
 				return ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: Cannot be left empty!\nAnda akan membeli air mineral seharga "GREEN"$200/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				"Error: Cannot be left empty!\nAnda akan membeli air mineral seharga "GREEN"$200/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda Buy):", "Buy", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))
@@ -712,7 +712,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(isnull(inputtext))
 			{
 				return ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
-				"Error: Cannot be left empty!\nAnda akan membeli umpan seharga "GREEN"$18/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda beli):", "Beli", "Cancel");
+				"Error: Cannot be left empty!\nAnda akan membeli umpan seharga "GREEN"$18/pcs\n"YELLOW"(Masukkan berapa banyak yang ingin anda Buy):", "Buy", "Cancel");
 			}
 
 			if(!IsNumeric(inputtext))

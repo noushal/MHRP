@@ -227,32 +227,32 @@ CMD:afactduty(playerid, params[])
 	return 1;
 }
 
-CMD:ahealth(playerid, params[])
-{
-	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
+// CMD:ahealth(playerid, params[])
+// {
+// 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 
-	new otherid;
-	if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/ahealth [name/ID]");
-	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
-	if(otherid == playerid) return ShowTDN(playerid, NOTIFICATION_ERROR, "Use ~y~'/health'");
+// 	new otherid;
+// 	if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/ahealth [name/ID]");
+// 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+// 	if(otherid == playerid) return ShowTDN(playerid, NOTIFICATION_ERROR, "Use ~y~'/health'");
 
-	new string[400];
-	new hh = AccountData[otherid][pHead];
-	new hp = AccountData[otherid][pPerut];
-	new htk = AccountData[otherid][pRHand];
-	new htka = AccountData[otherid][pLHand];
-	new hkk = AccountData[otherid][pRFoot];
-	new hkka = AccountData[otherid][pLFoot];
-	format(string, sizeof string, "Body Part\tCondition\n");
-	format(string, sizeof string, "%s "WHITE"Head\t%d.0%%\n", string, hh);
-	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
-	format(string, sizeof string, "%s "WHITE"Right Arm\t%d.0%%\n", string, htk);
-	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
-	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
-	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
-    return 1;
-}
+// 	new string[400];
+// 	new hh = AccountData[otherid][pHead];
+// 	new hp = AccountData[otherid][pPerut];
+// 	new htk = AccountData[otherid][pRHand];
+// 	new htka = AccountData[otherid][pLHand];
+// 	new hkk = AccountData[otherid][pRFoot];
+// 	new hkka = AccountData[otherid][pLFoot];
+// 	format(string, sizeof string, "Body Part\tCondition\n");
+// 	format(string, sizeof string, "%s "WHITE"Head\t%d.0%%\n", string, hh);
+// 	format(string, sizeof string, "%s "GRAY"Stomach\t%d.0%%\n", string, hp);
+// 	format(string, sizeof string, "%s "WHITE"Right Arm\t%d.0%%\n", string, htk);
+// 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
+// 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
+// 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
+// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+//     return 1;
+// }
 
 CMD:atoggle(playerid, params[])
 {
@@ -2172,7 +2172,7 @@ CMD:ostats(playerid, params[])
 	}
 
 	new shstr[1046], cQuery[1048];
-	strcat(shstr, "pID, Char_UCP, Char_Name, Char_Age, Char_BodyHeight, Char_BodyWeight, Char_Origin, Char_Gender, Char_Job, Char_PhoneNum, Char_Faction, Char_FactionRank, Char_Family, Char_FamilyRank, Char_RedMoney, Char_Money, Char_BankMoney, Char_Health, Char_Armour, Char_Hunger, Char_Thirst, Char_Stress, Char_Warn, Char_Level, Char_LevelUp, Char_Admin, Char_TheStars, Char_TheStarsTime, Char_Vip, Char_VipTime, Char_TogPM, Char_Skin, Char_RegisterDate, Char_LastLogin");
+	strcat(shstr, "pID, Char_UCP, Char_Name, Char_Age, Char_BodyHeight, Char_BodyWeight, Char_Origin, Char_Gender, Char_Job, Char_PhoneNum, Char_Faction, Char_FactionRank, Char_Family, Char_FamilyRank, Char_RedMoney, Char_Money, Char_BankMoney, Char_Health, Char_Armour, Char_Hunger, Char_Thirst, Char_Warn, Char_Level, Char_LevelUp, Char_Admin, Char_TheStars, Char_TheStarsTime, Char_Vip, Char_VipTime, Char_TogPM, Char_Skin, Char_RegisterDate, Char_LastLogin");
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT %s FROM player_characters WHERE Char_Name='%e' LIMIT 1;", shstr, playerName);
 	mysql_tquery(g_SQL, cQuery, "OfflineStats", "ds", playerid, playerName);
 	return 1;
@@ -3033,44 +3033,44 @@ CMD:sethpall(playerid, params[])
 	return 1;
 }
 
-CMD:setbone(playerid, params[])
-{
-	if(AccountData[playerid][pAdmin] < 2) return PermissionError(playerid);
+// CMD:setbone(playerid, params[])
+// {
+// 	if(AccountData[playerid][pAdmin] < 2) return PermissionError(playerid);
 	
-	new amount, otherid;
-	if(sscanf(params, "ud", otherid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbone [name/playerid] [value]");
-	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+// 	new amount, otherid;
+// 	if(sscanf(params, "ud", otherid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setbone [name/playerid] [value]");
+// 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	
-	AccountData[otherid][pHead] = amount;
-	AccountData[otherid][pPerut] = amount;
-	AccountData[otherid][pLFoot] = amount;
-	AccountData[otherid][pRFoot] = amount;
-	AccountData[otherid][pLHand] = amount;
-	AccountData[otherid][pRHand] = amount;
-	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the bone condition of player "YELLOW"%s(%d).", AccountData[playerid][pAdminname], AccountData[otherid][pName], otherid);
-	SendClientMessageEx(otherid, -1, ""ARWIN1"Admin "RED"%s"ARWIN1" has set your bone condition", AccountData[playerid][pAdminname]);
-	return 1;
-}
+// 	AccountData[otherid][pHead] = amount;
+// 	AccountData[otherid][pPerut] = amount;
+// 	AccountData[otherid][pLFoot] = amount;
+// 	AccountData[otherid][pRFoot] = amount;
+// 	AccountData[otherid][pLHand] = amount;
+// 	AccountData[otherid][pRHand] = amount;
+// 	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the bone condition of player "YELLOW"%s(%d).", AccountData[playerid][pAdminname], AccountData[otherid][pName], otherid);
+// 	SendClientMessageEx(otherid, -1, ""ARWIN1"Admin "RED"%s"ARWIN1" has set your bone condition", AccountData[playerid][pAdminname]);
+// 	return 1;
+// }
 
-CMD:setboneall(playerid, params[])
-{
-	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
+// CMD:setboneall(playerid, params[])
+// {
+// 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	
-	new amount;
-	if(sscanf(params, "d", amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setboneall [value]");
+// 	new amount;
+// 	if(sscanf(params, "d", amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setboneall [value]");
 	
-	foreach(new i : Player) if (AccountData[i][pSpawned])
-	{
-		AccountData[i][pHead] = amount;
-		AccountData[i][pPerut] = amount;
-		AccountData[i][pLFoot] = amount;
-		AccountData[i][pRFoot] = amount;
-		AccountData[i][pLHand] = amount;
-		AccountData[i][pRHand] = amount;
-	}
-	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set the bone condition of all online players to %d%%.", AccountData[playerid][pAdminname], amount);
-	return 1;
-}
+// 	foreach(new i : Player) if (AccountData[i][pSpawned])
+// 	{
+// 		AccountData[i][pHead] = amount;
+// 		AccountData[i][pPerut] = amount;
+// 		AccountData[i][pLFoot] = amount;
+// 		AccountData[i][pRFoot] = amount;
+// 		AccountData[i][pLHand] = amount;
+// 		AccountData[i][pRHand] = amount;
+// 	}
+// 	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set the bone condition of all online players to %d%%.", AccountData[playerid][pAdminname], amount);
+// 	return 1;
+// }
 
 CMD:setam(playerid, params[])
 {
@@ -3407,21 +3407,6 @@ CMD:setlevel(playerid, params[])
 	return 1;
 }
 
-CMD:setstress(playerid, params[])
-{
-	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
-	
-	new userid, amount;
-	if(sscanf(params, "ud", userid, amount)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setstress [name/ID] [value]");
-	if(!IsPlayerConnected(userid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
-	
-	AccountData[userid][pStress] = amount;
-	SetPlayerDrunkLevel(userid, 0);
-	SendClientMessageEx(userid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has set your stress to %d%%", AccountData[playerid][pAdminname], amount);
-	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the stress of "YELLOW"%s(%d)"ARWIN1" to %d%%", AccountData[playerid][pAdminname], AccountData[userid][pName], userid, amount);
-	return 1;
-}
-
 CMD:reco(playerid, params[])
 {
 	if(CheckAdmin(playerid, 5))
@@ -3445,24 +3430,6 @@ CMD:reco(playerid, params[])
 
 	format(shstr, sizeof(shstr), "Used cmd /reco on the account with the name %s.", AccountData[userid][pName]);
 	AddAdminLog(AccountData[playerid][pName], AccountData[playerid][pUCP], GetStaffRank(playerid), shstr);
-	return 1;
-}
-
-CMD:setstressall(playerid, params[])
-{
-	if(!SQL_IsCharacterLogged(playerid))
-		return 0;
-	
-	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
-
-	new value;
-	if(sscanf(params, "d", value)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setstressall [value]");
-	foreach(new i : Player) if (IsPlayerConnected(i) && SQL_IsCharacterLogged(i))
-	{
-		AccountData[i][pStress] = value;
-		SetPlayerDrunkLevel(i, 0);
-	}
-	SendClientMessageToAllEx(X11_GRAY, "[AdmCmd]"RED" %s "ARWIN1"has set the stress of all players to %d", GetAdminName(playerid), value);
 	return 1;
 }
 
@@ -4238,8 +4205,8 @@ public OfflineStats(playerid, const name[])
 	else 
 	{
 		new RegID, UCPName[42], PName[64], Age[64], Height, Weight, Origin[64], Gender, Job, Phone[64],
-		Faction, FactRank, Fams, FamsRank, RedMoney, Money, BMoney, Float:Health, Float:Armour,
-		Hunger, Thirst, Stress, Warn, Level, LevelUp, Admin, TheStars, TheStarsTime, Vip, VipTime, TogPM, Skin, RegDate[64], 
+		Faction, FactRank, Fams, FamsRank, RedMoney, WMoney, BMoney, Float:Health, Float:Armour,
+		Hunger, Thirst, Warn, Level, LevelUp, Admin, TheStars, TheStarsTime, Vip, VipTime, TogPM, Skin, RegDate[64], 
 		LastLogin[64];
 
 		cache_get_value_index_int(0, 0, RegID);
@@ -4257,13 +4224,12 @@ public OfflineStats(playerid, const name[])
 		cache_get_value_index_int(0, 12, Fams);
 		cache_get_value_index_int(0, 13, FamsRank);
 		cache_get_value_index_int(0, 14, RedMoney);
-		cache_get_value_index_int(0, 15, Money);
+		cache_get_value_index_int(0, 15, WMoney);
 		cache_get_value_index_int(0, 16, BMoney);
 		cache_get_value_index_float(0, 17, Health);
 		cache_get_value_index_float(0, 18, Armour);
 		cache_get_value_index_int(0, 19, Hunger);
 		cache_get_value_index_int(0, 20, Thirst);
-		cache_get_value_index_int(0, 21, Stress);
 		cache_get_value_index_int(0, 22, Warn);
 		cache_get_value_index_int(0, 23, Level);
 		cache_get_value_index_int(0, 24, LevelUp);
@@ -4359,13 +4325,12 @@ public OfflineStats(playerid, const name[])
 		format(shstr, sizeof(shstr), "%sFamilies\t\t:	%s\n", shstr, FamName);
 		format(shstr, sizeof(shstr), "%s"GRAY"Families Rank\t\t:	"GRAY"%s\n", shstr, FamsRName);
 		format(shstr, sizeof(shstr), "%sDirty Money\t\t:	"RED"%s\n", shstr, FormatMoney(RedMoney));
-		format(shstr, sizeof(shstr), "%s"GRAY"Cash\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(Money));
+		format(shstr, sizeof(shstr), "%s"GRAY"Cash\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(WMoney));
 		format(shstr, sizeof(shstr), "%sBank Money\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(BMoney));
 		format(shstr, sizeof(shstr), "%s"GRAY"Health\t\t:	"RED"%.2f\n", shstr, Health);
 		format(shstr, sizeof(shstr), "%sArmour\t\t:	%.2f\n", shstr, Armour);
 		format(shstr, sizeof(shstr), "%s"GRAY"Hunger\t\t:	"GRAY"%d%%\n", shstr, Hunger);
 		format(shstr, sizeof(shstr), "%sThirst\t\t:	%d%%\n", shstr, Thirst);
-		format(shstr, sizeof(shstr), "%s"GRAY"Stress\t\t:	"GRAY"%d%%\n", shstr, Stress);
 		format(shstr, sizeof(shstr), "%sTotal Warnings\t\t:	"YELLOW"%d/20\n", shstr, Warn);
 		format(shstr, sizeof(shstr), "%s"GRAY"Level\t\t:	"GRAY"%d - %s\n", shstr, Level, PlayerLevelName[Level]);
 		format(shstr, sizeof(shstr), "%sXP\t\t:	%d/%d\n", shstr, LevelUp, scoremath);

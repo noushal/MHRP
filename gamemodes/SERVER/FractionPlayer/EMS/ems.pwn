@@ -165,7 +165,6 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 format(sstr, sizeof sstr, "Item\tStock\tPrice\n");
                 format(sstr, sizeof sstr, "%sBandage\t%d\t$25\n", sstr, Bandage);
                 format(sstr, sizeof sstr, "%sMedkit\t%d\t$75\n", sstr, Medkit);
-                format(sstr, sizeof sstr, "%sAlprazolam\t%d\t$50\n", sstr, PillStress);
                 Dialog_Show(playerid, Brankas_Ems, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", sstr, "Select", "Cancel");
             }
         }
@@ -314,10 +313,8 @@ Dialog:Pill_Ems(playerid, response, listitem, inputtext[])
             new harga = 50;
             new bayar = amount * harga;
             if(GetPlayerMoney(playerid) < bayar) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
-            if(amount > PillStress) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are not that many in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            PillStress -= amount;
             GivePlayerMoneyEx(playerid, -bayar);
             Inventory_Add(playerid, "Alprazolam", 1241, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken Alprazolam");
@@ -335,7 +332,6 @@ Dialog:Pill_Ems(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input");
 
             new paydepo = amount * harga;
-            PillStress += amount;
             GivePlayerMoneyEx(playerid, paydepo);
             Inventory_Remove(playerid, "Alprazolam", amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully stored Alprazolam");
@@ -646,7 +642,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nFBI Rancher\
                     \n"GRAY"Sanchez", "Select", "Cancel");
                 }
-                case 3:// Hapus Vehicle
+                case 3:// Delete Vehicle
                 {
                     new frmtdel[158];
                     mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 3 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -824,11 +820,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     GivePlayerInvoice(playerid, targetid);
                 }
-                case 8:// Check health
-                {
-                    GetBoneStatus(playerid, targetid);
-                }
-                case 9:// Put victim in vehicle
+                // case 8:// Check health
+                // {
+                //     GetBoneStatus(playerid, targetid);
+                // }
+                case 8:// Put victim in vehicle
                 {
                     new seatid,
                         vehicleid = GetNearestVehicleToPlayer(playerid, 3.0, false)
@@ -851,7 +847,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     }
                     else ShowTDN(playerid, NOTIFICATION_ERROR, "This is not an Ambulance!");
                 }
-                case 10:// take out
+                case 9:// take out
                 {
                     new vehicleid = GetNearestVehicleToPlayer(playerid, 3.0, false);
                     if(AccountData[targetid][pInjured] != 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not unconscious!");
@@ -860,7 +856,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     RemovePlayerFromVehicle(targetid);
                     AccountData[targetid][pInjured] = 1;
                 }
-                case 11:// check blacklist
+                case 10:// check blacklist
                 {
                     ShowDurringBlacklist(playerid, targetid);
                 }
@@ -1356,7 +1352,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[i][pFaction] = 0;
                         AccountData[i][pFactionRank] = 0;
 
-                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                         foreach(new pvid : PvtVehicles)
                         {
                             if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1389,7 +1385,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
                 mysql_tquery(g_SQL, icsr);
                 format(kckstr, sizeof(kckstr), "You have successfully kicked a member:\n\
-                Nama: %s\n\
+                Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, EMSRank[fckrank], fcklastlogin);
                 ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
@@ -1576,12 +1572,12 @@ public EMSTreatment(playerid)
         TogglePlayerControllable(playerid, true);
         ShowPlayerFooter(playerid, "~r~EMS:~w~ Treatment is complete");
 
-        AccountData[playerid][pHead] = 100;
-        AccountData[playerid][pPerut] = 100;
-        AccountData[playerid][pRHand] = 100;
-        AccountData[playerid][pLHand] = 100;
-        AccountData[playerid][pRFoot] = 100;
-        AccountData[playerid][pLFoot] = 100;
+        // AccountData[playerid][pHead] = 100;
+        // AccountData[playerid][pPerut] = 100;
+        // AccountData[playerid][pRHand] = 100;
+        // AccountData[playerid][pLHand] = 100;
+        // AccountData[playerid][pRFoot] = 100;
+        // AccountData[playerid][pLFoot] = 100;
     }
     else
     {
@@ -1649,7 +1645,6 @@ public EMSReviving(playerid, targetid)
             AccountData[targetid][pInjuredTime] = 0;
             AccountData[targetid][pHunger] = 80;
             AccountData[targetid][pThirst] = 80;
-            AccountData[targetid][pStress] = 0;
             SetPlayerHealthEx(targetid, 100.0);
 
             ClearAnimations(targetid, 1);
@@ -1680,7 +1675,7 @@ public EMSReviving(playerid, targetid)
 
 /*DialogPages:EmsSetRank(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota EMS MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Disciplinary Committee untuk mengakses Bos Desk!");
 
@@ -1711,7 +1706,7 @@ public EMSReviving(playerid, targetid)
 
 DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota EMS MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Disciplinary Committee untuk mengakses Bos Desk!");
 
@@ -1740,7 +1735,7 @@ DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1773,7 +1768,7 @@ DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n\
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, EMSRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",

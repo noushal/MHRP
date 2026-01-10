@@ -534,7 +534,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             new quantity = strval(inputtext), jts[150];
 
-            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!"), AccountData[playerid][menuShowed] = false;
+            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!"), AccountData[playerid][menuShowed] = false;
 
             FactionBrankas[playerid][factionBrankasQuant] -= quantity;
             if(FactionBrankas[playerid][factionBrankasQuant] > 0)
@@ -591,7 +591,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         new fckname[64], fckrank, fcklastlogin[30], shstr[2048];
 
-                        format(shstr, sizeof(shstr), "Nama\tRank\tLast Online\n");
+                        format(shstr, sizeof(shstr), "Name\tRank\tLast Online\n");
                         for(new i; i < rows; ++i)
                         {
                             cache_get_value_name(i, "Char_Name", fckname);
@@ -617,7 +617,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         new fckname[64], fckrank, fcklastlogin[30], shstr[2048];
 
-                        format(shstr, sizeof(shstr), "Nama\tRank\tLast Online\n");
+                        format(shstr, sizeof(shstr), "Name\tRank\tLast Online\n");
                         for(new i; i < rows; ++i)
                         {
                             cache_get_value_name(i, "Char_Name", fckname);
@@ -637,7 +637,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 3:// Check Duty Members
                 {
                     new duty[128], lstr[1024];
-                    format(lstr, sizeof lstr, "Nama\tRank\tStatus Duty\n");
+                    format(lstr, sizeof lstr, "Name\tRank\tStatus Duty\n");
                     foreach(new i : Player) {
                         if(AccountData[i][pFaction] == FACTION_GOVERNMENT) {
                             switch(AccountData[i][pDutyPemerintah])
@@ -755,7 +755,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[i][pFaction] = 0;
                         AccountData[i][pFactionRank] = 0;
 
-                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                         foreach(new pvid : PvtVehicles)
                         {
                             if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -963,7 +963,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(AccountData[playerid][pGender] == 1) {
                         ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERMALE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Government 1\n"GRAY"Government 2\n"WHITE"Government 3", "Select", "Cancel");
                     } else {
-                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERFEMALE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Clothes Dinas", ""WHITE"Pemerintah 1\n"GRAY"Pemerintah 2", "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_PEMERINTAH_LOCKERFEMALE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Pemerintah 1\n"GRAY"Pemerintah 2", "Select", "Cancel");
                     }
                 }
             }
@@ -1080,7 +1080,7 @@ CMD:makehuntlic(playerid, params[])
 
     new otherid;
     if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makehuntlic [name/playerid]");
-    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     if(AccountData[otherid][pHuntingLic]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut sudah memilik Lisensi Hunting!");
 
     AccountData[otherid][pHuntingLic] = 1;
@@ -1100,7 +1100,7 @@ CMD:makektp(playerid, params[])
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makektp [name/playerid]");
 
     if(!IsPlayerConnected(userid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Player tersebut No terkoneksi kedalam server!");
-    if(!IsPlayerNearPlayer(playerid, userid, 8.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dekat dengan Player tersebut!"); 
+    if(!IsPlayerNearPlayer(playerid, userid, 8.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!"); 
     if(AccountData[userid][Ktp] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Player tersebut telah memiliki KTP!");
 
     AccountData[userid][Ktp] = 1;
@@ -1111,7 +1111,7 @@ CMD:makektp(playerid, params[])
 
 /*DialogPages:PemerintahSetRank(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah MHRP!");
     if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Gubernur untuk mengakses Bos Desk!");
 
@@ -1139,7 +1139,7 @@ CMD:makektp(playerid, params[])
 
 DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_GOVERNMENT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pemerintah MHRP!");
     if(AccountData[playerid][pFactionRank] < 7) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil Gubernur untuk mengakses Bos Desk!");
 
@@ -1168,7 +1168,7 @@ DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1202,7 +1202,7 @@ DialogPages:PemerintahKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n \
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, PemerintahRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",

@@ -552,12 +552,12 @@ Dialog:DIALOG_TENTARA_PANEL(playerid, response, listitem, inputtext[])
             SetPlayerHealthEx(targetid, 100.0);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Treatment Successful!");
 
-            AccountData[targetid][pHead] = 100;
-            AccountData[targetid][pPerut] = 100;
-            AccountData[targetid][pRHand] = 100;
-            AccountData[targetid][pLHand] = 100;
-            AccountData[targetid][pRFoot] = 100;
-            AccountData[targetid][pLFoot] = 100;
+            // AccountData[targetid][pHead] = 100;
+            // AccountData[targetid][pPerut] = 100;
+            // AccountData[targetid][pRHand] = 100;
+            // AccountData[targetid][pLHand] = 100;
+            // AccountData[targetid][pRFoot] = 100;
+            // AccountData[targetid][pLFoot] = 100;
         }
         case 2://seret
         {
@@ -594,11 +594,11 @@ Dialog:DIALOG_TENTARA_PANEL(playerid, response, listitem, inputtext[])
         {
             PeriksaInvoice(playerid, targetid);
         }
-        case 7:// Periksa kesehatan
-        {
-            GetBoneStatus(playerid, targetid);
-        }
-        case 8:// cek blacklist
+        // case 7:// Periksa kesehatan
+        // {
+        //     GetBoneStatus(playerid, targetid);
+        // }
+        case 7:// cek blacklist
         {
             ShowDurringBlacklist(playerid, targetid);
         }
@@ -756,7 +756,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 ShowDurringBlacklist(playerid, targetid);
             }
-            case 16: // Lihat Senjata
+            case 16: // Lihat Weapon
             {
                 CheckTargetWeapon(playerid, targetid);
             }
@@ -798,7 +798,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 ShowPlayerDialog(playerid, DIALOG_ADD_HKRIMINAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Criminal Record",
                 "Please enter a description of the criminal record to be given to this person below:", "Create", "Cancel");
             }
-            case 19: // Hapus Note Kriminal
+            case 19: // Delete Note Kriminal
             {
                 SetPVarInt(playerid, "IDTarget", targetid);
                 ShowPlayerDialog(playerid, DIALOG_REMOVE_HKRIMINAL, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Criminal Record",
@@ -1037,7 +1037,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     AccountData[i][pFaction] = 0;
                     AccountData[i][pFactionRank] = 0;
 
-                    //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                    //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                     foreach(new pvid : PvtVehicles)
                     {
                         if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1226,22 +1226,22 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_POLVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi", str, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_POLVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police", str, "Select", "Cancel");
                 }
                 else 
                 {
                     AccountData[playerid][menuShowed] = false;
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
-                    "Anda No memiliki item untuk disimpan!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
+                    "You do not have any items to store!", "Close", "");
                 }
             }
             case 1: //withdraw
             {
-                if(AccountData[playerid][pFactionRank] < 14) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank KOMJEN untuk mengambil Barang di Safe");
+                if(AccountData[playerid][pFactionRank] < 14) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank Commissioner General is required to take items from the safe.");
 
                 new str[4036], amounts, itemname[64];
-                format(str, sizeof(str), "Nama Item\tamount\tBerat (-/-)\n");
+                format(str, sizeof(str), "Item Name\tamount\tWeight (-/-)\n");
                 mysql_query(g_SQL, "SELECT * FROM `polisi_brankas` WHERE `PID`=0");
                 if(cache_num_rows() > 0)
                 {
@@ -1305,8 +1305,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(isnull(inputtext))
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nCannot be left empty!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nCannot be left empty!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -1314,8 +1314,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(!IsNumeric(inputtext))
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\nNumbers only!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nNumbers only!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -1323,8 +1323,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan menyimpan item:\nNama: %s\namount di Bag: %d\namount No valid!\nMohon masukkan berapa amount item yang ingin disimpan:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\namount No valid!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -1338,7 +1338,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         mysql_query(g_SQL, shstr);
 
         static frmtx[178];
-        format(frmtx, sizeof(frmtx), "POLISI - Menyimpan %s dengan amount %d", FactionBrankas[playerid][factionBrankasTemp], quantity);
+        format(frmtx, sizeof(frmtx), "Police – Storing %s with amount %d", FactionBrankas[playerid][factionBrankasTemp], quantity);
         AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], quantity, frmtx);
 
         new rows = cache_num_rows();
@@ -1400,8 +1400,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(isnull(inputtext))
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\nCannot be left empty!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\nCannot be left empty!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -1409,8 +1409,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(!IsNumeric(inputtext))
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\nNumbers only!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\nNumbers only!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
@@ -1418,15 +1418,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(strval(inputtext) < 1 || strval(inputtext) > FactionBrankas[playerid][factionBrankasQuant])
         {
             AccountData[playerid][menuShowed] = true;
-            format(shstr, sizeof(shstr), "Anda akan mengambil item:\nNama: %s\namount tersimpan: %d\namount No valid!\nMohon masukkan berapa amount yang ingin anda take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Polisi",
+            format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\namount No valid!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
+            ShowPlayerDialog(playerid, DIALOG_POLVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Police",
             shstr, "Input", "Cancel");
             return 1;
         }
 
         new quantity = strval(inputtext), jts[150];
 
-        if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!"), AccountData[playerid][menuShowed] = false;
+        if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!"), AccountData[playerid][menuShowed] = false;
 
         FactionBrankas[playerid][factionBrankasQuant] -= quantity;
         if(FactionBrankas[playerid][factionBrankasQuant] > 0)
@@ -1482,7 +1482,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
                     if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rental vehicles cannot be stored in faction garages!");
-                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut bukan Vehicle Kepolisian!");
+                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not a police vehicle!");
                     Vehicle_GetStatus(carid);
                     PlayerVehicle[carid][pVehFactStored] = 8;
 
@@ -1497,15 +1497,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
                     }
                 }
-                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle dari Kepolisian MHRP milik anda di sekitar!");
+                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no MHRP Police vehicle belonging to you nearby!");
             }
-            case 2:// Beli Vehicle
+            case 2:// Buy Vehicle
             {
-                ShowPlayerDialog(playerid, DIALOG_POLICE_HELI_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Garasi Polda",
-                "Model\ 
+                ShowPlayerDialog(playerid, DIALOG_POLICE_HELI_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Headquarters Garage",
+                "Model\
                 \nMaverick", "Select", "Cancel");
             }
-            case 3:// Hapus Vehicle
+            case 3:// Delete Vehicle
             {
                 new frmtdel[151];
                 mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 1 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -1524,21 +1524,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(list, sizeof(list), "%s%d\t%s\n", list, hkvid, GetVehicleModelName(hkvmod));
                     }
-                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", list, "Hapus", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                 }
                 else 
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", "Anda No memiliki Vehicle Polisi!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a police vehicle!", "Close", "");
                 }
             }
         }
     }
     else if(dialogid == DIALOG_POLICE_HELI_BUY)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaHelipad])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Helipad Polda!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaHelipad])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Police HQ helipad!");
 
         // new count = 0;
         // foreach(new carid : PvtVehicles)
@@ -1553,20 +1553,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             case 0: //maverick
             {
                 VehicleFaction_Create(playerid, 497, FACTION_POLICE, 948.8585, -1733.0096, 26.2472, 88.4399, 36, 36, 15000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
         }
     }
     else if(dialogid == DIALOG_POLICE_HELI_GARAGE_OUT)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected a vehicle to take out!");
 
         new id = GetVehicleIDStoredFactGarage(playerid, listitem, 8);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected a vehicle to take out!");
 
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaHelipad])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Helipad Polda!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaHelipad])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Police HQ helipad!");
         if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
         PlayerVehicle[id][pVehParked] = -1;
         PlayerVehicle[id][pVehHouseGarage] = -1;
@@ -1591,17 +1591,17 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     }
     else if(dialogid == DIALOG_POLICE_GARAGE)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan!");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection!");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         switch(listitem)
         {
             case 0:// Take out vehicle
             {
-                if(CountPlayerFactVehInGarage(playerid, 9) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda No menyimpan Vehicle apapun di garasi ini!");
+                if(CountPlayerFactVehInGarage(playerid, 9) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You dont have any vehicles stored in this garage!");
 
                 new id, count = CountPlayerFactVehInGarage(playerid, 9), list[596];
-                format(list,sizeof(list),"No\tModel Vehicle\tNomor Plat\n");
+                format(list,sizeof(list),"No\tVehicle Model\tNumber Plate\n");
                 for(new itt = 0; itt < count; itt++)
                 {
                     id = GetVehicleIDStoredFactGarage(playerid, itt, 9);
@@ -1610,7 +1610,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         format(list, sizeof(list), "%s%d\t%s\t%s", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                 }
-                ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Garasi Polda", list, "Select", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Headquarters Garage", list, "Select", "Cancel");
             }
             case 1:// Simpan Vehicle
             {
@@ -1619,7 +1619,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
                     if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rental vehicles cannot be stored in faction garages!");
-                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut bukan Vehicle Kepolisian!");
+                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not a police vehicle!");
                     Vehicle_GetStatus(carid);
                     PlayerVehicle[carid][pVehFactStored] = 9;
 
@@ -1634,24 +1634,24 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
                     }
                 }
-                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle dari Kepolisian MHRP milik anda di sekitar!");
+                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no MHRP Police vehicle belonging to you nearby!");
             }
-            case 2:// Beli Vehicle
+            case 2:// Buy Vehicle
             {
                 ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- take Vehicle",
                 "Model\
-                \nSultan Sabhara\
+                \nSultan Patrol Unit\
                 \n"GRAY"Cheetah Speed Hunter\
                 \nBullet Speed Hunter\
-                \n"GRAY"Sanchez Sabhara\
+                \n"GRAY"Sanchez Patrol Unit\
                 \nFBI Rancher\
-                \n"GRAY"Mobil Tahanan\
+                \n"GRAY"Prisoner Transport Vehicle\
                 \nHPV 1000\
-                \n"GRAY"Mobil Patwal\
+                \n"GRAY"Police Escort Vehicle\
                 \nBarracuda\
                 \n"GRAY"Insurgent", "take", "Cancel");
             }
-            case 3:// Hapus Vehicle
+            case 3:// Delete Vehicle
             {
                 new frmtdel[151];
                 mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 1 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -1670,21 +1670,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(list, sizeof(list), "%s%d\t%s\n", list, hkvid, GetVehicleModelName(hkvmod));
                     }
-                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", list, "Hapus", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                 }
                 else 
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", "Anda No memiliki Vehicle Polisi!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a police vehicle!", "Close", "");
                 }
             }
         }
     }
     else if(dialogid == DIALOG_POLICE_GARAGE_BUY)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Garasi Polda!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Police Headquarters Garage!");
 
         // new count = 0;
         // foreach(new carid : PvtVehicles)
@@ -1696,63 +1696,63 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
         switch(listitem)
         {
-            case 0: //sultan sabhara
+            case 0: //sultan Patrol Unit
             {
                 VehicleFaction_Create(playerid, 560, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 5000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 1: // Cheetah Speed Hunter
             {   
                 VehicleFaction_Create(playerid, 415, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 1, 2, 20000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 2: // Bullet Speed Hunter
             {
                 VehicleFaction_Create(playerid, 541, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 0, 0, 20000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 3: //sanchez sabhara
+            case 3: //sanchez Patrol Unit
             {
                 VehicleFaction_Create(playerid, 468, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 4000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 4: // FBI Rancher
             {
                 VehicleFaction_Create(playerid, 490, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 6000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 5: //Mobil Tahanan
+            case 5: //Prisoner Transport Vehicle
             {
                 VehicleFaction_Create(playerid, 427, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 8000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 6: //HPV 1000
             {
                 VehicleFaction_Create(playerid, 523, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 4000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 7: //Mobil Patwal
+            case 7: //Police Escort Vehicle
             {
                 VehicleFaction_Create(playerid, 426, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 5000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 8: //Barracuda
             {
                 VehicleFaction_Create(playerid, 601, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 10000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 9: //Insurgent
             {
                 VehicleFaction_Create(playerid, 528, FACTION_POLICE, PoliceStuff[PoldaSpawnPOS][0], PoliceStuff[PoldaSpawnPOS][1], PoliceStuff[PoldaSpawnPOS][2], PoliceStuff[PoldaSpawnPOS][3], 36, 36, 7000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
         }
     }
     else if(dialogid == DIALOG_FEDERAL_GARAGE_BUY)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[FederalGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat Garasi Federal!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[FederalGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Federal Garage!");
 
         // new count = 0;
         // foreach(new carid : PvtVehicles)
@@ -1764,71 +1764,71 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
         switch(listitem)
         {
-            case 0: //sultan sabhara
+            case 0: //sultan Patrol Unit
             {
                 VehicleFaction_Create(playerid, 560, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 5000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 1: // Cheetah Speed Hunter
             {
                 VehicleFaction_Create(playerid, 415, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 1, 2, 20000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 2: // Bullet Speed Hunter
             {
                 VehicleFaction_Create(playerid, 541, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 0, 0, 20000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 3: //sanchez sabhara
+            case 3: //sanchez Patrol Unit
             {
                 VehicleFaction_Create(playerid, 468, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 4000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 4: // FBI Rancher
             {
                 VehicleFaction_Create(playerid, 490, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 6000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 5: //Mobil Tahanan
+            case 5: //Prisoner Transport Vehicle
             {
                 VehicleFaction_Create(playerid, 427, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 8000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 6: //HPV 1000
             {
                 VehicleFaction_Create(playerid, 523, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 4000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
-            case 7: //Mobil Patwal
+            case 7: //Police Escort Vehicle
             {
                 VehicleFaction_Create(playerid, 426, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 5000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 8: //Barracuda
             {
                 VehicleFaction_Create(playerid, 601, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 10000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
             case 9: //Insurgent
             {
                 VehicleFaction_Create(playerid, 528, FACTION_POLICE, PoliceStuff[FederalSpawnPOS][0], PoliceStuff[FederalSpawnPOS][1], PoliceStuff[FederalSpawnPOS][2], PoliceStuff[FederalSpawnPOS][3], 36, 36, 7000);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembelian berhasil dilakukan");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
             }
         }
     }
     else if(dialogid == DIALOG_FEDERAL_GARAGE)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan!");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection!");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         switch(listitem)
         {
             case 0:// Take out vehicle
             {
-                if(CountPlayerFactVehInGarage(playerid, FACTION_POLICE) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda No menyimpan Vehicle apapun di garasi ini!");
+                if(CountPlayerFactVehInGarage(playerid, FACTION_POLICE) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You dont have any vehicles stored in this garage!");
 
                 new id, count = CountPlayerFactVehInGarage(playerid, FACTION_POLICE), list[596];
-                format(list,sizeof(list),"No\tModel Vehicle\tNomor Plat\n");
+                format(list,sizeof(list),"No\tVehicle Model\tNumber Plate\n");
                 for(new itt = 0; itt < count; itt++)
                 {
                     id = GetVehicleIDStoredFactGarage(playerid, itt, FACTION_POLICE);
@@ -1837,7 +1837,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         format(list, sizeof(list), "%s%d\t%s\t%s", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                 }
-                ShowPlayerDialog(playerid, DIALOG_FEDERAL_GARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Garasi Federal", list, "Select", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FEDERAL_GARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Federal Garage", list, "Select", "Cancel");
             }
             case 1:// Simpan KendaraanA
             {
@@ -1846,7 +1846,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
                     if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rental vehicles cannot be stored in faction garages!");
-                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut bukan Vehicle Kepolisian!");
+                    if(PlayerVehicle[carid][pVehFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not a police vehicle!");
                     Vehicle_GetStatus(carid);
                     PlayerVehicle[carid][pVehFactStored] = FACTION_POLICE;
 
@@ -1861,24 +1861,24 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
                     }
                 }
-                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "No ada Vehicle dari Kepolisian MHRP milik anda di sekitar!");
+                if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no MHRP Police vehicle belonging to you nearby!");
             }
-            case 2:// Beli Vehicle
+            case 2:// Buy Vehicle
             {
                 ShowPlayerDialog(playerid, DIALOG_FEDERAL_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- take Vehicle",
                 "Model\
-                \nSultan Sabhara\
+                \nSultan Patrol Unit\
                 \n"GRAY"Cheetah Speed Hunter\
                 \nBullet Speed Hunter\
-                \n"GRAY"Sanchez Sabhara\
+                \n"GRAY"Sanchez Patrol Unit\
                 \nFBI Rancher\
-                \n"GRAY"Mobil Tahanan\
+                \n"GRAY"Prisoner Transport Vehicle\
                 \nHPV 1000\
-                \n"GRAY"Mobil Patwal\
+                \n"GRAY"Police Escort Vehicle\
                 \nBarracuda\
                 \n"GRAY"Insurgent", "take", "Cancel");
             }
-            case 3:// Hapus Vehicle
+            case 3:// Delete Vehicle
             {
                 new frmtdel[151];
                 mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 1 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -1897,20 +1897,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                         format(list, sizeof(list), "%s%d\t%s\n", list, hkvid, GetVehicleModelName(hkvmod));
                     }
-                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", list, "Hapus", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_POLICE_GARAGE_DEL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                 }
                 else 
                 {
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", "Anda No memiliki Vehicle Polisi!", "Close", "");
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have a police vehicle!", "Close", "");
                 }
             }
         }
     }
     else if(dialogid == DIALOG_POLICE_GARAGE_DEL)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
 
 
         new frmtdel[151], Cache:execute;
@@ -1925,10 +1925,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "id", hvid);
                 cache_get_value_name_int(listitem, "PVeh_ModelID", hvmod);
 
-                format(kckstr, sizeof(kckstr), "Anda berhasil menghapus Vehicle:\n\
+                format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\n\
                 Database ID: %d\n\
                 Model: %s", hvid, GetVehicleModelName(hvmod));
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Hapus Vehicle", kckstr, "Close", "");
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                 new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_POLICE);
 
@@ -1952,14 +1952,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     }
     else if(dialogid == DIALOG_FEDERAL_GARAGE_OUT)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havent selected a vehicle to take out!");
 
         new id = GetVehicleIDStoredFactGarage(playerid, listitem, FACTION_POLICE);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havent selected a vehicle to take out!");
 
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[FederalGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat garasi federal!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[FederalGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Federal Garage!");
         if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
         PlayerVehicle[id][pVehParked] = -1;
         PlayerVehicle[id][pVehHouseGarage] = -1;
@@ -1984,14 +1984,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     }
     else if(dialogid == DIALOG_POLICE_GARAGE_OUT)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+        if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havent selected a vehicle to take out!");
 
         new id = GetVehicleIDStoredFactGarage(playerid, listitem, 9);
-        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih Vehicle untuk dikeluarkan!");
+        if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havent selected a vehicle to take out!");
 
-        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No ditempat garasi polisi!");
+        if(!IsPlayerInDynamicArea(playerid, PoliceStuff[PoldaGarage])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Police Garage!");
         if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
         PlayerVehicle[id][pVehParked] = -1;
         PlayerVehicle[id][pVehHouseGarage] = -1;
@@ -2020,28 +2020,28 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(isnull(inputtext))
         {
             ShowPlayerDialog(playerid, DIALOG_POLICE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Impound",
-            "Error: Cannot be left empty!\nMasukkan ID Pemain yang ingin dicek kendaraannya", "Submit", "Cancel");
+            "Error: Cannot be left empty!\nEnter the player ID whose vehicles you want to check", "Submit", "Cancel");
             return 1;
         }
 
         if(!IsNumeric(inputtext))
         {
             ShowPlayerDialog(playerid, DIALOG_POLICE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Impound",
-            "Error: Hanya dapat di isi angka!\nMasukkan ID Pemain yang ingin dicek kendaraannya", "Submit", "Cancel");
+            "Error: Hanya dapat di isi angka!\nEnter the player ID whose vehicles you want to check", "Submit", "Cancel");
             return 1;
         }
         new targetid = strval(inputtext);
-        if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
-        if(!IsPlayerNearPlayer(playerid, targetid, 5.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No berada didekat anda!");
-        if(CountPlayerVehicleImpound(targetid) < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Vehicle yang di impound!"); 
+        if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+        if(!IsPlayerNearPlayer(playerid, targetid, 5.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not near you!");
+        if(CountPlayerVehicleImpound(targetid) < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have any impounded vehicles!"); 
         ShowPlayerVehicleImpound(playerid, targetid);
         SetPVarInt(playerid, "PlayerHaveImpoundVeh", targetid);
     }
     else if(dialogid == DIALOG_POLICE_TAKE_IMPOUND)
     {
-        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
-        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian MHRP!");
-        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
+        if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Police!");
+        if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         new vehid = ReturnVehicleIDImpounded(GetPVarInt(playerid, "PlayerHaveImpoundVeh"), listitem);
 
         PlayerVehicle[vehid][pVehParked] = -1;
@@ -2072,7 +2072,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         PlayerVehicle[vehid][pVehPos][3] = PoliceStuff[PoldaSpawnPOS][3];
 
         OnPlayerVehicleRespawn(vehid);
-        Info(playerid, "Berhasil mengeluarkan Vehicle "YELLOW"%s - %s"WHITE" dari Samsat", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
+        Info(playerid, "Successfully took out the vehicle "YELLOW"%s - %s"WHITE" from Vehicle Registration Office", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
         DeletePVar(playerid, "PlayerHaveImpoundVeh");
 
         new dbstr[200];
@@ -2108,7 +2108,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             PlayerVehicle[vehid][pVehPos][3] = PoliceStuff[PoldaSpawnPOS][3];
 
             OnPlayerVehicleRespawn(vehid);
-            Info(playerid, "Berhasil mengeluarkan Vehicle "YELLOW"%s - %s"WHITE" dari Samsat", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
+            Info(playerid, "Successfully took out the vehicle "YELLOW"%s - %s"WHITE" from Vehicle Registration Office", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
         
             new dbstr[200];
             mysql_format(g_SQL, dbstr, sizeof(dbstr), "UPDATE `player_vehicles` SET `PVeh_Impounded`=0, `PVeh_ImpoundedPrice`=0, `PVeh_ImpoundedTime`=0, `PVeh_ImpoundedReason`='N/A' WHERE `id`=%d", PlayerVehicle[vehid][pVehID]);
@@ -2125,48 +2125,48 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     {
         if(response)
         {
-            if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisan MHRP!");
-            if(!AccountData[playerid][pDutyPD]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang ~g~On Duty");
+            if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Police!");
+            if(!AccountData[playerid][pDutyPD]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not ~g~On Duty");
             switch(listitem)
             {
-                case 0: // Interaksi Vehicle
+                case 0: // Vehicle Interaction
                 {
                     new vehid = GetNearestVehicleToPlayer(playerid, 4.0, false);
-                    if(vehid == INVALID_VEHICLE_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No berada didekat Vehicle manapun!");
-                    if(VehicleCore[vehid][vehAdmin]) return ShowTDN(playerid, NOTIFICATION_ERROR, "ini adalah Vehicle static Admin!");
+                    if(vehid == INVALID_VEHICLE_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near any vehicle!");
+                    if(VehicleCore[vehid][vehAdmin]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is an admin static vehicle!");
 
                     foreach(new i : PvtVehicles) if (PlayerVehicle[i][pVehExists] && PlayerVehicle[i][pVehPhysic] == vehid)
                     {
                         NearestVehicleID[playerid] = vehid;
                     }
-                    ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Interaksi Vehicle",
-                    "Informasi Vehicle\n"GRAY"Membobol Vehicle\nMenyita Vehicle Ke Asuransi\n"GRAY"Menyita Vehicle Ke Samsat", "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Interaction",
+                    "Vehicle Information\n"GRAY"Break into Vehicle\nSeize Vehicle to Insurance\n"GRAY"Impound Vehicle to Vehicle Registration Office", "Select", "Cancel");
                 }
-                case 1: // Mengeluarkan Object
+                case 1: // Spawn Object
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PDM_OBJECT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Mengeluarkan Object",
-                    "Kerucut\n"GRAY"Pembatas Jalan\nRanjau Vehicle", "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PDM_OBJECT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Spawn Object",
+                    "Cone\n"GRAY"Road Barrier\nVehicle Mine", "Select", "Cancel");
                 }
                 case 2: // cek tahanan
                 {
                     static frmxt[598], count, hours, minutes, seconds;
-                    format(frmxt, sizeof(frmxt), "Nama Tahanan\tSisa Waktu\n");
+                    format(frmxt, sizeof(frmxt), "Prisoner Name\tRemaining Time\n");
                     foreach(new i : Player) if (IsPlayerConnected(i)) if (AccountData[i][pArrest])
                     {
                         GetElapsedTime(AccountData[i][pArrestTime]--, hours, minutes, seconds);
-                        format(frmxt, sizeof(frmxt), "%s"YELLOW"P%d:"WHITE" %s\t%02d Jam %02d Menit\n", frmxt, i, AccountData[i][pName], hours, minutes);
+                        format(frmxt, sizeof(frmxt), "%s"YELLOW"P%d:"WHITE" %s\t%02d Hour %02d Minutes\n", frmxt, i, AccountData[i][pName], hours, minutes);
                         count ++;
                     }
                     if(count == 0)
-                        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- List Tahanan", "No ada pemain dalam masa hukuman penjara!", "Close", "");
+                        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Prisoner List", "There are no players currently serving a prison sentence!", "Close", "");
                     else
-                        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- List Tahanan", frmxt, "Close", "");
+                        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Prisoner List", frmxt, "Close", "");
                 }
             }
         }
         else
         {
-            ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
         }
     }
     else if(dialogid == DIALOG_PDM_OBJECT)
@@ -2174,14 +2174,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         if(!response) return 1;
         switch(listitem)
         {
-            case 0: // kerucut
+            case 0: // Cone
             {
                 if(IsValidDynamicObject(PlayerFactionPoliceVars[playerid][PoliceConeObjid]))
                 {
                     DestroyDynamicObject(PlayerFactionPoliceVars[playerid][PoliceConeObjid]);
                     PlayerFactionPoliceVars[playerid][PoliceConeObjid] = STREAMER_TAG_OBJECT: INVALID_STREAMER_ID;
 
-                    SendRPMeAboveHead(playerid, "Mengambil kerucut jalan", X11_PLUM1);
+                    SendRPMeAboveHead(playerid, "Pick up traffic cone", X11_PLUM1);
                     return 1;
                 }
 
@@ -2193,16 +2193,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Ang = GetXYInFrontOfPlayer(playerid, X, Y, 3.0);
                 PlayerFactionPoliceVars[playerid][PoliceConeObjid] = CreateDynamicObject(1238, X, Y, Z - 0.8, 0.0, 0.0, Ang, GetPlayerVirtualWorld(playerid), GetPlayerInterior(playerid), -1, 100.0);
 
-                SendRPMeAboveHead(playerid, "Meletakkan kerucut", X11_PLUM1);
+                SendRPMeAboveHead(playerid, "Place Cone", X11_PLUM1);
             }
-            case 1: //Pembatas jalan
+            case 1: //Road Barrier
             {
                 if(IsValidDynamicObject(PlayerFactionPoliceVars[playerid][PoliceRoadBlockObjid]))
                 {
                     DestroyDynamicObject(PlayerFactionPoliceVars[playerid][PoliceRoadBlockObjid]);
                     PlayerFactionPoliceVars[playerid][PoliceRoadBlockObjid] = STREAMER_TAG_OBJECT: INVALID_STREAMER_ID;
 
-                    SendRPMeAboveHead(playerid, "Mengambil pembatas jalan", X11_PLUM1);
+                    SendRPMeAboveHead(playerid, "Pick up road barrier", X11_PLUM1);
                     return 1;
                 }
 
@@ -2214,7 +2214,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Ang = GetXYInFrontOfPlayer(playerid, X, Y, 3.0);
                 PlayerFactionPoliceVars[playerid][PoliceRoadBlockObjid] = CreateDynamicObject(1422, X, Y, Z - 0.8, 0.0, 0.0, Ang - 90, GetPlayerVirtualWorld(playerid), GetPlayerInterior(playerid), -1, 100.0);
 
-                SendRPMeAboveHead(playerid, "Meletakkan pembatas jalan", X11_PLUM1); 
+                SendRPMeAboveHead(playerid, "Place road barrier", X11_PLUM1); 
             }
             case 2: //spike
             {
@@ -2226,7 +2226,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     PlayerFactionPoliceVars[playerid][PoliceRanjauPos][1] = 0.0;
                     PlayerFactionPoliceVars[playerid][PoliceRanjauPos][2] = 0.0;
 
-                    SendRPMeAboveHead(playerid, "Mengambil ranjau Vehicle", X11_PLUM1);
+                    SendRPMeAboveHead(playerid, "Pick up vehicle mine", X11_PLUM1);
                     return 1;
                 }
 
@@ -2241,7 +2241,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 PlayerFactionPoliceVars[playerid][PoliceRanjauPos][1] = Y;
                 PlayerFactionPoliceVars[playerid][PoliceRanjauPos][2] = Z - 0.7;
                 
-                SendRPMeAboveHead(playerid, "Meletakkan ranjau Vehicle", X11_PLUM1); 
+                SendRPMeAboveHead(playerid, "Place vehicle mine", X11_PLUM1); 
             }
         }
     }
@@ -2249,21 +2249,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     {
         if(!response) 
         {
-            ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
 
         if(AccountData[playerid][pFaction] != FACTION_POLICE) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian MHRP!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Police!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
 
         if(!AccountData[playerid][pDutyPD]) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang ~g~On Duty!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You are not ~g~On Duty!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
@@ -2271,7 +2271,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
         if(VehicleCore[vehid][vehAdmin]) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Ini adalah Vehicle Admin!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "This is an admin vehicle!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
@@ -2290,34 +2290,34 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     if(PlayerVehicle[AccountData[playerid][pTempVehID]][pVehOwnerID] == AccountData[player][pID])
                     {
-                        format(sha, sizeof(sha), "Nama Vehicle: %s\
-                        \nPlat Vehicle: %s\nPemilik: %s\nStatus Vehicle: %s", GetVehicleName(PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPhysic]),
+                        format(sha, sizeof(sha), "Name Vehicle: %s\
+                        \nVehicle Plate: %s\nOwner: %s\nVehicle Status: %s", GetVehicleName(PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPhysic]),
                         PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPlate], AccountData[player][pName], (PlayerVehicle[AccountData[playerid][pTempVehID]][pVehRental] == -1) ? ""GREEN"Dimiliki" : ""ORANGE"Rental");
                     }
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Informasi Vehicle", sha, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Information", sha, "Close", "");
                 }
             }
             case 1: // Bobol
             {
-                if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
-                if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus diluar Vehicle!");
-                if(!PlayerVehicle[AccountData[playerid][pTempVehID]][pVehLocked]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut No terkunci!");
+                if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
+                if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside the vehicle!");
+                if(!PlayerVehicle[AccountData[playerid][pTempVehID]][pVehLocked]) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not locked!");
 
                 AccountData[playerid][ActivityTime] = 1;
-                PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMBOBOL");
+                PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "LOCKPICK");
                 ShowProgressBar(playerid);
 
                 pTimerDuringBobol[playerid] = SetTimerEx("BreachVehicleKey", 1000, true, "dd", playerid, PlayerVehicle[AccountData[playerid][pTempVehID]][pVehPhysic]);
                 ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
-                SendRPMeAboveHead(playerid, "Membobol Kunci Vehicle", X11_PLUM1);
+                SendRPMeAboveHead(playerid, "Vehicle Lockpicking", X11_PLUM1);
             }
             case 2: //asuransi
             {
-                if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
-                if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus diluar Vehicle!");
+                if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
+                if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside the vehicle!");
                 
                 AccountData[playerid][ActivityTime] = 1;
-                PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MENYITA");
+                PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SEIZE");
                 ShowProgressBar(playerid);
 
                 ApplyAnimationEx(playerid, "COP_AMBIENT", "Copbrowse_loop", 4.1, 1, 0, 0, 0, 0, 1);
@@ -2325,8 +2325,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             }
             case 3: //Impound
             {
-                ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Menyita Vehicle",
-                "Harap masukkan sesuai format yang ada dibawah ini!\n[Durasi sita [hari]] [denda] [alasan]", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Seize Vehicle",
+                "Please enter the input using the format below!\n[Impound duration (days)] [fine] [reason]", "Input", "Cancel");
             }
         }
     }
@@ -2334,21 +2334,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     {
         if(!response) 
         {
-            ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
 
         if(AccountData[playerid][pFaction] != FACTION_POLICE) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian MHRP!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Police!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
 
         if(!AccountData[playerid][pDutyPD]) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang ~g~On Duty!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You are not ~g~On Duty!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
@@ -2356,33 +2356,33 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
         if(VehicleCore[vehid][vehAdmin]) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "Ini adalah Vehicle Admin!");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "This is an admin vehicle!");
             NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
             return 1;
         }
         
-        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
-        if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus diluar Vehicle!");
+        if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
+        if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside the vehicle!");
 
-        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Menyita Vehicle",
-        "Error: Cannot be left empty!\nHarap masukkan sesuai format yang ada dibawah ini!\n[Durasi sita [hari]] [denda] [alasan]", "Input", "Cancel");
+        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Seize Vehicle",
+        "Error: Cannot be left empty!\nPlease enter the input using the format below!\n[Impound duration (days)] [fine] [reason]", "Input", "Cancel");
 
         new impoundtime, fee, reason[128];
-        if(sscanf(inputtext, "dds[128]", impoundtime, fee, reason)) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Menyita Vehicle",
-        "Harap masukkan sesuai format yang ada dibawah ini!\n[Durasi sita [hari]] [denda] [alasan]", "Input", "Cancel");
+        if(sscanf(inputtext, "dds[128]", impoundtime, fee, reason)) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Seize Vehicle",
+        "Please enter the input using the format below!\n[Impound duration (days)] [fine] [reason]", "Input", "Cancel");
 
-        if(impoundtime < 1 || impoundtime > 30) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Menyita Vehicle",
-        "Error: Maksimal waktu 30 hari!\nHarap masukkan sesuai format yang ada dibawah ini!\n[Durasi sita [hari]] [denda] [alasan]", "Input", "Cancel");
+        if(impoundtime < 1 || impoundtime > 30) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Seize Vehicle",
+        "Error: Maximum duration is 30 days!\nPlease enter the input using the format below!\n[Impound duration (days)] [fine] [reason]", "Input", "Cancel");
 
-        if(fee < 1) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Menyita Vehicle",
-        "Error: Anda No dapat memasukkan nominal kurang dari $1!\nHarap masukkan sesuai format yang ada dibawah ini!\n[Durasi sita [hari]] [denda] [alasan]", "Input", "Cancel");
+        if(fee < 1) return ShowPlayerDialog(playerid, DIALOG_PDM_VEHICLE_IMPOUND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Seize Vehicle",
+        "Error: You cannot enter an amount less than $1!\nPlease enter the input using the format below!\n[Impound duration (days)] [fine] [reason]", "Input", "Cancel");
 
         SetPVarString(playerid, "ImpoundReason", reason);
         SetPVarInt(playerid, "ImpoundTime", impoundtime);
         SetPVarInt(playerid, "ImpoundFee", fee);
         
         AccountData[playerid][ActivityTime] = 1;
-        PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MENYITA");
+        PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SEIZE");
         ShowProgressBar(playerid);
 
         ApplyAnimationEx(playerid, "COP_AMBIENT", "Copbrowse_loop", 4.1, 1, 0, 0, 0, 0, 1);
@@ -2400,7 +2400,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 CheckTargetWeapon(playerid, targetid)
 {
     new frmtgun[596], weaponid, ammo, bool: found = false;
-    format(frmtgun, sizeof(frmtgun), "Senjata\tAmunisi\n");
+    format(frmtgun, sizeof(frmtgun), "Weapon\tAmmo\n");
     for(new i = 1; i < MAX_WEAPON_SLOT; i ++) {
         GetPlayerWeaponData(targetid, i, weaponid, ammo);
 
@@ -2413,10 +2413,10 @@ CheckTargetWeapon(playerid, targetid)
     if(!found)
     {
         PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
-        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kepemilikan Senjata",
-        "Pemain tersebut No memiliki senjata apapun!", "Close", "");
+        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Ownership",
+        "That player does not have any weapons!", "Close", "");
     }
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kepemilikan Senjata",
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Ownership",
     frmtgun, "Close", "");
     return 1;
 }
@@ -2424,23 +2424,23 @@ CheckTargetWeapon(playerid, targetid)
 Dialog:Dialog_PenjaraFederal(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari anggota Kepolisian MHRP");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Police");
     new targetid = AccountData[playerid][pTarget];
-    if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi kedalam server!");
-    if(!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dekat dengan player tersebut!");
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan, No dapat melakukan ini!");
+    if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+    if(!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious. You cannot do this");
 
     if(!IsNumeric(inputtext))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Format Angka!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Number format!");
 
     if(strval(inputtext) < 1 || strval(inputtext) > 120)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal 1 Menit dan Maksimal 120 Menit!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum 1 minute and maximum 120 minutes!");
 
     AccountData[targetid][pArrest] = 1;
     AccountData[targetid][pArrestTime] = floatround(strval(inputtext)) * 60;
 
     SetPlayerPosArrest(targetid, 1);
-    SendClientMessageToAllEx(X11_LIGHTGREY, "[Federal] %s telah dipenjarakan selama %d bulan.", GetRPName(targetid), strval(inputtext));
+    SendClientMessageToAllEx(X11_LIGHTGREY, "[Federal] %s has been imprisoned for %d months.", GetRPName(targetid), strval(inputtext));
     
     return 1;
 }
@@ -2454,14 +2454,14 @@ Dialog:BrankasPolice(playerid, response, listitem, inputtext[])
             case 0:
             {
                 new xjjs[512];
-                format(xjjs, sizeof(xjjs), "Senjata\tAmmo\
+                format(xjjs, sizeof(xjjs), "Weapon\tAmmo\
                 \nDesert Eagle\t100\
                 \n"GRAY"M4A1\t500\
                 \nShotgun\t100\
                 \n"GRAY"MP-5\t150\
                 \nSniper\t80\
                 \n"GRAY"Spas\t100");
-                Dialog_Show(playerid, BRGUNPOLICE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Persenjataan", xjjs, "Beli", "Close");
+                Dialog_Show(playerid, BRGUNPOLICE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Safe", xjjs, "Buy", "Close");
             }
             case 1:// 
             {
@@ -2469,7 +2469,7 @@ Dialog:BrankasPolice(playerid, response, listitem, inputtext[])
                     AccountData[playerid][pTaserGun] = 0;
                 }
                 ResetPlayerWeaponsEx(playerid);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengembalikan Senjata Kepolisian!");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You have returned the police weapon!");
             }
         }
     }
@@ -2482,8 +2482,8 @@ Dialog:BrankasPolice(playerid, response, listitem, inputtext[])
 
 Dialog:BRGUNPOLICE(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan!");
-    if(GetPlayerFaction(playerid) != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Polda MHRP!");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection!");
+    if(GetPlayerFaction(playerid) != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of Regional Police MHRP!");
     switch(listitem)
     {
         case 0:// nDesert Eagle
@@ -2491,48 +2491,48 @@ Dialog:BRGUNPOLICE(playerid, response, listitem, inputtext[])
             new weaponid = 24, ammo = 100;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli Desert Eagle!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased a Desert Eagle!");
         }
         case 1:// M4A1
         {
             new weaponid = 31, ammo = 500;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli M4!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased an M4!");
         }
         case 2:// nShotgun
         {
             new weaponid = 25, ammo = 100;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli Shotgun!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased a Shotgun!");
         }
         case 3:// MP-5
         {
             new weaponid = 29, ammo = 150;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli MP-5!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased an MP-5!");
         }
         case 4:// Sniper
         {
             new weaponid = 34, ammo = 80;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli Sniper!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased a Sniper!");
         }
         case 5:// Spass
         {
             new weaponid = 27, ammo = 100;
 
             GivePlayerWeaponEx(playerid, weaponid, ammo);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membeli Spass!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully purchased a SPAS!");
         }
     }
     return 1;
 }
 
-Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
+Dialog:BrankasWeaponPolice(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
@@ -2542,10 +2542,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
             {
                 new weaponid = 24, ammo = 80;
                 GivePlayerWeapon(playerid, weaponid, ammo);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                 foreach(new i : Player) {
                     if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil %s dari Gudang Persenjataan", GetRPName(playerid), ReturnWeaponName(weaponid));
+                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took %s from the Armory", GetRPName(playerid), ReturnWeaponName(weaponid));
                     }
                 }
             }
@@ -2553,10 +2553,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
             {
                 new weaponid = 31, ammo = 150;
                 GivePlayerWeapon(playerid, weaponid, ammo);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                 foreach(new i : Player) {
                     if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil %s dari Gudang Persenjataan", GetRPName(playerid), ReturnWeaponName(weaponid));
+                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took %s from the Armory", GetRPName(playerid), ReturnWeaponName(weaponid));
                     }
                 }
             }
@@ -2564,10 +2564,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
             {
                 new weaponid = 25, ammo = 100;
                 GivePlayerWeapon(playerid, weaponid, ammo);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                 foreach(new i : Player) {
                     if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil %s dari Gudang Persenjataan", GetRPName(playerid), ReturnWeaponName(weaponid));
+                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took %s from the Armory", GetRPName(playerid), ReturnWeaponName(weaponid));
                     }
                 }
             }
@@ -2575,10 +2575,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
             {
                 new weaponid = 29, ammo = 200;
                 GivePlayerWeapon(playerid, weaponid, ammo);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                 foreach(new i : Player) {
                     if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil %s dari Gudang Persenjataan", GetRPName(playerid), ReturnWeaponName(weaponid));
+                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took %s from the Armory", GetRPName(playerid), ReturnWeaponName(weaponid));
                     }
                 }
             }
@@ -2586,10 +2586,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
             {
                 new weaponid = 34, ammo = 30;
                 GivePlayerWeapon(playerid, weaponid, ammo);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                 foreach(new i : Player) {
                     if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil %s dari Gudang Persenjataan", GetRPName(playerid), ReturnWeaponName(weaponid));
+                        SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took %s from the Armory", GetRPName(playerid), ReturnWeaponName(weaponid));
                     }
                 }
             }
@@ -2600,10 +2600,10 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
                     AccountData[playerid][pTaserGun] = 1;
                     new weaponid = 23, ammo = 20000;
                     GivePlayerWeapon(playerid, weaponid, ammo);
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengambil senjata dari Safe");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "You took a weapon from the safe");
                     foreach(new i : Player) {
                         if(AccountData[i][pFaction] == 1 && IsPlayerConnected(i)) {
-                            SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe]"WHITE": Officer %s Mengambil Pistol Taser dari Gudang Persenjataan", GetRPName(playerid));
+                            SendClientMessageEx(i, -1, ""C_POLISI"[LOGS Safe] "WHITE": Officer %s took a Taser pistol from the Armory", GetRPName(playerid));
                         }
                     }
                 }
@@ -2619,26 +2619,26 @@ Dialog:BrankasSenjataPolice(playerid, response, listitem, inputtext[])
 Dialog:DialogLockerSapd(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian Kota MHRP!");
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan, No dapat mengganti Pakaian!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City Police!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot change clothes!");
     switch(listitem)
     {
         case 0://
         {
             SetPlayerSkin(playerid, AccountData[playerid][pSkin]);
             AccountData[playerid][pUsingUniform] = false;
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda mengganti pakaian biasa!");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You changed into regular clothes!");
             SetPlayerArmourEx(playerid, 0);
         }
         case 1:// 
         {
             if(AccountData[playerid][pGender] == 1) {
-                Dialog_Show(playerid, Clothes_MaleSAPD, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Clothes Dinas", ""WHITE"Sabhara\
-                \n"GRAY"Polantas 1\n"WHITE"Polantas 2\n"GRAY"Brimob 1\n"WHITE"Brimob 2\n"GRAY"Propam\n"WHITE"Jenderal 1\
-                \n"GRAY"Jenderal 2\n"WHITE"FBI\n"GRAY"DIV Udara\n"WHITE"Casis\n"GRAY"Rompi Kepolisian", "Select", "Cancel");
+                Dialog_Show(playerid, Clothes_MaleSAPD, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Patrol Unit\
+                \n"GRAY"Traffic Police 1\n"WHITE"Traffic Police 2\n"GRAY"Mobile Police 1\n"WHITE"Mobile Police 2\n"GRAY"Security Division\n"WHITE"General 1\
+                \n"GRAY"General 2\n"WHITE"FBI\n"GRAY"Air Division\n"WHITE"Recruit\n"GRAY"Police Vest", "Select", "Cancel");
             } else {
-                Dialog_Show(playerid, Clothes_FemaleSAPD, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Clothes Dinas", ""WHITE"Sabhara\n"GRAY"Polantas\n"WHITE"Brimob\
-                \n"GRAY"Rompi Kepolisian", "Select", "Cancel");
+                Dialog_Show(playerid, Clothes_FemaleSAPD, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Duty Uniform", ""WHITE"Patrol Unit\n"GRAY"Traffic Police\n"WHITE"Mobile Police\
+                \n"GRAY"Police Vest", "Select", "Cancel");
             }
         }
     }
@@ -2650,7 +2650,7 @@ Dialog:Clothes_MaleSAPD(playerid, response, listitem, inputtext[])
     {
         switch(listitem)
         {
-            case 0: AccountData[playerid][pUniform] = 311; // sabhara
+            case 0: AccountData[playerid][pUniform] = 311; // Patrol Unit
             case 1: AccountData[playerid][pUniform] = 282; // 
             case 2: AccountData[playerid][pUniform] = 284; // 
             case 3: AccountData[playerid][pUniform] = 280; // 
@@ -2663,7 +2663,7 @@ Dialog:Clothes_MaleSAPD(playerid, response, listitem, inputtext[])
             case 10: AccountData[playerid][pUniform] = 303; // 
             case 11: 
             {
-                if(!AccountData[playerid][pUsingUniform]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memakai seragam!");
+                if(!AccountData[playerid][pUsingUniform]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not wearing a uniform yet!");
                 SetPlayerArmourEx(playerid, 200); //
             }
         }
@@ -2683,7 +2683,7 @@ Dialog:Clothes_FemaleSAPD(playerid, response, listitem, inputtext[])
             case 2: AccountData[playerid][pUniform] = 307;
             case 3: 
             {
-                if(!AccountData[playerid][pUsingUniform]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memakai seragam!");
+                if(!AccountData[playerid][pUsingUniform]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not wearing a uniform yet!");
                 SetPlayerArmourEx(playerid, 200); //
             }
         }
@@ -2693,17 +2693,17 @@ Dialog:Clothes_FemaleSAPD(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-// ----------- COMMAND FACTION POLISI -----------
+// ----------- COMMAND FACTION Police -----------
 CMD:melt(playerid, params[])
 {
     if(!IsPlayerConnected(playerid)) return false;
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota kepolisian!");
-    if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
-    if(!PlayerHasItem(playerid, "Korek Api")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki korek api!");
-    if(!IsMeltingArea(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No di tempat peleburan barang!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+    if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+    if(!PlayerHasItem(playerid, "Lighter")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a lighter!");
+    if(!IsMeltingArea(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the item smelting location!");
 
     ApplyAnimation(playerid, "ped", "Jetpack_Idle", 4.1, 0, 0, 0, 1, 2500, 1);
-    SendRPMeAboveHead(playerid, "Menyalakan api menggunakan korek api miliknya", X11_PLUM1);
+    SendRPMeAboveHead(playerid, "Lighting a fire using their lighter", X11_PLUM1);
     pTimerPeleburan[playerid] = SetTimerEx("FireOnLebur", 3500, false, "d", playerid);
     return 1;
 }
@@ -2711,31 +2711,31 @@ CMD:melt(playerid, params[])
 CMD:pdm(playerid, params[])
 {
     if(!IsPlayerConnected(playerid)) return false;
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari KEPOLISIAN MHRP!");
-    if(!AccountData[playerid][pDutyPD]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang Bertugas/On Duty!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP POLICE!");
+    if(!AccountData[playerid][pDutyPD]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on duty!");
 
     ShowPlayerDialog(playerid, DIALOG_PDM, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Menu",
-    "Interaksi Vehicle\
-    \n"GRAY"Mengeluarkan Object\
-    \nList Tahanan", "Select", "Cancel");
+    "Vehicle Interaction\
+    \n"GRAY"Remove Object\
+    \nPrisoner List", "Select", "Cancel");
     return 1;
 }
 
 CMD:takegunlic(playerid, params[])
 {
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
 
     new otherid;
     if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/takegunlic [name/playerid]");
-    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
-    if(!IsPlayerNearPlayer(playerid, otherid, 2.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No didekat anda!");
-    if(!AccountData[otherid][pGunLic]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki lisensi senjata!");
+    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+    if(!IsPlayerNearPlayer(playerid, otherid, 2.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not near you!");
+    if(!AccountData[otherid][pGunLic]) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have a weapon license!");
 
     AccountData[otherid][pGunLic] = 0;
     AccountData[otherid][pGunLicTime] = 0;
-    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Berhasil menyita lisensi senjata dari %s", ReturnName(otherid)));
-    ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("%s menyita lisensi senjata anda", ReturnName(playerid)));
+    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully seized the weapon license from %s", ReturnName(otherid)));
+    ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("%s seized your weapon license", ReturnName(playerid)));
     
     new cQuery[255];
     mysql_format(g_SQL, cQuery, sizeof(cQuery), "UPDATE `player_characters` SET `Char_WeaponLic`=%d, `Char_WeaponLicTime`=%d WHERE `pID`=%d", AccountData[otherid][pGunLic], AccountData[otherid][pGunLicTime], AccountData[otherid][pID]);
@@ -2745,75 +2745,75 @@ CMD:takegunlic(playerid, params[])
 
 CMD:takeskck(playerid, params[])
 {
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Polisi MHRP!");
-    if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the MHRP Police!");
+    if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
     new otherid;
     if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/takeskck [name/playerid]");
-    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
-    if(!IsPlayerNearPlayer(playerid, otherid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No berada didekat pemain tersebut!");
-    if(!AccountData[otherid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Police Clearance Certificate/Expired!");
+    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+    if(!IsPlayerNearPlayer(playerid, otherid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near that player!");
+    if(!AccountData[otherid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have a Police Clearance Certificate or it has expired!");
 
     AccountData[otherid][pSKCK] = 0;
     AccountData[otherid][pSKCKTime] = 0;
-    ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Officer %s mengambil Police Clearance Certificate milik anda.", ReturnName(playerid)));
-    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil menarik Police Clearance Certificate milik %s", ReturnName(otherid)));
+    ShowTDN(otherid, NOTIFICATION_WARNING, sprintf("Officer %s took your Police Clearance Certificate.", ReturnName(playerid)));
+    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully taken %s’s Police Clearance Certificate.", ReturnName(otherid)));
     return 1;
 }
 
 CMD:takesim(playerid, params[])
 {
     if(!IsPlayerConnected(playerid)) return 0;
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari KEPOLISIAN MHRP!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP POLICE!");
 
     new otherid, sim;
     if(sscanf(params, "ud", otherid, sim))
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/takesim [playerid/Name] [sim]~n~1. SIM A 2.SIM B 3.SIM C");
     
     if(sim < 1 || sim > 3)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid SIM Dimulai dari 1 sampai 3!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid SIM. Must be between 1 and 3!");
     
     if(otherid == INVALID_PLAYER_ID)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player No didalam server or Disconnect!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player is not in the server or has disconnected!");
     
     if(!IsPlayerConnected(otherid))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player No didalam server or Disconnect!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player is not in the server or has disconnected!");
 
     if(!IsPlayerNearPlayer(playerid, otherid, 3.0))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada didekat pemain tersebut!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be near that player!");
 
     switch(sim)
     {
         case 1:
         {
             if(AccountData[otherid][pSimA] != 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Sim A!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have a Class A driving license!");
             
             AccountData[otherid][pSimA] = 0;
             AccountData[otherid][pSimATime] = 0;
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil mengambil SIM A milik %s", GetRPName(otherid)));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s telah mengambil SIM A milik anda", GetRPName(playerid)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully taken %ss Class A driving license", GetRPName(otherid)));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s has taken your Class A driving license", GetRPName(playerid)));
         }
         case 2:
         {
             if(AccountData[otherid][pSimB] != 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Sim B!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have a Class B driving license!");
             
             AccountData[otherid][pSimB] = 0;
             AccountData[otherid][pSimBTime] = 0;
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil mengambil SIM B milik %s", GetRPName(otherid)));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s telah mengambil SIM B milik anda", GetRPName(playerid)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully taken %ss Class B driving license", GetRPName(otherid)));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s has taken your Class B driving license", GetRPName(playerid)));
         }
         case 3:
         {
             if(AccountData[otherid][pSimC] != 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No memiliki Sim C!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player does not have a Class C driving license!");
             
             AccountData[otherid][pSimC] = 0;
             AccountData[otherid][pSimCTime] = 0;
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil mengambil SIM C milik %s", GetRPName(otherid)));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s telah mengambil SIM C milik anda", GetRPName(playerid)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully taken %ss Class C driving license", GetRPName(otherid)));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("Officer %s has taken your Class C driving license", GetRPName(playerid)));
         }
     }
     return 1;
@@ -2821,18 +2821,18 @@ CMD:takesim(playerid, params[])
 
 CMD:makegunlic(playerid, params[])
 {
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Kepolisian!");
-    if(AccountData[playerid][pFactionRank] < 12) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank BRIGJEN untuk membuat Lisensi Senjata!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of the police!");
+    if(AccountData[playerid][pFactionRank] < 12) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank Brigadier General is required to issue a weapon license!");
     
     new otherid;
     if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makegunlic [name/playerid]");
-    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
-    if(AccountData[otherid][pGunLic]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut sudah memiliki Lisensi Gun!");
+    if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+    if(AccountData[otherid][pGunLic]) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player already has a gun license!");
 
     AccountData[otherid][pGunLic] = 1;
     AccountData[otherid][pGunLicTime] = gettime() + (30 * 86400);
-    Info(playerid, "Berhasil membuat lisensi senjata kepada %s", ReturnName(otherid));
-    Info(otherid, "Officer %s membuatkan anda lisensi senjata", ReturnName(playerid));
+    Info(playerid, "Successfully issued a weapon license to %s", ReturnName(otherid));
+    Info(otherid, "Officer %s has issued you a weapon license", ReturnName(playerid));
 
     new cQuery[255];
     mysql_format(g_SQL, cQuery, sizeof(cQuery), "UPDATE `player_characters` SET `Char_WeaponLic`=%d, `Char_WeaponLicTime`=%d WHERE `pID`=%d", AccountData[otherid][pGunLic], AccountData[otherid][pGunLicTime], AccountData[otherid][pID]);
@@ -2843,56 +2843,56 @@ CMD:makegunlic(playerid, params[])
 CMD:givesim(playerid, params[])
 {
     if(!IsPlayerConnected(playerid)) return 0;
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingasn!");
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari KEPOLISIAN MHRP!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP POLICE!");
 
     new otherid, sim;
     if(sscanf(params, "ud", otherid, sim))
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/givesim [playerid/Name] [type sim]~n~1.SIM A 2.SIM B 3.SIM C");
     
     if(sim < 1 || sim > 3)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid SIM Dimulai dari 1 sampai 3!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid SIM. Must be between 1 and 3!");
     
     if(otherid == INVALID_PLAYER_ID)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player No didalam server or Disconnect!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player is not in the server or has disconnected!");
     
     if(!IsPlayerConnected(otherid))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player No didalam server or Disconnect!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Player is not in the server or has disconnected!");
 
     if(!IsPlayerNearPlayer(playerid, otherid, 3.0))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada didekat pemain tersebut!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be near that player!");
     
     switch(sim)
     {
         case 1:
         {
             if(AccountData[otherid][pSimA] == 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut telah memiliki SIM A!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player already has a Class A driving license!");
 
             AccountData[otherid][pSimA] = 1;
             AccountData[otherid][pSimATime] = gettime() + (30 * 86400);// 30 hari / 1 bulan
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda memberikan Sim A Kepada %s", AccountData[otherid][pName]));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s memberikan anda Sim A", AccountData[playerid][pName]));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You gave a Class A driving license to %s", AccountData[otherid][pName]));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s gave you a Class A driving license", AccountData[playerid][pName]));
         }
         case 2:
         {
             if(AccountData[otherid][pSimB] == 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut telah memiliki SIM B!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player already has a Class B driving license!");
 
             AccountData[otherid][pSimB] = 1;
             AccountData[otherid][pSimBTime] = gettime() + (30 * 86400);// 30 hari / 1 bulan
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda memberikan Sim B Kepada %s", AccountData[otherid][pName]));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s memberikan anda Sim B", AccountData[playerid][pName]));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You gave a Class B driving license to %s", AccountData[otherid][pName]));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s gave you a Class B driving license", AccountData[playerid][pName]));
         }
         case 3:
         {
             if(AccountData[otherid][pSimC] == 1)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut telah memiliki SIM C!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player already has a Class C driving license!");
 
             AccountData[otherid][pSimC] = 1;
             AccountData[otherid][pSimCTime] = gettime() + (30 * 86400);// 30 hari / 1 bulan
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda memberikan Sim C Kepada %s", AccountData[otherid][pName]));
-            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s memberikan anda Sim C", AccountData[playerid][pName]));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You gave a Class C driving license to %s", AccountData[otherid][pName]));
+            ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s gave you a Class C driving license", AccountData[playerid][pName]));
         }
     }
     return 1;
@@ -2900,35 +2900,35 @@ CMD:givesim(playerid, params[])
 CMD:giveplate(playerid, params[])
 {
     if(!IsPlayerConnected(playerid) && !AccountData[playerid][IsLoggedIn]) return 0;
-    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan, No dapat memasang Plate!");
-    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian Kota MHRP!");
-    if(AccountData[playerid][pActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu hingga progress selesai!");
+    if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot install a plate!");
+    if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City Police!");
+    if(AccountData[playerid][pActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
 
     new vehid;
     if(sscanf(params, "d", vehid))
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/giveplate [VID]");
 
     if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada di luar Vehicle!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside the vehicle!");
 
     if(vehid == INVALID_VEHICLE_ID || !IsValidVehicle(vehid))
         return ShowTDN(playerid, NOTIFICATION_ERROR, "VID Vehicle No valid!");
 
     if(!IsPlayerNearVehicle(playerid, vehid, 3.5))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus dekat dengan Vehicle tersebut!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be near that vehicle!");
     
     if(AccountData[playerid][ActivityTime] != 0) 
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang melakukan sesuatu, harap tunggu!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You are doing something, please wait!");
     
     foreach(new iterid : PvtVehicles)
     {
         if(PlayerVehicle[iterid][pVehPhysic] == vehid && IsValidVehicle(PlayerVehicle[iterid][pVehPhysic]))
         {
-            if(PlayerVehicle[iterid][pVehPlateOwn] == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Vehicle tersebut sudah terpasang Plat Nomor!");
+            if(PlayerVehicle[iterid][pVehPlateOwn] == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle already has a license plate installed!");
 
             AccountData[playerid][ActivityTime] = 1;
             pTimerMakePlate[playerid] = SetTimerEx("MakePlate", 1000, true, "dd", playerid, PlayerVehicle[iterid][pVehPhysic]);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "MEMASANG PLATE");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "INSTALLING PLATE");
             ApplyAnimation(playerid, "COP_AMBIENT", "Copbrowse_loop", 4.1, 1, 0, 0, 0, 0, 1);
             ShowProgressBar(playerid);
         }
@@ -2992,7 +2992,7 @@ public ImpoundVehicles(playerid, VID)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda terlalu jauh dari Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are too far from the vehicle!");
         return 0;
     }
 
@@ -3006,7 +3006,7 @@ public ImpoundVehicles(playerid, VID)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         return 0;
     }
 
@@ -3032,7 +3032,7 @@ public ImpoundVehicles(playerid, VID)
             {
                 if(PlayerVehicle[i][pVehOwnerID] == AccountData[player][pID])
                 {
-                    SendClientMessageEx(player, X11_ORANGE1, "[IMPOUND]:"WHITE" Vehicle anda telah terkena Impound selama: %d Hari // Denda: %s // Alasan: %s", impoundtime, FormatMoney(fee), reason);
+                    SendClientMessageEx(player, X11_ORANGE1, "[IMPOUND] "WHITE": Your vehicle has been impounded for %d days // Fine: %s // Reason: %s", impoundtime, FormatMoney(fee), reason);
                 }
             }
 
@@ -3086,7 +3086,7 @@ public InsurancedVehicles(playerid, VID)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda terlalu jauh dari Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are too far from the vehicle!");
         return 0;
     }
 
@@ -3100,7 +3100,7 @@ public InsurancedVehicles(playerid, VID)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         return 0;
     }
 
@@ -3123,7 +3123,7 @@ public InsurancedVehicles(playerid, VID)
         }
         NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
         AccountData[playerid][pTempVehID] = -1;
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Menyita Vehicle ke asuransi berhasil dilakukan");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Vehicle seizure for insurance has been successfully completed");
     }
     else
     {
@@ -3154,7 +3154,7 @@ public BreachVehicleKey(playerid, VID)
 
     if(GetNearestVehicleToPlayer(playerid, 3.5, false) != VID)
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda terlalu jauh dengan Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are too far from the vehicle!");
         KillTimer(pTimerDuringBobol[playerid]);
         pTimerDuringBobol[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -3168,7 +3168,7 @@ public BreachVehicleKey(playerid, VID)
 
     if(AccountData[playerid][pInjured])
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         KillTimer(pTimerDuringBobol[playerid]);
         pTimerDuringBobol[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -3199,7 +3199,7 @@ public BreachVehicleKey(playerid, VID)
         }
         NearestVehicleID[playerid] = INVALID_VEHICLE_ID;
         AccountData[playerid][pTempVehID] = -1;
-        ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil membobol paksa kunci Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully forced the vehicle lock using a lockpick!");
     }
     else
     {
@@ -3230,7 +3230,7 @@ public MakePlate(playerid, vehicleid)
 
     if(IsPlayerInjured(playerid))
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         KillTimer(pTimerMakePlate[playerid]);
         pTimerMakePlate[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -3244,7 +3244,7 @@ public MakePlate(playerid, vehicleid)
 
     if(GetNearestVehicleToPlayer(playerid, 3.5, false) != vehicleid)
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada didekat Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You must be near the vehicle!");
         KillTimer(pTimerMakePlate[playerid]);
         pTimerMakePlate[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -3256,9 +3256,9 @@ public MakePlate(playerid, vehicleid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Plat Besi") < 1)
+    if(Inventory_Count(playerid, "Metal Plate") < 1)
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Plat Besi!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a metal plate!");
         KillTimer(pTimerMakePlate[playerid]);
         pTimerMakePlate[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -3281,8 +3281,8 @@ public MakePlate(playerid, vehicleid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        Inventory_Remove(playerid, "Plat Besi");
-        ShowItemBox(playerid, "Removed 1x", "PLAT BESI", 3117);
+        Inventory_Remove(playerid, "Metal Plate");
+        ShowItemBox(playerid, "Removed 1x", "Metal Plate", 3117);
 
         foreach(new iterid : PvtVehicles)
         {
@@ -3297,10 +3297,10 @@ public MakePlate(playerid, vehicleid)
                 SavePlayerVehicle(iterid);
                 
                 RespawnVehicle(PlayerVehicle[iterid][pVehPhysic]);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Plate berhasil terpasang di Vehicle tersebut!");
+                ShowTDN(playerid, NOTIFICATION_SUKSES, "The plate has been successfully installed on the vehicle!");
                 foreach(new pid : Player) if(PlayerVehicle[iterid][pVehOwnerID] == AccountData[pid][pID])
                 {
-                    SendClientMessageEx(pid, -1, ""YELLOW"INFORMATION:"WHITE" Officer %s memasangkan plate %s ke Vehicle anda", ReturnName(playerid), PlayerVehicle[iterid][pVehPlate]);
+                    SendClientMessageEx(pid, -1, ""YELLOW"INFORMATION: "WHITE" Officer %s has attached plate %s to your vehicle", ReturnName(playerid), PlayerVehicle[iterid][pVehPlate]);
                 }
             }   
         }
@@ -3320,7 +3320,7 @@ public MakePlate(playerid, vehicleid)
 
 /*DialogPages:PolisiSetRank(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Polda MHRP!");
     if(AccountData[playerid][pFactionRank] < 14) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank KOMJEN untuk mengakses Bos Desk!");
 
@@ -3355,7 +3355,7 @@ public MakePlate(playerid, vehicleid)
 
 DialogPages:PolisiKickMember(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Polda MHRP!");
     if(AccountData[playerid][pFactionRank] < 14) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank KOMJEN untuk mengakses Bos Desk!");
 
@@ -3384,7 +3384,7 @@ DialogPages:PolisiKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -3418,7 +3418,7 @@ DialogPages:PolisiKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n\
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, PolisiRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Anggota",

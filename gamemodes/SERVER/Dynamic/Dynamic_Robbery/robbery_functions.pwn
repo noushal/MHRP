@@ -206,7 +206,7 @@ hook OnPlayerShootDynObj(playerid, weaponid, STREAMER_TAG_OBJECT:objectid, Float
                     }
                 }
             }
-            else return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal 4 Polisi Duty & 2 EMS Duty");
+            else return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal 4 Police Duty & 2 EMS Duty");
         }
     }
     return 1;

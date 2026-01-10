@@ -223,5 +223,4 @@ new ListedVehObject[MAX_PLAYERS][MAX_VEHICLE_OBJECT], // Untuk menyimpan index i
 
 // new CircleHunger[MAX_PLAYERS],
 //     CircleThirst[MAX_PLAYERS],
-//     CircleStress[MAX_PLAYERS]
 // ;

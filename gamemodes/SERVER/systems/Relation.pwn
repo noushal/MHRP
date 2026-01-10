@@ -119,7 +119,7 @@ Dialog:RelationInformation(playerid, response, listitem, inputtext[])
             {
                 new gift_time = SelectedGift[playerid];
                 if(gettime() < gift_time)
-			        return SendErrorTD(playerid, "Kamu perlu menunggu 1x24 jam untuk mengirim hadiah lain!");
+			        return SendErrorTD(playerid, "Kamu perlu menunggu 1x24 Hour untuk mengirim hadiah lain!");
 
                 new targetid = IsPlayerNearPartner(playerid);
   
@@ -383,7 +383,7 @@ Dialog:RelationInviteMarry(playerid, response, listitem, inputtext[])
         SetPlayerLove(playerid, 0);
         SetPlayerLove(userid, 0);
 
-        //Simpen Nama ketika sudah nikah
+        //Simpen Name ketika sudah nikah
         GetPlayerName(playerid, AccountData[userid][pPartnerName], MAX_PLAYER_NAME);
         GetPlayerName(userid, AccountData[playerid][pPartnerName], MAX_PLAYER_NAME);
 

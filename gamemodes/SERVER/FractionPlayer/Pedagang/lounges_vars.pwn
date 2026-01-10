@@ -1639,7 +1639,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[i][pFaction] = 0;
                         AccountData[i][pFactionRank] = 0;
 
-                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                        //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                         foreach(new pvid : PvtVehicles)
                         {
                             if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1787,7 +1787,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 /*DialogPages:PedagangSetRank(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil CEO untuk mengakses Bos Desk!");
 
@@ -1813,7 +1813,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
 {
-    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+    if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][pFaction] != FACTION_MERCHANT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan anggota Pedagang MHRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Wakil CEO untuk mengakses Bos Desk!");
 
@@ -1842,7 +1842,7 @@ DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
                 AccountData[i][pFaction] = 0;
                 AccountData[i][pFactionRank] = 0;
 
-                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik dihapus
+                //jika Vehicle pribadi ada di server dan player sedang online, maka Vehicle fisik diDelete
                 foreach(new pvid : PvtVehicles)
                 {
                     if(PlayerVehicle[pvid][pVehExists] && PlayerVehicle[pvid][pVehOwnerID] == AccountData[i][pID])
@@ -1876,7 +1876,7 @@ DialogPages:PedagangKickMember(playerid, response, listitem, inputtext[])
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
         mysql_tquery(g_SQL, icsr);
         format(kckstr, sizeof(kckstr), "Anda telah berhasil menendang anggota:\n\
-        Nama: %s\n\
+        Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, PedagangRank[fckrank], fcklastlogin);
         ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Kick Anggota",

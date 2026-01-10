@@ -6387,3 +6387,888 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:30:08] [dbg:raknet:free] : module released
 [01:30:08] [sv:dbg:network:free] : module releasing...
 [01:30:08] [sv:dbg:network:free] : module released
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[01:45:19] password = ""  (string)
+[01:45:19] 
+[01:45:19] Server Plugins
+[01:45:19] --------------
+[01:45:19]  Loading plugin: sampvoice
+[01:45:20] [sv:dbg:network:init] : module initializing...
+[01:45:20] [dbg:raknet:init] : module initializing...
+[01:45:20] [dbg:raknet:init] : module initialized
+[01:45:20] [sv:dbg:network:init] : module initialized
+[01:45:20] [sv:dbg:main:Load] : creating 8 work threads...
+[01:45:20]  -------------------------------------------    
+[01:45:20]    ___                __   __    _              
+[01:45:20]   / __| __ _ _ __  _ _\ \ / /__ (_) __ ___    
+[01:45:20]   \__ \/ _` | '  \| '_ \   / _ \| |/ _/ -_)
+[01:45:20]   |___/\__,_|_|_|_| .__/\_/\___/|_|\__\___|
+[01:45:20]                   |_|                           
+[01:45:20]  -------------------------------------------    
+[01:45:20]            SampVoice by MOR loaded              
+[01:45:20]  -------------------------------------------    
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: crashdetect
+[01:45:20]   CrashDetect plugin 4.19.4
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: sscanf
+[01:45:20] 
+
+[01:45:20]  ===============================
+
+[01:45:20]       sscanf plugin loaded.     
+
+[01:45:20]          Version:  2.8.3        
+
+[01:45:20]   (c) 2018 Alex "Y_Less" Cole  
+
+[01:45:20]  ===============================
+
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: streamer
+[01:45:20] 
+
+*** Streamer Plugin v2.9.5 by Incognito loaded ***
+
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: pawncmd
+[01:45:20] [Pawn.CMD] plugin v3.3.3 by urShadow loaded
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: pawn-memory
+[01:45:20] ========================
+[01:45:20] = Memory access plugin =
+[01:45:20] =       Made by BigETI =
+[01:45:20] = Loaded!              =
+[01:45:20] ========================
+[01:45:20]   Loaded.
+[01:45:20]  Loading plugin: mysql
+[01:45:21]  >> plugin.mysql: R41-4 successfully loaded.
+[01:45:21]   Loaded.
+[01:45:21]  Loading plugin: gvar
+[01:45:21] 
+
+*** GVar Plugin v1.3 by Incognito loaded ***
+
+[01:45:21]   Loaded.
+[01:45:21]  Loading plugin: samp-compat
+[01:45:21]   -- samp-compat for 0.3.7-R2 initialized
+[01:45:21]   Loaded.
+[01:45:21]  Loading plugin: textdraw-streamer
+[01:45:21] 
+[01:45:21]  ===============================
+[01:45:21]                                 
+[01:45:21]     Textdraw Streamer Yuklendi  
+[01:45:21]                                 
+[01:45:21]           Surum: v1.6.2            
+[01:45:21]                                 
+[01:45:21]     Developer: Burak (NexoR)    
+[01:45:21]                                 
+[01:45:21]  ===============================
+[01:45:21] 
+[01:45:21]   Loaded.
+[01:45:21]  Loading plugin: nativechecker
+[01:45:21]   Loaded.
+[01:45:21]  Loaded 11 plugins.
+
+[01:45:21] 
+[01:45:21] Ban list
+[01:45:21] --------
+[01:45:21]  Loaded: samp.ban
+[01:45:21] 
+[01:45:21] 
+[01:45:21] Filterscripts
+[01:45:21] ---------------
+[01:45:21]   Loading filterscript 'testvoice2.amx'...
+[01:45:21] [sv:dbg:main:AmxLoad] : net game pointer (value:0248A1D8) received
+[01:45:21] [sv:dbg:network:bind] : voice server running on port 7778
+[01:45:21] -------------------- [Mallu Hub Voice Chat System] --------------------    
+===>> Successfully loaded!    
+===>> by: Agent47    
+===>> dedicated to Mallu Hub Roleplay    
+-----------------------------------------------------------------
+[01:45:21]   Loaded 1 filterscripts.
+
+[01:45:22]  
+[01:45:22]  
+[01:45:22]  
+[01:45:22]  ======================================= 
+[01:45:22]  |                                     | 
+[01:45:22]  |        YSI version 4.00.0001        | 
+[01:45:22]  |        By Alex "Y_Less" Cole        | 
+[01:45:22]  |                                     | 
+[01:45:22]  ======================================= 
+[01:45:22]  
+[01:45:25] [ADM] Info: Load 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[01:45:25] [ADM] Info: Load EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[01:45:25]  
+[01:45:25] --------------------------------------
+[01:45:25]  Anticheat Nex-AC loaded!
+[01:45:25]  Anticheat version: 1.9.57
+[01:45:25]  Author: Nexius
+[01:45:25] --------------------------------------
+
+[01:45:28] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
+[01:45:28] EnableTirePopping() function is removed.
+[01:45:28] [Counting Server Objects]: Total number of server objects loaded: 54037.
+[01:45:28] Number of vehicle models: 4
+[01:45:28] --- Server Shutting Down.
+[01:45:28] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[01:45:28] [ADM] Info: Unload EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[01:45:28] Done saving player and rental vehicle data in 0 ms
+[01:45:28] Done saving player data in 0 ms
+[01:45:28]  
+[01:45:28] --------------------------------------
+[01:45:28]  Statistics anticheat Nex-AC
+[01:45:28]  Detected and prevented:
+[01:45:28]   0 cheating attempts
+[01:45:28]   0 hacking attempts
+[01:45:28]   0 crashing attempts
+[01:45:28]   0 flooding attempts
+[01:45:28]   0 attacks
+[01:45:28]  Total detected and punished 0 cheaters
+[01:45:28] --------------------------------------
+
+[01:45:28]  -------------------------------------------
+[01:45:28]            SampVoice unloading...           
+[01:45:28]  -------------------------------------------
+[01:45:28] [dbg:raknet:free] : module releasing...
+[01:45:28] [debug] Server crashed due to an unknown error
+[01:45:28] [debug] Native backtrace:
+[01:45:28] [debug] #0 70441788 in ?? () in plugins\sampvoice.DLL
+[01:45:28] [debug] #1 70445e2a in ?? () in plugins\sampvoice.DLL
+[01:45:28] [debug] #2 00469dfb in ?? () in samp-server.exe
+[01:45:28] [debug] #3 0048d56f in ?? () in samp-server.exe
+[01:45:28] [debug] Registers:
+[01:45:28] [debug] EAX: 00000001 EBX: 024890e0 ECX: 0248dee0 EDX: 004966a0
+[01:45:28] [debug] ESI: 000003e8 EDI: 000003e8 EBP: 00000000 ESP: 0019fe24
+[01:45:28] [debug] EIP: 0048d56f EFLAGS: 00010202
+[01:45:28] [debug] Stack:
+[01:45:28] [debug] ESP+00000000: 00000000 000023f0 0019ff74 003d0000
+[01:45:28] [debug] ESP+00000020: 00000210 00005610 0248a1d8 656d6167
+[01:45:28] [debug] ESP+00000040: 003d0000 004ab4a0 0019fe5c 0019ff64
+[01:45:28] [debug] ESP+00000060: 0049b4a1 0049b4b1 004ab4a0 0019ff64
+[01:45:28] [debug] ESP+00000080: 02481900 02481948 00000094 00000006
+[01:45:28] [debug] ESP+000000a0: 00000000 00000000 00000000 00000000
+[01:45:28] [debug] ESP+000000c0: 00000000 00000000 00000000 00000000
+[01:45:28] [debug] ESP+000000e0: 00000000 00000000 00000000 00000000
+[01:45:28] [debug] ESP+00000100: 00000000 00000000 00000000 00000000
+[01:45:28] [debug] ESP+00000120: 0049cb3a 003d0000 00000000 00000000
+[01:45:28] [debug] ESP+00000140: 0019ffcc 0049d208 004ba530 00000000
+[01:45:28] [debug] ESP+00000160: 0019ffdc 77acc3ab 003d0000 4fa58383
+[01:45:28] [debug] ESP+00000180: 00000000 00000000 00000000 00000000
+[01:45:28] [debug] ESP+000001a0: 0019ff90 00000000 0019ffe4 77adf5e0
+[01:45:28] [debug] ESP+000001c0: ffffffff 77afa838 00000000 00000000
+[01:45:28] [debug] ESP+000001e0: 00000020 00000001 0000330c 000000dc
+[01:45:28] [debug] ESP+00000200: 00000001 00000007 00000034 0000017c
+[01:45:28] [debug] ESP+00000220: 00000000 00000000 00000002 1a26ef4e
+[01:45:28] [debug] ESP+00000240: 00000000 f33271ba 00000534 0000004a
+[01:45:28] [debug] ESP+00000260: 000008b8 00000032 000008ec 00000300
+[01:45:28] [debug] ESP+00000280: 00000c30 00000336 00000000 38505fc8
+[01:45:28] [debug] ESP+000002a0: 00000000 b1280544 00001320 00000056
+[01:45:28] [debug] ESP+000002c0: 000000ec 00000002 00000001 0000017c
+[01:45:28] [debug] ESP+000002e0: 000007a0 00000001 00000003 00001ee8
+[01:45:28] [debug] ESP+00000300: 00000314 00000002 00000005 00003088
+[01:45:28] [debug] ESP+00000320: 000000cc 00000002 00000007 000031ec
+[01:45:28] [debug] ESP+00000340: 00000028 00000002 0000000b 00003304
+[01:45:28] [debug] ESP+00000360: 00000001 00000001 00000001 00000006
+[01:45:28] [debug] ESP+00000380: 0000005e 0000005e 00000000 00000000
+[01:45:28] [debug] ESP+000003a0: 00000000 00000000 00000000 00000002
+[01:45:28] [debug] ESP+000003c0: 0057005c 006e0069 006f0064 00730077
+[01:45:28] [debug] ESP+000003e0: 00000000 1a26ef4e 0000011c 00000044
+[01:45:28] [debug] Loaded modules:
+[01:45:28] [debug] 00400000 - 00519000 samp-server.exe
+[01:45:28] [debug] 77a60000 - 77c12000 ntdll.dll
+[01:45:28] [debug] 77280000 - 77370000 KERNEL32.DLL
+[01:45:28] [debug] 77700000 - 77995000 KERNELBASE.dll
+[01:45:28] [debug] 73280000 - 73326000 apphelp.dll
+[01:45:28] [debug] 75630000 - 75d03000 SHELL32.dll
+[01:45:28] [debug] 779d0000 - 77a49000 msvcp_win.dll
+[01:45:28] [debug] 77510000 - 77622000 ucrtbase.dll
+[01:45:28] [debug] 75d20000 - 75ecc000 USER32.dll
+[01:45:28] [debug] 76080000 - 7609a000 win32u.dll
+[01:45:28] [debug] 764e0000 - 76502000 GDI32.dll
+[01:45:28] [debug] 763f0000 - 764db000 gdi32full.dll
+[01:45:28] [debug] 76980000 - 76a47000 wintypes.dll
+[01:45:28] [debug] 76bb0000 - 76e33000 combase.dll
+[01:45:28] [debug] 76510000 - 765cc000 RPCRT4.dll
+[01:45:28] [debug] 70470000 - 704a1000 WINMM.dll
+[01:45:28] [debug] 70460000 - 70468000 WSOCK32.dll
+[01:45:28] [debug] 75530000 - 7558f000 ws2_32.DLL
+[01:45:28] [debug] 77630000 - 776f4000 msvcrt.dll
+[01:45:28] [debug] 779a0000 - 779c5000 IMM32.DLL
+[01:45:28] [debug] 70430000 - 7045e000 sampvoice.DLL
+[01:45:28] [debug] 70410000 - 70425000 VCRUNTIME140.dll
+[01:45:28] [debug] 703a0000 - 7040d000 MSVCP140.dll
+[01:45:28] [debug] 74fa0000 - 74fb3000 kernel.appcore.dll
+[01:45:28] [debug] 70340000 - 70391000 crashdetect.DLL
+[01:45:28] [debug] 702d0000 - 70339000 MSVCP100.dll
+[01:45:28] [debug] 70210000 - 702cf000 MSVCR100.dll
+[01:45:28] [debug] 10000000 - 1000e000 sscanf.DLL
+[01:45:28] [debug] 701a0000 - 7020d000 streamer.DLL
+[01:45:28] [debug] 70110000 - 7019e000 pawncmd.DLL
+[01:45:28] [debug] 70100000 - 7010a000 pawn-memory.DLL
+[01:45:28] [debug] 700b0000 - 700fe000 mysql.DLL
+[01:45:28] [debug] 70090000 - 700aa000 log-core.dll
+[01:45:28] [debug] 6ffc0000 - 7008d000 libmariadb.dll
+[01:45:28] [debug] 76670000 - 766c4000 SHLWAPI.dll
+[01:45:28] [debug] 75f70000 - 76074000 CRYPT32.dll
+[01:45:28] [debug] 75ed0000 - 75f4e000 ADVAPI32.dll
+[01:45:28] [debug] 77480000 - 77504000 sechost.dll
+[01:45:28] [debug] 75f50000 - 75f6a000 bcrypt.dll
+[01:45:28] [debug] 6ffb0000 - 6ffba000 Secur32.dll
+[01:45:28] [debug] 72a70000 - 72a96000 SSPICLI.DLL
+[01:45:28] [debug] 6ffa0000 - 6ffab000 CRYPTBASE.DLL
+[01:45:28] [debug] 729e0000 - 729f2000 napinsp.dll
+[01:45:28] [debug] 729c0000 - 729d6000 pnrpnsp.dll
+[01:45:28] [debug] 72960000 - 729b1000 mswsock.dll
+[01:45:28] [debug] 728a0000 - 7295c000 DNSAPI.dll
+[01:45:28] [debug] 727d0000 - 727f4000 IPHLPAPI.DLL
+[01:45:28] [debug] 763e0000 - 763e7000 NSI.dll
+[01:45:28] [debug] 727c0000 - 727ce000 winrnr.dll
+[01:45:28] [debug] 727a0000 - 727b1000 wshbth.dll
+[01:45:28] [debug] 72780000 - 72798000 nlansp_c.dll
+[01:45:28] [debug] 72750000 - 72771000 mdnsNSP.dll
+[01:45:28] [debug] 709c0000 - 709c8000 rasadhlp.dll
+[01:45:28] [debug] 6ff90000 - 6ff9d000 gvar.DLL
+[01:45:28] [debug] 6ff80000 - 6ff8a000 samp-compat.DLL
+[01:45:28] [debug] 6ff60000 - 6ff73000 textdraw-streamer.DLL
+[01:45:28] [debug] 6ff50000 - 6ff55000 nativechecker.DLL
+[01:45:28] [debug] 72840000 - 7289e000 fwpuclnt.dll
+[01:45:28] [debug] 766d0000 - 76733000 bcryptPrimitives.dll
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[01:46:02] password = ""  (string)
+[01:46:02] 
+[01:46:02] Server Plugins
+[01:46:02] --------------
+[01:46:02]  Loading plugin: sampvoice
+[01:46:02] [sv:dbg:network:init] : module initializing...
+[01:46:02] [dbg:raknet:init] : module initializing...
+[01:46:02] [dbg:raknet:init] : module initialized
+[01:46:02] [sv:dbg:network:init] : module initialized
+[01:46:02] [sv:dbg:main:Load] : creating 8 work threads...
+[01:46:02]  -------------------------------------------    
+[01:46:02]    ___                __   __    _              
+[01:46:02]   / __| __ _ _ __  _ _\ \ / /__ (_) __ ___    
+[01:46:02]   \__ \/ _` | '  \| '_ \   / _ \| |/ _/ -_)
+[01:46:02]   |___/\__,_|_|_|_| .__/\_/\___/|_|\__\___|
+[01:46:02]                   |_|                           
+[01:46:02]  -------------------------------------------    
+[01:46:02]            SampVoice by MOR loaded              
+[01:46:02]  -------------------------------------------    
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: crashdetect
+[01:46:02]   CrashDetect plugin 4.19.4
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: sscanf
+[01:46:02] 
+
+[01:46:02]  ===============================
+
+[01:46:02]       sscanf plugin loaded.     
+
+[01:46:02]          Version:  2.8.3        
+
+[01:46:02]   (c) 2018 Alex "Y_Less" Cole  
+
+[01:46:02]  ===============================
+
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: streamer
+[01:46:02] 
+
+*** Streamer Plugin v2.9.5 by Incognito loaded ***
+
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: pawncmd
+[01:46:02] [Pawn.CMD] plugin v3.3.3 by urShadow loaded
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: pawn-memory
+[01:46:02] ========================
+[01:46:02] = Memory access plugin =
+[01:46:02] =       Made by BigETI =
+[01:46:02] = Loaded!              =
+[01:46:02] ========================
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: mysql
+[01:46:02]  >> plugin.mysql: R41-4 successfully loaded.
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: gvar
+[01:46:02] 
+
+*** GVar Plugin v1.3 by Incognito loaded ***
+
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: samp-compat
+[01:46:02]   -- samp-compat for 0.3.7-R2 initialized
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: textdraw-streamer
+[01:46:02] 
+[01:46:02]  ===============================
+[01:46:02]                                 
+[01:46:02]     Textdraw Streamer Yuklendi  
+[01:46:02]                                 
+[01:46:02]           Surum: v1.6.2            
+[01:46:02]                                 
+[01:46:02]     Developer: Burak (NexoR)    
+[01:46:02]                                 
+[01:46:02]  ===============================
+[01:46:02] 
+[01:46:02]   Loaded.
+[01:46:02]  Loading plugin: nativechecker
+[01:46:02]   Loaded.
+[01:46:02]  Loaded 11 plugins.
+
+[01:46:02] 
+[01:46:02] Ban list
+[01:46:02] --------
+[01:46:02]  Loaded: samp.ban
+[01:46:02] 
+[01:46:02] 
+[01:46:02] Filterscripts
+[01:46:02] ---------------
+[01:46:02]   Loading filterscript 'testvoice2.amx'...
+[01:46:03] [sv:dbg:main:AmxLoad] : net game pointer (value:024AA1D8) received
+[01:46:03] [sv:dbg:network:bind] : voice server running on port 7778
+[01:46:03] -------------------- [Mallu Hub Voice Chat System] --------------------    
+===>> Successfully loaded!    
+===>> by: Agent47    
+===>> dedicated to Mallu Hub Roleplay    
+-----------------------------------------------------------------
+[01:46:03]   Loaded 1 filterscripts.
+
+[01:46:03]  
+[01:46:03]  
+[01:46:03]  
+[01:46:03]  ======================================= 
+[01:46:03]  |                                     | 
+[01:46:03]  |        YSI version 4.00.0001        | 
+[01:46:03]  |        By Alex "Y_Less" Cole        | 
+[01:46:03]  |                                     | 
+[01:46:03]  ======================================= 
+[01:46:03]  
+[01:46:06] [ADM] Info: Load 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[01:46:06] [ADM] Info: Load EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[01:46:06]  
+[01:46:06] --------------------------------------
+[01:46:06]  Anticheat Nex-AC loaded!
+[01:46:06]  Anticheat version: 1.9.57
+[01:46:06]  Author: Nexius
+[01:46:06] --------------------------------------
+
+[01:46:06] Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!
+[01:46:06] EnableTirePopping() function is removed.
+[01:46:06] [Counting Server Objects]: Total number of server objects loaded: 54037.
+[01:46:06] Number of vehicle models: 4
+[01:46:06] --- Server Shutting Down.
+[01:46:06] [ADM] Info: Unload 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[01:46:06] [ADM] Info: Unload EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[01:46:06] Done saving player and rental vehicle data in 0 ms
+[01:46:06] Done saving player data in 1 ms
+[01:46:06]  
+[01:46:06] --------------------------------------
+[01:46:06]  Statistics anticheat Nex-AC
+[01:46:06]  Detected and prevented:
+[01:46:06]   0 cheating attempts
+[01:46:06]   0 hacking attempts
+[01:46:06]   0 crashing attempts
+[01:46:06]   0 flooding attempts
+[01:46:06]   0 attacks
+[01:46:06]  Total detected and punished 0 cheaters
+[01:46:06] --------------------------------------
+
+[01:46:06]  -------------------------------------------
+[01:46:06]            SampVoice unloading...           
+[01:46:06]  -------------------------------------------
+[01:46:06] [dbg:raknet:free] : module releasing...
+[01:46:06] [debug] Server crashed due to an unknown error
+[01:46:06] [debug] Native backtrace:
+[01:46:06] [debug] #0 70441788 in ?? () in plugins\sampvoice.DLL
+[01:46:06] [debug] #1 70445e2a in ?? () in plugins\sampvoice.DLL
+[01:46:06] [debug] #2 00469dfb in ?? () in samp-server.exe
+[01:46:06] [debug] #3 0048d56f in ?? () in samp-server.exe
+[01:46:06] [debug] Registers:
+[01:46:06] [debug] EAX: 00000001 EBX: 024a90e0 ECX: 024adee0 EDX: 004966a0
+[01:46:06] [debug] ESI: 000003e8 EDI: 000003e8 EBP: 00000000 ESP: 0019fe24
+[01:46:06] [debug] EIP: 0048d56f EFLAGS: 00010202
+[01:46:06] [debug] Stack:
+[01:46:06] [debug] ESP+00000000: 00000000 000023f0 0019ff74 002e5000
+[01:46:06] [debug] ESP+00000020: 00000200 00005a84 024aa1d8 656d6167
+[01:46:06] [debug] ESP+00000040: 002e5000 004ab4a0 0019fe5c 0019ff64
+[01:46:06] [debug] ESP+00000060: 0049b4a1 0049b4b1 004ab4a0 0019ff64
+[01:46:06] [debug] ESP+00000080: 024a1900 024a1948 00000094 00000006
+[01:46:06] [debug] ESP+000000a0: 00000000 00000000 00000000 00000000
+[01:46:06] [debug] ESP+000000c0: 00000000 00000000 00000000 00000000
+[01:46:06] [debug] ESP+000000e0: 00000000 00000000 00000000 00000000
+[01:46:06] [debug] ESP+00000100: 00000000 00000000 00000000 00000000
+[01:46:06] [debug] ESP+00000120: 0049cb3a 002e5000 00000000 00000000
+[01:46:06] [debug] ESP+00000140: 0019ffcc 0049d208 004ba530 00000000
+[01:46:06] [debug] ESP+00000160: 0019ffdc 77acc3ab 002e5000 d2cd55a9
+[01:46:06] [debug] ESP+00000180: 00000000 00000000 00000000 00000000
+[01:46:06] [debug] ESP+000001a0: 0019ff90 00000000 0019ffe4 77adf5e0
+[01:46:06] [debug] ESP+000001c0: ffffffff 77afa84a 00000000 00000000
+[01:46:06] [debug] ESP+000001e0: 00000020 00000001 0000330c 000000dc
+[01:46:06] [debug] ESP+00000200: 00000001 00000007 00000034 0000017c
+[01:46:06] [debug] ESP+00000220: 00000000 00000000 00000002 1a26ef4e
+[01:46:06] [debug] ESP+00000240: 00000000 f33271ba 00000534 0000004a
+[01:46:06] [debug] ESP+00000260: 000008b8 00000032 000008ec 00000300
+[01:46:06] [debug] ESP+00000280: 00000c30 00000336 00000000 38505fc8
+[01:46:06] [debug] ESP+000002a0: 00000000 b1280544 00001320 00000056
+[01:46:06] [debug] ESP+000002c0: 000000ec 00000002 00000001 0000017c
+[01:46:06] [debug] ESP+000002e0: 000007a0 00000001 00000003 00001ee8
+[01:46:06] [debug] ESP+00000300: 00000314 00000002 00000005 00003088
+[01:46:06] [debug] ESP+00000320: 000000cc 00000002 00000007 000031ec
+[01:46:06] [debug] ESP+00000340: 00000028 00000002 0000000b 00003304
+[01:46:06] [debug] ESP+00000360: 00000001 00000001 00000001 00000006
+[01:46:06] [debug] ESP+00000380: 0000005e 0000005e 00000000 00000000
+[01:46:06] [debug] ESP+000003a0: 00000000 00000000 00000000 00000002
+[01:46:06] [debug] ESP+000003c0: 0057005c 006e0069 006f0064 00730077
+[01:46:06] [debug] ESP+000003e0: 00000000 1a26ef4e 0000011c 00000044
+[01:46:06] [debug] Loaded modules:
+[01:46:06] [debug] 00400000 - 00519000 samp-server.exe
+[01:46:06] [debug] 77a60000 - 77c12000 ntdll.dll
+[01:46:06] [debug] 77280000 - 77370000 KERNEL32.DLL
+[01:46:06] [debug] 77700000 - 77995000 KERNELBASE.dll
+[01:46:06] [debug] 75630000 - 75d03000 SHELL32.dll
+[01:46:06] [debug] 779d0000 - 77a49000 msvcp_win.dll
+[01:46:06] [debug] 77510000 - 77622000 ucrtbase.dll
+[01:46:06] [debug] 75d20000 - 75ecc000 USER32.dll
+[01:46:06] [debug] 76080000 - 7609a000 win32u.dll
+[01:46:06] [debug] 764e0000 - 76502000 GDI32.dll
+[01:46:06] [debug] 763f0000 - 764db000 gdi32full.dll
+[01:46:06] [debug] 76980000 - 76a47000 wintypes.dll
+[01:46:06] [debug] 76bb0000 - 76e33000 combase.dll
+[01:46:06] [debug] 76510000 - 765cc000 RPCRT4.dll
+[01:46:06] [debug] 70460000 - 70491000 WINMM.dll
+[01:46:06] [debug] 704a0000 - 704a8000 WSOCK32.dll
+[01:46:06] [debug] 75530000 - 7558f000 ws2_32.DLL
+[01:46:06] [debug] 77630000 - 776f4000 msvcrt.dll
+[01:46:06] [debug] 779a0000 - 779c5000 IMM32.DLL
+[01:46:06] [debug] 70430000 - 7045e000 sampvoice.DLL
+[01:46:06] [debug] 70410000 - 70425000 VCRUNTIME140.dll
+[01:46:06] [debug] 703a0000 - 7040d000 MSVCP140.dll
+[01:46:06] [debug] 74fa0000 - 74fb3000 kernel.appcore.dll
+[01:46:06] [debug] 70340000 - 70391000 crashdetect.DLL
+[01:46:06] [debug] 702d0000 - 70339000 MSVCP100.dll
+[01:46:07] [debug] 70210000 - 702cf000 MSVCR100.dll
+[01:46:07] [debug] 10000000 - 1000e000 sscanf.DLL
+[01:46:07] [debug] 701a0000 - 7020d000 streamer.DLL
+[01:46:07] [debug] 70110000 - 7019e000 pawncmd.DLL
+[01:46:07] [debug] 70100000 - 7010a000 pawn-memory.DLL
+[01:46:07] [debug] 700b0000 - 700fe000 mysql.DLL
+[01:46:07] [debug] 70090000 - 700aa000 log-core.dll
+[01:46:07] [debug] 6ffc0000 - 7008d000 libmariadb.dll
+[01:46:07] [debug] 76670000 - 766c4000 SHLWAPI.dll
+[01:46:07] [debug] 75f70000 - 76074000 CRYPT32.dll
+[01:46:07] [debug] 75ed0000 - 75f4e000 ADVAPI32.dll
+[01:46:07] [debug] 77480000 - 77504000 sechost.dll
+[01:46:07] [debug] 75f50000 - 75f6a000 bcrypt.dll
+[01:46:07] [debug] 6ffb0000 - 6ffba000 Secur32.dll
+[01:46:07] [debug] 72a70000 - 72a96000 SSPICLI.DLL
+[01:46:07] [debug] 6ffa0000 - 6ffab000 CRYPTBASE.DLL
+[01:46:07] [debug] 729e0000 - 729f2000 napinsp.dll
+[01:46:07] [debug] 729c0000 - 729d6000 pnrpnsp.dll
+[01:46:07] [debug] 72960000 - 729b1000 mswsock.dll
+[01:46:07] [debug] 728a0000 - 7295c000 DNSAPI.dll
+[01:46:07] [debug] 727d0000 - 727f4000 IPHLPAPI.DLL
+[01:46:07] [debug] 763e0000 - 763e7000 NSI.dll
+[01:46:07] [debug] 727c0000 - 727ce000 winrnr.dll
+[01:46:07] [debug] 727a0000 - 727b1000 wshbth.dll
+[01:46:07] [debug] 72780000 - 72798000 nlansp_c.dll
+[01:46:07] [debug] 72750000 - 72771000 mdnsNSP.dll
+[01:46:07] [debug] 709c0000 - 709c8000 rasadhlp.dll
+[01:46:07] [debug] 6ff90000 - 6ff9d000 gvar.DLL
+[01:46:07] [debug] 6ff80000 - 6ff8a000 samp-compat.DLL
+[01:46:07] [debug] 6ff60000 - 6ff73000 textdraw-streamer.DLL
+[01:46:07] [debug] 6ff50000 - 6ff55000 nativechecker.DLL
+[01:46:07] [debug] 72840000 - 7289e000 fwpuclnt.dll
+[01:46:07] [debug] 766d0000 - 76733000 bcryptPrimitives.dll
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[01:49:14] password = ""  (string)
+[01:49:14] 
+[01:49:14] Server Plugins
+[01:49:14] --------------
+[01:49:14]  Loading plugin: sampvoice
+[01:49:14] [sv:dbg:network:init] : module initializing...
+[01:49:14] [dbg:raknet:init] : module initializing...
+[01:49:14] [dbg:raknet:init] : module initialized
+[01:49:14] [sv:dbg:network:init] : module initialized
+[01:49:14] [sv:dbg:main:Load] : creating 8 work threads...
+[01:49:14]  -------------------------------------------    
+[01:49:14]    ___                __   __    _              
+[01:49:14]   / __| __ _ _ __  _ _\ \ / /__ (_) __ ___    
+[01:49:14]   \__ \/ _` | '  \| '_ \   / _ \| |/ _/ -_)
+[01:49:14]   |___/\__,_|_|_|_| .__/\_/\___/|_|\__\___|
+[01:49:14]                   |_|                           
+[01:49:14]  -------------------------------------------    
+[01:49:14]            SampVoice by MOR loaded              
+[01:49:14]  -------------------------------------------    
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: crashdetect
+[01:49:14]   CrashDetect plugin 4.19.4
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: sscanf
+[01:49:14] 
+
+[01:49:14]  ===============================
+
+[01:49:14]       sscanf plugin loaded.     
+
+[01:49:14]          Version:  2.8.3        
+
+[01:49:14]   (c) 2018 Alex "Y_Less" Cole  
+
+[01:49:14]  ===============================
+
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: streamer
+[01:49:14] 
+
+*** Streamer Plugin v2.9.5 by Incognito loaded ***
+
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: pawncmd
+[01:49:14] [Pawn.CMD] plugin v3.3.3 by urShadow loaded
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: pawn-memory
+[01:49:14] ========================
+[01:49:14] = Memory access plugin =
+[01:49:14] =       Made by BigETI =
+[01:49:14] = Loaded!              =
+[01:49:14] ========================
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: mysql
+[01:49:14]  >> plugin.mysql: R41-4 successfully loaded.
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: gvar
+[01:49:14] 
+
+*** GVar Plugin v1.3 by Incognito loaded ***
+
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: samp-compat
+[01:49:14]   -- samp-compat for 0.3.7-R2 initialized
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: textdraw-streamer
+[01:49:14] 
+[01:49:14]  ===============================
+[01:49:14]                                 
+[01:49:14]     Textdraw Streamer Yuklendi  
+[01:49:14]                                 
+[01:49:14]           Surum: v1.6.2            
+[01:49:14]                                 
+[01:49:14]     Developer: Burak (NexoR)    
+[01:49:14]                                 
+[01:49:14]  ===============================
+[01:49:14] 
+[01:49:14]   Loaded.
+[01:49:14]  Loading plugin: nativechecker
+[01:49:14]   Loaded.
+[01:49:14]  Loaded 11 plugins.
+
+[01:49:14] 
+[01:49:14] Ban list
+[01:49:14] --------
+[01:49:14]  Loaded: samp.ban
+[01:49:14] 
+[01:49:14] 
+[01:49:14] Filterscripts
+[01:49:14] ---------------
+[01:49:14]   Loading filterscript 'testvoice2.amx'...
+[01:49:14] [sv:dbg:main:AmxLoad] : net game pointer (value:0273A1D8) received
+[01:49:14] [sv:dbg:network:bind] : voice server running on port 7778
+[01:49:14] -------------------- [Mallu Hub Voice Chat System] --------------------    
+===>> Successfully loaded!    
+===>> by: Agent47    
+===>> dedicated to Mallu Hub Roleplay    
+-----------------------------------------------------------------
+[01:49:14]   Loaded 1 filterscripts.
+
+[01:49:14]  
+[01:49:14]  
+[01:49:14]  
+[01:49:14]  ======================================= 
+[01:49:14]  |                                     | 
+[01:49:14]  |        YSI version 4.00.0001        | 
+[01:49:14]  |        By Alex "Y_Less" Cole        | 
+[01:49:14]  |                                     | 
+[01:49:14]  ======================================= 
+[01:49:14]  
+[01:49:17] [ADM] Info: Load 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[01:49:17] [ADM] Info: Load EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[01:49:17]  
+[01:49:17] --------------------------------------
+[01:49:17]  Anticheat Nex-AC loaded!
+[01:49:17]  Anticheat version: 1.9.57
+[01:49:17]  Author: Nexius
+[01:49:17] --------------------------------------
+
+[01:49:17] Mallu Hub Roleplay: Database successfully connected to MySQL.
+[01:49:17] EnableTirePopping() function is removed.
+[01:49:17] [Counting Server Objects]: Total number of server objects loaded: 54037.
+[01:49:17] Number of vehicle models: 4
+[01:49:18] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
+[01:49:18] [Dynamic Speed Camera]: Total number of dynamic speed cameras loaded: 22.
+[01:49:18] [Safe] Loaded Medical Data...
+[01:49:18] [Safe] Loaded Workshop Safe Data...
+[01:49:18] [Safe] Loaded Data Lounges...
+[01:49:18] [Dynamic Buttons]: Total loaded Dynamic Buttons 13
+[01:49:18] [Dynamic Door]: Total loaded Doors 13.
+[01:49:18] [Dynamic House]: Total loaded Houses 2.
+[01:49:18] [Dynamic Actor] Loaded 10 Dynamic Actors from database
+[01:49:18] [Dynamic Public Garage]: Total loaded Public Garages 6
+[01:49:18] [Dynamic Warung]: Total number of loaded shops: 36.
+[01:49:18] [Dynamic Market]: Total loaded Markets 10
+[01:49:18] [Dynamic Robbery]: Total loaded dynamic robberies 21
+[01:49:18] [Dynamic ATM]: Total loaded ATMs 1
+[01:49:18] [Dynamic Trash]: Total loaded Trash 72
+[01:49:18] [Goodside Balance]: Total of 5 Faction Balances loaded.
+[01:49:18] [Dynamic Cannabis]: Total loaded Cannabis 24
+[01:49:18] [Dynamic Map Icon]: Total loaded Map Icons 15.
+[01:49:18] [Dynamic Label Fivem]: Total loaded Labels 8.
+[01:49:18] [Dynamic Deer]: Total loaded Deer 22
+[01:49:18] [Farmer's Field]: Number of farmer's field plants loaded: 37
+[01:49:18] [Dynamic Slot]: Total Dynamic Slots loaded 66
+[01:49:18] [Dynamic Object Text]: Total loaded dynamic object texts 0.
+[01:49:18] [Newspaper]: 1 Loaded.
+[01:49:18] [Dynamic Uranium]: Total number of Uranium loaded: 31
+[01:50:21] [connection] 127.0.0.1:53863 requests connection cookie.
+[01:50:22] [connection] incoming connection: 127.0.0.1:53863 id: 0
+[01:50:22] [sv:dbg:network:connect] : connecting player (0) with address (127.0.0.1) ...
+[01:50:22] [sv:dbg:network:connect] : player (0) assigned key (9945fe51)
+[01:50:22] [join] Agent has joined the server (0:127.0.0.1)
+[01:50:23] [sv:dbg:network:receive] : player (0) identified (port:58750)
+[01:50:30] [OnDialogResponse]: Agent(0) has used dialog id: 449 Listitem: -1
+[01:50:31] [sv:dbg:network:connect] : disconnecting player (0) ...
+[01:50:31] [part] Agent has left the server (0:2)
+[01:54:23]  -------------------------------------------
+[01:54:23]            SampVoice unloading...           
+[01:54:23]  -------------------------------------------
+[01:54:23] [dbg:raknet:free] : module releasing...
+[01:54:23] [dbg:raknet:free] : module released
+[01:54:23] [sv:dbg:network:free] : module releasing...
+[01:54:23] [sv:dbg:network:free] : module released
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[12:14:37] password = ""  (string)
+[12:14:37] 
+[12:14:37] Server Plugins
+[12:14:37] --------------
+[12:14:37]  Loading plugin: sampvoice
+[12:14:37] [sv:dbg:network:init] : module initializing...
+[12:14:37] [dbg:raknet:init] : module initializing...
+[12:14:37] [dbg:raknet:init] : module initialized
+[12:14:37] [sv:dbg:network:init] : module initialized
+[12:14:37] [sv:dbg:main:Load] : creating 8 work threads...
+[12:14:37]  -------------------------------------------    
+[12:14:37]    ___                __   __    _              
+[12:14:37]   / __| __ _ _ __  _ _\ \ / /__ (_) __ ___    
+[12:14:37]   \__ \/ _` | '  \| '_ \   / _ \| |/ _/ -_)
+[12:14:37]   |___/\__,_|_|_|_| .__/\_/\___/|_|\__\___|
+[12:14:37]                   |_|                           
+[12:14:37]  -------------------------------------------    
+[12:14:37]            SampVoice by MOR loaded              
+[12:14:37]  -------------------------------------------    
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: crashdetect
+[12:14:37]   CrashDetect plugin 4.19.4
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: sscanf
+[12:14:37] 
+
+[12:14:37]  ===============================
+
+[12:14:37]       sscanf plugin loaded.     
+
+[12:14:37]          Version:  2.8.3        
+
+[12:14:37]   (c) 2018 Alex "Y_Less" Cole  
+
+[12:14:37]  ===============================
+
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: streamer
+[12:14:37] 
+
+*** Streamer Plugin v2.9.5 by Incognito loaded ***
+
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: pawncmd
+[12:14:37] [Pawn.CMD] plugin v3.3.3 by urShadow loaded
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: pawn-memory
+[12:14:37] ========================
+[12:14:37] = Memory access plugin =
+[12:14:37] =       Made by BigETI =
+[12:14:37] = Loaded!              =
+[12:14:37] ========================
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: mysql
+[12:14:37]  >> plugin.mysql: R41-4 successfully loaded.
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: gvar
+[12:14:37] 
+
+*** GVar Plugin v1.3 by Incognito loaded ***
+
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: samp-compat
+[12:14:37]   -- samp-compat for 0.3.7-R2 initialized
+[12:14:37]   Loaded.
+[12:14:37]  Loading plugin: textdraw-streamer
+[12:14:38] 
+[12:14:38]  ===============================
+[12:14:38]                                 
+[12:14:38]     Textdraw Streamer Yuklendi  
+[12:14:38]                                 
+[12:14:38]           Surum: v1.6.2            
+[12:14:38]                                 
+[12:14:38]     Developer: Burak (NexoR)    
+[12:14:38]                                 
+[12:14:38]  ===============================
+[12:14:38] 
+[12:14:38]   Loaded.
+[12:14:38]  Loading plugin: nativechecker
+[12:14:38]   Loaded.
+[12:14:38]  Loaded 11 plugins.
+
+[12:14:38] 
+[12:14:38] Ban list
+[12:14:38] --------
+[12:14:38]  Loaded: samp.ban
+[12:14:38] 
+[12:14:38] 
+[12:14:38] Filterscripts
+[12:14:38] ---------------
+[12:14:38]   Loading filterscript 'testvoice2.amx'...
+[12:14:38] [sv:dbg:main:AmxLoad] : net game pointer (value:025AA1D8) received
+[12:14:38] [sv:dbg:network:bind] : voice server running on port 7778
+[12:14:38] -------------------- [Mallu Hub Voice Chat System] --------------------    
+===>> Successfully loaded!    
+===>> by: Agent47    
+===>> dedicated to Mallu Hub Roleplay    
+-----------------------------------------------------------------
+[12:14:38]   Loaded 1 filterscripts.
+
+[12:14:38]  
+[12:14:38]  
+[12:14:38]  
+[12:14:38]  ======================================= 
+[12:14:38]  |                                     | 
+[12:14:38]  |        YSI version 4.00.0001        | 
+[12:14:38]  |        By Alex "Y_Less" Cole        | 
+[12:14:38]  |                                     | 
+[12:14:38]  ======================================= 
+[12:14:38]  
+[12:14:41] [ADM] Info: Load 3DTryg v4.8.5 for SA:MP 0.3.7 by Abyss Morgan
+[12:14:41] [ADM] Info: Load EVF v3.3.3 for SA:MP 0.3.7 by Abyss Morgan
+[12:14:41]  
+[12:14:41] --------------------------------------
+[12:14:41]  Anticheat Nex-AC loaded!
+[12:14:41]  Anticheat version: 1.9.57
+[12:14:41]  Author: Nexius
+[12:14:41] --------------------------------------
+
+[12:14:42] Mallu Hub Roleplay: Database successfully connected to MySQL.
+[12:14:42] EnableTirePopping() function is removed.
+[12:14:42] [Counting Server Objects]: Total number of server objects loaded: 54037.
+[12:14:42] Number of vehicle models: 4
+[12:14:42] [Dynamic Speed Camera]: Total number of dynamic speed cameras loaded: 22.
+[12:14:42] [Safe] Loaded Medical Data...
+[12:14:42] [Safe] Loaded Workshop Safe Data...
+[12:14:42] [Safe] Loaded Data Lounges...
+[12:14:42] [Dynamic Buttons]: Total loaded Dynamic Buttons 13
+[12:14:42] [Dynamic Door]: Total loaded Doors 13.
+[12:14:42] [Dynamic House]: Total loaded Houses 2.
+[12:14:42] [Dynamic Actor] Loaded 10 Dynamic Actors from database
+[12:14:42] [Dynamic Public Garage]: Total loaded Public Garages 6
+[12:14:42] [Dynamic Warung]: Total number of loaded shops: 36.
+[12:14:42] [Dynamic Market]: Total loaded Markets 10
+[12:14:42] [Dynamic Robbery]: Total loaded dynamic robberies 21
+[12:14:42] [Dynamic ATM]: Total loaded ATMs 1
+[12:14:42] [Dynamic Trash]: Total loaded Trash 72
+[12:14:42] [Goodside Balance]: Total of 5 Faction Balances loaded.
+[12:14:42] [Dynamic Cannabis]: Total loaded Cannabis 24
+[12:14:42] [Dynamic Map Icon]: Total loaded Map Icons 15.
+[12:14:42] [Dynamic Label Fivem]: Total loaded Labels 8.
+[12:14:42] [Dynamic Deer]: Total loaded Deer 22
+[12:14:42] [Farmer's Field]: Number of farmer's field plants loaded: 37
+[12:14:42] [Dynamic Slot]: Total Dynamic Slots loaded 66
+[12:14:42] [Dynamic Object Text]: Total loaded dynamic object texts 0.
+[12:14:42] [Newspaper]: 1 Loaded.
+[12:14:42] [Dynamic Uranium]: Total number of Uranium loaded: 31
+[12:15:25] [connection] 127.0.0.1:50571 requests connection cookie.
+[12:15:26] [connection] 127.0.0.1:50571 requests connection cookie.
+[12:15:27] [connection] incoming connection: 127.0.0.1:50571 id: 0
+[12:15:27] [sv:dbg:network:connect] : connecting player (0) with address (127.0.0.1) ...
+[12:15:27] [sv:dbg:network:connect] : player (0) assigned key (374f014b)
+[12:15:27] [join] Agent has joined the server (0:127.0.0.1)
+[12:15:41] [OnDialogResponse]: Agent(0) has used dialog id: 449 Listitem: -1
+[12:15:50] [OnDialogResponse]: Agent(0) has used dialog id: 4 Listitem: -1
+[12:15:53] [nick] Agent nick changed to Agent_Ken
+[12:15:53] [Player Vehicle] Loading player vehicle for: Agent_Ken(0)
+[12:16:14] [sv:dbg:network:connect] : disconnecting player (0) ...
+[12:16:14] [part] Agent_Ken has left the server (0:0)
+[12:16:23] [connection] 127.0.0.1:52508 requests connection cookie.
+[12:16:24] [connection] 127.0.0.1:52508 requests connection cookie.
+[12:16:25] [connection] incoming connection: 127.0.0.1:52508 id: 0
+[12:16:26] [sv:dbg:network:connect] : connecting player (0) with address (127.0.0.1) ...
+[12:16:26] [sv:dbg:network:connect] : player (0) assigned key (694a4ca0)
+[12:16:26] [join] Agent has joined the server (0:127.0.0.1)
+[12:16:34] [OnDialogResponse]: Agent(0) has used dialog id: 449 Listitem: -1
+[12:17:41] [nick] Agent nick changed to Agent_Ken
+[12:17:41] [Player Vehicle] Loading player vehicle for: Agent_Ken(0)
+[12:18:07] [OnDialogResponse]: Agent(0) has used dialog id: 383 Listitem: -1
+[12:18:42] [OnDialogResponse]: Agent(0) has used dialog id: 384 Listitem: -1
+[12:19:58] [OnDialogResponse]: Agent(0) has used dialog id: 28 Listitem: 0
+[12:20:10] [OnDialogResponse]: Agent(0) has used dialog id: 24 Listitem: 2
+[12:20:13] [OnDialogResponse]: Agent(0) has used dialog id: 146 Listitem: 0
+[12:20:58] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: 0
+[12:22:19] [OnDialogResponse]: Agent(0) has used dialog id: 405 Listitem: 4
+[12:22:26] [OnDialogResponse]: Agent(0) has used dialog id: 3 Listitem: 6
+[12:22:41] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: 1
+[12:22:47] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: -1
+[12:23:02] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: 0
+[12:23:05] Setting server password to: "1"
+[12:23:05] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: -1
+[12:23:22] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: 2
+[12:24:18] [OnDialogResponse]: Agent(0) has used dialog id: 112 Listitem: 1
+[12:26:04] [sv:dbg:network:connect] : disconnecting player (0) ...
+[12:26:04] [part] Agent_Ken has left the server (0:1)
+[12:27:30]  -------------------------------------------
+[12:27:30]            SampVoice unloading...           
+[12:27:30]  -------------------------------------------
+[12:27:30] [dbg:raknet:free] : module releasing...
+[12:27:30] [dbg:raknet:free] : module released
+[12:27:30] [sv:dbg:network:free] : module releasing...
+[12:27:30] [sv:dbg:network:free] : module released

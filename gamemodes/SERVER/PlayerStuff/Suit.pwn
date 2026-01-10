@@ -28,7 +28,7 @@ Dialog:DIALOG_SUIT(playerid, response, listitem, inputtext[])
             format(str, 200, "RPS : "LG_E"Scissors");
             PlayerSuitVars[playerid][TimeRolled] = Create3DTextLabel(str, -1,  x, y, z, 15.0, 0, 1);
             timesuit[playerid] = 500;
-            SetTimerEx("hapussuit", 5000, 0, "i", playerid);
+            SetTimerEx("Deletesuit", 5000, 0, "i", playerid);
         }
         if(listitem == 1)
         {
@@ -40,7 +40,7 @@ Dialog:DIALOG_SUIT(playerid, response, listitem, inputtext[])
             format(str, 200, "RPS : "LG_E"Rock");
             PlayerSuitVars[playerid][TimeRolled] = Create3DTextLabel(str, -1,  x, y, z, 15.0, 0, 1);
             timesuit[playerid] = 500;
-            SetTimerEx("hapussuit", 5000, 0, "i", playerid);
+            SetTimerEx("Deletesuit", 5000, 0, "i", playerid);
         }
         if(listitem == 2)
         {
@@ -52,13 +52,13 @@ Dialog:DIALOG_SUIT(playerid, response, listitem, inputtext[])
             format(str, 200, "RPS : "LG_E"Paper");
             PlayerSuitVars[playerid][TimeRolled] = Create3DTextLabel(str, -1,  x, y, z, 15.0, 0, 1);
             timesuit[playerid] = 500;
-            SetTimerEx("hapussuit", 5000, 0, "i", playerid);
+            SetTimerEx("Deletesuit", 5000, 0, "i", playerid);
         }
     }
     return 1;
 }
 
-function hapussuit(playerid)
+function Deletesuit(playerid)
 {
 	timesuit[playerid] = 0;
 	Delete3DTextLabel(PlayerSuitVars[playerid][TimeRolled]);

@@ -331,7 +331,7 @@ public OutFromRusun(playerid, id)
 
     if(AccountData[playerid][pInjured])
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang pingsan!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
         KillTimer(EnterRusunTimer[playerid]);
         EnterRusunTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;

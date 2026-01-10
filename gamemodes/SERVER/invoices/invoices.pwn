@@ -146,7 +146,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 if(AccountData[playerid][pBankMoney] < cost) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your account balance is insufficient to pay the invoice!");
   
-                if(factid == 1) // Polisi Faction ID
+                if(factid == 1) // Police Faction ID
                 {
                     new rasberry[200], sha[200], icsr[200];
                     foreach(new i : Player)

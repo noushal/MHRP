@@ -244,7 +244,7 @@ CMD:editfamgarkot(playerid, params[])
         new query[200];
         mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `families_garage` WHERE `ID` = '%d'", id);
         mysql_tquery(g_SQL, query);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah menghapus Garasi Keluarga ID: %d", GetAdminName(playerid), id);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" telah mengDelete Garasi Keluarga ID: %d", GetAdminName(playerid), id);
     }
     else if(!strcmp(type, "spawnpos", true))
     {
@@ -328,7 +328,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     new twsmk[512], tmpcount = 0;
                     AccountData[playerid][pPark] = i;
-                    format(twsmk, sizeof(twsmk), "No\tModel Vehicle\tNomor Plat\n");
+                    format(twsmk, sizeof(twsmk), "No\tVehicle Model\tNumber Plate\n");
                     if(!CountPlayerVehicleFamilies(playerid, i)) return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda No memiliki Vehicle yang tersimpan di garasi ini!");
                     foreach(new id : PvtVehicles)
                     {

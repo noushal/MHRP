@@ -43,7 +43,7 @@ CMD:addkompensasi(playerid, params[])
     VoucherData[0][voucherExists] = true;
     VoucherData[0][voucherID] = 0;
     VoucherData[0][voucherFee] = fee;
-    VoucherData[0][voucherTime] = gettime() + (expiredTime * 86400); //value dikalikan 24 jam dalam detik
+    VoucherData[0][voucherTime] = gettime() + (expiredTime * 86400); //value dikalikan 24 Hour dalam detik
     SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" added server compensation of "GREEN"%s"ARWIN1". Use '/klaimkompensasi' to claim it", AccountData[playerid][pAdminname], FormatMoney(fee));
     foreach(new i : Player) if (IsPlayerConnected(i))
     {

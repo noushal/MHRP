@@ -139,7 +139,7 @@ Dialog:DialogKantongPanel(playerid, response, listitem, inputtext[])
         for (new i = 0; i < MAX_PLAYERS; i ++)
             NearestPlayer[playerid][i] = INVALID_PLAYER_ID;
         
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     }
 
     if (targetid != INVALID_PLAYER_ID)
@@ -154,7 +154,7 @@ Dialog:PANEL_NONE(playerid, response, listitem, inputtext[])
 {
     if (!response)
     {
-        ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
         return 1;
     }
 
@@ -189,7 +189,7 @@ Dialog:PANEL_DRAG(playerid, response, listitem, inputtext[])
 {
     if (!response)
     {
-        return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+        return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     }
 
     if (AccountData[playerid][pInjured])
@@ -198,7 +198,7 @@ Dialog:PANEL_DRAG(playerid, response, listitem, inputtext[])
     }
 
     new targetid = NearestPlayer[playerid][listitem];
-    if (!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+    if (!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     if (!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No dekat dengan anda!");
     if (AccountData[playerid][pDraggedBy] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang digendong seseorang!");
     
@@ -231,7 +231,7 @@ Dialog:PANEL_DRAGCONF(playerid, response, listitem, inputtext[])
     }
 
     new CarryID = AccountData[playerid][pDragOffer];
-    if (!IsPlayerConnected(CarryID) || CarryID == INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+    if (!IsPlayerConnected(CarryID) || CarryID == INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     if (!IsPlayerNearPlayer(playerid, CarryID, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No di dekat anda!");
     if (IsDragging[CarryID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut sedang menggendong orang lain!"); 
 

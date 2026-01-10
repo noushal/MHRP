@@ -106,23 +106,23 @@ ptask PlayerUpdate[1000](playerid)
 	    new Float:x, Float:y, Float:z;
 	    GetPlayerPos(playerid, x, y, z);
 
-	    if (x > 3000.0 || x < -3000.0 || y > 3000.0 || y < -3000.0)
-	    {
-	        g_WarningCount[playerid]++;
-	        SendClientMessage(playerid, 0xFF0000FF, "[ANTI-CHEAT] You are outside the map area!");
+	    // if (x > 3000.0 || x < -3000.0 || y > 3000.0 || y < -3000.0)
+	    // {
+	    //     g_WarningCount[playerid]++;
+	    //     SendClientMessage(playerid, 0xFF0000FF, "[ANTI-CHEAT] You are outside the map area!");
 
-	        // Teleport Back ke lokasi aman (spawn)
+	    //     // Teleport Back ke lokasi aman (spawn)
 
-	        SetPlayerPos(playerid, AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ]);
-	        SetPlayerFacingAngle(playerid, AccountData[playerid][pPosA]);
-	        SetPlayerInterior(playerid, AccountData[playerid][pInt]);
-	        SetPlayerVirtualWorld(playerid, AccountData[playerid][pWorld]);
+	    //     SetPlayerPos(playerid, AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ]);
+	    //     SetPlayerFacingAngle(playerid, AccountData[playerid][pPosA]);
+	    //     SetPlayerInterior(playerid, AccountData[playerid][pInt]);
+	    //     SetPlayerVirtualWorld(playerid, AccountData[playerid][pWorld]);
 
-	        if (g_WarningCount[playerid] >= MAX_AREA_WARNINGS)
-	        {
-	            SendStaffMessage(0xFF0000FF, "[ANTICHEAT] Player trying to Exit the map detected by %s[%d]!", GetPlayerNameEx(playerid), playerid);
-	        }
-	    }
+	    //     if (g_WarningCount[playerid] >= MAX_AREA_WARNINGS)
+	    //     {
+	    //         SendStaffMessage(0xFF0000FF, "[ANTICHEAT] Player trying to Exit the map detected by %s[%d]!", GetPlayerNameEx(playerid), playerid);
+	    //     }
+	    // }
 
 	    new Float: HealthPlayers[MAX_PLAYERS], Float:ArmorPlayers[MAX_PLAYERS];
 	   	GetPlayerHealth(playerid, HealthPlayers[playerid]);
@@ -251,14 +251,6 @@ ptask PlayerUpdate[1000](playerid)
 		/* Pengurangan Data */
 		if(AccountData[playerid][pJail] <= 0) // jika sedang No dipenjara admin
 		{
-			if(AccountData[playerid][pStress] > 100)
-			{
-				AccountData[playerid][pStress] = 100;
-			}
-			if(AccountData[playerid][pStress] < 0)
-			{
-				AccountData[playerid][pStress] = 0;
-			}
 			if(AccountData[playerid][pHunger] > 100)
 			{
 				AccountData[playerid][pHunger] = 100;
@@ -311,7 +303,6 @@ ptask PlayerUpdate[1000](playerid)
 					SetPlayerHealthEx(playerid, 100.0);
 					AccountData[playerid][pHunger] = 100;
 					AccountData[playerid][pThirst] = 100;
-					AccountData[playerid][pStress] = 0;
 					AccountData[playerid][pInjured] = 0;
 					AccountData[playerid][pInjuredTime] = 0;
 					Inventory_Clear(playerid);
@@ -332,37 +323,6 @@ ptask PlayerUpdate[1000](playerid)
 			//PlayerTextDrawHide(playerid, NXRP_Injured[playerid][0]);
 			for(new i; i < 21; i++) PlayerTextDrawHide(playerid, DeathTD[playerid][i]);
 
-			if(AccountData[playerid][pStress] < 99)
-			{
-				TextDrawHideForPlayer(playerid, StressPurple[0]);
-			}
-			if(++ AccountData[playerid][pStressTime] >= 105 && GetPlayerVIPLevel(playerid) < 3)
-			{
-				if(AccountData[playerid][pInjured] != 1 && !IsPlayerInEvent(playerid))
-				{
-					if(!IsAUnstressArea(playerid))
-					{
-						AccountData[playerid][pStress]++;
-
-						if(AccountData[playerid][pStress] >= 99)
-						{
-							TextDrawShowForPlayer(playerid, StressPurple[0]);
-							SetPlayerDrunkLevel(playerid, 10000);
-						}
-					}
-					else
-					{
-						AccountData[playerid][pStress] -= 10;
-
-						if(AccountData[playerid][pStress] < 97)
-						{
-							SetPlayerDrunkLevel(playerid, 0);
-							TextDrawHideForPlayer(playerid, StressPurple[0]);
-						}
-					}
-				}
-				AccountData[playerid][pStressTime] = 0;
-			}
 			if(++ AccountData[playerid][pHungerTime] >= 525)
 			{
 				if(AccountData[playerid][pHunger] > 0 && AccountData[playerid][pInjured] != 1 && !IsPlayerInEvent(playerid))
@@ -433,12 +393,10 @@ ptask PlayerUpdate[1000](playerid)
 			PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][4], 14.500000, GetArmor(playerid) * (-18.000000/100));
 			PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][7], 14.500000, AccountData[playerid][pHunger] * (-18.000000/100));
 			PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][10], 14.500000, AccountData[playerid][pThirst] * (-18.000000/100));
-			PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][13], 14.500000, AccountData[playerid][pStress] * (-18.000000/100));
 			//PlayerTextDrawSetString(playerid, HbeStuffs[playerid][40], sprintf("%d", GetHealth(playerid)));
 			//PlayerTextDrawSetString(playerid, HbeStuffs[playerid][41], sprintf("%d", GetArmor(playerid)));
 			//PlayerTextDrawSetString(playerid, HbeStuffs[playerid][42], sprintf("%d", AccountData[playerid][pHunger]));
 		//	PlayerTextDrawSetString(playerid, HbeStuffs[playerid][43], sprintf("%d", AccountData[playerid][pThirst]));
-			//PlayerTextDrawSetString(playerid, HbeStuffs[playerid][44], sprintf("%d", AccountData[playerid][pStress]));
 		}
 		
 		/* Good Mood Mode */
@@ -446,10 +404,9 @@ ptask PlayerUpdate[1000](playerid)
 		{
 			AccountData[playerid][pHunger] = 100;
 			AccountData[playerid][pThirst] = 100;
-			AccountData[playerid][pStress] = 0;
 		}
 
-		/* Enum Berat */
+		/* Enum Weight */
 		if(AccountData[playerid][pBeratItem] <= 0)
 		{
 			AccountData[playerid][pBeratItem] = 0;
@@ -524,9 +481,6 @@ ptask AlertNeeds_Player[180000](playerid)
 	}
 	if(AccountData[playerid][pThirst] <= 20) {
 		SendClientMessageEx(playerid, -1, ""VERONADOT"Your character is feeling thirsty // %d Percent", AccountData[playerid][pThirst]);
-	}
-	if(AccountData[playerid][pStress] >= 90) {
-		SendClientMessageEx(playerid, -1, ""VERONADOT"Your character is about to get stressed // %d Percent", AccountData[playerid][pStress]);
 	}
 	return 1;
 }

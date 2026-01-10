@@ -845,7 +845,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(AtmInfo,1000,"%s", inputtext);
 				PlayerTextDrawSetString(playerid, RegisterPixel[playerid][32], AtmInfo);
 				PlayerTextDrawShow(playerid, RegisterPixel[playerid][32]); // The user is expected to input a date, which is not translatable.
-				//ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan nama negara yang valid (cth: Indonesia).", "Input", "");
+				//ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan Name negara yang valid (cth: Indonesia).", "Input", "");
 			}
 		}
 		return 1;
@@ -909,7 +909,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			new AtmInfo[256];
 			format(AtmInfo,1000,"%s Cm", inputtext);
 			PlayerTextDrawSetString(playerid, RegisterPixel[playerid][29], AtmInfo);
-			//ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Berat Badan (kg)", "Mohon masukkan berat badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
+			//ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight Badan (kg)", "Mohon masukkan Weight badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
 		}
 		else return ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height", "Please enter your character's height!\nNote: format is a number between 165-180cm (e.g., 160)", "Input", "Back");
 	}
@@ -917,17 +917,17 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 	{
 		if(response)
 		{
-			new berat = floatround(strval(inputtext));
+			new Weight = floatround(strval(inputtext));
 			if(isnull(inputtext) || !isnumeric(inputtext))
 				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter your character's weight (kg)!\nNote: Format is only numbers in kg (e.g., 75).", "Input", "");
 			
-			if(berat <= 40)
+			if(Weight <= 40)
 				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be below 40kg!", "Input", "");
 
-			if(berat >= 95)
+			if(Weight >= 95)
 				return ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Cannot be above 95kg!", "Input", "");
 
-			AccountData[playerid][pBeratBadan] = berat;
+			AccountData[playerid][pBeratBadan] = Weight;
 			SetPVarInt(playerid, "CreateWeight", 1);
 			new strgbg[200];
 			mysql_format(g_SQL, strgbg, sizeof(strgbg), "UPDATE `player_characters` SET `Char_BodyWeight`='%d' WHERE `pID`='%d'", AccountData[playerid][pBeratBadan], AccountData[playerid][pID]);
@@ -1808,7 +1808,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			format(string, sizeof string, "%s"VERONA_ARWIN"Skala X:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sx]);
 			format(string, sizeof string, "%s"WHITE"Skala Y:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sy]);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Skala Z:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
-			format(string, sizeof string, "%s"WHITE"Hapus\t(Select jika anda ingin menghapus permanent)\n", string);
+			format(string, sizeof string, "%s"WHITE"Delete\t(Select jika anda ingin mengDelete permanent)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Sembunyikan\t(Jika ingin disembunyikan)\n", string);
 			ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, toys, string, "Select", "Cancel");
 		}
@@ -1869,7 +1869,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			format(string, sizeof string, "%s"VERONA_ARWIN"Skala X:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sx]);
 			format(string, sizeof string, "%s"WHITE"Skala Y:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sy]);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Skala Z:\t%f\n", string, pToys[playerid][AccountData[playerid][toySelected]][toy_sz]);
-			format(string, sizeof string, "%s"WHITE"Hapus\t(Select jika anda ingin menghapus permanent)\n", string);
+			format(string, sizeof string, "%s"WHITE"Delete\t(Select jika anda ingin mengDelete permanent)\n", string);
 			format(string, sizeof string, "%s"VERONA_ARWIN"Sembunyikan\t(Jika ingin disembunyikan)\n", string);
 			ShowPlayerDialog(playerid, DialogToyEdit, DIALOG_STYLE_TABLIST_HEADERS, toys, string, "Select", "Cancel");
 		}
@@ -2345,8 +2345,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				"GRAY"/setskin\t"GRAY"Change a player's skin model\n\
 				/reloadweap\tReload a player's weapon if it's missing / not loaded\n\
 				"GRAY"/resetweap\t"GRAY"Reset all of a player's weapons\n\
-				/setstress\tSet a player's stress level\n\
-				"GRAY"/setstressall\t"GRAY"Set the stress level of all online players\n\
 				/sethbe\tSet a player's hunger and thirst levels\n\
 				"GRAY"/sethbeall\t"GRAY"Set the hunger and thirst levels of all online players\n\
 				/takemoney\tTake money from a player\n\
@@ -2361,7 +2359,6 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				"GRAY"/aduty\t"GRAY"To start duty as an administrator\n\
 				/arevive\tRevive an unconscious player\n\
 				"GRAY"/sethpall\t"GRAY"Set the health level of all online players\n\
-				/setstressall\tSet the stress level of all online players\n\
 				"GRAY"/setvw\t"GRAY"Set a player's virtual world ID\n\
 				/setint\tSet a player's interior ID\n\
 				"GRAY"/fixes\t"GRAY"View player fixme requests\n\
@@ -2633,7 +2630,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				format(strings, sizeof(strings), ""PINK"Utama\
 				\n"WHITE"VID (Database):"YELLOW" %d\
 				\n"WHITE"Vehicle:"YELLOW" %s\
-				\n"WHITE"Nomor Plat"YELLOW" %s\
+				\n"WHITE"Number Plate"YELLOW" %s\
 				\n\n"PINK"Upgrade:\
 				\n"WHITE"- Engine Upgrade %s\
 				\n"WHITE"- Body Upgrade %s\
@@ -2665,7 +2662,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		format(strings, sizeof(strings), ""PINK"Utama\
 		\n"WHITE"VID (Database):"YELLOW" %d\
 		\n"WHITE"Vehicle:"YELLOW" %s\
-		\n"WHITE"Nomor Plat"YELLOW" %s\
+		\n"WHITE"Number Plate"YELLOW" %s\
 		\n\n"PINK"Upgrade:\
 		\n"WHITE"- Engine Upgrade %s\
 		\n"WHITE"- Body Upgrade %s\
@@ -2897,7 +2894,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 
 		new targetid = ClickPlayerID[playerid];
-		if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+		if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 		switch(listitem)
 		{
 			case 2:// spectator

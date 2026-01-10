@@ -27,7 +27,7 @@ new DroppedItems[MAX_DROPPED_ITEMS][droppedItems];
 
 Float: GetItemWeight(itemname[], quantity)
 {
-	new Float: weight = 0.0; // inisialisasi berat awal adalah 0.0
+	new Float: weight = 0.0; // inisialisasi Weight awal adalah 0.0
 
 	if(!strcmp(itemname, "Fried Rice"))
     {
@@ -487,8 +487,8 @@ DropItem(item[], player[], model, quantity, Float:x, Float:y, Float:z, interior,
 
 		strunpack(string, DroppedItems[i][droppedItem]);
 
-		new Float:berat = GetItemWeight(string, quantity);
-		DroppedItems[i][droppedText3D] = CreateDynamic3DTextLabel(sprintf(""PINK1"%s | %dx | (%.3f kg)", string, quantity, berat), -1, x, y, z + 0.60, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, world, interior);
+		new Float:Weight = GetItemWeight(string, quantity);
+		DroppedItems[i][droppedText3D] = CreateDynamic3DTextLabel(sprintf(""PINK1"%s | %dx | (%.3f kg)", string, quantity, Weight), -1, x, y, z + 0.60, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, world, interior);
 
  		format(query, sizeof(query), "INSERT INTO `dropped` (`itemName`, `itemPlayer`, `itemModel`, `itemQuantity`, `itemX`, `itemY`, `itemZ`, `itemInt`, `itemWorld`) VALUES('%s', '%s', '%d', '%d', '%.4f', '%.4f', '%.4f', '%d', '%d')", item, player, model, quantity, x, y, z, interior, world);
 		mysql_tquery(g_SQL, query, "OnDroppedItem", "d", i);
@@ -567,13 +567,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 		}
 		case DIALOG_ITEM_PICKUP:
         {
-            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda telah membatalkan pilihan");
+            if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
 
             new id = NearestItems[playerid][listitem];
             if(id != -1 && DroppedItems[id][droppedModel])
             {
-                if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-                if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+                if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+                if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
                 
                 if(PickupItem(playerid, id))
                 {
@@ -597,11 +597,11 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         id = Item_Nearest(playerid);
         if(id != -1)
         {
-            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-            if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+            if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
             shstr = "";
 
-            format(shstr, sizeof(shstr), "Nama Item\tamount Item\tBerat Item (kg)\n");
+            format(shstr, sizeof(shstr), "Item Name\tamount Item\tBerat Item (kg)\n");
             for(new i = 0; i < MAX_DROPPED_ITEMS; i++) if (count < MAX_LISTED_ITEMS && DroppedItems[i][droppedModel] && IsPlayerInRangeOfPoint(playerid, 1.5, DroppedItems[i][droppedPos][0], DroppedItems[i][droppedPos][1], DroppedItems[i][droppedPos][2]) && GetPlayerInterior(playerid) == DroppedItems[i][droppedInt] && GetPlayerVirtualWorld(playerid) == DroppedItems[i][droppedWorld])
             {
                 format(shstr, sizeof(shstr), "%s%s\t%d\t%.3f kg\n", shstr, DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity], GetItemWeight(DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity]));
@@ -614,7 +614,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     SendRPMeAboveHead(playerid, "picks something up from the ground", X11_PLUM1);
                     ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
                 }
-                else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+                else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             }
             else ShowPlayerDialog(playerid, DIALOG_ITEM_PICKUP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pickup Item", shstr, "take", "Cancel");
         }
@@ -675,15 +675,15 @@ FUNC::TakeItems(playerid, listitem)
     {
         if(DroppedItems[listitem][droppedExists])
         {
-            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
-            if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Inventory anda telah penuh!");
+            if(GetTotalWeightFloat(playerid) >= 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
+            if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
             
             if(PickupItem(playerid, listitem))
             {
                 SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
                 ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
             }
-            else ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory anda telah penuh!");
+            else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
         }
         else
         {

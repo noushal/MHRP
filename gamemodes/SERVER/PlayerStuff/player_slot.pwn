@@ -60,10 +60,10 @@ new Balance[MAX_PLAYERS];
 
 new bool:rdy=false;
 
-Text:CreateSprite(Float:X, Float:Y, Name[], Float:Width, Float:Height)
+Text:CreateSprite(Float:X, Float:Y, spriteName[], Float:Width, Float:Height)
 {
 	new Text:RetSprite;
-	RetSprite = TextDrawCreate(X,  Y,  Name); // Text is txdfile:texture
+	RetSprite = TextDrawCreate(X,  Y,  spriteName); // Text is txdfile:texture
 	TextDrawFont(RetSprite,  TEXT_DRAW_FONT_SPRITE_DRAW); // Font ID 4 is the sprite draw font
 	TextDrawColor(RetSprite, 0xFFFFFFFF);
 	TextDrawTextSize(RetSprite, Width, Height); // Text size is the Width:Height
@@ -408,7 +408,7 @@ CMD:cvc(playerid, params[])
 	new conversionRate = 80; // $ per chip
 	new moneyToGive = value * conversionRate;
 
-	// Hapus chip berdasarkan value pada inventory pemain
+	// Delete chip berdasarkan value pada inventory pemain
 	Inventory_Remove(otherid, "Chip", value);
 
 	// Berikan Pemain tersebut chip

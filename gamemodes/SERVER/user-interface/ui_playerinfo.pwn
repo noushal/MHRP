@@ -4,7 +4,7 @@
 
 new Text: PLAYERINFOTD[12];
 new PlayerText: JOB[MAX_PLAYERS];
-new PlayerText: NAMA[MAX_PLAYERS];
+new PlayerText: Name[MAX_PLAYERS];
 new PlayerText: PING[MAX_PLAYERS];
 new PlayerText: Money[MAX_PLAYERS];
 new TextdrawUpdateTimer[MAX_PLAYERS];
@@ -168,15 +168,15 @@ stock CreateTdPlayerInfo(playerid)
 	PlayerTextDrawFont(playerid, JOB[playerid], 1);
 	PlayerTextDrawSetProportional(playerid, JOB[playerid], 1);
 
-	NAMA[playerid] = CreatePlayerTextDraw(playerid, 590.000, 86.000, "Player Name (124)");
-	PlayerTextDrawLetterSize(playerid, NAMA[playerid], 0.128, 0.799);
-	PlayerTextDrawAlignment(playerid, NAMA[playerid], 1);
-	PlayerTextDrawColor(playerid, NAMA[playerid], -1);
-	PlayerTextDrawSetShadow(playerid, NAMA[playerid], 0);
-	PlayerTextDrawSetOutline(playerid, NAMA[playerid], 0);
-	PlayerTextDrawBackgroundColor(playerid, NAMA[playerid], 150);
-	PlayerTextDrawFont(playerid, NAMA[playerid], 1);
-	PlayerTextDrawSetProportional(playerid, NAMA[playerid], 1);
+	Name[playerid] = CreatePlayerTextDraw(playerid, 590.000, 86.000, "Player Name (124)");
+	PlayerTextDrawLetterSize(playerid, Name[playerid], 0.128, 0.799);
+	PlayerTextDrawAlignment(playerid, Name[playerid], 1);
+	PlayerTextDrawColor(playerid, Name[playerid], -1);
+	PlayerTextDrawSetShadow(playerid, Name[playerid], 0);
+	PlayerTextDrawSetOutline(playerid, Name[playerid], 0);
+	PlayerTextDrawBackgroundColor(playerid, Name[playerid], 150);
+	PlayerTextDrawFont(playerid, Name[playerid], 1);
+	PlayerTextDrawSetProportional(playerid, Name[playerid], 1);
 
 	PING[playerid] = CreatePlayerTextDraw(playerid, 556.000, 105.000, "789");
 	PlayerTextDrawLetterSize(playerid, PING[playerid], 0.158, 0.799);
@@ -203,7 +203,7 @@ showinfoplayerid(playerid)
 {
 	forex(txd, 12){ TextDrawShowForPlayer(playerid, PLAYERINFOTD[txd]); }
 	PlayerTextDrawShow(playerid, JOB[playerid]);
-	PlayerTextDrawShow(playerid, NAMA[playerid]);
+	PlayerTextDrawShow(playerid, Name[playerid]);
 	PlayerTextDrawShow(playerid, PING[playerid]);
 	PlayerTextDrawShow(playerid, Money[playerid]);
     TextdrawUpdateTimer[playerid] = SetTimerEx("LoopTextdrawUpdate", 1000, true, "d", playerid);
@@ -213,7 +213,7 @@ hideinfo(playerid)
 {
 	forex(txd, 12){ TextDrawHideForPlayer(playerid, PLAYERINFOTD[txd]); }
 	PlayerTextDrawHide(playerid, JOB[playerid]);
-	PlayerTextDrawHide(playerid, NAMA[playerid]);
+	PlayerTextDrawHide(playerid, Name[playerid]);
 	PlayerTextDrawHide(playerid, PING[playerid]);
 	PlayerTextDrawHide(playerid, Money[playerid]);
 	return 1;
@@ -227,7 +227,7 @@ stock UpdatePlayerHUD(playerid)
     PlayerTextDrawSetString(playerid, JOB[playerid], sprintf("%s", GetPlayerJobName(playerid)));
 
     // Update NAME and ID
-    PlayerTextDrawSetString(playerid, NAMA[playerid], sprintf("%s (%d)", AccountData[playerid][pName], playerid));
+    PlayerTextDrawSetString(playerid, Name[playerid], sprintf("%s (%d)", AccountData[playerid][pName], playerid));
 
     // Update FPS (as a replacement for PING if you use GetPlayerFPS)
     PlayerTextDrawSetString(playerid, PING[playerid], sprintf("%d", GetPlayerPing(playerid)));

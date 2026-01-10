@@ -400,7 +400,7 @@ Dialog:BuyvehRekeningMenu(playerid, response, listitem, inputtext[])
 {
 	new otherid, vid, price;
 	if(sscanf(params, "udd", otherid, vid, price)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellveh [name/playerid] [VID] [harga]");
-	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke server!");
+	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(!IsPlayerNearPlayer(playerid, otherid, 2.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut harus dekat dengan anda!");
 	if(!GetNearestVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus dekat dengan Vehicle yang ingin dijual!");
 	if(price < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat memasukkan nominal kurang dari $1");
@@ -1020,7 +1020,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				TakeVehicleFromGarage(playerid);
 
 				/*new vehid, count = CountPlayerVehicleParked(playerid, id), lstr[596];
-				format(lstr, sizeof(lstr), "No\tModel Vehicle\tNomor Plat\n");
+				format(lstr, sizeof(lstr), "No\tVehicle Model\tNumber Plate\n");
 				for(new itt; itt < count; itt ++)
 				{
 					vehid = ReturnAnyVehicleParked(playerid, itt, id);

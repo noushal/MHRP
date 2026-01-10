@@ -8774,3 +8774,184 @@ samp-compat.DLL	A: 0x70700000 - 0x7070A000	(D:\MHRP\Gamemode Croire Roleplay\Cro
 textdraw-streamer.DLL	A: 0x706E0000 - 0x706F3000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\textdraw-streamer.DLL)
 nativechecker.DLL	A: 0x6FB60000 - 0x6FB65000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\nativechecker.DLL)
 bcryptPrimitives.dll	A: 0x77440000 - 0x774A3000	(C:\Windows\System32\bcryptPrimitives.dll)
+
+--------------------------
+SA-MP Server: 0.3.7-R2
+
+Exception At Address: 0x0048D56F Module: (samp-server.exe)
+
+Registers:
+EAX: 0x00000001	EBX: 0x024890E0	ECX: 0x0248DEE0	EDX: 0x004966A0
+ESI: 0x000003E8	EDI: 0x000003E8	EBP: 0x00000000	ESP: 0x0019FE24
+EFLAGS: 0x00010202
+
+Stack:
++0000: 0x00000000   0x000023F0   0x0019FF74   0x003D0000
++0010: 0x00017D2F   0x00010001   0x00000005   0x00001E61
++0020: 0x00000210   0x00005610   0x0248A1D8   0x656D6167
++0030: 0x65646F6D   0x00003531   0x004C4020   0x004C401C
++0040: 0x003D0000   0x004AB4A0   0x0019FE5C   0x0019FF64
++0050: 0x0019FF64   0x0049D208   0x004BA2F8   0xFFFFFFFF
++0060: 0x0049B4A1   0x0049B4B1   0x004AB4A0   0x0019FF64
++0070: 0x004AB0E1   0xFFFFFFFF   0x0049CCA6   0x00000001
++0080: 0x02481900   0x02481948   0x00000094   0x00000006
++0090: 0x00000002   0x000023F0   0x00000002   0x00000000
++00A0: 0x00000000   0x00000000   0x00000000   0x00000000
++00B0: 0x00000000   0x00000000   0x00000000   0x00000000
++00C0: 0x00000000   0x00000000   0x00000000   0x00000000
++00D0: 0x00000000   0x00000000   0x00000000   0x00000000
++00E0: 0x00000000   0x00000000   0x00000000   0x00000000
++00F0: 0x00000000   0x00000000   0x00000000   0x00000000
++0100: 0x00000000   0x00000000   0x00000000   0x00000000
++0110: 0x00000000   0x00000000   0x0049CB52   0x0049CB3A
++0120: 0x0049CB3A   0x003D0000   0x00000000   0x00000000
++0130: 0xC0000005   0x00000000   0x0019FEAC   0x0019F7CC
+
+--------------------------
+
+Loaded Modules:
+samp-server.exe	A: 0x00400000 - 0x00519000	(D:\MHRP\Gamemode Croire Roleplay\Croire\samp-server.exe)
+ntdll.dll	A: 0x77A60000 - 0x77C12000	(C:\Windows\SYSTEM32\ntdll.dll)
+KERNEL32.DLL	A: 0x77280000 - 0x77370000	(C:\Windows\System32\KERNEL32.DLL)
+KERNELBASE.dll	A: 0x77700000 - 0x77995000	(C:\Windows\System32\KERNELBASE.dll)
+apphelp.dll	A: 0x73280000 - 0x73326000	(C:\Windows\SYSTEM32\apphelp.dll)
+SHELL32.dll	A: 0x75630000 - 0x75D03000	(C:\Windows\System32\SHELL32.dll)
+msvcp_win.dll	A: 0x779D0000 - 0x77A49000	(C:\Windows\System32\msvcp_win.dll)
+ucrtbase.dll	A: 0x77510000 - 0x77622000	(C:\Windows\System32\ucrtbase.dll)
+USER32.dll	A: 0x75D20000 - 0x75ECC000	(C:\Windows\System32\USER32.dll)
+win32u.dll	A: 0x76080000 - 0x7609A000	(C:\Windows\System32\win32u.dll)
+GDI32.dll	A: 0x764E0000 - 0x76502000	(C:\Windows\System32\GDI32.dll)
+gdi32full.dll	A: 0x763F0000 - 0x764DB000	(C:\Windows\System32\gdi32full.dll)
+wintypes.dll	A: 0x76980000 - 0x76A47000	(C:\Windows\System32\wintypes.dll)
+combase.dll	A: 0x76BB0000 - 0x76E33000	(C:\Windows\System32\combase.dll)
+RPCRT4.dll	A: 0x76510000 - 0x765CC000	(C:\Windows\System32\RPCRT4.dll)
+WINMM.dll	A: 0x70470000 - 0x704A1000	(C:\Windows\SYSTEM32\WINMM.dll)
+WSOCK32.dll	A: 0x70460000 - 0x70468000	(C:\Windows\SYSTEM32\WSOCK32.dll)
+ws2_32.DLL	A: 0x75530000 - 0x7558F000	(C:\Windows\System32\ws2_32.DLL)
+msvcrt.dll	A: 0x77630000 - 0x776F4000	(C:\Windows\System32\msvcrt.dll)
+IMM32.DLL	A: 0x779A0000 - 0x779C5000	(C:\Windows\System32\IMM32.DLL)
+sampvoice.DLL	A: 0x70430000 - 0x7045E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\sampvoice.DLL)
+VCRUNTIME140.dll	A: 0x70410000 - 0x70425000	(C:\Windows\SYSTEM32\VCRUNTIME140.dll)
+MSVCP140.dll	A: 0x703A0000 - 0x7040D000	(C:\Windows\SYSTEM32\MSVCP140.dll)
+kernel.appcore.dll	A: 0x74FA0000 - 0x74FB3000	(C:\Windows\SYSTEM32\kernel.appcore.dll)
+MSVCP100.dll	A: 0x702D0000 - 0x70339000	(C:\Windows\SYSTEM32\MSVCP100.dll)
+MSVCR100.dll	A: 0x70210000 - 0x702CF000	(C:\Windows\SYSTEM32\MSVCR100.dll)
+sscanf.DLL	A: 0x10000000 - 0x1000E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\sscanf.DLL)
+streamer.DLL	A: 0x701A0000 - 0x7020D000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\streamer.DLL)
+pawncmd.DLL	A: 0x70110000 - 0x7019E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\pawncmd.DLL)
+pawn-memory.DLL	A: 0x70100000 - 0x7010A000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\pawn-memory.DLL)
+mysql.DLL	A: 0x700B0000 - 0x700FE000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\mysql.DLL)
+log-core.dll	A: 0x70090000 - 0x700AA000	(D:\MHRP\Gamemode Croire Roleplay\Croire\log-core.dll)
+libmariadb.dll	A: 0x6FFC0000 - 0x7008D000	(D:\MHRP\Gamemode Croire Roleplay\Croire\libmariadb.dll)
+SHLWAPI.dll	A: 0x76670000 - 0x766C4000	(C:\Windows\System32\SHLWAPI.dll)
+CRYPT32.dll	A: 0x75F70000 - 0x76074000	(C:\Windows\System32\CRYPT32.dll)
+ADVAPI32.dll	A: 0x75ED0000 - 0x75F4E000	(C:\Windows\System32\ADVAPI32.dll)
+sechost.dll	A: 0x77480000 - 0x77504000	(C:\Windows\System32\sechost.dll)
+bcrypt.dll	A: 0x75F50000 - 0x75F6A000	(C:\Windows\System32\bcrypt.dll)
+Secur32.dll	A: 0x6FFB0000 - 0x6FFBA000	(C:\Windows\SYSTEM32\Secur32.dll)
+SSPICLI.DLL	A: 0x72A70000 - 0x72A96000	(C:\Windows\SYSTEM32\SSPICLI.DLL)
+CRYPTBASE.DLL	A: 0x6FFA0000 - 0x6FFAB000	(C:\Windows\SYSTEM32\CRYPTBASE.DLL)
+napinsp.dll	A: 0x729E0000 - 0x729F2000	(C:\Windows\system32\napinsp.dll)
+pnrpnsp.dll	A: 0x729C0000 - 0x729D6000	(C:\Windows\system32\pnrpnsp.dll)
+mswsock.dll	A: 0x72960000 - 0x729B1000	(C:\Windows\System32\mswsock.dll)
+DNSAPI.dll	A: 0x728A0000 - 0x7295C000	(C:\Windows\SYSTEM32\DNSAPI.dll)
+IPHLPAPI.DLL	A: 0x727D0000 - 0x727F4000	(C:\Windows\SYSTEM32\IPHLPAPI.DLL)
+NSI.dll	A: 0x763E0000 - 0x763E7000	(C:\Windows\System32\NSI.dll)
+winrnr.dll	A: 0x727C0000 - 0x727CE000	(C:\Windows\System32\winrnr.dll)
+wshbth.dll	A: 0x727A0000 - 0x727B1000	(C:\Windows\system32\wshbth.dll)
+mdnsNSP.dll	A: 0x72750000 - 0x72771000	(C:\Program Files (x86)\Bonjour\mdnsNSP.dll)
+rasadhlp.dll	A: 0x709C0000 - 0x709C8000	(C:\Windows\System32\rasadhlp.dll)
+samp-compat.DLL	A: 0x6FF80000 - 0x6FF8A000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\samp-compat.DLL)
+textdraw-streamer.DLL	A: 0x6FF60000 - 0x6FF73000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\textdraw-streamer.DLL)
+nativechecker.DLL	A: 0x6FF50000 - 0x6FF55000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\nativechecker.DLL)
+bcryptPrimitives.dll	A: 0x766D0000 - 0x76733000	(C:\Windows\System32\bcryptPrimitives.dll)
+
+--------------------------
+SA-MP Server: 0.3.7-R2
+
+Exception At Address: 0x0048D56F Module: (samp-server.exe)
+
+Registers:
+EAX: 0x00000001	EBX: 0x024A90E0	ECX: 0x024ADEE0	EDX: 0x004966A0
+ESI: 0x000003E8	EDI: 0x000003E8	EBP: 0x00000000	ESP: 0x0019FE24
+EFLAGS: 0x00010202
+
+Stack:
++0000: 0x00000000   0x000023F0   0x0019FF74   0x002E5000
++0010: 0x00017D2F   0x00010001   0x00000005   0x00001E61
++0020: 0x00000200   0x00005A84   0x024AA1D8   0x656D6167
++0030: 0x65646F6D   0x00003531   0x004C4020   0x004C401C
++0040: 0x002E5000   0x004AB4A0   0x0019FE5C   0x0019FF64
++0050: 0x0019FF64   0x0049D208   0x004BA2F8   0xFFFFFFFF
++0060: 0x0049B4A1   0x0049B4B1   0x004AB4A0   0x0019FF64
++0070: 0x004AB0E1   0xFFFFFFFF   0x0049CCA6   0x00000001
++0080: 0x024A1900   0x024A1948   0x00000094   0x00000006
++0090: 0x00000002   0x000023F0   0x00000002   0x00000000
++00A0: 0x00000000   0x00000000   0x00000000   0x00000000
++00B0: 0x00000000   0x00000000   0x00000000   0x00000000
++00C0: 0x00000000   0x00000000   0x00000000   0x00000000
++00D0: 0x00000000   0x00000000   0x00000000   0x00000000
++00E0: 0x00000000   0x00000000   0x00000000   0x00000000
++00F0: 0x00000000   0x00000000   0x00000000   0x00000000
++0100: 0x00000000   0x00000000   0x00000000   0x00000000
++0110: 0x00000000   0x00000000   0x0049CB52   0x0049CB3A
++0120: 0x0049CB3A   0x002E5000   0x00000000   0x00000000
++0130: 0xC0000005   0x00000000   0x0019FEAC   0x0019F7CC
+
+--------------------------
+
+Loaded Modules:
+samp-server.exe	A: 0x00400000 - 0x00519000	(D:\MHRP\Gamemode Croire Roleplay\Croire\samp-server.exe)
+ntdll.dll	A: 0x77A60000 - 0x77C12000	(C:\Windows\SYSTEM32\ntdll.dll)
+KERNEL32.DLL	A: 0x77280000 - 0x77370000	(C:\Windows\System32\KERNEL32.DLL)
+KERNELBASE.dll	A: 0x77700000 - 0x77995000	(C:\Windows\System32\KERNELBASE.dll)
+SHELL32.dll	A: 0x75630000 - 0x75D03000	(C:\Windows\System32\SHELL32.dll)
+msvcp_win.dll	A: 0x779D0000 - 0x77A49000	(C:\Windows\System32\msvcp_win.dll)
+ucrtbase.dll	A: 0x77510000 - 0x77622000	(C:\Windows\System32\ucrtbase.dll)
+USER32.dll	A: 0x75D20000 - 0x75ECC000	(C:\Windows\System32\USER32.dll)
+win32u.dll	A: 0x76080000 - 0x7609A000	(C:\Windows\System32\win32u.dll)
+GDI32.dll	A: 0x764E0000 - 0x76502000	(C:\Windows\System32\GDI32.dll)
+gdi32full.dll	A: 0x763F0000 - 0x764DB000	(C:\Windows\System32\gdi32full.dll)
+wintypes.dll	A: 0x76980000 - 0x76A47000	(C:\Windows\System32\wintypes.dll)
+combase.dll	A: 0x76BB0000 - 0x76E33000	(C:\Windows\System32\combase.dll)
+RPCRT4.dll	A: 0x76510000 - 0x765CC000	(C:\Windows\System32\RPCRT4.dll)
+WINMM.dll	A: 0x70460000 - 0x70491000	(C:\Windows\SYSTEM32\WINMM.dll)
+WSOCK32.dll	A: 0x704A0000 - 0x704A8000	(C:\Windows\SYSTEM32\WSOCK32.dll)
+ws2_32.DLL	A: 0x75530000 - 0x7558F000	(C:\Windows\System32\ws2_32.DLL)
+msvcrt.dll	A: 0x77630000 - 0x776F4000	(C:\Windows\System32\msvcrt.dll)
+IMM32.DLL	A: 0x779A0000 - 0x779C5000	(C:\Windows\System32\IMM32.DLL)
+sampvoice.DLL	A: 0x70430000 - 0x7045E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\sampvoice.DLL)
+VCRUNTIME140.dll	A: 0x70410000 - 0x70425000	(C:\Windows\SYSTEM32\VCRUNTIME140.dll)
+MSVCP140.dll	A: 0x703A0000 - 0x7040D000	(C:\Windows\SYSTEM32\MSVCP140.dll)
+kernel.appcore.dll	A: 0x74FA0000 - 0x74FB3000	(C:\Windows\SYSTEM32\kernel.appcore.dll)
+MSVCP100.dll	A: 0x702D0000 - 0x70339000	(C:\Windows\SYSTEM32\MSVCP100.dll)
+MSVCR100.dll	A: 0x70210000 - 0x702CF000	(C:\Windows\SYSTEM32\MSVCR100.dll)
+sscanf.DLL	A: 0x10000000 - 0x1000E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\sscanf.DLL)
+streamer.DLL	A: 0x701A0000 - 0x7020D000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\streamer.DLL)
+pawncmd.DLL	A: 0x70110000 - 0x7019E000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\pawncmd.DLL)
+pawn-memory.DLL	A: 0x70100000 - 0x7010A000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\pawn-memory.DLL)
+mysql.DLL	A: 0x700B0000 - 0x700FE000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\mysql.DLL)
+log-core.dll	A: 0x70090000 - 0x700AA000	(D:\MHRP\Gamemode Croire Roleplay\Croire\log-core.dll)
+libmariadb.dll	A: 0x6FFC0000 - 0x7008D000	(D:\MHRP\Gamemode Croire Roleplay\Croire\libmariadb.dll)
+SHLWAPI.dll	A: 0x76670000 - 0x766C4000	(C:\Windows\System32\SHLWAPI.dll)
+CRYPT32.dll	A: 0x75F70000 - 0x76074000	(C:\Windows\System32\CRYPT32.dll)
+ADVAPI32.dll	A: 0x75ED0000 - 0x75F4E000	(C:\Windows\System32\ADVAPI32.dll)
+sechost.dll	A: 0x77480000 - 0x77504000	(C:\Windows\System32\sechost.dll)
+bcrypt.dll	A: 0x75F50000 - 0x75F6A000	(C:\Windows\System32\bcrypt.dll)
+Secur32.dll	A: 0x6FFB0000 - 0x6FFBA000	(C:\Windows\SYSTEM32\Secur32.dll)
+SSPICLI.DLL	A: 0x72A70000 - 0x72A96000	(C:\Windows\SYSTEM32\SSPICLI.DLL)
+CRYPTBASE.DLL	A: 0x6FFA0000 - 0x6FFAB000	(C:\Windows\SYSTEM32\CRYPTBASE.DLL)
+napinsp.dll	A: 0x729E0000 - 0x729F2000	(C:\Windows\system32\napinsp.dll)
+pnrpnsp.dll	A: 0x729C0000 - 0x729D6000	(C:\Windows\system32\pnrpnsp.dll)
+mswsock.dll	A: 0x72960000 - 0x729B1000	(C:\Windows\System32\mswsock.dll)
+DNSAPI.dll	A: 0x728A0000 - 0x7295C000	(C:\Windows\SYSTEM32\DNSAPI.dll)
+IPHLPAPI.DLL	A: 0x727D0000 - 0x727F4000	(C:\Windows\SYSTEM32\IPHLPAPI.DLL)
+NSI.dll	A: 0x763E0000 - 0x763E7000	(C:\Windows\System32\NSI.dll)
+winrnr.dll	A: 0x727C0000 - 0x727CE000	(C:\Windows\System32\winrnr.dll)
+wshbth.dll	A: 0x727A0000 - 0x727B1000	(C:\Windows\system32\wshbth.dll)
+mdnsNSP.dll	A: 0x72750000 - 0x72771000	(C:\Program Files (x86)\Bonjour\mdnsNSP.dll)
+rasadhlp.dll	A: 0x709C0000 - 0x709C8000	(C:\Windows\System32\rasadhlp.dll)
+samp-compat.DLL	A: 0x6FF80000 - 0x6FF8A000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\samp-compat.DLL)
+textdraw-streamer.DLL	A: 0x6FF60000 - 0x6FF73000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\textdraw-streamer.DLL)
+nativechecker.DLL	A: 0x6FF50000 - 0x6FF55000	(D:\MHRP\Gamemode Croire Roleplay\Croire\plugins\nativechecker.DLL)
+bcryptPrimitives.dll	A: 0x766D0000 - 0x76733000	(C:\Windows\System32\bcryptPrimitives.dll)
