@@ -3412,7 +3412,7 @@ DialogPages:PolisiKickMember(playerid, response, listitem, inputtext[])
 					AccountData[i][pUsingUniform] = false;
 				SetPlayerSkin(i, AccountData[i][pSkin]);
                 RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Kepolisian MHRP!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction Police MHRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);

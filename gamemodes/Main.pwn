@@ -4636,7 +4636,7 @@ public EngineTurnOff(playerid, vehicleid)
     if (AccountData[playerid][pTempVehID] == vehicleid)
     {
         SwitchVehicleEngine(vehicleid, false);
-        SendRPMeAboveHead(playerid, "Mesin mati", X11_LIGHTGREEN);
+        SendRPMeAboveHead(playerid, "Engine off", X11_LIGHTGREEN);
 
         AccountData[playerid][pTempVehID] = INVALID_VEHICLE_ID;
     }

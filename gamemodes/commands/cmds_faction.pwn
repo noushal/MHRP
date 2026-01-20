@@ -304,7 +304,7 @@ CMD:trace(playerid, params[])
 // 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Anda sudah melakukan pelacakan, tunggu %d detik untuk melacak Back", AccountData[playerid][pTraceTime] - gettime()));
 
 // 	if(GetPlayerFaction(playerid) != FACTION_POLICE)
-// 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian!");
+// 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Police!");
 	
 // 	Dialog_Show(playerid, DialogTrace, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Tracking", ""WHITE"Lacak Nomor Telepon\n"GRAY"Lacak Plate Vehicle\n"WHITE"Lacak Akun Twitter", "Select", "Cancel");
 // 	return 1;

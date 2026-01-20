@@ -744,7 +744,7 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
 	SendClientMessageEx(playerid, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Telpon: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada KEPOLISIAN!");
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada Police!");
 	return 1;
 }
 CMD:ems(playerid, params[])

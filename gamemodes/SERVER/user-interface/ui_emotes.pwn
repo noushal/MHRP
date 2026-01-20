@@ -217,12 +217,12 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
 	{"Pisau 7", "KNIFE", "KILL_Knife_Ped_Damage", 4.1, false, false, false, false, 0},
 	{"Pisau 8", "KNIFE", "KILL_Knife_Ped_Die", 4.1, false, false, false, false, 0},
 
-    {"Kantor 1", "INT_OFFICE", "OFF_Sit_Bored_Loop", 4.1, true, false, false, false, 0},
-    {"Kantor 2", "INT_OFFICE", "OFF_Sit_Crash", 4.1, true, false, false, false, 0},
-    {"Kantor 3", "INT_OFFICE", "OFF_Sit_Drink", 4.1, true, false, false, false, 0},
-    {"Kantor 4", "INT_OFFICE", "OFF_Sit_Read", 4.1, true, false, false, false, 0},
-    {"Kantor 5", "INT_OFFICE", "OFF_Sit_Type_Loop", 4.1, true, false, false, false, 0},
-    {"Kantor 6", "INT_OFFICE", "OFF_Sit_Watch", 4.1, true, false, false, false, 0},
+    {"Office 1", "INT_OFFICE", "OFF_Sit_Bored_Loop", 4.1, true, false, false, false, 0},
+    {"Office 2", "INT_OFFICE", "OFF_Sit_Crash", 4.1, true, false, false, false, 0},
+    {"Office 3", "INT_OFFICE", "OFF_Sit_Drink", 4.1, true, false, false, false, 0},
+    {"Office 4", "INT_OFFICE", "OFF_Sit_Read", 4.1, true, false, false, false, 0},
+    {"Office 5", "INT_OFFICE", "OFF_Sit_Type_Loop", 4.1, true, false, false, false, 0},
+    {"Office 6", "INT_OFFICE", "OFF_Sit_Watch", 4.1, true, false, false, false, 0},
 
     {"Jalan Fat", "FAT", "FatWalk", 4.1, true, true, true, true, 1},
 	{"Jalan Muscle", "MUSCULAR", "MuscleWalk", 4.1, true, true, true, true, 1},

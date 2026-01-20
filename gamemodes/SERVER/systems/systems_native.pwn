@@ -3801,7 +3801,7 @@ TerminateConnection(playerid)
 	{
 		if(AccountData[i][pAdmin] > 0 || AccountData[i][pTheStars] > 0)
 		{
-			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] telah meninggalkan kota Mallu Hub Roleplay", AccountData[playerid][pAdminname], playerid);
+			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] Has left the cityMallu Hub Roleplay", AccountData[playerid][pAdminname], playerid);
 		}
 	} // The user is expected to input a name, which is not translatable.
 
