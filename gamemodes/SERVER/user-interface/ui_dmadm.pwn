@@ -138,7 +138,7 @@ CMD:adm(playerid, params[])
     }
     for(new x = 0; x < 12; x ++)
 	{
-		PlayerTextDrawHide(playerid, LogoMHRP[playerid][x]);
+		PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
 	}
     PlayerTextDrawSetString(userid, DMADM[userid][3], sprintf("DM from admin %s:", AccountData[playerid][pUCP]));
     PlayerTextDrawSetString(userid, DMADM[userid][4], sprintf("%s", teks));
@@ -154,7 +154,7 @@ function hideadm(playerid)
     }    
  	for(new x = 0; x < 12; x ++)
 	{
-		PlayerTextDrawShow(playerid, LogoMHRP[playerid][x]);
+		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}
     return 1;
 }

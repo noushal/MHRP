@@ -144,7 +144,7 @@ function tickAnnouncement(playerid) {
     forex(i, 13) PlayerTextDrawHide(playerid, ANNOUNCEMENT[playerid][i]);
    	for(new x = 0; x < 12; x ++)
 	{
-		PlayerTextDrawShow(playerid, LogoMHRP[playerid][x]);
+		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}
 	return 1;
 }
@@ -165,7 +165,7 @@ CMD:ann(playerid, params[])
         forex(ii, 13) PlayerTextDrawShow(i, ANNOUNCEMENT[i][ii]);
         for(new x = 0; x < 12; x ++)
 		{
-			PlayerTextDrawHide(playerid, LogoMHRP[playerid][x]);
+			PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
 		}
         PlayerTextDrawSetString(i, ANNOUNCEMENT[i][2], teks);	
         SetTimerEx("tickAnnouncement", 5000, false, "i", i);	

@@ -1819,7 +1819,7 @@ stock ShowInventory(playerid)
     AccountData[playerid][pAmountInv] = 0;
     for(new i = 0; i < 12; i++)
     {
-    	PlayerTextDrawHide(playerid, LogoMHRP[playerid][i]);
+    	PlayerTextDrawHide(playerid, MHRPTD[playerid][i]);
     }
     tHBEDITZY(playerid, false);
     //forex(i, 45) PlayerTextDrawHide(playerid, HbeStuffs[playerid][i]);
@@ -1913,7 +1913,7 @@ stock Inventory_Close(playerid)
     AccountData[playerid][pBukaElektronik] = 0;
     for(new i = 0; i < 12; i++)
     {
-    	PlayerTextDrawShow(playerid, LogoMHRP[playerid][i]);
+    	PlayerTextDrawShow(playerid, MHRPTD[playerid][i]);
     }
     tHBEDITZY(playerid, true);
     //forex(i, 45) PlayerTextDrawShow(playerid, HbeStuffs[playerid][i]);

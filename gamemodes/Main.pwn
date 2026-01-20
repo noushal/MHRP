@@ -3898,7 +3898,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	        }
 	        for(new i = 0; i < 12; i++)
             {
-                PlayerTextDrawHide(playerid, LogoMHRP[playerid][i]);
+                PlayerTextDrawHide(playerid, MHRPTD[playerid][i]);
             }
 	        CompassTimer[playerid] = SetTimerEx("Compass_UpdateTimer", 50, true, "i", playerid);
         }
@@ -3914,7 +3914,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
             }
             for(new i = 0; i < 12; i++)
             {
-                PlayerTextDrawShow(playerid, LogoMHRP[playerid][i]);
+                PlayerTextDrawShow(playerid, MHRPTD[playerid][i]);
             }
             if(CompassTimer[playerid])
             {

@@ -365,7 +365,7 @@ public CheckPlayerUCP(playerid, rcc)
 
 	for(new x = 0; x < 12; x ++)
 	{
-		PlayerTextDrawShow(playerid, LogoMHRP[playerid][x]);
+		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}
 	
 	new frmxtdialog[255];
