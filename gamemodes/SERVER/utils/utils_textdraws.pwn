@@ -68,6 +68,8 @@ new Text: ClothesSelect[84];
 new PlayerText: ConfirmBuyTD[MAX_PLAYERS][8];
 new PlayerText: FishInfo[MAX_PLAYERS][18];
 new PlayerText: NambangBatuTD[MAX_PLAYERS][12];
+new PlayerText: KillTD[MAX_PLAYERS][4];
+new KillTDTimer[MAX_PLAYERS];
 
 CreatePlayerTextDraws(playerid)
 {
@@ -4526,6 +4528,70 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][29], 150);
 	PlayerTextDrawFont(playerid, LoginTD[playerid][29], 1);
 	PlayerTextDrawSetProportional(playerid, LoginTD[playerid][29], 1);
+
+	// KillTD - Kill notification textdraw
+	KillTD[playerid][0] = CreatePlayerTextDraw(playerid, 259.000000, 313.000000, "Preview_Model");
+	PlayerTextDrawFont(playerid, KillTD[playerid][0], 5);
+	PlayerTextDrawLetterSize(playerid, KillTD[playerid][0], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, KillTD[playerid][0], 112.500000, 150.000000);
+	PlayerTextDrawSetOutline(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawSetShadow(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawAlignment(playerid, KillTD[playerid][0], 1);
+	PlayerTextDrawColor(playerid, KillTD[playerid][0], -1);
+	PlayerTextDrawBackgroundColor(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawBoxColor(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawUseBox(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawSetProportional(playerid, KillTD[playerid][0], 1);
+	PlayerTextDrawSetSelectable(playerid, KillTD[playerid][0], 0);
+	PlayerTextDrawSetPreviewModel(playerid, KillTD[playerid][0], 19836);
+	PlayerTextDrawSetPreviewRot(playerid, KillTD[playerid][0], -89.000000, 0.000000, -20.000000, 1.000000);
+
+	KillTD[playerid][1] = CreatePlayerTextDraw(playerid, 283.000000, 352.000000, "Preview_Model");
+	PlayerTextDrawFont(playerid, KillTD[playerid][1], 5);
+	PlayerTextDrawLetterSize(playerid, KillTD[playerid][1], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, KillTD[playerid][1], 64.000000, 87.000000);
+	PlayerTextDrawSetOutline(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawSetShadow(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawAlignment(playerid, KillTD[playerid][1], 1);
+	PlayerTextDrawColor(playerid, KillTD[playerid][1], -1);
+	PlayerTextDrawBackgroundColor(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawBoxColor(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawUseBox(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawSetProportional(playerid, KillTD[playerid][1], 1);
+	PlayerTextDrawSetSelectable(playerid, KillTD[playerid][1], 0);
+	PlayerTextDrawSetPreviewModel(playerid, KillTD[playerid][1], 1254);
+	PlayerTextDrawSetPreviewRot(playerid, KillTD[playerid][1], 334.000000, 0.000000, -175.000000, 1.089998);
+
+	KillTD[playerid][2] = CreatePlayerTextDraw(playerid, 304.500000, 389.000000, "ld_beat:chit");
+	PlayerTextDrawFont(playerid, KillTD[playerid][2], 4);
+	PlayerTextDrawLetterSize(playerid, KillTD[playerid][2], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, KillTD[playerid][2], 8.500000, 10.500000);
+	PlayerTextDrawSetOutline(playerid, KillTD[playerid][2], 1);
+	PlayerTextDrawSetShadow(playerid, KillTD[playerid][2], 0);
+	PlayerTextDrawAlignment(playerid, KillTD[playerid][2], 1);
+	PlayerTextDrawColor(playerid, KillTD[playerid][2], -16776961);
+	PlayerTextDrawBackgroundColor(playerid, KillTD[playerid][2], 255);
+	PlayerTextDrawBoxColor(playerid, KillTD[playerid][2], 50);
+	PlayerTextDrawUseBox(playerid, KillTD[playerid][2], 1);
+	PlayerTextDrawSetProportional(playerid, KillTD[playerid][2], 1);
+	PlayerTextDrawSetSelectable(playerid, KillTD[playerid][2], 0);
+
+	KillTD[playerid][3] = CreatePlayerTextDraw(playerid, 319.500000, 389.000000, "ld_beat:chit");
+	PlayerTextDrawFont(playerid, KillTD[playerid][3], 4);
+	PlayerTextDrawLetterSize(playerid, KillTD[playerid][3], 0.600000, 2.000000);
+	PlayerTextDrawTextSize(playerid, KillTD[playerid][3], 8.500000, 10.500000);
+	PlayerTextDrawSetOutline(playerid, KillTD[playerid][3], 1);
+	PlayerTextDrawSetShadow(playerid, KillTD[playerid][3], 0);
+	PlayerTextDrawAlignment(playerid, KillTD[playerid][3], 1);
+	PlayerTextDrawColor(playerid, KillTD[playerid][3], -16776961);
+	PlayerTextDrawBackgroundColor(playerid, KillTD[playerid][3], 255);
+	PlayerTextDrawBoxColor(playerid, KillTD[playerid][3], 50);
+	PlayerTextDrawUseBox(playerid, KillTD[playerid][3], 1);
+	PlayerTextDrawSetProportional(playerid, KillTD[playerid][3], 1);
+	PlayerTextDrawSetSelectable(playerid, KillTD[playerid][3], 0);
+
+	KillTDTimer[playerid] = -1;
+
 	//emote menu
 	
 	EmoteMenu[playerid][0] = CreatePlayerTextDraw(playerid, 480.500, 100.000, "LD_BUM:blkdot");

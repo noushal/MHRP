@@ -1,3 +1,69 @@
+// Kill notification sounds
+#define SOUND_KILL_NORMAL       1057    // Normal kill sound
+#define SOUND_KILL_HEADSHOT     1085    // Headshot kill sound (more impactful)
+
+// Headshot tracking
+new LastHitWasHeadshot[MAX_PLAYERS];
+
+forward HideKillTD(playerid);
+public HideKillTD(playerid)
+{
+    if(!IsPlayerConnected(playerid)) return 0;
+    for(new i = 0; i < 4; i++)
+    {
+        PlayerTextDrawHide(playerid, KillTD[playerid][i]);
+    }
+    KillTDTimer[playerid] = -1;
+    return 1;
+}
+
+stock ShowKillTD(playerid, bool:isHeadshot = false)
+{
+    if(!IsPlayerConnected(playerid)) return 0;
+
+    // Kill any existing timer
+    if(KillTDTimer[playerid] != -1)
+    {
+        KillTimer(KillTDTimer[playerid]);
+        KillTDTimer[playerid] = -1;
+    }
+
+    // Show the KillTD
+    for(new i = 0; i < 4; i++)
+    {
+        PlayerTextDrawShow(playerid, KillTD[playerid][i]);
+    }
+
+    // Play appropriate sound
+    if(isHeadshot)
+    {
+        PlayerPlaySound(playerid, SOUND_KILL_HEADSHOT, 0.0, 0.0, 0.0);
+    }
+    else
+    {
+        PlayerPlaySound(playerid, SOUND_KILL_NORMAL, 0.0, 0.0, 0.0);
+    }
+
+    // Set timer to hide after 2 seconds
+    KillTDTimer[playerid] = SetTimerEx("HideKillTD", 2000, false, "i", playerid);
+    return 1;
+}
+
+// Hook OnPlayerGiveDamage to track headshots
+hook OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
+{
+    // Bodypart 9 = Head
+    if(bodypart == 9)
+    {
+        LastHitWasHeadshot[playerid] = 1;
+    }
+    else
+    {
+        LastHitWasHeadshot[playerid] = 0;
+    }
+    return 1;
+}
+
 forward TambahJamFivEm();
 public TambahJamFivEm()
 {

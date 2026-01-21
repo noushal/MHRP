@@ -2950,6 +2950,14 @@ public OnPlayerDeath(playerid, killerid, reason)
     if (!AccountData[playerid][pSpawned])
         return 0;
 
+    // Show KillTD to the killer with appropriate sound
+    if(killerid != INVALID_PLAYER_ID && IsPlayerConnected(killerid))
+    {
+        new bool:wasHeadshot = (LastHitWasHeadshot[killerid] == 1);
+        ShowKillTD(killerid, wasHeadshot);
+        LastHitWasHeadshot[killerid] = 0; // Reset for next kill
+    }
+
     foreach (new i : Player) if (IsPlayerConnected(i))
         {
             if (AccountData[i][pAdmin] > 0 && AccountData[i][pTheStars] > 0)
@@ -3593,21 +3601,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     if (newkeys & KEY_JUMP && !(oldkeys & KEY_JUMP) && GetPlayerSpecialAction(playerid) == SPECIAL_ACTION_CUFFED && !AccountData[playerid][pInjured])
     {
         ApplyAnimation(playerid, "GYMNASIUM", "gym_jog_falloff", 4.1, 0, 1, 1, 0, 0);
-    }
-    if((newkeys & KEY_JUMP) && !IsPlayerInAnyVehicle(playerid))
-    {
-        JoueurAppuieJump[playerid] ++;
-        SetTimerEx("AppuiePasJump", 4000, false, "i", playerid);
-
-        if(JoueurAppuieJump[playerid] == 3)
-        {
-            new Float: POS[3];
-			GetPlayerPos(playerid, POS[0], POS[1], POS[2]);
-			SetPlayerPos(playerid, POS[0], POS[1], POS[2] - 0.2);
-			ApplyAnimationEx(playerid, "PED", "FALL_collapse", 4.1, 0, 1, 0, 0, 0, 1); // applies the fallover animation
-			PlayerPlayNearbySound(playerid, 1163);
-			JoueurAppuieJump[playerid] = 0;
-        }
     }
     if (newkeys & KEY_YES && AccountData[playerid][pInjured])
     {
