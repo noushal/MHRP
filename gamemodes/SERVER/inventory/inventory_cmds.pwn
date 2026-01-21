@@ -1817,7 +1817,7 @@ stock ShowInventory(playerid)
 
 	new str[256], str2[256], string[256];//, quantitybar;  Arch warning fix
     AccountData[playerid][pAmountInv] = 0;
-    for(new i = 0; i < 12; i++)
+    for(new i = 0; i < 3; i++)
     {
     	PlayerTextDrawHide(playerid, MHRPTD[playerid][i]);
     }
@@ -1911,7 +1911,7 @@ stock Inventory_Close(playerid)
     }
     AccountData[playerid][pBukaWarung] = 0;
     AccountData[playerid][pBukaElektronik] = 0;
-    for(new i = 0; i < 12; i++)
+    for(new i = 0; i < 3; i++)
     {
     	PlayerTextDrawShow(playerid, MHRPTD[playerid][i]);
     }

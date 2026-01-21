@@ -108,7 +108,7 @@ forward CheckCharacters(playerid);
 public CheckCharacters(playerid)
 {
 	new query[256];
-	mysql_format(g_SQL, query, sizeof(query), "SELECT `Char_Name`, `Char_Skin`, `Char_Age`, `Char_Money` FROM `player_characters` WHERE `Char_UCP`= '%s' LIMIT %d;", AccountData[playerid][pUCP], MAX_CHARS + AccountData[playerid][pExtraChar]);
+	mysql_format(g_SQL, query, sizeof(query), "SELECT `Char_Name`, `Char_Skin`, `Char_Age`, `Char_Money` FROM `player_characters` WHERE `Char_UCP`= '%s' LIMIT %d;", AccountData[playerid][pUCP], AccountData[playerid][pCharSlots]);
 	mysql_tquery(g_SQL, query, "LoadCharacter", "d", playerid);
 	return 1;
 }
@@ -141,6 +141,9 @@ stock ShowCharacterList(playerid)
 	new str[32];
 	new totalChar = 0;
 	new slotText[120];
+	new charSlots = AccountData[playerid][pCharSlots];
+
+	// Slot 1 (Left) - always available
 	if(PlayerChar[playerid][0][0] != EOS)
 	{
 		format(str, sizeof(str), "%s", PlayerChar[playerid][0]);
@@ -154,38 +157,77 @@ stock ShowCharacterList(playerid)
 		PlayerTextDrawSetString(playerid, Character_Select[playerid][12], "Create");
 	}
 
-	if(PlayerChar[playerid][1][0] != EOS)
+	// Slot 2 (Right) - only if charSlots >= 2
+	if(charSlots >= 2)
 	{
-		format(str, sizeof(str), "%s", PlayerChar[playerid][1]);
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][29], str); // The string is a player name, which is not translatable.
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Spawn");
-		totalChar++;
+		if(PlayerChar[playerid][1][0] != EOS)
+		{
+			format(str, sizeof(str), "%s", PlayerChar[playerid][1]);
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][29], str);
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Spawn");
+			totalChar++;
+		}
+		else
+		{
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][29], "Create Character");
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Create");
+		}
 	}
-	else
+
+	// Slot 3 (Middle) - only if charSlots >= 3
+	if(charSlots >= 3)
 	{
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][29], "Create Character");
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Create");
+		if(PlayerChar[playerid][2][0] != EOS)
+		{
+			format(str, sizeof(str), "%s", PlayerChar[playerid][2]);
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][37], str);
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Spawn");
+			totalChar++;
+		}
+		else
+		{
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][37], "Create Character");
+			PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Create");
+		}
 	}
-	
-	if(PlayerChar[playerid][2][0] != EOS)
-	{
-		format(str, sizeof(str), "%s", PlayerChar[playerid][2]);
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][37], str); // The string is a player name, which is not translatable.
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Spawn");
-		totalChar++;
-	}
-	else
-	{
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][37], "Create Character");
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Create");
-	}
-    format(slotText, sizeof(slotText), "%d/%d CHARACTERS", totalChar, MAX_CHARS);
+
+    format(slotText, sizeof(slotText), "%d/%d CHARACTERS", totalChar, charSlots);
     PlayerTextDrawSetString(playerid, Character_Select[playerid][11], slotText);
-    PlayerTextDrawShow(playerid, Character_Select[playerid][11]);
-	forex(i, 46)
-	{
-		PlayerTextDrawShow(playerid, Character_Select[playerid][i]);
-	}
+
+    // Show common textdraws (always visible)
+    new commonTDs[] = {0, 1, 2, 10, 11, 31, 32, 33};
+    for(new i = 0; i < sizeof(commonTDs); i++)
+    {
+    	PlayerTextDrawShow(playerid, Character_Select[playerid][commonTDs[i]]);
+    }
+
+    // Slot 1 textdraws (Left) - always shown
+    new slot1TDs[] = {3, 4, 7, 8, 9, 12, 14, 15, 16, 17, 18, 19, 30};
+    for(new i = 0; i < sizeof(slot1TDs); i++)
+    {
+    	PlayerTextDrawShow(playerid, Character_Select[playerid][slot1TDs[i]]);
+    }
+
+    // Slot 2 textdraws (Right) - shown if charSlots >= 2
+    if(charSlots >= 2)
+    {
+    	new slot2TDs[] = {5, 6, 13, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29};
+    	for(new i = 0; i < sizeof(slot2TDs); i++)
+    	{
+    		PlayerTextDrawShow(playerid, Character_Select[playerid][slot2TDs[i]]);
+    	}
+    }
+
+    // Slot 3 textdraws (Middle) - shown if charSlots >= 3
+    if(charSlots >= 3)
+    {
+    	new slot3TDs[] = {34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45};
+    	for(new i = 0; i < sizeof(slot3TDs); i++)
+    	{
+    		PlayerTextDrawShow(playerid, Character_Select[playerid][slot3TDs[i]]);
+    	}
+    }
+
 	SelectTextDraw(playerid, COLOR_SYNTAX);
 	return 1;
 }
@@ -363,7 +405,7 @@ public CheckPlayerUCP(playerid, rcc)
 	if(rcc != g_RaceCheck[playerid]) return KickEx(playerid);
 	DoubleUCPChecker(playerid);
 
-	for(new x = 0; x < 12; x ++)
+	for(new x = 0; x < 3; x ++)
 	{
 		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}
@@ -374,6 +416,9 @@ public CheckPlayerUCP(playerid, rcc)
 		cache_get_field_content(0, "password", AccountData[playerid][pPassword], 65);
 		cache_get_field_content(0, "salt", AccountData[playerid][pSalt], 65);
 		AccountData[playerid][pVerifyCode] = cache_get_field_int(0, "verifycode");
+		AccountData[playerid][pCharSlots] = cache_get_field_int(0, "char_slots");
+		if(AccountData[playerid][pCharSlots] < 1) AccountData[playerid][pCharSlots] = 1;
+		if(AccountData[playerid][pCharSlots] > 3) AccountData[playerid][pCharSlots] = 3;
 
 		if(!Blacklist_Check(playerid, "name", AccountData[playerid][pUCP]))
 		{

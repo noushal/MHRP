@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.1deb3
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Waktu pembuatan: 23 Agu 2025 pada 16.31
--- Versi server: 10.4.32-MariaDB
--- Versi PHP: 8.1.25
+-- Host: localhost:3306
+-- Generation Time: Jan 21, 2026 at 06:01 AM
+-- Server version: 10.11.13-MariaDB-0ubuntu0.24.04.1
+-- PHP Version: 8.3.27
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `dbnexodus`
+-- Database: `s68_mhrp`
 --
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `actors`
+-- Table structure for table `actors`
 --
 
 CREATE TABLE `actors` (
@@ -41,7 +41,7 @@ CREATE TABLE `actors` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `actors`
+-- Dumping data for table `actors`
 --
 
 INSERT INTO `actors` (`ID`, `Skin`, `Anim`, `PosX`, `PosY`, `PosZ`, `PosA`, `Name`, `World`, `Interior`) VALUES
@@ -59,7 +59,7 @@ INSERT INTO `actors` (`ID`, `Skin`, `Anim`, `PosX`, `PosY`, `PosZ`, `PosA`, `Nam
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `adminlogs`
+-- Table structure for table `adminlogs`
 --
 
 CREATE TABLE `adminlogs` (
@@ -71,15 +71,15 @@ CREATE TABLE `adminlogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `adminlogs`
+-- Dumping data for table `adminlogs`
 --
 
 INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /addhouse dengan type rumah  id 0.', '2025-07-10 18:40:46'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan CMD /addgarkot dengan ID: 0 - GARASI UMUM', '2025-07-10 18:42:43'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - BRIPDA.', '2025-07-10 19:05:48'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AKPB.', '2025-07-10 19:07:35'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - JENDPOL.', '2025-07-10 19:07:48'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - BRIPDA.', '2025-07-10 19:05:48'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AKPB.', '2025-07-10 19:07:35'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - JENDPOL.', '2025-07-10 19:07:48'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setvip No VIP 0 hari kepada akun Angga_Ali.', '2025-07-10 19:09:48'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setvip {FF0000}Rangers RED 0 hari kepada akun Angga_Ali.', '2025-07-10 19:10:38'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan CMD /addgarkot dengan ID: 0 - GARASI UMUM', '2025-07-10 20:19:42'),
@@ -87,7 +87,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-12 06:54:49'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-12 06:54:54'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-12 06:54:58'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AKPB.', '2025-07-12 06:55:09'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AKPB.', '2025-07-12 06:55:09'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Pemerintah - .', '2025-07-12 06:55:15'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction EMS Kota - Deputy Director Generala.', '2025-07-12 06:55:25'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-12 07:09:27'),
@@ -107,15 +107,15 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(20 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-14 01:01:07'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Angga_Ali.', '2025-07-14 01:02:29'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-14 01:02:48'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AKPB.', '2025-07-15 00:04:55'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AKPB.', '2025-07-15 00:04:55'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-15 00:05:48'),
-('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Police - KOMJEN.', '2025-07-15 00:05:50'),
+('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Kepolisian - KOMJEN.', '2025-07-15 00:05:50'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Warga - Warga.', '2025-07-15 00:07:14'),
-('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Police - AKPB.', '2025-07-15 00:17:10'),
+('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Kepolisian - AKPB.', '2025-07-15 00:17:10'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(10 ammo) kepada akun dengan nama Angga_Ali.', '2025-07-15 00:17:25'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(10 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-15 00:17:31'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Police - AKPB.', '2025-07-15 00:18:11'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AKPB.', '2025-07-15 00:18:25'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Kepolisian - AKPB.', '2025-07-15 00:18:11'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AKPB.', '2025-07-15 00:18:25'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(10 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-15 00:20:32'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Silenced Pistol(10 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-15 00:24:48'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-15 00:35:47'),
@@ -135,7 +135,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Pemerintah - .', '2025-07-15 00:51:46'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Pemerintah - Gubernur.', '2025-07-15 00:51:54'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Pemerintah - Gubernur.', '2025-07-15 00:52:36'),
-('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Police - AKP.', '2025-07-15 00:54:10'),
+('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Kepolisian - AKP.', '2025-07-15 00:54:10'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Angga_Ali.', '2025-07-15 01:24:11'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-15 01:24:16'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(50 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-15 20:06:07'),
@@ -164,10 +164,10 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Pemerintah - .', '2025-07-16 07:18:49'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Pemerintah - Wakil Gubernur.', '2025-07-16 07:18:52'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Pemerintah - Gubernur.', '2025-07-16 07:18:57'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - KOMPOL.', '2025-07-16 07:30:45'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - AKPB.', '2025-07-16 07:30:50'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - KOMJEN.', '2025-07-16 07:30:55'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - JENDPOL.', '2025-07-16 07:30:58'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - KOMPOL.', '2025-07-16 07:30:45'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - AKPB.', '2025-07-16 07:30:50'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - KOMJEN.', '2025-07-16 07:30:55'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - JENDPOL.', '2025-07-16 07:30:58'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Bayu_Rahman.', '2025-07-16 16:41:58'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-16 19:21:25'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setitem lockpick(1 amount) kepada pemain Frank_Cortez.', '2025-07-16 19:26:07'),
@@ -202,7 +202,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /makepv membuat Vehicle Infernus dan diberikan kepada Frank_Cortez.', '2025-07-16 21:50:33'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-16 22:13:18'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-17 01:27:48'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - BRIPDA.', '2025-07-17 01:36:51'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - BRIPDA.', '2025-07-17 01:36:51'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Pemerintah - Magang.', '2025-07-17 01:36:55'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction EMS Kota - Training.', '2025-07-17 01:36:58'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Bengkel - Magang.', '2025-07-17 01:37:02'),
@@ -210,17 +210,17 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Tentara - JENDPOL.', '2025-07-17 01:37:10'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setadmin kepada Alexavier_Edelhard menjadi admin level 3.', '2025-07-17 01:38:00'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Pemerintah - .', '2025-07-17 01:38:36'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - AKPB.', '2025-07-17 01:38:41'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - AKPB.', '2025-07-17 01:38:41'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction EMS Kota - President Director.', '2025-07-17 01:44:56'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - IRJEN.', '2025-07-17 01:45:06'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - IRJEN.', '2025-07-17 01:45:06'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /makepv membuat Vehicle NRG-500 dan diberikan kepada Angga_Ali.', '2025-07-17 01:47:11'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan CMD /addgarkot dengan ID: 5 - GARKOT', '2025-07-17 01:48:04'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Warga - Warga.', '2025-07-17 01:58:13'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - BRIGJEN.', '2025-07-17 01:58:54'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - BRIGJEN.', '2025-07-17 01:58:54'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Alexavier_Edelhard.', '2025-07-17 02:00:40'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - JENDPOL.', '2025-07-17 02:13:24'),
-('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Police - JENDPOL.', '2025-07-17 02:15:03'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - BRIPDA.', '2025-07-17 02:17:43'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - JENDPOL.', '2025-07-17 02:13:24'),
+('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction Kepolisian - JENDPOL.', '2025-07-17 02:15:03'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - BRIPDA.', '2025-07-17 02:17:43'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(200 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-17 02:18:02'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Sawn-off Shotgun(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-17 02:22:38'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'menggunakan cmd /setmoney untuk Frank_Cortez dengan amount $1,000,000.', '2025-07-17 02:29:27'),
@@ -229,24 +229,24 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /deletepv mengDelete Vehicle vID: 14.', '2025-07-17 02:39:11'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /deletepv mengDelete Vehicle vID: 12.', '2025-07-17 02:39:13'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Colt 45(10 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-17 02:40:23'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Luzi_Xores menjadi Faction Police - BRIPTU.', '2025-07-17 02:55:47'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Police - JENDPOL.', '2025-07-18 00:32:56'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - JENDPOL.', '2025-07-18 00:33:08'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - BRIPDA.', '2025-07-18 00:35:15'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - BRIPTU.', '2025-07-18 00:35:22'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - BRIPKA.', '2025-07-18 00:35:24'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - AIPDA.', '2025-07-18 00:35:26'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - AIPTU.', '2025-07-18 00:35:28'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - IPDA.', '2025-07-18 00:35:30'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - IPTU.', '2025-07-18 00:35:33'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - AKP.', '2025-07-18 00:35:35'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - KOMPOL.', '2025-07-18 00:35:37'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - AKPB.', '2025-07-18 00:35:40'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - KOMBES.', '2025-07-18 00:35:43'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - BRIGJEN.', '2025-07-18 00:35:45'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - IRJEN.', '2025-07-18 00:35:48'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - KOMJEN.', '2025-07-18 00:35:51'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Police - JENDPOL.', '2025-07-18 00:35:53'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Luzi_Xores menjadi Faction Kepolisian - BRIPTU.', '2025-07-17 02:55:47'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Kepolisian - JENDPOL.', '2025-07-18 00:32:56'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - JENDPOL.', '2025-07-18 00:33:08'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - BRIPDA.', '2025-07-18 00:35:15'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - BRIPTU.', '2025-07-18 00:35:22'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - BRIPKA.', '2025-07-18 00:35:24'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - AIPDA.', '2025-07-18 00:35:26'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - AIPTU.', '2025-07-18 00:35:28'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - IPDA.', '2025-07-18 00:35:30'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - IPTU.', '2025-07-18 00:35:33'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - AKP.', '2025-07-18 00:35:35'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - KOMPOL.', '2025-07-18 00:35:37'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - AKPB.', '2025-07-18 00:35:40'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - KOMBES.', '2025-07-18 00:35:43'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - BRIGJEN.', '2025-07-18 00:35:45'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - IRJEN.', '2025-07-18 00:35:48'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - KOMJEN.', '2025-07-18 00:35:51'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Alexavier_Edelhard menjadi Faction Kepolisian - JENDPOL.', '2025-07-18 00:35:53'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction Pemerintah - Kepala Divisi.', '2025-07-18 00:36:35'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction EMS Kota - Komisi Disiplin.', '2025-07-18 00:36:40'),
 ('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Danzz_Venuzuelah menjadi Faction EMS Kota - Director of Scientific Affairs.', '2025-07-18 00:36:43'),
@@ -262,7 +262,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction EMS Kota - .', '2025-07-18 10:03:02'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction EMS Kota - .', '2025-07-18 10:03:03'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Frank_Cortez menjadi Faction EMS Kota - President Director.', '2025-07-18 10:03:05'),
-('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - KOMPOL.', '2025-07-18 20:40:39'),
+('Danzz_Venuzuelah', 'Patem', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - KOMPOL.', '2025-07-18 20:40:39'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}Junior Admin', 'Menarik uang milik Bayu_Rahman seamount $0.', '2025-07-20 01:09:41'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}Junior Admin', 'Menarik uang milik Bayu_Rahman seamount $0.', '2025-07-20 01:09:50'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}Junior Admin', 'Menarik uang milik Bayu_Rahman seamount $0.', '2025-07-20 01:10:01'),
@@ -321,33 +321,33 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(500 ammo) kepada akun dengan nama Angga_Ali.', '2025-07-26 03:42:26'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Warga - Warga.', '2025-07-26 03:51:59'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Warga - Warga.', '2025-07-26 03:52:09'),
-('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPDA.', '2025-07-26 03:52:13'),
+('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPDA.', '2025-07-26 03:52:13'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Desert Eagle(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-26 03:53:12'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan cmd /giveweap Silenced Pistol(100 ammo) kepada akun dengan nama Frank_Cortez.', '2025-07-26 03:54:46'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Warga - Warga.', '2025-07-26 03:54:49'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Warga - Warga.', '2025-07-26 03:54:54'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPDA.', '2025-07-26 03:55:19'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPDA.', '2025-07-26 03:55:19'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Pemerintah - Magang.', '2025-07-26 03:55:41'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction EMS Kota - Training.', '2025-07-26 03:55:53'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Pemerintah - Magang.', '2025-07-26 03:56:02'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPDA.', '2025-07-26 03:56:08'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPTU.', '2025-07-26 03:56:15'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPKA.', '2025-07-26 03:56:38'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - IPDA.', '2025-07-26 03:56:45'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPTU.', '2025-07-26 03:57:22'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPKA.', '2025-07-26 03:57:36'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - AIPDA.', '2025-07-26 03:57:42'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - AIPTU.', '2025-07-26 03:57:50'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - IPDA.', '2025-07-26 03:57:57'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - IPTU.', '2025-07-26 03:58:01'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - AKP.', '2025-07-26 03:58:06'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - KOMPOL.', '2025-07-26 03:58:12'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - AKPB.', '2025-07-26 03:58:18'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - KOMBES.', '2025-07-26 03:58:27'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - KOMBES.', '2025-07-26 04:06:24'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIGJEN.', '2025-07-26 04:06:32'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPDA.', '2025-07-26 03:56:08'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPTU.', '2025-07-26 03:56:15'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPKA.', '2025-07-26 03:56:38'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - IPDA.', '2025-07-26 03:56:45'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPTU.', '2025-07-26 03:57:22'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPKA.', '2025-07-26 03:57:36'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - AIPDA.', '2025-07-26 03:57:42'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - AIPTU.', '2025-07-26 03:57:50'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - IPDA.', '2025-07-26 03:57:57'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - IPTU.', '2025-07-26 03:58:01'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - AKP.', '2025-07-26 03:58:06'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - KOMPOL.', '2025-07-26 03:58:12'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - AKPB.', '2025-07-26 03:58:18'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - KOMBES.', '2025-07-26 03:58:27'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - KOMBES.', '2025-07-26 04:06:24'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIGJEN.', '2025-07-26 04:06:32'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /deletepv mengDelete Vehicle vID: 15.', '2025-07-26 04:19:54'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIPTU.', '2025-07-26 04:21:20'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIPTU.', '2025-07-26 04:21:20'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Pemerintah - Wakil Divisi.', '2025-07-26 04:21:30'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction EMS Kota - Komisi Disiplin.', '2025-07-26 04:23:15'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Transportasi - .', '2025-07-26 04:23:33'),
@@ -382,7 +382,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction EMS Kota - Komisi Disiplin.', '2025-07-26 05:09:37'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Pedagang - Wakil CEO.', '2025-07-26 05:10:11'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Tentara - Brigadir JENDPOL.', '2025-07-26 05:20:42'),
-('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Police - BRIGJEN.', '2025-07-26 05:21:09'),
+('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /setfaction kepada Bayu_Rahman menjadi Faction Kepolisian - BRIGJEN.', '2025-07-26 05:21:09'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /givemoneyall dengan amount $10,000.', '2025-07-26 05:31:18'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /givemoneyall dengan amount $10,000.', '2025-07-26 05:31:23'),
 ('Bayu_Rahman', 'tiketwe', '{FF0000}High Admin', 'Menggunakan cmd /givemoneyall dengan amount $10,000.', '2025-07-26 05:31:28'),
@@ -708,18 +708,32 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /edithouse [delete] pada House ID: 1.', '2025-08-14 16:24:36'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Pemerintah - Kepala Divisi.', '2025-08-20 08:42:31'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction EMS Kota - Komisi Disiplin.', '2025-08-20 08:42:36'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AIPTU.', '2025-08-20 08:42:40'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AIPTU.', '2025-08-20 08:42:40'),
 ('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /setadmin kepada Riki_Hanaoka menjadi admin level 5.', '2025-08-23 17:36:48'),
 ('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /setadmin kepada Riki_Hanaoka menjadi admin level 6.', '2025-08-23 17:42:59'),
 ('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /jail kepada pemain Angga_Ali selama 10 Minutes + $0 denda', '2025-08-23 17:48:36'),
 ('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /jail kepada pemain Riki_Hanaoka selama 10 Minutes + $0 denda', '2025-08-23 17:49:03'),
 ('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /jail kepada pemain Angga_Ali selama 10 Minutes + $0 denda', '2025-08-23 21:27:07'),
-('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Police - AKP.', '2025-08-23 21:27:29');
+('Angga_Ali', 'Anggara', '{FFB5C5}Developer Magang', 'Menggunakan cmd /setfaction kepada Angga_Ali menjadi Faction Kepolisian - AKP.', '2025-08-23 21:27:29'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 0.', '2026-01-12 16:25:06'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 1.', '2026-01-12 16:25:09'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 2.', '2026-01-12 16:25:11'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 3.', '2026-01-12 16:25:13'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 4.', '2026-01-12 16:25:16'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 5.', '2026-01-12 16:25:18'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 6.', '2026-01-12 16:25:20'),
+('Vesham_Op', 'VENOM', '{FF0000}Founder', 'Used cmd /setadmin on W_Waxx to set admin level to 6.', '2026-01-12 16:25:28'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'Used cmd /givemoney on W_Waxx with the amount of $10,000,000.', '2026-01-12 16:29:56'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'Used cmd /makepv to create vehicle Sultan and gave it to Idk_See.', '2026-01-14 08:24:31'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'Used cmd /setadmin on Oggy_LLV to set admin level to 5.', '2026-01-16 16:02:47'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'Used cmd /setadmin on Drax_Admin to set admin level to 6.', '2026-01-16 16:57:08'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'Used cmd /setadmin on Phynix_Henrik to set admin level to 6.', '2026-01-16 16:57:38'),
+('Idk_See', 'IKKA', '{FF0000}Founder', 'used cmd /setmoney on Idk_See with the amount of $10,000,000.', '2026-01-19 08:05:20');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `arrestrecord`
+-- Table structure for table `arrestrecord`
 --
 
 CREATE TABLE `arrestrecord` (
@@ -732,7 +746,7 @@ CREATE TABLE `arrestrecord` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `atms`
+-- Table structure for table `atms`
 --
 
 CREATE TABLE `atms` (
@@ -748,7 +762,7 @@ CREATE TABLE `atms` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `atms`
+-- Dumping data for table `atms`
 --
 
 INSERT INTO `atms` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `interior`, `world`) VALUES
@@ -757,7 +771,7 @@ INSERT INTO `atms` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `in
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `badside_brankas`
+-- Table structure for table `badside_brankas`
 --
 
 CREATE TABLE `badside_brankas` (
@@ -771,7 +785,7 @@ CREATE TABLE `badside_brankas` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `bengkel_brankas`
+-- Table structure for table `bengkel_brankas`
 --
 
 CREATE TABLE `bengkel_brankas` (
@@ -783,7 +797,7 @@ CREATE TABLE `bengkel_brankas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `bengkel_brankas`
+-- Dumping data for table `bengkel_brankas`
 --
 
 INSERT INTO `bengkel_brankas` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
@@ -794,7 +808,7 @@ INSERT INTO `bengkel_brankas` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `bike_rentals`
+-- Table structure for table `bike_rentals`
 --
 
 CREATE TABLE `bike_rentals` (
@@ -815,7 +829,7 @@ CREATE TABLE `bike_rentals` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `blacklist_players`
+-- Table structure for table `blacklist_players`
 --
 
 CREATE TABLE `blacklist_players` (
@@ -843,7 +857,7 @@ CREATE TABLE `blacklist_players` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `blacklist_players`
+-- Dumping data for table `blacklist_players`
 --
 
 INSERT INTO `blacklist_players` (`PID`, `PoliceIssuer`, `PoliceIssuerRank`, `PoliceReason`, `PoliceDuration`, `PemerintahIssuer`, `PemerintahIssuerRank`, `PemerintahReason`, `PemerintahDuration`, `EMSIssuer`, `EMSIssuerRank`, `EMSReason`, `EMSDuration`, `BengkelIssuer`, `BengkelIssuerRank`, `BengkelReason`, `BengkelDuration`, `PedagangIssuer`, `PedagangIssuerRank`, `PedagangReason`, `PedagangDuration`) VALUES
@@ -893,12 +907,22 @@ INSERT INTO `blacklist_players` (`PID`, `PoliceIssuer`, `PoliceIssuerRank`, `Pol
 (1034, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
 (1035, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
 (1036, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
-(1037, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0);
+(1037, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1038, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1039, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1040, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1041, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1042, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1043, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1044, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1045, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1046, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0),
+(1047, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0, '', '', '', 0);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `brankas_bengkel`
+-- Table structure for table `brankas_bengkel`
 --
 
 CREATE TABLE `brankas_bengkel` (
@@ -910,7 +934,7 @@ CREATE TABLE `brankas_bengkel` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `brankas_ems`
+-- Table structure for table `brankas_ems`
 --
 
 CREATE TABLE `brankas_ems` (
@@ -922,7 +946,7 @@ CREATE TABLE `brankas_ems` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `brankas_ems`
+-- Dumping data for table `brankas_ems`
 --
 
 INSERT INTO `brankas_ems` (`id`, `moneysamd`, `medkit`, `pillstress`, `bandage`) VALUES
@@ -931,7 +955,7 @@ INSERT INTO `brankas_ems` (`id`, `moneysamd`, `medkit`, `pillstress`, `bandage`)
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `brankas_gojek`
+-- Table structure for table `brankas_gojek`
 --
 
 CREATE TABLE `brankas_gojek` (
@@ -940,7 +964,7 @@ CREATE TABLE `brankas_gojek` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `brankas_gojek`
+-- Dumping data for table `brankas_gojek`
 --
 
 INSERT INTO `brankas_gojek` (`id`, `moneygojek`) VALUES
@@ -949,7 +973,7 @@ INSERT INTO `brankas_gojek` (`id`, `moneygojek`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `brankas_lounges`
+-- Table structure for table `brankas_lounges`
 --
 
 CREATE TABLE `brankas_lounges` (
@@ -974,7 +998,7 @@ CREATE TABLE `brankas_lounges` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `brankas_lounges`
+-- Dumping data for table `brankas_lounges`
 --
 
 INSERT INTO `brankas_lounges` (`id`, `sambal`, `beras`, `gula`, `garam`, `ikan`, `ayamfillet`, `susuolahan`, `airmineral`, `nasigoreng`, `bakso`, `nasipecel`, `buburpedas`, `susufresh`, `esteh`, `kopikenangan`, `cochomatcha`, `moneypedagang`) VALUES
@@ -983,7 +1007,7 @@ INSERT INTO `brankas_lounges` (`id`, `sambal`, `beras`, `gula`, `garam`, `ikan`,
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `brankas_police`
+-- Table structure for table `brankas_police`
 --
 
 CREATE TABLE `brankas_police` (
@@ -992,7 +1016,7 @@ CREATE TABLE `brankas_police` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `brankas_police`
+-- Dumping data for table `brankas_police`
 --
 
 INSERT INTO `brankas_police` (`id`, `sapdmoney`) VALUES
@@ -1002,7 +1026,7 @@ INSERT INTO `brankas_police` (`id`, `sapdmoney`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `bulletin`
+-- Table structure for table `bulletin`
 --
 
 CREATE TABLE `bulletin` (
@@ -1016,7 +1040,7 @@ CREATE TABLE `bulletin` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `business`
+-- Table structure for table `business`
 --
 
 CREATE TABLE `business` (
@@ -1047,7 +1071,7 @@ CREATE TABLE `business` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `buttons`
+-- Table structure for table `buttons`
 --
 
 CREATE TABLE `buttons` (
@@ -1081,7 +1105,7 @@ CREATE TABLE `buttons` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `buttons`
+-- Dumping data for table `buttons`
 --
 
 INSERT INTO `buttons` (`ID`, `Faction`, `Faction2`, `Family`, `Owner`, `DoorModel`, `World`, `Interior`, `Speed`, `ButtonX`, `ButtonY`, `ButtonZ`, `ButtonRX`, `ButtonRY`, `ButtonRZ`, `DoorCX`, `DoorCY`, `DoorCZ`, `DoorCRX`, `DoorCRY`, `DoorCRZ`, `DoorOX`, `DoorOY`, `DoorOZ`, `DoorORX`, `DoorORY`, `DoorORZ`) VALUES
@@ -1102,7 +1126,7 @@ INSERT INTO `buttons` (`ID`, `Faction`, `Faction2`, `Family`, `Owner`, `DoorMode
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `capres`
+-- Table structure for table `capres`
 --
 
 CREATE TABLE `capres` (
@@ -1115,7 +1139,7 @@ CREATE TABLE `capres` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `charges`
+-- Table structure for table `charges`
 --
 
 CREATE TABLE `charges` (
@@ -1130,7 +1154,7 @@ CREATE TABLE `charges` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `clothes_wardrobe`
+-- Table structure for table `clothes_wardrobe`
 --
 
 CREATE TABLE `clothes_wardrobe` (
@@ -1186,7 +1210,7 @@ CREATE TABLE `clothes_wardrobe` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `contacts`
+-- Table structure for table `contacts`
 --
 
 CREATE TABLE `contacts` (
@@ -1200,7 +1224,7 @@ CREATE TABLE `contacts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `contacts`
+-- Dumping data for table `contacts`
 --
 
 INSERT INTO `contacts` (`ID`, `contactID`, `contactName`, `contactNumber`, `contactOwner`, `contactUnread`, `contactBlocked`) VALUES
@@ -1212,7 +1236,7 @@ INSERT INTO `contacts` (`ID`, `contactID`, `contactName`, `contactNumber`, `cont
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `crimebroadcast`
+-- Table structure for table `crimebroadcast`
 --
 
 CREATE TABLE `crimebroadcast` (
@@ -1223,7 +1247,7 @@ CREATE TABLE `crimebroadcast` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `crimebroadcast`
+-- Dumping data for table `crimebroadcast`
 --
 
 INSERT INTO `crimebroadcast` (`ID`, `Date`, `Text`, `Sender`) VALUES
@@ -1236,8 +1260,8 @@ INSERT INTO `crimebroadcast` (`ID`, `Date`, `Text`, `Sender`) VALUES
 (1, '2024-07-19 23:45:41', 'UUD 3.1 3.4 3.5 4.4 4.5 5.1 5.4 5.9 6.9 SIAGA 3', 'Arga Alvino'),
 (1, '2024-07-20 10:38:22', 'test', 'Ardian Siregar'),
 (1, '2024-07-24 21:58:50', 'SIAGA 2 DIDAERAH IDLEWOOD KAMI NYATAKAN, TERIMAKASIH.', 'Bagio Pattinson'),
-(1, '2024-07-25 16:01:40', 'PENGANCAMAN KEPADA PETUGAS Police', 'Sukri Marsudi'),
-(1, '2024-08-03 22:10:53', 'WARGA HARAP MENJAUH DARI ROMBONGAN Police or AKAN KAMI TINDAK TEGASS', 'Bagio Pattinson'),
+(1, '2024-07-25 16:01:40', 'PENGANCAMAN KEPADA PETUGAS KEPOLISIAN', 'Sukri Marsudi'),
+(1, '2024-08-03 22:10:53', 'WARGA HARAP MENJAUH DARI ROMBONGAN KEPOLISIAN or AKAN KAMI TINDAK TEGASS', 'Bagio Pattinson'),
 (1, '2024-08-20 21:08:14', 'senjata ilegal dan penembakan', 'Alvian Mahesa'),
 (1, '2024-08-22 21:54:48', '4.4,5.1,6.0', 'Partolo Dininggrat'),
 (1, '2024-08-22 21:59:34', '4.4', 'Zevanya Atmadewa'),
@@ -1252,7 +1276,7 @@ INSERT INTO `crimebroadcast` (`ID`, `Date`, `Text`, `Sender`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `criminallogs`
+-- Table structure for table `criminallogs`
 --
 
 CREATE TABLE `criminallogs` (
@@ -1263,7 +1287,7 @@ CREATE TABLE `criminallogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `criminallogs`
+-- Dumping data for table `criminallogs`
 --
 
 INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
@@ -1306,14 +1330,14 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (551, 'Gibran_Vanitas', 'BERADA DI ZONA PEPERANGAN DAN MEMBAWA MARIJUANA KANABIS [14/2/2024]', '2024-02-14 23:12:51'),
 (4849, 'Icang_Notowijoyo', 'PENEMBAKAN ANTAR KELOMPOK, KEPEMILIKAN SENJATA ILEGAL 14/02/2024', '2024-02-14 23:15:16'),
 (18104, 'Gibran_Vanitas', 'PEPERANGAN ANTAR KELOMPOK MEMILIKI SENJATA ILEGAL [14/2/2024]', '2024-02-14 23:21:11'),
-(4689, 'Arwin_Chandrawinata', 'Penembakan Terhadap Anggota Police ', '2024-02-14 23:40:58'),
+(4689, 'Arwin_Chandrawinata', 'Penembakan Terhadap Anggota Kepolisian ', '2024-02-14 23:40:58'),
 (1389, 'Arwin_Chandrawinata', 'Penembakan Terhadap Petugas ', '2024-02-14 23:43:31'),
 (12179, 'Bagio_Diningrat', 'Peperangan antar kelompok & membawa senjata laras pendek', '2024-02-14 23:47:35'),
 (11887, 'Andi_Setiawan', 'PEMBEGALAN', '2024-02-14 23:52:25'),
 (3524, 'Soni_Purnomo', 'SENJATA M4 MP5 15 FEBUARI 2024', '2024-02-15 00:09:46'),
 (21512, 'Hadi_Adhiwangsa', 'penembakan terhadap anggota 15-02-2024', '2024-02-15 00:35:45'),
-(18691, 'Gibran_Vanitas', 'MEMBAWA AK47 MENEMBAKI ANGOTA Police [15/2/2024]', '2024-02-15 00:37:06'),
-(2295, 'Gibran_Vanitas', 'MEMILIKI SENJATA ILEGAL MENEMBAKI ANGGOTA Police [15/2/2024]', '2024-02-15 00:46:48'),
+(18691, 'Gibran_Vanitas', 'MEMBAWA AK47 MENEMBAKI ANGOTA KEPOLISIAN [15/2/2024]', '2024-02-15 00:37:06'),
+(2295, 'Gibran_Vanitas', 'MEMILIKI SENJATA ILEGAL MENEMBAKI ANGGOTA KEPOLISIAN [15/2/2024]', '2024-02-15 00:46:48'),
 (15, 'Andi_Setiawan', 'MEMBAWA BARANG ILEGAL', '2024-02-15 01:12:23'),
 (3172, 'Andi_Setiawan', 'PEPERANGAN, MEMBAWA SENJATA ILEGAL', '2024-02-15 01:18:07'),
 (2296, 'Yanto_Koko', 'Pelaku Pembegalan dan Pemilikan Senjata', '2024-02-15 01:19:33'),
@@ -1338,7 +1362,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (12063, 'Rosid_Tjokronegoro', 'CARSTEAL', '2024-02-17 00:43:13'),
 (5658, 'Zidan_Rafly', 'kepemilikan senjata ilegal laras panjang', '2024-02-17 05:48:00'),
 (20397, 'Zidan_Rafly', 'penyanderaan kepada warga', '2024-02-17 07:02:48'),
-(17364, 'Zidan_Rafly', 'penembakan kepada petugas Police.', '2024-02-17 07:13:28'),
+(17364, 'Zidan_Rafly', 'penembakan kepada petugas kepolisian.', '2024-02-17 07:13:28'),
 (7623, 'Rosid_Tjokronegoro', 'PEPERANGAN ANTAR KELOMPOK', '2024-02-17 07:15:03'),
 (3970, 'Arwin_Chandrawinata', 'Peperangan ANntar kelompok, Dan Memiliki senjata api berupa dessert eagle', '2024-02-17 07:16:59'),
 (6316, 'Gibran_Vanitas', 'MEMBAWA SENJATA ILEGAL HIU PENYU [17/02/2024]', '2024-02-17 07:34:30'),
@@ -1352,7 +1376,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (16928, 'Gibran_Vanitas', 'MENJELEKAN NAMA INSTANSI [18-2-2024]', '2024-02-17 22:39:17'),
 (17218, 'Icang_Notowijoyo', 'MEMBAWA UANG RED', '2024-02-17 22:39:45'),
 (1037, 'Icang_Notowijoyo', 'MEMBAWA UANG RED 500K, KEPEMILIKAN SENJATA ILEGAL LARAS PENDEK, PEPERANGAN ANTAR KELOMPOK', '2024-02-17 23:02:51'),
-(5303, 'Icang_Notowijoyo', 'KEPEMILIKAN SENJATA ILEGAL, PEMBEGALAN WARGA, PENEMBAKAN TERHADAP ANGGOTA Police', '2024-02-17 23:47:59'),
+(5303, 'Icang_Notowijoyo', 'KEPEMILIKAN SENJATA ILEGAL, PEMBEGALAN WARGA, PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-02-17 23:47:59'),
 (356, 'Gibran_Vanitas', 'PEMBEGALAN TERHADAP WARGA MEMBAWA SENJATA ILEGAL MEMBAWA BARANG ILEGAL PENEMBAKAN TERHADAP ANGGOTA [18-2-2024]', '2024-02-18 00:00:22'),
 (2832, 'Zidan_Rafly', 'perampokan warung (bersandra)', '2024-02-18 06:50:19'),
 (5746, 'Yanto_Koko', 'Perampokan Warung dan Kepemilikan senjata Ilegal', '2024-02-18 06:50:57'),
@@ -1375,7 +1399,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (538, 'Baskara_Antariksa', 'Tindakan kriminal pembegalan berujung baku tembak hingga siaga 3.', '2024-02-20 07:40:19'),
 (23115, 'Nanang_Diningrat', 'SENGAJA/No SENGAJA BERADA DI TEMPAT PEPERANHGAN', '2024-02-20 07:40:46'),
 (8231, 'Andi_Setiawan', 'PEPERANGAN', '2024-02-20 07:45:48'),
-(1977, 'Rahmat_Agustian', 'penembakan terhadap anggota Police', '2024-02-20 07:46:59'),
+(1977, 'Rahmat_Agustian', 'penembakan terhadap anggota kepolisian', '2024-02-20 07:46:59'),
 (12479, 'Gibran_Vanitas', 'MEMBAWA AK 47 PEPERANGAN ANTAR KELOMPOK [20-2-2024]', '2024-02-20 07:49:32'),
 (17094, 'Nanang_Diningrat', 'kepemilikan senjata ilegal , membawa barang ilegal ', '2024-02-20 08:42:15'),
 (20811, 'Bagio_Diningrat', 'Kepemelikan senjata laras pendek, membawa narkotika', '2024-02-20 09:14:07'),
@@ -1456,7 +1480,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (6061, 'Arwin_Chandrawinata', 'Perampokan Wrung ', '2024-02-25 07:09:17'),
 (8155, 'Gibran_Vanitas', 'PERAMPOKAN WARUNG MULHOLAND ', '2024-02-25 07:10:20'),
 (18261, 'Paris_Zulfikar', 'Kepemilikan Senjata Ilegal,Berada di TKP peperangan', '2024-02-25 07:20:20'),
-(2847, 'Ipaayy_Sanjaya', 'peperangan dan penembakan kepada Police', '2024-02-25 07:26:30'),
+(2847, 'Ipaayy_Sanjaya', 'peperangan dan penembakan kepada kepolisian', '2024-02-25 07:26:30'),
 (12606, 'Panji_Simanjuntak', 'PERPERANGAN', '2024-02-25 07:28:43'),
 (5487, 'Ipaayy_Sanjaya', 'berada di tkp penembakan', '2024-02-25 07:39:55'),
 (12420, 'Baskara_Antariksa', 'Baku tembak antar kelompok.', '2024-02-25 07:42:35'),
@@ -1489,7 +1513,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (9361, 'Dika_Antamasena', 'Pelaku Perampokan Warung dan penyandraan warga 27/02', '2024-02-27 02:50:37'),
 (7865, 'Dika_Antamasena', 'Pelaku Perampokan warung dan penyandraan warga 27/02', '2024-02-27 02:54:14'),
 (3936, 'Panji_Simanjuntak', 'PEMBEGALAN, SHOOT FIRE ANGGOTA', '2024-02-27 06:22:11'),
-(1389, 'Ipaayy_Sanjaya', 'pembegalan dan penembakan kepada Police', '2024-02-27 06:29:10'),
+(1389, 'Ipaayy_Sanjaya', 'pembegalan dan penembakan kepada kepolisian', '2024-02-27 06:29:10'),
 (4451, 'Gara_Antamasena', '1.3 1.7 2.1 2.8 3.9 4.1 4.4 4.9', '2024-02-27 06:30:37'),
 (14319, 'Icang_Notowijoyo', 'KEPEMILIKAN SENJATA ILEGAL LARAS PANJANG, MEMBAWA BARANG ILEGAL', '2024-02-27 07:02:16'),
 (10125, 'Gibran_Vanitas', 'PEPERANGAN ANTAR KELOMPOK MEMBAWA DESERT EAGLE', '2024-02-27 07:32:13'),
@@ -1519,19 +1543,19 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (23055, 'Gara_Antamasena', '1.3 4.1 4.4 ', '2024-02-29 08:20:58'),
 (15494, 'Paris_Zulfikar', 'Berupaya melawan Petugas,Membawa Uang RED,No memkai atribut berkendara lengkap', '2024-02-29 08:30:36'),
 (22171, 'Nanang_Diningrat', 'PEMBEGALAN 29/02/2024', '2024-02-29 08:45:41'),
-(18089, 'Arwin_Chandrawinata', 'Melakukan Pembegalan Dan Perlawanan Terhadap Petugas Police', '2024-02-29 08:52:01'),
+(18089, 'Arwin_Chandrawinata', 'Melakukan Pembegalan Dan Perlawanan Terhadap Petugas Kepolisian', '2024-02-29 08:52:01'),
 (19242, 'Yanto_Koko', 'Melakukan pembegalan dan kepemilikan sejata ilegal 29/2/2024', '2024-02-29 08:53:40'),
-(2533, 'Yanto_Koko', 'Melakukan Peperangan dengan Police dan kepemilikan senjata ilegal 1/3/2024', '2024-02-29 10:22:19'),
+(2533, 'Yanto_Koko', 'Melakukan Peperangan dengan kepolisian dan kepemilikan senjata ilegal 1/3/2024', '2024-02-29 10:22:19'),
 (19157, 'Nanang_Diningrat', 'PEPERANGAN DAN PENEMBAKAN KE ANGGOTA  POLISI 29/02/2024', '2024-02-29 10:26:43'),
-(21863, 'Arwin_Chandrawinata', 'Melakukan Peperangan Setup terhadap Police Dan Membawa Senjata Type Dessert Eagle ', '2024-02-29 10:35:27'),
+(21863, 'Arwin_Chandrawinata', 'Melakukan Peperangan Setup terhadap Kepolisian Dan Membawa Senjata Type Dessert Eagle ', '2024-02-29 10:35:27'),
 (2150, 'Yanto_Koko', 'Melakukan peperangan dengan polisi dan kepemilikan senjata ilegal 1/3/2024', '2024-02-29 10:38:12'),
-(19808, 'Arwin_Chandrawinata', 'Melakukan Penembakan Setup Terhadap Police Dan Membawa Senjata Type Dessert Eagle ', '2024-02-29 10:42:31'),
+(19808, 'Arwin_Chandrawinata', 'Melakukan Penembakan Setup Terhadap Kepolisian Dan Membawa Senjata Type Dessert Eagle ', '2024-02-29 10:42:31'),
 (18074, 'Yanto_Koko', 'peperangan dengan polisi dan kepemilikan senjata 1/3/2024', '2024-02-29 10:45:15'),
-(683, 'Arwin_Chandrawinata', 'Melakukan Penembakan Setup Terhadap Police Dan Kepemilikan Senjata Type Dessert Eagle ', '2024-02-29 10:47:22'),
+(683, 'Arwin_Chandrawinata', 'Melakukan Penembakan Setup Terhadap Kepolisian Dan Kepemilikan Senjata Type Dessert Eagle ', '2024-02-29 10:47:22'),
 (1903, 'Elrosid_Syihab', 'SETUP PENEMBAKAN KE ANGGOTA KAPAL SF', '2024-02-29 10:47:53'),
 (2271, 'Elrosid_Syihab', 'SETUP PENEMBAKAN KE ANGGOTA KAPAL SF', '2024-02-29 10:49:02'),
 (1158, 'Yanto_Koko', 'Peperangan dengan polisi dan kepemilikan senjata 1/3/2024', '2024-02-29 10:49:49'),
-(7148, 'Alvano_Barendra', 'PEPERANGAN PENEMBAKAN KEPADA Police KEPEMILIKAN SENJATA API [ DE ]', '2024-02-29 11:02:03'),
+(7148, 'Alvano_Barendra', 'PEPERANGAN PENEMBAKAN KEPADA KEPOLISIAN KEPEMILIKAN SENJATA API [ DE ]', '2024-02-29 11:02:03'),
 (11831, 'Gibran_Vanitas', 'MENGEDARKAN SENJATA ILEGAL', '2024-02-29 23:53:19'),
 (1389, 'Paris_Zulfikar', 'PERAMPOKAN WARUNG,MEMILIKI SENJATA ILEGAL,PENYANDRAAN TERHADAP WARGA,PERLAWANAN TERHADAP POLISI', '2024-03-01 00:40:57'),
 (9689, 'Alvano_Barendra', 'PENYANDRAAN TERHADAP WARGA. KEPEMILIKAN SENJATA API [ DE ], PENEMBAKAN KEPADA PETUGAS', '2024-03-01 01:27:22'),
@@ -1577,7 +1601,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (23615, 'Icang_Notowijoyo', 'SIAGA 3', '2024-03-03 07:57:59'),
 (47, 'Icang_Notowijoyo', 'SIAGA 3', '2024-03-03 07:58:06'),
 (8863, 'Icang_Notowijoyo', 'SIAGA 3', '2024-03-03 07:58:10'),
-(5814, 'Yanto_Koko', 'Melakukan peperangan dan upaya melawan Police 3/3/2024', '2024-03-03 07:58:22'),
+(5814, 'Yanto_Koko', 'Melakukan peperangan dan upaya melawan kepolisian 3/3/2024', '2024-03-03 07:58:22'),
 (23082, 'Soni_Purnomo', 'TKP PEPERANGAN PELEBURAN SIAGA 3', '2024-03-03 07:58:57'),
 (13332, 'Elrosid_Syihab', 'siaga 3 paeleburan dan uranium', '2024-03-03 07:59:08'),
 (9273, 'Arwin_Chandrawinata', 'MELAKUKAN PEPERANGAN HINGGA SIAGA 3 ', '2024-03-03 08:02:27'),
@@ -1601,7 +1625,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (2596, 'Paris_Zulfikar', 'Berada di zona ilegal dan zon peperangan,upaya penghilangan barang bukti', '2024-03-04 08:42:03'),
 (14319, 'Alvano_Barendra', 'PENODONGAN TERHADAP PETUGAS', '2024-03-04 08:47:11'),
 (8231, 'Yanto_Koko', 'Melakukan peperangan dan kepemilikan senjata', '2024-03-04 08:53:51'),
-(21863, 'Gibran_Vanitas', 'PEMBEGALAN TERHADAP WARGA PENEMBAKAN TERHADAP Police MEMILIKI SENJATA ILEGAL', '2024-03-04 10:19:41'),
+(21863, 'Gibran_Vanitas', 'PEMBEGALAN TERHADAP WARGA PENEMBAKAN TERHADAP KEPOLISIAN MEMILIKI SENJATA ILEGAL', '2024-03-04 10:19:41'),
 (19269, 'Gibran_Vanitas', 'PEMBEGALAN TERHADAP WARGA, MEMILIKI SENJATA ILEGAL [DESERT EAGLE]', '2024-03-05 02:36:14'),
 (23353, 'Ipaayy_Sanjaya', 'berada di tkp peperangan antar kelompok', '2024-03-05 07:10:26'),
 (23652, 'Dwi_Satya', 'Penembakan terhadap warga', '2024-03-05 07:11:57'),
@@ -1674,7 +1698,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (24981, 'Nanang_Diningrat', 'MEMBAWA BARANG ILEGAL URANIUM ACD', '2024-03-11 23:30:56'),
 (24734, 'Nanang_Diningrat', 'MELAWAN PETUGAS KEPOLISISAN', '2024-03-12 00:00:13'),
 (3768, 'Abdul_Firmansyah', '[TANGGAL 12-03-2024] PASAL: 2.7 3.1 3.8 4.1 4.4', '2024-03-12 15:42:13'),
-(22080, 'Paris_Zulfikar', 'Memiliki Laras pendek,No memiliki lisensi senjata dari Police', '2024-03-12 22:00:14'),
+(22080, 'Paris_Zulfikar', 'Memiliki Laras pendek,No memiliki lisensi senjata dari kepolisian', '2024-03-12 22:00:14'),
 (14319, 'Alvano_Barendra', 'KEPEMILIKAN SENJATA LARAS PENDEK [ DISERT EAGLE ] ', '2024-03-13 11:41:05'),
 (25346, 'Gara_Antamasena', 'perampokan warung & memperlambat penyelidikan', '2024-03-13 21:48:44'),
 (902, 'Elrosid_Syihab', 'PEMBEGALAN', '2024-03-13 22:20:06'),
@@ -1756,7 +1780,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (5066, 'Gibran_Vanitas', 'PEPERANGAN ANTAR KELOMPOK MEMBAWA DESERT EAGLE', '2024-03-22 16:31:38'),
 (2296, 'Nanang_Diningrat', 'PEPERANGAN ANTAR KELOMPOK DI DAERAH RICHMAN', '2024-03-22 16:32:07'),
 (285, 'Sadewa_Mangkudjiwa', 'Melakukan Pembegalan 2.1', '2024-03-22 16:42:20'),
-(23014, 'Jamaludin_Sutrisno', 'pelaku pembegalan, dan penembakan terhadap Police', '2024-03-22 16:55:37'),
+(23014, 'Jamaludin_Sutrisno', 'pelaku pembegalan, dan penembakan terhadap kepolisian', '2024-03-22 16:55:37'),
 (25428, 'Gibran_Vanitas', 'BERADA DI TKP PEPERANGAN', '2024-03-22 23:22:44'),
 (1711, 'Joko_Samsudin', 'PEPERANGAN ANTAR KELOMPOK 22/03/2024', '2024-03-22 23:24:15'),
 (2370, 'Gara_Antamasena', 'MEMBAEWA KEVLAR', '2024-03-22 23:26:22'),
@@ -1805,7 +1829,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (2370, 'Joshua_Atmadja', 'PERAMPOKAN WARUNG MULHOLLAND', '2024-03-26 00:09:05'),
 (9717, 'Paris_Zulfikar', '3.2, 4.5, 5.3', '2024-03-26 00:09:23'),
 (9163, 'Paris_Zulfikar', '3.2, 4.5, 5.3', '2024-03-26 00:11:53'),
-(20328, 'Ikhsan_Susanto', 'pencemaran nama baik instansi Police', '2024-03-26 00:13:51'),
+(20328, 'Ikhsan_Susanto', 'pencemaran nama baik instansi kepolisian', '2024-03-26 00:13:51'),
 (2350, 'Gibran_Vanitas', 'PERAMPOKAN WARUNG MULHOLAND ', '2024-03-26 00:15:50'),
 (23615, 'Jojo_Marhudin', 'PENCEMARAN NAMA BAIK 1.5 1.6 3.9A ', '2024-03-26 15:58:28'),
 (8646, 'Gara_Antamasena', 'pembegalan dan membawa senjata ilegal', '2024-03-26 22:42:37'),
@@ -1814,7 +1838,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (21112, 'Arga_Alvino', 'Suspect Pembegalan', '2024-03-26 23:08:59'),
 (9316, 'Gara_Antamasena', 'peperangan antar kelompok & membawa senjata ilegal', '2024-03-26 23:23:52'),
 (13740, 'Arga_Alvino', 'Suspect Cars Steal ', '2024-03-26 23:47:51'),
-(24895, 'Gara_Antamasena', 'PELECEHAN NAMA BAIK Police', '2024-03-27 10:29:43'),
+(24895, 'Gara_Antamasena', 'PELECEHAN NAMA BAIK KEPOLISIAN', '2024-03-27 10:29:43'),
 (23913, 'Arga_Alvino', 'Pencemaran Nama Baik', '2024-03-27 23:00:30'),
 (23307, 'Arwin_Chandrawinata', 'Penjualan Kevlar Bandar ', '2024-03-28 00:46:16'),
 (902, 'Gibran_Vanitas', 'PERAMPOKAN WARUNG ANGLEPINE', '2024-03-28 13:38:02'),
@@ -1823,9 +1847,9 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (2690, 'Rizal_Pratama', 'PEMBEGALAN DAN SIAGA 3', '2024-03-28 16:56:02'),
 (4278, 'Arga_Alvino', 'Suspect Peperangan (Tak sengaja di tkp) ', '2024-03-28 23:00:35'),
 (5884, 'Samsudin_Nugraha', '4.1 ', '2024-03-28 23:07:38'),
-(18822, 'Samsudin_Nugraha', '4.1 KEPEMILIKAN SENJATA ILEGAL', '2024-03-28 23:08:21');
+(18822, 'Samsudin_Nugraha', '4.1 KEPEMILIKAN SENJATA ILEGAL', '2024-03-28 23:08:21'),
+(20751, 'Rizal_Pratama', 'PASAL : PEPERANGAN ANTAR KELOMPOK DAN MEMILIKI SENJATA ILLEGAL', '2024-03-28 23:13:35');
 INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
-(20751, 'Rizal_Pratama', 'PASAL : PEPERANGAN ANTAR KELOMPOK DAN MEMILIKI SENJATA ILLEGAL', '2024-03-28 23:13:35'),
 (23245, 'Alex_Kukuh', 'PEPERANGAN KELOMPOK DAN KEPEMILIKAN SENJATA ILLEGAL', '2024-03-28 23:23:02'),
 (8764, 'Nathan_Darmanto', 'Beradah di tkp penembakan ', '2024-03-29 17:37:00'),
 (19900, 'Sugeng_Darmono', 'Kepemilikan senjata api ilegal,No memiliki lisensi senjata,peperangan antar kelompok', '2024-03-29 17:38:43'),
@@ -1839,16 +1863,16 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (19160, 'Raden_Ambarita', '2.2 4.1 4.4 ', '2024-03-30 23:43:25'),
 (538, 'Rizal_Pratama', 'PEMBEGALAN DAN KEPEMILIKAN SENJATA ILLEGAL', '2024-03-30 23:58:28'),
 (2526, 'Raden_Ambarita', '1.3 1.9AA 2.1 3.9A 4.1 4.4 4.9', '2024-03-31 15:01:01'),
-(836, 'Jojo_Marhudin', 'PENEMBAKAN TERHADAP Police', '2024-03-31 15:10:37'),
+(836, 'Jojo_Marhudin', 'PENEMBAKAN TERHADAP KEPOLISIAN', '2024-03-31 15:10:37'),
 (2237, 'Gara_Antamasena', 'MEMILIKI SENJATA ILEGAL', '2024-03-31 22:40:28'),
 (4084, 'Raden_Ambarita', 'Membawa senjata dan berada di area penembakan', '2024-03-31 22:46:08'),
 (4897, 'Andi_Setiawan', 'KEPEMILIKAN SENJATA ILEGAL', '2024-03-31 22:48:47'),
-(375, 'Jojo_Marhudin', 'PENEMBAKAN KEPADA ANGGOTA Police', '2024-03-31 22:59:22'),
+(375, 'Jojo_Marhudin', 'PENEMBAKAN KEPADA ANGGOTA KEPOLISIAN', '2024-03-31 22:59:22'),
 (3970, 'Abdul_Firmansyah', '[tgl 31-03-2024] pasal: 2.7 3.9 4.1 4.4 5.5', '2024-03-31 23:02:27'),
 (20883, 'Gibran_Vanitas', 'PERAMPOKAN WARUNG BLUBEERY ', '2024-03-31 23:05:53'),
 (7470, 'Abdul_Firmansyah', '[tgl 31-03-2024] pasal 5.5 4.1', '2024-03-31 23:06:58'),
 (8303, 'Joshua_Atmadja', '1/4/2023 : PERAMPOKAN WARUNG BLUBERRY', '2024-03-31 23:07:09'),
-(10943, 'Gandhy_Surya', 'PENEMBAKAN TERHADAP Police DAN PERAMPOKAN WARUNG', '2024-03-31 23:11:09'),
+(10943, 'Gandhy_Surya', 'PENEMBAKAN TERHADAP KEPOLISIAN DAN PERAMPOKAN WARUNG', '2024-03-31 23:11:09'),
 (4037, 'Fakhri_Sutarman', 'pasal 2.3', '2024-03-31 23:14:33'),
 (287, 'Rizal_Pratama', 'PERAMPOKAN WARUNG, KEPEMILIKAN SENJATA ILLEGAL, PENEMBAKAN TERHADAP ANGGOTA', '2024-03-31 23:16:08'),
 (2446, 'Gandhy_Surya', 'MELAKUKAN PENYABUTAN KANABIS ', '2024-04-01 13:24:19'),
@@ -1874,7 +1898,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (18608, 'Shimon_Sengkuni', '03/04/2024 pasal 2.6 2.7', '2024-04-03 22:09:35'),
 (19160, 'Raden_Ambarita', '1.5 3.9A 4.1 4.4 4.9 ', '2024-04-03 22:12:08'),
 (538, 'Andi_Setiawan', 'KEPEMILIKAN SENJATA ILEGAL DEASERT EAGLE', '2024-04-03 22:12:37'),
-(1973, 'Jojo_Marhudin', 'PENEMBAKAN TERHADAP ANGGOTA Police', '2024-04-03 22:16:35'),
+(1973, 'Jojo_Marhudin', 'PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-04-03 22:16:35'),
 (9750, 'Fakhri_Sutarman', 'upaya melakukan carsteling', '2024-04-03 22:28:56'),
 (6639, 'Zevanya_Atmadewa', 'ORANG INI MEMBAWA NARKOTIKA SAMA BARANG ILEGAL', '2024-04-03 22:53:15'),
 (8863, 'Joshua_Atmadja', 'PEPERANGAN ANTAR KELOMPOK, KEPEMILIKAN SENJATA DAN BARANG ILEGAL', '2024-04-03 22:57:47'),
@@ -1897,10 +1921,10 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (6856, 'Shimon_Sengkuni', '04/04/2024 pasal 5.3 4.1 4.5', '2024-04-04 23:53:00'),
 (27457, 'Fakhri_Sutarman', 'Melakukan perampokan warung bersandra dan melakukan penodongan terhadap warga', '2024-04-05 00:03:41'),
 (17195, 'Sugeng_Darmono', 'UPAYA PENGEDARAN SENJATA ILEGAL', '2024-04-05 14:46:56'),
-(17195, 'Sugeng_Darmono', 'KEPEMILIKAN SENJATA API ILEGAL,No . MEMILIKI LISENSI RSMI Police', '2024-04-05 14:53:40'),
-(23615, 'Ikhsan_Susanto', 'melakukan penodongan terhadap petugas Police', '2024-04-05 14:58:40'),
+(17195, 'Sugeng_Darmono', 'KEPEMILIKAN SENJATA API ILEGAL,No . MEMILIKI LISENSI RSMI KEPOLISIAN', '2024-04-05 14:53:40'),
+(23615, 'Ikhsan_Susanto', 'melakukan penodongan terhadap petugas kepolisian', '2024-04-05 14:58:40'),
 (12997, 'Ghina_Zanitha', 'membawa barang ilegal kanabis', '2024-04-05 15:03:10'),
-(23615, 'Ikhsan_Susanto', 'melawan petugas Police', '2024-04-05 15:05:23'),
+(23615, 'Ikhsan_Susanto', 'melawan petugas kepolisian', '2024-04-05 15:05:23'),
 (23589, 'Rizal_Pratama', 'membawa barang illegal berupa penyu', '2024-04-05 15:09:20'),
 (9717, 'Fakhri_Sutarman', 'upaya pembegalan terhadap warga dan membawa senjata de', '2024-04-05 15:23:11'),
 (8188, 'Samsudin_Nugraha', '(05-04-2024) MALAKUKAN CARSTELL(3.5) DAN MEMBAWA NARKOTIKA(2.6)', '2024-04-05 20:53:19'),
@@ -1917,7 +1941,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (13994, 'Fakhri_Sutarman', 'peperangan antar klompok dan mencoba kabur dari penjara dan membuat kota siaga 1', '2024-04-06 00:17:49'),
 (27060, 'Joshua_Atmadja', 'MEMBAWA BARANG ILEGAL (KANABIS)', '2024-04-06 10:26:59'),
 (28101, 'Fakhri_Sutarman', 'mengganggu ketertiban umun dan provok dan pencemaran nama baik', '2024-04-06 11:26:54'),
-(173, 'Nathan_Darmanto', 'MEMBAWAH SENJATA DE DAN No MEMPUNYAI LISENZI SENJATA Police YANG RESMI', '2024-04-06 16:29:56'),
+(173, 'Nathan_Darmanto', 'MEMBAWAH SENJATA DE DAN No MEMPUNYAI LISENZI SENJATA KEPOLISIAN YANG RESMI', '2024-04-06 16:29:56'),
 (25179, 'Nanang_Pattinson', 'berada di ladang kanabis', '2024-04-06 22:08:30'),
 (19616, 'Zidan_Rafly', 'berada di zona RED dan membawa kanabis', '2024-04-06 22:42:52'),
 (23345, 'Ardy_Diansyah', 'PASAL 2.9 & 3.0 & UUPK P7', '2024-04-06 23:21:45'),
@@ -1930,7 +1954,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (5545, 'Joshua_Atmadja', 'Perampokan warung + penyandraan warga', '2024-04-07 22:05:57'),
 (15348, 'Rael_Altasya', 'Melakukan Car Steal', '2024-04-07 22:21:28'),
 (13740, 'Rael_Altasya', 'Melakukan Car Steal', '2024-04-07 22:22:47'),
-(22113, 'Fakhri_Sutarman', 'MELAKUKAN PERAMPOKAN WARUNG BERSANDRA DAN BERSENJATA DAN MELAWAN ANGGOTA Police', '2024-04-07 22:27:35'),
+(22113, 'Fakhri_Sutarman', 'MELAKUKAN PERAMPOKAN WARUNG BERSANDRA DAN BERSENJATA DAN MELAWAN ANGGOTA KEPOLISIAN', '2024-04-07 22:27:35'),
 (28083, 'Arga_Alvino', 'Pelanggar Lalu Lintas', '2024-04-07 23:06:02'),
 (16770, 'Zulmi_Bimanyu', 'Berada di zona RED', '2024-04-08 13:44:49'),
 (8188, 'Ardy_Diansyah', 'PASAL 2.6 , 3.0 , 3.5 2.7', '2024-04-08 14:31:53'),
@@ -1963,7 +1987,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (9273, 'Rizal_Pratama', 'berada di zona RED/illegal dan membawa kanabis', '2024-04-16 23:27:39'),
 (12479, 'Fakhri_Sengkuni', 'membawa tec9 dan berada di tkp peperangan dan membawa uang RED', '2024-04-16 23:43:09'),
 (3624, 'Abdul_Firmansyah', 'tgl 17 - 04 - 2024 pasal 2.6 3.9 4.1 4.4 4.6 4.9 5.0 5.3 siaga 2 siaga 3', '2024-04-17 17:13:40'),
-(247, 'Ardy_Diansyah', 'siaga 3 terhadap Police', '2024-04-17 17:16:17'),
+(247, 'Ardy_Diansyah', 'siaga 3 terhadap kepolisian', '2024-04-17 17:16:17'),
 (5039, 'Fakhri_Sengkuni', 'SIAGA 3 MENEMBAKI ANGGOTA DAN PERAMPOKAN WARUNG BERSANDRA', '2024-04-17 17:17:18'),
 (25758, 'Rizal_Pratama', 'perampokan warung dan penembakan kepada anggota', '2024-04-17 17:21:31'),
 (2370, 'Jessica_Prawiroharjo', 'MEMBAWA KANABIS', '2024-04-17 21:19:00'),
@@ -2020,7 +2044,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (24685, 'Rizal_Pratama', 'PEMBEGALAN DAN MELAKUKAN PELAWAN KE PETUGAS', '2024-04-22 16:22:29'),
 (24201, 'Arga_Alvino', 'UU 3.9 4.1 4.4 5.5', '2024-04-23 21:22:51'),
 (20863, 'Kanya_Arundaya', 'pencemaran nama baik kepada instansi', '2024-04-24 21:09:37'),
-(27427, 'Khaliq_Nizar', 'PENEMBAKAN TERHADAP ANGGOTA Police', '2024-04-24 22:27:46'),
+(27427, 'Khaliq_Nizar', 'PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-04-24 22:27:46'),
 (19617, 'Gandhy_Surya', 'penembakan terhadap kepulisian dan membawa barang ilegal', '2024-04-24 22:30:53'),
 (25054, 'Partolo_Dininggrat', 'BERADA DILOKASI PEPERANGAN,MELAKUKAN PENEMBAKAN TERHADAP WARGA DAN PEPERANGAN ANTAR KELOMPOK', '2024-04-24 22:40:43'),
 (14440, 'Arjuna_Pasopati', '3.9, 4.1, 5.5', '2024-04-24 22:41:00'),
@@ -2061,7 +2085,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (15895, 'Adipati_Panigoro', 'CARSTEAL ', '2024-04-30 15:59:46'),
 (29532, 'Sugeng_Darmono', '2.3', '2024-04-30 16:36:31'),
 (27400, 'Abdul_Firmansyah', 'tgl 30 - 04 - 2024 pasal 2.3', '2024-04-30 16:37:39'),
-(5545, 'Abdul_Firmansyah', 'tgl 30 - 04 - 2024 perampokan bersenjata + penembakan terhadap Police', '2024-04-30 18:09:40'),
+(5545, 'Abdul_Firmansyah', 'tgl 30 - 04 - 2024 perampokan bersenjata + penembakan terhadap kepolisian', '2024-04-30 18:09:40'),
 (413, 'Sugeng_Darmono', '4.1, 4.4, 4.5, 4.7, 4.9, 5.0, 5.3', '2024-04-30 18:10:22'),
 (247, 'Gibran_Vanitas', 'PERAMPOKAN SET UP', '2024-04-30 18:15:14'),
 (26003, 'Fakhri_Sengkuni', 'perampokan bersandra dan membawa de dan melembaki petugas', '2024-04-30 18:22:22'),
@@ -2081,7 +2105,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (11887, 'Fakhri_Sengkuni', 'membawa marijuana', '2024-05-03 21:40:13'),
 (27945, 'Fakhri_Sengkuni', 'membawa kanabis', '2024-05-04 16:18:12'),
 (27494, 'Sugeng_Darmono', '2.6', '2024-05-04 16:19:34'),
-(26859, 'Gibran_Vanitas', 'PENEMBAKAN TERHADAP Police DAN MEMILIKI SENJATA ILEGAL', '2024-05-04 17:12:06'),
+(26859, 'Gibran_Vanitas', 'PENEMBAKAN TERHADAP KEPOLISIAN DAN MEMILIKI SENJATA ILEGAL', '2024-05-04 17:12:06'),
 (11887, 'Fakhri_Sengkuni', '3.9A 4.1 4.4 . 4.8 4.9 SIAGA 2', '2024-05-04 17:35:50'),
 (18786, 'Gandhy_Surya', 'kepemilikan senjata desert eagel', '2024-05-04 22:04:58'),
 (17312, 'Ardy_Pattinson', 'PASAL 4.0 4.2 4.3 4.4', '2024-05-05 15:58:59'),
@@ -2115,12 +2139,12 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (439, 'Putra_Ananta', 'pembegalan terhadap warga dan penembakan terhadap anggota ', '2024-05-12 22:13:02'),
 (10722, 'Nanang_Pattinson', 'penembakan terhadap kepolisisa', '2024-05-12 22:14:34'),
 (29176, 'Alvano_Barendra', 'KEPEMILIKAN SENJATA LARAS PENDEK, PEPERANGAN ANTAR KELOMPOK ', '2024-05-13 21:39:54'),
-(14319, 'Jamal_Ahmad', 'PENCEMARAN NAMA BAIK KEPADA INSTANSI Police ', '2024-05-13 22:48:45'),
+(14319, 'Jamal_Ahmad', 'PENCEMARAN NAMA BAIK KEPADA INSTANSI KEPOLISIAN ', '2024-05-13 22:48:45'),
 (27137, 'Kanya_Arundaya', '1.5,1.7', '2024-05-13 22:51:57'),
 (29182, 'Bambang_Saguni', '1.5 pencemaran nama baik instansi', '2024-05-13 22:57:33'),
 (17328, 'Ardy_Pattinson', '3.2, 3.5, 4.0 ', '2024-05-14 21:12:48'),
 (17407, 'Joshua_Atmadja', 'SIAGA 3, MENEMBAKI PETUGAS DAN MENGHILANGKAN BARANG BUKTI', '2024-05-14 22:41:13'),
-(10447, 'Gara_Antamasena', 'SIAGA 3 PENEMBAKAN KEPADA ANGGOTA Police', '2024-05-14 22:46:08'),
+(10447, 'Gara_Antamasena', 'SIAGA 3 PENEMBAKAN KEPADA ANGGOTA KEPOLISIAN', '2024-05-14 22:46:08'),
 (25310, 'Nanang_Pattinson', 'SIAGA 2', '2024-05-14 22:46:49'),
 (682, 'Partolo_Dininggrat', 'UU:4.4 ,4.5,5.1,5.4,5.9 MEMBUAT KOTA SIAGA 3', '2024-05-14 22:49:38'),
 (27427, 'Arga_Alvino', 'SIAGA 2 ', '2024-05-14 22:51:28'),
@@ -2131,21 +2155,21 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (22202, 'Yeremia_Endang', '[KEPEMILIKAN SENJATA ILEGAL] 1.0 1.3 1.7 1.8 5.1', '2024-05-16 00:58:34'),
 (20328, 'Shimon_Sengkuni', '16/05/2024 PASAL 2.8 3.1 ', '2024-05-16 21:06:46'),
 (28250, 'Shimon_Sengkuni', '16/05/2024 1.7 4.5 6.7', '2024-05-16 21:37:23'),
-(4312, 'Gara_Antamasena', 'PENEMBAKAN TERHADAP Police', '2024-05-18 00:29:42'),
+(4312, 'Gara_Antamasena', 'PENEMBAKAN TERHADAP KEPOLISIAN', '2024-05-18 00:29:42'),
 (9273, 'Elvano_Barendra', 'PERAMPOKAN WARUNG', '2024-05-18 21:58:15'),
 (23198, 'Pio_Ghozali', 'PERAMPOKAN WARUNG', '2024-05-18 22:01:54'),
 (21174, 'Assyahrul_Sriwijaya', '18/05/2024 PERAMPOKAN ', '2024-05-19 10:26:52'),
 (21096, 'Partolo_Dininggrat', 'UU SEDANG:2.8,3.1,3.2,3.4,4.0', '2024-05-19 15:41:52'),
 (5816, 'Rael_Altasya', 'MELAKUKAN BACKUP CARSTEAL DAN BERADA DIZONA RED', '2024-05-19 15:45:07'),
 (26185, 'Rael_Altasya', 'MELAKUKAN BACKUP CARSTEAL & BERADA DIZOONA RED', '2024-05-19 15:48:49'),
-(4862, 'Joko_Endang', 'membuat kerusuhan, kepemilikan senjata ilegal dan penembakan kepada Police.', '2024-05-19 23:36:16'),
+(4862, 'Joko_Endang', 'membuat kerusuhan, kepemilikan senjata ilegal dan penembakan kepada kepolisian.', '2024-05-19 23:36:16'),
 (28965, 'Gibran_Vanitas', 'MEMILIKI BARANG ILEGAL', '2024-05-20 22:48:42'),
 (28944, 'Nanang_Pattinson', 'PENYALAH GUNAAN HOTLINE', '2024-05-20 23:52:13'),
-(30887, 'Gara_Antamasena', 'MEMBERIKAN INFORMASI PALSU PADA HOTLINE Police.', '2024-05-20 23:56:32'),
+(30887, 'Gara_Antamasena', 'MEMBERIKAN INFORMASI PALSU PADA HOTLINE KEPOLISIAN.', '2024-05-20 23:56:32'),
 (29988, 'Angkasa_Bamantara', 'menyalahgunakan hotline sebagai candaan', '2024-05-21 21:21:29'),
 (13740, 'Partolo_Dininggrat', 'UU:3.1,4.0,6.9 Carsteal Dan Membawa Narkotika', '2024-05-21 22:45:42'),
 (10447, 'Gara_Antamasena', 'PERAMPOKAN WARUNG', '2024-05-23 00:20:24'),
-(4849, 'Joko_Endang', 'Upaya melawan petugas Police', '2024-05-23 00:36:22'),
+(4849, 'Joko_Endang', 'Upaya melawan petugas kepolisian', '2024-05-23 00:36:22'),
 (4827, 'Fakhri_Sengkuni', 'membawa desert eagle', '2024-05-25 22:20:02'),
 (22186, 'Shimon_Sengkuni', '25/05/2024 1.7 2.7 2.8 3.1', '2024-05-25 23:05:46'),
 (26823, 'Dadang_Sugondo', 'berada di redzone kanabis', '2024-05-25 23:08:44'),
@@ -2201,7 +2225,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (22186, 'Arga_Alvino', 'UUD 3.5 4.5 5.1 5.4', '2024-06-09 23:11:00'),
 (8899, 'Fakhri_Sengkuni', 'membawa de dan membawa marjun', '2024-06-09 23:47:45'),
 (28965, 'Pio_Ghozali', 'MEMILIKI NARKOTIKA', '2024-06-10 00:24:25'),
-(12930, 'Alvano_Barendra', 'KEPEMILIKAN SENJATA LARAS PENDEK ( EAGLE ) , PENGHINAAN KEPADA Police , KABUR TADI PENGEJARAN Police', '2024-06-10 02:00:19'),
+(12930, 'Alvano_Barendra', 'KEPEMILIKAN SENJATA LARAS PENDEK ( EAGLE ) , PENGHINAAN KEPADA KEPOLISIAN , KABUR TADI PENGEJARAN KEPOLISIAN', '2024-06-10 02:00:19'),
 (27781, 'Fakhri_Sengkuni', 'Membawa senjata ilegal membawa kevlar dan kanabis san pencemaran nama baik terhadap instansi', '2024-06-10 02:09:55'),
 (17120, 'Raden_Antamasena', '1.3 1,5 1,7 1,8', '2024-06-10 02:11:44'),
 (27164, 'Pio_Ghozali', 'PERAMPOKAN WARUNG', '2024-06-11 23:15:41'),
@@ -2224,14 +2248,14 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (13141, 'Gara_Antamasena', 'PEPERANGAN ANTAR KELOMPOK', '2024-06-15 23:56:22'),
 (20243, 'Pio_Ghozali', 'MEMILIKI SENJATA ILEGAL', '2024-06-16 22:00:51'),
 (22799, 'Nanang_Pattinson', 'PEMBEGALAN DAN PENEMBAKAN TERHADAP ANGGOTA', '2024-06-16 22:01:30'),
-(22186, 'Joko_Endang', 'melakukan pembegalan dan penembakan terhadap petugas Police', '2024-06-16 22:14:24'),
+(22186, 'Joko_Endang', 'melakukan pembegalan dan penembakan terhadap petugas kepolisian', '2024-06-16 22:14:24'),
 (9273, 'Vio_Vallent', '4.5, 2.6, 5.1, 5.4, 5.7', '2024-06-16 22:22:32'),
 (8823, 'Vio_Vallent', '5.1, 5.4, 5.5, 4.5', '2024-06-16 23:34:15'),
 (283, 'Pio_Ghozali', 'MEMBACKUP KRIMINAL', '2024-06-16 23:37:06'),
 (23467, 'Kriss_Atmadewa', 'UU P5.1 dan P5.4', '2024-06-17 22:04:57'),
 (15316, 'Vio_Vallent', '1.5', '2024-06-17 22:55:34'),
 (1208, 'Jamal_Ahmad', 'UU 1.5 dan 1.0 ', '2024-06-17 22:56:07'),
-(10305, 'Bagio_Pattinson', 'PEPERANGAN KEPADA Police', '2024-06-18 00:47:29'),
+(10305, 'Bagio_Pattinson', 'PEPERANGAN KEPADA KEPOLISIAN', '2024-06-18 00:47:29'),
 (10447, 'Raden_Antamasena', '1.3 4.5 5.1 5.9', '2024-06-18 00:48:37'),
 (15340, 'Jamal_Ahmad', 'UU 1.2 4.5 5.1 5.9', '2024-06-18 00:49:41'),
 (1647, 'Vio_Vallent', '1.2, 4.5, 5.1, 5.9', '2024-06-18 00:49:42'),
@@ -2263,10 +2287,10 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (5487, 'Vio_Vallent', 'berada ditempat terlarang', '2024-06-20 21:28:55'),
 (676, 'Nanang_Pattinson', 'BERADA DI ZONA RED', '2024-06-20 21:30:58'),
 (910, 'Fakhri_Sengkuni', 'Membawa sniper , marijuana , kevlar', '2024-06-20 22:02:47'),
-(1150, 'Jetrho_Salvatore', 'PENEMBAKAN TERHADAP Police ', '2024-06-20 23:27:05'),
-(3485, 'Pio_Ghozali', 'PENEMBAKAN TERHADAP ANGGOTA Police', '2024-06-20 23:29:44'),
+(1150, 'Jetrho_Salvatore', 'PENEMBAKAN TERHADAP KEPOLISIAN ', '2024-06-20 23:27:05'),
+(3485, 'Pio_Ghozali', 'PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-06-20 23:29:44'),
 (8285, 'Kriss_Atmadewa', '5.1 5.4 5.9', '2024-06-20 23:30:39'),
-(3730, 'Nanang_Pattinson', 'PENEMBAKAN TERHADAP ANGGOTA Police', '2024-06-20 23:32:57'),
+(3730, 'Nanang_Pattinson', 'PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-06-20 23:32:57'),
 (2956, 'Jamal_Ahmad', '3.1 5.1 SIAGA 2 ', '2024-06-20 23:35:08'),
 (5816, 'Vio_Vallent', '5.1 siaga 2 ', '2024-06-20 23:36:17'),
 (26185, 'Raden_Antamasena', 'SIAGA 2 MEMBAWA BARANG ILEGAL', '2024-06-20 23:42:10'),
@@ -2315,8 +2339,8 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (15895, 'Vio_Vallent', 'carsteal', '2024-06-28 17:34:54'),
 (12997, 'Arga_Alvino', 'UUD 4.4', '2024-06-28 21:11:09'),
 (30552, 'Vio_Vallent', 'peperangan antar kelompok ', '2024-06-28 21:12:26'),
-(3730, 'Bagio_Pattinson', 'PASAL 5.9: PENEMBAKAN KEPADA Police', '2024-06-28 22:13:05'),
-(3632, 'Bagio_Pattinson', 'PASAL 5.9: PENEMBAKAN KEPADA Police', '2024-06-28 22:39:40'),
+(3730, 'Bagio_Pattinson', 'PASAL 5.9: PENEMBAKAN KEPADA KEPOLISIAN', '2024-06-28 22:13:05'),
+(3632, 'Bagio_Pattinson', 'PASAL 5.9: PENEMBAKAN KEPADA KEPOLISIAN', '2024-06-28 22:39:40'),
 (14319, 'Arga_Alvino', 'UUD 4.4 5.1 5.4', '2024-06-28 23:28:44'),
 (8036, 'Pio_Ghozali', 'CARSTEAL', '2024-06-29 21:00:19'),
 (5139, 'Abdul_Firmansyah', 'pasal 3.1', '2024-06-29 22:43:59'),
@@ -2347,9 +2371,9 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (23925, 'Nanang_Pattinson', 'SIAGA 1 DAN PEMBEGALAN', '2024-07-05 00:25:35'),
 (17312, 'Nanang_Pattinson', 'SIAGA 1 DAM PEMBEGALAN', '2024-07-05 00:25:51'),
 (7240, 'Partolo_Dininggrat', 'UUD 3.2 DAN 4.0 MELAKUKAN CARSTEAL DAN KEPEMILIKAN BARANG ILEGAL', '2024-07-05 21:29:57'),
-(7091, 'Jetrho_Salvatore', 'PEMBEGALAN TERHADAP ANGGOTA Police', '2024-07-05 22:23:11'),
-(9273, 'Nanang_Pattinson', 'PEMBEGALAN DAN PENEMBAKAN TERHADAP PETUNGAS Police', '2024-07-05 22:33:26'),
-(26823, 'Nanang_Pattinson', 'PEMBEGALAN DAN PENEMBAKAN TERHADAP ANGGOTA Police', '2024-07-05 22:34:06'),
+(7091, 'Jetrho_Salvatore', 'PEMBEGALAN TERHADAP ANGGOTA KEPOLISIAN', '2024-07-05 22:23:11'),
+(9273, 'Nanang_Pattinson', 'PEMBEGALAN DAN PENEMBAKAN TERHADAP PETUNGAS KEPOLISIAN', '2024-07-05 22:33:26'),
+(26823, 'Nanang_Pattinson', 'PEMBEGALAN DAN PENEMBAKAN TERHADAP ANGGOTA KEPOLISIAN', '2024-07-05 22:34:06'),
 (26895, 'Ardy_Pattinson', '3.1, 5.1, 5.9', '2024-07-05 23:00:20'),
 (14564, 'Jamal_Ahmad', '2.8 3.1 berasa di peperangan dan membawa baranag ilegal', '2024-07-05 23:00:53'),
 (15895, 'Arga_Alvino', 'UUD 3.2 4.0', '2024-07-09 20:54:37'),
@@ -2383,8 +2407,8 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (15340, 'Manto_Wokay', 'UUD 3.1 3.4 4.4 4.5 5.1 5.9 SIAGA 2', '2024-07-19 23:57:33'),
 (3, 'Nicoo_Laskawara', 'CARSTEAL', '2024-11-03 16:16:17'),
 (26, 'Mohammed_Abdoel', 'Perampokan Warung Dengan Membawa AK_47', '2024-11-05 17:18:15'),
-(26, 'Mohammed_Abdoel', 'Penembakan Terhadap Petugas Police Kota Mayday', '2024-11-05 17:18:51'),
-(26, 'Cipung_Sanjaya', 'PENYERANGAN KEPADA ANGGOTA Police DAN PENYANDERAAN MEMAKAI LARAS PANJANG', '2024-11-05 17:57:51'),
+(26, 'Mohammed_Abdoel', 'Penembakan Terhadap Petugas Kepolisian Kota Mayday', '2024-11-05 17:18:51'),
+(26, 'Cipung_Sanjaya', 'PENYERANGAN KEPADA ANGGOTA KEPOLISIAN DAN PENYANDERAAN MEMAKAI LARAS PANJANG', '2024-11-05 17:57:51'),
 (2, 'Nicoo_Laskawara', 'RAMPOK', '2024-11-05 21:41:39'),
 (26, 'Cipung_Sanjaya', 'PERAMPOKAN WARUNG MULLHOLAND', '2024-11-05 21:42:00'),
 (13, 'Nicoo_Laskawara', 'TILANG', '2024-11-05 22:45:40'),
@@ -2404,10 +2428,10 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (222, 'Michael_Sanjaya', 'pasal 5.1', '2024-11-15 18:16:14'),
 (178, 'Cipung_Sanjaya', 'PASAL 5.1 5.4 6.4', '2024-11-15 18:16:36'),
 (264, 'Daffa_Seilendra', 'MEMBAWA SENJATA API DAN ADA DI AREA PEPERANGAN', '2024-11-15 18:17:51'),
-(254, 'Daffa_Seilendra', 'MENEMBAK Police', '2024-11-15 19:24:17'),
+(254, 'Daffa_Seilendra', 'MENEMBAK KEPOLISIAN', '2024-11-15 19:24:17'),
 (334, 'Opi_Parker', 'PEPERANGAN ANTAR KELOMPOK', '2024-11-15 19:32:16'),
 (443, 'Ziko_Lavista', 'Sengaja berada di lokasi TKP peperangan', '2024-11-16 20:06:46'),
-(13, 'Ozi_Leonard', 'Melakukan penembakan kepada polisi dan berusaha merampok Police', '2024-11-16 20:11:37'),
+(13, 'Ozi_Leonard', 'Melakukan penembakan kepada polisi dan berusaha merampok kepolisian', '2024-11-16 20:11:37'),
 (239, 'Cipung_Sanjaya', 'PASAL 2.8', '2024-11-17 19:12:39'),
 (203, 'Kaii_Laskawara', '4.4 4.5 5.1 5.9', '2024-11-18 19:16:45'),
 (223, 'Ozi_Leonard', 'MELAKUKAN BEGAL, MEMBAWA SENJATA API MENEMBAKI POLISI', '2024-11-19 12:16:38');
@@ -2415,7 +2439,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `damagelogs`
+-- Table structure for table `damagelogs`
 --
 
 CREATE TABLE `damagelogs` (
@@ -2428,7 +2452,7 @@ CREATE TABLE `damagelogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `damagelogs`
+-- Dumping data for table `damagelogs`
 --
 
 INSERT INTO `damagelogs` (`IDs`, `dWeapon`, `dBodyPart`, `dAmount`, `dIssuer`, `dTime`) VALUES
@@ -4687,12 +4711,133 @@ INSERT INTO `damagelogs` (`IDs`, `dWeapon`, `dBodyPart`, `dAmount`, `dIssuer`, `
 (1031, 0, 3, 1.3, 'Anggara', '2025-08-23 17:45:23'),
 (1031, 0, 3, 2.3, 'Anggara', '2025-08-23 17:45:23'),
 (998, 54, 3, 5, 'Diri Sendiri', '2025-08-23 17:52:05'),
-(998, 54, 3, 5, 'Diri Sendiri', '2025-08-23 21:23:53');
+(998, 54, 3, 5, 'Diri Sendiri', '2025-08-23 21:23:53'),
+(1038, 54, 3, 19.5, 'Self', '2026-01-10 15:08:41'),
+(1038, 54, 3, 165, 'Self', '2026-01-10 15:25:29'),
+(1038, 54, 3, 3.3, 'Self', '2026-01-10 15:25:29'),
+(1038, 54, 3, 5, 'Self', '2026-01-10 15:26:32'),
+(1040, 54, 3, 0, 'Self', '2026-01-10 18:03:40'),
+(1040, 54, 3, 5, 'Self', '2026-01-10 18:08:11'),
+(1040, 54, 3, 34, 'Self', '2026-01-10 18:21:10'),
+(1041, 0, 3, 1.3, 'Self', '2026-01-12 15:54:47'),
+(1039, 54, 3, 165, '', '2026-01-12 15:55:48'),
+(1039, 54, 3, 3.3, '', '2026-01-12 15:55:48'),
+(1039, 0, 3, 1.3, 'Idk See', '2026-01-12 15:58:10'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 54, 3, 3.3, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:23'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 54, 3, 3.3, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:31'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 54, 3, 3.3, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 50, 3, 330, 'Self', '2026-01-12 15:59:34'),
+(1041, 0, 3, 1.3, 'Self', '2026-01-12 16:02:29'),
+(1041, 0, 3, 1.3, 'Self', '2026-01-12 16:02:40'),
+(1039, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:03:32'),
+(1039, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:03:33'),
+(1039, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:03:34'),
+(1038, 54, 3, 14.4, 'Self', '2026-01-12 16:05:35'),
+(1041, 0, 3, 1.3, 'Self', '2026-01-12 16:10:03'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:11:04'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:11:52'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:11:53'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:11:55'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:11:56'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:12:24'),
+(1038, 0, 3, 1.3, 'Self', '2026-01-12 16:12:57'),
+(1041, 0, 3, 1.3, 'Idk See', '2026-01-12 16:13:43'),
+(1038, 54, 3, 165, 'Self', '2026-01-12 16:14:37'),
+(1038, 54, 3, 3.3, 'Self', '2026-01-12 16:14:37'),
+(1041, 54, 3, 3.6, '', '2026-01-12 16:15:07'),
+(1041, 54, 3, 4.3, '', '2026-01-12 16:15:10'),
+(1041, 54, 3, 165, '', '2026-01-12 16:16:11'),
+(1041, 54, 3, 24.9, '', '2026-01-12 16:16:11'),
+(1041, 54, 3, 3.3, '', '2026-01-12 16:16:11'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:17:57'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:03'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:11'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:12'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:13'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:14'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:15'),
+(1038, 0, 3, 1.3, 'W Waxx', '2026-01-12 16:18:16'),
+(1038, 54, 3, 35.8, '', '2026-01-12 16:18:31'),
+(1041, 0, 3, 1.3, 'Idk See', '2026-01-12 16:20:13'),
+(1038, 54, 3, 35.5, 'Self', '2026-01-13 14:45:35'),
+(1038, 54, 3, 29.9, 'Self', '2026-01-13 14:47:46'),
+(1038, 54, 3, 3.3, 'Self', '2026-01-13 14:47:46'),
+(1038, 54, 3, 7.5, 'Self', '2026-01-13 14:59:37'),
+(1038, 54, 3, 23.4, 'Self', '2026-01-13 15:01:31'),
+(1038, 54, 3, 29.7, 'Self', '2026-01-14 08:27:09'),
+(1038, 54, 3, 38.3, 'Self', '2026-01-16 16:01:36'),
+(1046, 0, 3, 1.3, 'Idk See', '2026-01-16 16:56:53'),
+(1038, 54, 3, 16.8, 'Self', '2026-01-16 16:57:24'),
+(1046, 54, 3, 2.4, '', '2026-01-16 16:59:30'),
+(1046, 54, 3, 5, '', '2026-01-16 17:00:52'),
+(1044, 54, 3, 5, 'Self', '2026-01-16 17:01:22'),
+(1044, 54, 3, 5, 'Self', '2026-01-16 17:01:52'),
+(1038, 54, 3, 18.5, 'Self', '2026-01-16 17:51:17'),
+(1038, 54, 3, 165, 'Self', '2026-01-16 17:52:57'),
+(1038, 54, 3, 3.3, 'Self', '2026-01-16 17:52:57'),
+(1038, 54, 3, 16.4, 'Self', '2026-01-16 17:53:24'),
+(1038, 54, 3, 14.7, 'Self', '2026-01-19 08:04:50');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `discordlog`
+-- Table structure for table `discordlog`
 --
 
 CREATE TABLE `discordlog` (
@@ -4702,7 +4847,7 @@ CREATE TABLE `discordlog` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `discordlog`
+-- Dumping data for table `discordlog`
 --
 
 INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
@@ -10054,7 +10199,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'arab_27#0 Mendaftar ke Aeterna Roleplay', 'Giorgino'),
 ('BOT UCP', 'danzz0600#0 Mendaftar ke Aeterna Roleplay', 'DaniGanteng'),
 ('BOT UCP', 'yogiprasojo52#0 Mendaftar ke Aeterna Roleplay', 'YogzVermilion'),
-('BOT UCP', 'who_areyou123.#0 Mendaftar ke Aeterna Roleplay', 'Readyaaja'),
+('BOT UCP', 'who_areyou123.#0 Mendaftar ke Aeterna Roleplay', 'siapaaja'),
 ('BOT UCP', 'april2604#0 Mendaftar ke Aeterna Roleplay', 'mieayamthebest'),
 ('BOT UCP', 'nandaganteng30_73346#0 Mendaftar ke Aeterna Roleplay', 'SiNanda'),
 ('BOT UCP', 'yoan_syavera#0 Mendaftar ke Aeterna Roleplay', 'yoansyavera'),
@@ -12540,7 +12685,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'garee.#0 Mendaftar ke Aeterna Roleplay', 'Imgaree'),
 ('BOT UCP', 'breads4743#0 Mendaftar ke Aeterna Roleplay', 'XeronaXY'),
 ('BOT UCP', 'claarr._23957#0 Mendaftar ke Aeterna Roleplay', 'Lizzyy'),
-('BOT UCP', 'akuReadyaya_#0 Mendaftar ke Aeterna Roleplay', 'Denmas'),
+('BOT UCP', 'akusiapaya_#0 Mendaftar ke Aeterna Roleplay', 'Denmas'),
 ('BOT UCP', 'purposelessman.#0 Mendaftar ke Aeterna Roleplay', 'Pargoy'),
 ('BOT UCP', 'valzzz_rubi#0 Mendaftar ke Aeterna Roleplay', 'Ival'),
 ('BOT UCP', 'drass8_#0 Mendaftar ke Aeterna Roleplay', 'drasop'),
@@ -12771,7 +12916,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'hann133#0 Mendaftar ke Aeterna Roleplay', 'Ricooo'),
 ('BOT UCP', 'thelmy_#0 Mendaftar ke Aeterna Roleplay', 'BiggieBooo'),
 ('BOT UCP', 'gemoy002#0 Mendaftar ke Aeterna Roleplay', 'Vorsicht'),
-('BOT UCP', 'akuReadyaya0478#0 Mendaftar ke Aeterna Roleplay', 'Emensu'),
+('BOT UCP', 'akusiapaya0478#0 Mendaftar ke Aeterna Roleplay', 'Emensu'),
 ('BOT UCP', 'dexone_1#0 Mendaftar ke Aeterna Roleplay', 'Dexone'),
 ('BOT UCP', '9182838818q#0 Mendaftar ke Aeterna Roleplay', 'Zeyki'),
 ('BOT UCP', 'andywoddy#4718 Mendaftar ke Aeterna Roleplay', 'cholil'),
@@ -13121,7 +13266,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'tyasadira#0 Mendaftar ke Aeterna Roleplay', 'Tyass'),
 ('BOT UCP', '310067#0 Mendaftar ke Aeterna Roleplay', 'Lewisse'),
 ('BOT UCP', 'ihsanalbarkah#0 Mendaftar ke Aeterna Roleplay', 'Albarkah'),
-('BOT UCP', 'Readyah#0 Mendaftar ke Aeterna Roleplay', 'niga'),
+('BOT UCP', 'siapah#0 Mendaftar ke Aeterna Roleplay', 'niga'),
 ('BOT UCP', '????????????????????????#3315 Mendaftar ke Aeterna Roleplay', 'arauf'),
 ('ohfckarzhel.#0', 'Mencabut Admin Karena Resign', 'captky'),
 ('BOT UCP', 'fionly__09006#0 Mendaftar ke Aeterna Roleplay', 'Fionly'),
@@ -13210,7 +13355,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'ninowehh123#2077 Mendaftar ke Aeterna Roleplay', 'Ninowww'),
 ('BOT UCP', 'luxi_jembut#0 Mendaftar ke Aeterna Roleplay', 'HanzxTuru'),
 ('BOT UCP', 'wisdtya#0 Mendaftar ke Aeterna Roleplay', 'gayeng'),
-('BOT UCP', 'Readypak#0 Mendaftar ke Aeterna Roleplay', 'ReadyPAK'),
+('BOT UCP', 'siappak#0 Mendaftar ke Aeterna Roleplay', 'SIAPPAK'),
 ('BOT UCP', 'winda0613_23626#0 Mendaftar ke Aeterna Roleplay', 'Winda'),
 ('BOT UCP', 'nopal0807#0 Mendaftar ke Aeterna Roleplay', 'Xcot'),
 ('BOT UCP', 'winda0613_23626#0 Mendaftar ke Aeterna Roleplay', 'Wndaa'),
@@ -16274,7 +16419,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', '.krikil#0 Mendaftar ke Aeterna Roleplay', 'Cycrill'),
 ('BOT UCP', 'bong_fergonzi#0 Mendaftar ke Aeterna Roleplay', 'Fergonzi'),
 ('BOT UCP', 'fadlijr.#0 Mendaftar ke Aeterna Roleplay', 'FadliJR'),
-('BOT UCP', 'Readyaajaboleh3136#0 Mendaftar ke Aeterna Roleplay', 'Iqbaaal'),
+('BOT UCP', 'siapaajaboleh3136#0 Mendaftar ke Aeterna Roleplay', 'Iqbaaal'),
 ('BOT UCP', 'marcool3348#0 Mendaftar ke Aeterna Roleplay', 'Tezca'),
 ('BOT UCP', '4poppins_#0 Mendaftar ke Aeterna Roleplay', 'Drexi'),
 ('BOT UCP', 'zee045#0 Mendaftar ke Aeterna Roleplay', 'ALkenZo'),
@@ -16784,7 +16929,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'brayen_toretozz#0 Mendaftar ke Aeterna Roleplay', 'alverosmith'),
 ('BOT UCP', 'aldrich_barayev#0 Mendaftar ke Aeterna Roleplay', 'AldirchBarayev'),
 ('BOT UCP', 'kaigti#0 Mendaftar ke Aeterna Roleplay', 'Dominico'),
-('BOT UCP', 'akuReadyayak#0 Mendaftar ke Aeterna Roleplay', 'RaizorzRZ'),
+('BOT UCP', 'akusiapayak#0 Mendaftar ke Aeterna Roleplay', 'RaizorzRZ'),
 ('BOT UCP', 'truvelo.#0 Mendaftar ke Aeterna Roleplay', 'truv'),
 ('BOT UCP', 'rylyxsad#0 Mendaftar ke Aeterna Roleplay', 'Kuebol'),
 ('BOT UCP', 'vrgni#0 Mendaftar ke Aeterna Roleplay', 'Vyaa'),
@@ -18852,7 +18997,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'wizzura#0 Mendaftar ke Aeterna Roleplay', 'Camilia'),
 ('BOT UCP', 'nasss7971#0 Mendaftar ke Aeterna Roleplay', 'NassFatha'),
 ('dearyelloww#0', 'Melepaskan Status Banned', 'ADITSUKAGESEK'),
-('BOT UCP', 'NotauReadya_#0 Mendaftar ke Aeterna Roleplay', 'nthn'),
+('BOT UCP', 'Notausiapa_#0 Mendaftar ke Aeterna Roleplay', 'nthn'),
 ('BOT UCP', 'dopaaq#0 Mendaftar ke Aeterna Roleplay', 'Belinda'),
 ('BOT UCP', 'ryantzy0966#0 Mendaftar ke Aeterna Roleplay', 'Stevee'),
 ('BOT UCP', 'free0080#0 Mendaftar ke Aeterna Roleplay', 'Rexxx'),
@@ -21627,9 +21772,9 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'ganx9#0 Mendaftar ke Aeterna Roleplay', 'Xilent'),
 ('BOT UCP', 'tektektek0454#0 Mendaftar ke Aeterna Roleplay', 'PunPun'),
 ('BOT UCP', 'xyzz_exyy#0 Mendaftar ke Aeterna Roleplay', 'Markuat'),
-('BOT UCP', 'krauss11.#0 Mendaftar ke Aeterna Roleplay', 'Lalelol');
+('BOT UCP', 'krauss11.#0 Mendaftar ke Aeterna Roleplay', 'Lalelol'),
+('BOT UCP', 'gtwpusing#0 Mendaftar ke Aeterna Roleplay', 'bayern');
 INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
-('BOT UCP', 'gtwpusing#0 Mendaftar ke Aeterna Roleplay', 'bayern'),
 ('BOT UCP', 'tehmaniss_#0 Mendaftar ke Aeterna Roleplay', 'Ajmz'),
 ('BOT UCP', 'tehmaniss_#0 Mendaftar ke Aeterna Roleplay', 'Ajmzjs'),
 ('BOT UCP', 'thalita0068#0 Mendaftar ke Aeterna Roleplay', 'Thalita'),
@@ -21681,7 +21826,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'franklucaslo.#0 Mendaftar ke Aeterna Roleplay', 'tukiman'),
 ('BOT UCP', 'vampirezz48#0 Mendaftar ke Aeterna Roleplay', 'Vampirez'),
 ('BOT UCP', 'ffy77#0 Mendaftar ke Aeterna Roleplay', 'kafkajarn'),
-('BOT UCP', 'Readylutua#0 Mendaftar ke Aeterna Roleplay', 'Kmill'),
+('BOT UCP', 'siaplutua#0 Mendaftar ke Aeterna Roleplay', 'Kmill'),
 ('BOT UCP', 'redzon7339#0 Mendaftar ke Aeterna Roleplay', 'RedzRam'),
 ('BOT UCP', 'hazfi_#0 Mendaftar ke Aeterna Roleplay', 'RANDZZ'),
 ('BOT UCP', 'zulkifli26#0 Mendaftar ke Aeterna Roleplay', 'Rohard'),
@@ -22363,9 +22508,9 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'rifkimisaja#0 Mendaftar ke Aeterna Roleplay', 'rifkimisaja'),
 ('BOT UCP', 'syamal_1#0 Mendaftar ke Aeterna Roleplay', 'syamli'),
 ('BOT UCP', 'archie_zain#0 Mendaftar ke Aeterna Roleplay', 'Archies'),
-('BOT UCP', 'freakmon231#0 Mendaftar ke Aeterna Roleplay', 'boydontcry');
+('BOT UCP', 'freakmon231#0 Mendaftar ke Aeterna Roleplay', 'boydontcry'),
+('BOT UCP', 'elyas_ganteng#0 Mendaftar ke Aeterna Roleplay', 'Elyas');
 INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
-('BOT UCP', 'elyas_ganteng#0 Mendaftar ke Aeterna Roleplay', 'Elyas'),
 ('BOT UCP', 'lasz9052#0 Mendaftar ke Aeterna Roleplay', 'fidela'),
 ('BOT UCP', 'yi0zz#0 Mendaftar ke Aeterna Roleplay', 'Yiozz'),
 ('BOT UCP', 'unkown_gemers#0 Mendaftar ke Aeterna Roleplay', 'Manuel'),
@@ -22476,7 +22621,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'nana094551#0 Mendaftar ke Aeterna Roleplay', 'Jazeline'),
 ('BOT UCP', 'naufal_adnan5733#0 Mendaftar ke Aeterna Roleplay', 'AdNanzz'),
 ('BOT UCP', 'juliansyah08_#0 Mendaftar ke Aeterna Roleplay', 'Juliansyahh'),
-('BOT UCP', 'akuReadyaya987#0 Mendaftar ke Aeterna Roleplay', 'Rejii'),
+('BOT UCP', 'akusiapaya987#0 Mendaftar ke Aeterna Roleplay', 'Rejii'),
 ('BOT UCP', 'ronz45667#0 Mendaftar ke Aeterna Roleplay', 'Ronz'),
 ('BOT UCP', 'rakhanaufal0590#0 Mendaftar ke Aeterna Roleplay', 'Naufalrakha'),
 ('BOT UCP', 'jujumenolakkalah#0 Mendaftar ke Aeterna Roleplay', 'jaschazilong'),
@@ -23097,9 +23242,9 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'anubimz#0 Mendaftar ke Aeterna Roleplay', 'Anubimz'),
 ('BOT UCP', 'zova0672#0 Mendaftar ke Aeterna Roleplay', 'Zova'),
 ('BOT UCP', 'mabuchiv2_67707#0 Mendaftar ke Aeterna Roleplay', 'mabu'),
-('BOT UCP', 'rizz0492_98635#0 Mendaftar ke Aeterna Roleplay', 'luthfii');
+('BOT UCP', 'rizz0492_98635#0 Mendaftar ke Aeterna Roleplay', 'luthfii'),
+('BOT UCP', 'zicoo_.#0 Mendaftar ke Aeterna Roleplay', 'jimyy');
 INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
-('BOT UCP', 'zicoo_.#0 Mendaftar ke Aeterna Roleplay', 'jimyy'),
 ('BOT UCP', 'jarjit0140#0 Mendaftar ke Aeterna Roleplay', 'Dedens'),
 ('BOT UCP', 'cahyadi4122#0 Mendaftar ke Aeterna Roleplay', 'cahyadi'),
 ('.zizill#0', 'Mengganti UCP Menjadi ULTRAMAN TIGA', 'JuanBlay'),
@@ -23120,7 +23265,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'vinoo_kiyoo#0 Mendaftar ke Aeterna Roleplay', 'Vinookiyoo'),
 ('BOT UCP', 'rzrevaldsshan3199#0 Mendaftar ke Aeterna Roleplay', 'Revaldiardani'),
 ('BOT UCP', 'qiigin#0 Mendaftar ke Aeterna Roleplay', 'KenzoCorleone'),
-('BOT UCP', 'akuReadya09765#0 Mendaftar ke Aeterna Roleplay', 'vanbastian'),
+('BOT UCP', 'akusiapa09765#0 Mendaftar ke Aeterna Roleplay', 'vanbastian'),
 ('BOT UCP', 'isaacaiden#0 Mendaftar ke Aeterna Roleplay', 'Aidenz'),
 ('BOT UCP', 'egaa0213_59522#0 Mendaftar ke Aeterna Roleplay', 'Egagvn'),
 ('BOT UCP', 'lukicoy#0 Mendaftar ke Aeterna Roleplay', 'Bonengcoy'),
@@ -23830,10 +23975,10 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'jake_0303#0 Mendaftar ke Aeterna Roleplay', 'Jecojer'),
 ('BOT UCP', 'renn230529#0 Mendaftar ke Aeterna Roleplay', 'Renngallagher'),
 ('BOT UCP', 'oja2104#0 Mendaftar ke Aeterna Roleplay', 'pitaa'),
-('BOT UCP', 'mungkung0668#0 Mendaftar ke Aeterna Roleplay', 'CepZ');
-INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
+('BOT UCP', 'mungkung0668#0 Mendaftar ke Aeterna Roleplay', 'CepZ'),
 ('BOT UCP', 'ayetganteng#0 Mendaftar ke Aeterna Roleplay', 'Boogie'),
-('BOT UCP', 'kneros.#0 Mendaftar ke Aeterna Roleplay', 'LewiZ'),
+('BOT UCP', 'kneros.#0 Mendaftar ke Aeterna Roleplay', 'LewiZ');
+INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('masjiro_#0', 'Melepaskan Status Banned', 'pinn'),
 ('masjiro_#0', 'Melepaskan Status Banned', 'NAvxze'),
 ('BOT UCP', 'notfavurtype.#0 Mendaftar ke Aeterna Roleplay', 'strobry'),
@@ -24158,7 +24303,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'jerryanlucatoni#0 Mendaftar ke Aeterna Roleplay', 'Jerryan'),
 ('BOT UCP', 'wanda.25_#0 Mendaftar ke Aeterna Roleplay', 'matca'),
 ('BOT UCP', 'arzzyy146#0 Mendaftar ke Aeterna Roleplay', 'ArzzBismarck'),
-('BOT UCP', 'Readyake#0 Mendaftar ke Aeterna Roleplay', 'FYMajid'),
+('BOT UCP', 'siapake#0 Mendaftar ke Aeterna Roleplay', 'FYMajid'),
 ('BOT UCP', '2020480877#0 Mendaftar ke Aeterna Roleplay', 'VinzKamek'),
 ('BOT UCP', 'muhammadbagus0148#0 Mendaftar ke Aeterna Roleplay', 'Breng'),
 ('BOT UCP', 'oranglainaja11#0 Mendaftar ke Aeterna Roleplay', 'Goergo'),
@@ -24474,7 +24619,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'zidannn0727_20972#0 Mendaftar ke Aeterna Roleplay', 'Danzzx'),
 ('BOT UCP', 'pakongtypo#0 Mendaftar ke Aeterna Roleplay', 'Pakong'),
 ('BOT UCP', 'wail_ikhsan19#0 Mendaftar ke Aeterna Roleplay', 'Plangton'),
-('BOT UCP', 'merdekaindoneReadyastimenang#0 Mendaftar ke Aeterna Roleplay', 'Sheemy'),
+('BOT UCP', 'merdekaindonesiapastimenang#0 Mendaftar ke Aeterna Roleplay', 'Sheemy'),
 ('BOT UCP', 'denzz00804#0 Mendaftar ke Aeterna Roleplay', 'UdinIdin'),
 ('BOT UCP', 'oi_bakaa#0 Mendaftar ke Aeterna Roleplay', 'Einsent'),
 ('BOT UCP', 'asseeeennngggg.#0 Mendaftar ke Aeterna Roleplay', 'Asengg'),
@@ -24564,10 +24709,10 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'marvin045457#0 Mendaftar ke Aeterna Roleplay', 'ikoyyp'),
 ('BOT UCP', 'duanamana#0 Mendaftar ke Aeterna Roleplay', 'Anakmubaik'),
 ('BOT UCP', 'santhacarlous_#0 Mendaftar ke Aeterna Roleplay', 'Carlous'),
-('BOT UCP', 'madan4333#0 Mendaftar ke Aeterna Roleplay', 'GabrielNathan');
-INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
+('BOT UCP', 'madan4333#0 Mendaftar ke Aeterna Roleplay', 'GabrielNathan'),
 ('BOT UCP', 'iii.laaww#0 Mendaftar ke Aeterna Roleplay', 'Beduls'),
-('BOT UCP', 'davin0678_55005#0 Mendaftar ke Aeterna Roleplay', 'DavinAja'),
+('BOT UCP', 'davin0678_55005#0 Mendaftar ke Aeterna Roleplay', 'DavinAja');
+INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'damzstrome#0 Mendaftar ke Aeterna Roleplay', 'Oasen'),
 ('BOT UCP', 'elyyyy099#0 Mendaftar ke Aeterna Roleplay', 'aikoo'),
 ('BOT UCP', 'kenapahayokepoya#0 Mendaftar ke Aeterna Roleplay', 'Jorrin'),
@@ -24581,7 +24726,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `doors`
+-- Table structure for table `doors`
 --
 
 CREATE TABLE `doors` (
@@ -24613,7 +24758,7 @@ CREATE TABLE `doors` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `doors`
+-- Dumping data for table `doors`
 --
 
 INSERT INTO `doors` (`ID`, `name`, `password`, `icon`, `mapicon`, `locked`, `admin`, `owner`, `vip`, `faction`, `family`, `garage`, `custom`, `extvw`, `extint`, `extposx`, `extposy`, `extposz`, `extposa`, `intvw`, `intint`, `intposx`, `intposy`, `intposz`, `intposa`) VALUES
@@ -24634,7 +24779,7 @@ INSERT INTO `doors` (`ID`, `name`, `password`, `icon`, `mapicon`, `locked`, `adm
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `dropped`
+-- Table structure for table `dropped`
 --
 
 CREATE TABLE `dropped` (
@@ -24651,7 +24796,7 @@ CREATE TABLE `dropped` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `dropped`
+-- Dumping data for table `dropped`
 --
 
 INSERT INTO `dropped` (`ID`, `itemName`, `itemModel`, `itemX`, `itemY`, `itemZ`, `itemInt`, `itemWorld`, `itemQuantity`, `itemPlayer`) VALUES
@@ -24698,7 +24843,7 @@ INSERT INTO `dropped` (`ID`, `itemName`, `itemModel`, `itemX`, `itemY`, `itemZ`,
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `dynamic_rusun`
+-- Table structure for table `dynamic_rusun`
 --
 
 CREATE TABLE `dynamic_rusun` (
@@ -24723,7 +24868,7 @@ CREATE TABLE `dynamic_rusun` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `emergencylog`
+-- Table structure for table `emergencylog`
 --
 
 CREATE TABLE `emergencylog` (
@@ -24739,7 +24884,7 @@ CREATE TABLE `emergencylog` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `ems_brankas`
+-- Table structure for table `ems_brankas`
 --
 
 CREATE TABLE `ems_brankas` (
@@ -24753,7 +24898,7 @@ CREATE TABLE `ems_brankas` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `factiongarage`
+-- Table structure for table `factiongarage`
 --
 
 CREATE TABLE `factiongarage` (
@@ -24774,7 +24919,7 @@ CREATE TABLE `factiongarage` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `factionlogs`
+-- Table structure for table `factionlogs`
 --
 
 CREATE TABLE `factionlogs` (
@@ -24786,7 +24931,7 @@ CREATE TABLE `factionlogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `factionlogs`
+-- Dumping data for table `factionlogs`
 --
 
 INSERT INTO `factionlogs` (`Name`, `UCP`, `Value`, `Faction`, `Time`) VALUES
@@ -24849,7 +24994,7 @@ INSERT INTO `factionlogs` (`Name`, `UCP`, `Value`, `Faction`, `Time`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `families`
+-- Table structure for table `families`
 --
 
 CREATE TABLE `families` (
@@ -24898,7 +25043,7 @@ CREATE TABLE `families` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `familieslogs`
+-- Table structure for table `familieslogs`
 --
 
 CREATE TABLE `familieslogs` (
@@ -24912,7 +25057,7 @@ CREATE TABLE `familieslogs` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `families_garage`
+-- Table structure for table `families_garage`
 --
 
 CREATE TABLE `families_garage` (
@@ -24934,7 +25079,7 @@ CREATE TABLE `families_garage` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `gate`
+-- Table structure for table `gate`
 --
 
 CREATE TABLE `gate` (
@@ -24962,7 +25107,7 @@ CREATE TABLE `gate` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `gudang`
+-- Table structure for table `gudang`
 --
 
 CREATE TABLE `gudang` (
@@ -24979,7 +25124,7 @@ CREATE TABLE `gudang` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `house`
+-- Table structure for table `house`
 --
 
 CREATE TABLE `house` (
@@ -25032,7 +25177,7 @@ CREATE TABLE `house` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `house`
+-- Dumping data for table `house`
 --
 
 INSERT INTO `house` (`ID`, `HS_Owner`, `HS_OwnerID`, `HS_Type`, `HS_Claimed`, `HS_ExtPosX`, `HS_ExtPosY`, `HS_ExtPosZ`, `HS_ExtPosA`, `HS_IntPosX`, `HS_IntPosY`, `HS_IntPosZ`, `HS_IntPosA`, `HS_Capacity`, `HS_Interior`, `HS_Weapon1`, `HS_Weapon2`, `HS_Weapon3`, `HS_Weapon4`, `HS_Weapon5`, `HS_Ammo1`, `HS_Ammo2`, `HS_Ammo3`, `HS_Ammo4`, `HS_Ammo5`, `HS_GarageX`, `HS_GarageY`, `HS_GarageZ`, `HS_GarageSpawnX`, `HS_GarageSpawnY`, `HS_GarageSpawnZ`, `HS_GarageSpawnA`, `HS_GarageInterior`, `HS_GarageWorld`, `HS_HelipadX`, `HS_HelipadY`, `HS_HelipadZ`, `HS_HelipadSpawnX`, `HS_HelipadSpawnY`, `HS_HelipadSpawnZ`, `HS_HelipadSpawnA`, `HS_HelipadInterior`, `HS_HelipadWorld`, `HS_BrankasX`, `HS_BrankasY`, `HS_BrankasZ`) VALUES
@@ -25042,7 +25187,7 @@ INSERT INTO `house` (`ID`, `HS_Owner`, `HS_OwnerID`, `HS_Type`, `HS_Claimed`, `H
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `house_garkot`
+-- Table structure for table `house_garkot`
 --
 
 CREATE TABLE `house_garkot` (
@@ -25062,7 +25207,7 @@ CREATE TABLE `house_garkot` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `hunting`
+-- Table structure for table `hunting`
 --
 
 CREATE TABLE `hunting` (
@@ -25079,7 +25224,7 @@ CREATE TABLE `hunting` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `hunting`
+-- Dumping data for table `hunting`
 --
 
 INSERT INTO `hunting` (`DeerID`, `DeerX`, `DeerY`, `DeerZ`, `DeerRX`, `DeerRY`, `DeerRZ`, `DeerInterior`, `DeerWorld`, `DeerTime`) VALUES
@@ -25109,7 +25254,7 @@ INSERT INTO `hunting` (`DeerID`, `DeerX`, `DeerY`, `DeerZ`, `DeerRX`, `DeerRY`, 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `iconmaps`
+-- Table structure for table `iconmaps`
 --
 
 CREATE TABLE `iconmaps` (
@@ -25123,7 +25268,7 @@ CREATE TABLE `iconmaps` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `iconmaps`
+-- Dumping data for table `iconmaps`
 --
 
 INSERT INTO `iconmaps` (`ID`, `IconID`, `IconInterior`, `IconWorld`, `IconX`, `IconY`, `IconZ`) VALUES
@@ -25143,7 +25288,7 @@ INSERT INTO `iconmaps` (`ID`, `IconID`, `IconInterior`, `IconWorld`, `IconX`, `I
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `icons`
+-- Table structure for table `icons`
 --
 
 CREATE TABLE `icons` (
@@ -25157,7 +25302,7 @@ CREATE TABLE `icons` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `icons`
+-- Dumping data for table `icons`
 --
 
 INSERT INTO `icons` (`iconID`, `iconLocationX`, `iconLocationY`, `iconLocationZ`, `iconInterior`, `iconWorld`, `iconType`) VALUES
@@ -25180,7 +25325,7 @@ INSERT INTO `icons` (`iconID`, `iconLocationX`, `iconLocationY`, `iconLocationZ`
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `inventory`
+-- Table structure for table `inventory`
 --
 
 CREATE TABLE `inventory` (
@@ -25192,7 +25337,7 @@ CREATE TABLE `inventory` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `inventory`
+-- Dumping data for table `inventory`
 --
 
 INSERT INTO `inventory` (`ID`, `invID`, `invItem`, `invModel`, `invQuantity`) VALUES
@@ -25320,12 +25465,49 @@ INSERT INTO `inventory` (`ID`, `invID`, `invItem`, `invModel`, `invQuantity`) VA
 (998, 1500, 'Boombox', 2103, 1),
 (998, 1502, 'Smartphone', 18870, 3),
 (998, 1512, 'Kayu', 19793, 2),
-(998, 1513, 'Vape', 19823, 3);
+(998, 1513, 'Vape', 19823, 3),
+(1038, 1517, 'Iced Tea', 1546, 7),
+(1039, 1518, 'Smartphone', 18870, 1),
+(1039, 1519, 'Fried Rice', 2355, 10),
+(1039, 1520, 'Iced Tea', 1546, 10),
+(1040, 1522, 'Fried Rice', 2355, 10),
+(1040, 1523, 'Iced Tea', 1546, 10),
+(1040, 1524, 'Smartphone', 18870, 1),
+(1040, 1525, 'Smartphone', 18870, 1),
+(1041, 1534, 'Radio', 19942, 1),
+(1043, 1536, 'Smartphone', 18870, 1),
+(1043, 1537, 'Fried Rice', 2355, 10),
+(1043, 1538, 'Iced Tea', 1546, 10),
+(1042, 1539, 'Smartphone', 18870, 1),
+(1042, 1540, 'Fried Rice', 2355, 10),
+(1042, 1541, 'Iced Tea', 1546, 10),
+(1038, 1542, 'Batu Kotor', 3930, 1),
+(1039, 1548, 'Radio', 19942, 1),
+(1041, 1549, 'Botol', 19570, 5),
+(1038, 1554, 'Bibit Cabe', 2663, 10),
+(1038, 1556, 'Masker', 19036, 1),
+(1038, 1562, 'Fur', 19517, 4),
+(1038, 1564, 'Fried Rice', 2355, 8),
+(1038, 1565, 'Air Mineral', 19570, 2),
+(1044, 1566, 'Smartphone', 18870, 1),
+(1044, 1567, 'Fried Rice', 2355, 10),
+(1044, 1568, 'Iced Tea', 1546, 10),
+(1046, 1569, 'Smartphone', 18870, 1),
+(1046, 1570, 'Fried Rice', 2355, 10),
+(1046, 1571, 'Iced Tea', 1546, 10),
+(1047, 1572, 'Smartphone', 18870, 1),
+(1047, 1573, 'Fried Rice', 2355, 10),
+(1047, 1574, 'Iced Tea', 1546, 10),
+(1038, 1575, 'Cut Chicken', 2804, 2),
+(1038, 1577, 'Food Waste', 2840, 5),
+(1038, 1578, 'Nasi Uduk', 19567, 2),
+(1038, 1579, 'Smartphone', 18870, 1),
+(1038, 1580, 'Daging', 2806, 1);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `invoices`
+-- Table structure for table `invoices`
 --
 
 CREATE TABLE `invoices` (
@@ -25338,7 +25520,7 @@ CREATE TABLE `invoices` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `invoices`
+-- Dumping data for table `invoices`
 --
 
 INSERT INTO `invoices` (`invoiceID`, `Name`, `Sender`, `Faction`, `Cost`, `Owner`) VALUES
@@ -25347,7 +25529,7 @@ INSERT INTO `invoices` (`invoiceID`, `Name`, `Sender`, `Faction`, `Cost`, `Owner
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `koran`
+-- Table structure for table `koran`
 --
 
 CREATE TABLE `koran` (
@@ -25363,7 +25545,7 @@ CREATE TABLE `koran` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `koran`
+-- Dumping data for table `koran`
 --
 
 INSERT INTO `koran` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `interior`, `world`) VALUES
@@ -25372,7 +25554,7 @@ INSERT INTO `koran` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `i
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `label_fivem`
+-- Table structure for table `label_fivem`
 --
 
 CREATE TABLE `label_fivem` (
@@ -25389,7 +25571,7 @@ CREATE TABLE `label_fivem` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `label_fivem`
+-- Dumping data for table `label_fivem`
 --
 
 INSERT INTO `label_fivem` (`LabelID`, `LabelText`, `LabelX`, `LabelY`, `LabelZ`, `LabelRX`, `LabelRY`, `LabelRZ`, `LabelInterior`, `LabelWorld`) VALUES
@@ -25405,7 +25587,7 @@ INSERT INTO `label_fivem` (`LabelID`, `LabelText`, `LabelX`, `LabelY`, `LabelZ`,
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `ladang`
+-- Table structure for table `ladang`
 --
 
 CREATE TABLE `ladang` (
@@ -25422,29 +25604,29 @@ CREATE TABLE `ladang` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `ladang`
+-- Dumping data for table `ladang`
 --
 
 INSERT INTO `ladang` (`id`, `kanabisX`, `kanabisY`, `kanabisZ`, `kanabisRX`, `kanabisRY`, `kanabisRZ`, `interior`, `world`, `kanabisTimer`) VALUES
-(4, 2177.15, -575.052, 125.257, 0, 12.5, 0, 0, 0, 0),
+(4, 2177.15, -575.052, 125.257, 12.5, 0, 0, 0, 0, 0),
 (5, 2186.14, -578.861, 124.123, 0, 0, 0, 0, 0, 0),
 (6, 2188.55, -571.977, 123.265, 0, 0, 0, 0, 0, 0),
-(7, 2187.9, -565.598, 123.049, 0, 8.8, 0, 0, 0, 0),
+(7, 2187.9, -565.598, 123.049, 8.8, 0, 0, 0, 0, 0),
 (8, 2190.05, -556.467, 122.17, 0, 0, 0, 0, 0, 0),
 (9, 2196.78, -545.446, 119.84, 0, 0, 0, 0, 0, 0),
-(10, 2197.98, -531.778, 117.904, -11.4, 0, 0, 0, 0, 0),
+(10, 2197.98, -531.778, 117.904, 0, -11.4, 0, 0, 0, 0),
 (11, 2216.78, -533.687, 118.443, 0, 0, 0, 0, 0, 0),
 (12, 2221.82, -550.424, 120.969, 0, 0, 0, 0, 0, 0),
-(13, 2230.31, -566.071, 123.974, 0, -4.9, 0, 0, 0, 0),
+(13, 2230.31, -566.071, 123.974, -4.9, 0, 0, 0, 0, 0),
 (14, 2234.64, -558.299, 123.719, 0, 0, 0, 0, 0, 0),
 (15, 2237.45, -543.548, 122.263, 0, 0, 0, 0, 0, 0),
-(3, 2180.11, -565.491, 124.283, 0, 10, 0, 0, 0, 0),
+(3, 2180.11, -565.491, 124.283, 10, 0, 0, 0, 0, 0),
 (2, 2168.37, -552.886, 125.484, 0, 0, 0, 0, 0, 0),
-(1, 2174.11, -561.063, 124.954, 0.199999, 0, 0, 0, 0, 0),
-(0, 2178.1, -547.519, 123.421, 0, 5.1, 0, 0, 0, 0),
-(16, 2249.5, -540.455, 123.507, 0, -6.4, 0, 0, 0, 0),
-(17, 2248.7, -549.716, 124.42, 0, -8.6, 0, 0, 0, 0),
-(18, 2246.42, -560.242, 125.38, -6.7, 0, 0, 0, 0, 0),
+(1, 2174.11, -561.063, 124.954, 0, 0.199999, 0, 0, 0, 0),
+(0, 2178.1, -547.519, 123.421, 5.1, 0, 0, 0, 0, 0),
+(16, 2249.5, -540.455, 123.507, -6.4, 0, 0, 0, 0, 0),
+(17, 2248.7, -549.716, 124.42, -8.6, 0, 0, 0, 0, 0),
+(18, 2246.42, -560.242, 125.38, 0, -6.7, 0, 0, 0, 0),
 (19, 2244.11, -575.324, 126.578, 0, 0, 0, 0, 0, 0),
 (20, 2251.25, -569.557, 127.073, 0, 0, 0, 0, 0, 0),
 (21, 2174.58, -571.205, 125.177, 0, 0, 0, 0, 0, 0),
@@ -25454,7 +25636,7 @@ INSERT INTO `ladang` (`id`, `kanabisX`, `kanabisY`, `kanabisZ`, `kanabisRX`, `ka
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `loglogin`
+-- Table structure for table `loglogin`
 --
 
 CREATE TABLE `loglogin` (
@@ -25468,7 +25650,7 @@ CREATE TABLE `loglogin` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `logpay`
+-- Table structure for table `logpay`
 --
 
 CREATE TABLE `logpay` (
@@ -25483,7 +25665,7 @@ CREATE TABLE `logpay` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `lumbung`
+-- Table structure for table `lumbung`
 --
 
 CREATE TABLE `lumbung` (
@@ -25492,7 +25674,7 @@ CREATE TABLE `lumbung` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `lumbung`
+-- Dumping data for table `lumbung`
 --
 
 INSERT INTO `lumbung` (`id`, `stock`) VALUES
@@ -25501,7 +25683,7 @@ INSERT INTO `lumbung` (`id`, `stock`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `objects`
+-- Table structure for table `objects`
 --
 
 CREATE TABLE `objects` (
@@ -25520,7 +25702,7 @@ CREATE TABLE `objects` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `objecttext`
+-- Table structure for table `objecttext`
 --
 
 CREATE TABLE `objecttext` (
@@ -25544,7 +25726,21 @@ CREATE TABLE `objecttext` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `pasar`
+-- Table structure for table `online_players`
+--
+
+CREATE TABLE `online_players` (
+  `id` int(11) NOT NULL,
+  `name` varchar(32) NOT NULL,
+  `level` int(11) NOT NULL,
+  `ping` int(11) NOT NULL,
+  `device` varchar(16) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pasar`
 --
 
 CREATE TABLE `pasar` (
@@ -25558,7 +25754,7 @@ CREATE TABLE `pasar` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `pasar`
+-- Dumping data for table `pasar`
 --
 
 INSERT INTO `pasar` (`id`, `posx`, `posy`, `posz`, `type`, `interior`, `world`) VALUES
@@ -25576,7 +25772,7 @@ INSERT INTO `pasar` (`id`, `posx`, `posy`, `posz`, `type`, `interior`, `world`) 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `pemerintah_brankas`
+-- Table structure for table `pemerintah_brankas`
 --
 
 CREATE TABLE `pemerintah_brankas` (
@@ -25590,7 +25786,7 @@ CREATE TABLE `pemerintah_brankas` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `playerlogs`
+-- Table structure for table `playerlogs`
 --
 
 CREATE TABLE `playerlogs` (
@@ -25602,7 +25798,7 @@ CREATE TABLE `playerlogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `playerlogs`
+-- Dumping data for table `playerlogs`
 --
 
 INSERT INTO `playerlogs` (`Name`, `UCP`, `Activity`, `Value`, `Time`) VALUES
@@ -25619,12 +25815,13 @@ INSERT INTO `playerlogs` (`Name`, `UCP`, `Activity`, `Value`, `Time`) VALUES
 ('Bayu_Rahman', 'tiketwe', 'Membeli Vehicle Sultan seharga $27,500', 27500, '2025-07-21 05:30:22'),
 ('Bayu_Rahman', 'tiketwe', 'Memberikan uang kepada Aldy_Ociner sebesar $15000', 15000, '2025-07-22 02:00:54'),
 ('Bayu_Rahman', 'tiketwe', 'Membeli Vehicle Alpha seharga $23,450', 23450, '2025-07-30 02:19:18'),
-('Bayu_Rahman', 'tiketwe', 'Membeli Vehicle Rancher seharga $22,100', 22100, '2025-07-30 02:50:00');
+('Bayu_Rahman', 'tiketwe', 'Membeli Vehicle Rancher seharga $22,100', 22100, '2025-07-30 02:50:00'),
+('W_Waxx', 'Waxx', 'Bought vehicle Rancher for $200,000', 200000, '2026-01-12 16:30:14');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `playerucp`
+-- Table structure for table `playerucp`
 --
 
 CREATE TABLE `playerucp` (
@@ -25635,90 +25832,102 @@ CREATE TABLE `playerucp` (
   `password` varchar(64) DEFAULT '',
   `salt` varchar(16) DEFAULT '',
   `extrac` int(11) DEFAULT 0,
-  `reedem` int(11) DEFAULT 0
+  `reedem` int(11) DEFAULT 0,
+  `char_slots` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `playerucp`
+-- Dumping data for table `playerucp`
 --
 
-INSERT INTO `playerucp` (`ID`, `ucp`, `verifycode`, `DiscordID`, `password`, `salt`, `extrac`, `reedem`) VALUES
-(1095, 'Anggara', 15811, '743278675318800536', 'ACD8EEFD8BAA448B7D610C2259C13EEBDF7765E74826D23A5E6F9B2A8D2BEE4C', 'QOKdX{WVHc:/{n$K', 0, 0),
-(1096, 'DIEX', 1291, '535340289204944906', 'AAF74C55968A5200C6D959F3C861CD3BCE97C7551E7534F1D8712A08ED726177', 'h@hH(bH|\"n=x;NR-', 0, 0),
-(1097, 'Papoykenz', 75671, '1393658272417845329', '', '', 0, 0),
-(1098, 'HafizKamek', 41845, '1369692674076184669', '2C1077F471F3401EDBD19A53EA05E12882C0943F116CD6FFB0EF99F4695830B5', ',Nnn3]_m$]hETPZ2', 0, 0),
-(1099, 'hafiz', 38089, '1369692674076184669', '', '', 0, 0),
-(1100, 'RexTER', 61067, '1368575866996523190', 'B1024C312288369AABE9D277434C1E20026DEBF264AA9CBA7C8DCA34EF8F1377', '[Ag*Jn#I-0IqQaSA', 0, 0),
-(1101, 'Sanlt', 35548, '1118545639622582293', 'E17663D37C4D14946C0F706C0679C5117347286874B348B7C9787065EBBCFB0D', 'np2L,t#E!\"/)ZXi%', 0, 0),
-(1102, 'Alfadz', 26800, '1392456351627870358', '', '', 0, 0),
-(1103, 'Ewako', 43322, '1345661390379024445', '3175275C7C987C78070DD7B79548843E20479D0157D3BC4117BE4070FB72A1B8', '-$4/,@MaUC)Jt(u5', 0, 0),
-(1104, 'Lammggwp', 64721, '1268431382850568212', '6F50B7C50468E7B404AC0ACE791EE2C69EC48ED84A32B67CFDA5305B2F512BBA', 'dQk_@:W&1*~qY?7#', 0, 0),
-(1105, 'azmiOconner', 48105, '1306882951228817431', 'DADF9E32AE1F6D70B64CA8892C7834237359FA033225309A8B139F76C2771C71', 'z5w6o`|Gor<Hg=nj', 0, 0),
-(1106, 'akucitakamu', 10959, '1297833532327985172', 'D60A35CA8EBB889AE222B7F10DC9515B27D2B97D042FB78DDEF59ED5C75CDF34', 'w:)\\n#>CW{h|Y%@z', 0, 0),
-(1107, 'BenjaminBalaraj', 37625, '1239763101394403408', '', '', 0, 0),
-(1108, 'Laulw', 5495, '1394243645447602200', 'C9928A1B24355DFF0B4A8421711EE1F8C6466C05A74893063900832C8D1BDFB5', '3VPc^kSF{\\(V0wHa', 0, 0),
-(1109, 'Corcoran', 99272, '1389091133597941792', '', '', 0, 0),
-(1110, 'rendii', 20138, '1300050059122966559', '0FDEB73BCDBBBA2C870FA4C93446D5FBD38878ADDBACA6401CEC1BC8457BE671', 'Fg[:)v\\EY*\"6=fq@', 0, 0),
-(1111, 'Patem', 60010, '1311937964762337320', 'D46AF813E83AA1AF059CAF82CA2F4ED04550356BBF5B0E8F25CD73CD56632C19', '<:[DV43|v$\\gqnrG', 0, 0),
-(1112, 'farhads', 87810, '1289081251449405461', '8289A3037006DEF2C4B877817DC14FC7E2406F462395847053EBA464114B2BC3', 'qXOR[@W9$,4Fxy;`', 0, 0),
-(1113, 'devan', 64404, '695441865649946685', '27C730B915EC21AFD11D1AE3E08BD6377326898C81B5CA1F9200CF88221ECD09', 'P[k[~Q!HaJ!=q^(+', 0, 0),
-(1114, 'RidhoTP', 79016, '821089966356561940', '982C84873BBC5A4E6F52CAC33647AC0DF6CE2AA8F3B977B268C9C0ACF25E2FD8', 'v0C:lsve6jP[b;^r', 0, 0),
-(1115, 'tiketwe', 16258, '1392046114475348121', '5635E7AD8DB1F085311A7871E5DCBF21342AFA21D262585121BF69C01A775F5A', 'at+6{Qjwq?>mfFkl', 0, 0),
-(1116, 'JonCorleone', 93171, '1219171706942259250', '', '', 0, 0),
-(1117, 'Ramss', 52457, '1383808909231521812', 'A92E2BD78B9C0BD4C07CFA9452228EDFBF15F31ACEF5305677E0F869FB8C8B05', '|Mw1^%TI{($`GI|H', 0, 0),
-(1118, 'Zalll', 57599, '1323961731835232287', 'CCBB24A9E2A301A1BC93CC0FD785F2164F2097F38CB15761F7AEB25911DBCC85', '7[O_dwoSj0=mz1<W', 0, 0),
-(1119, 'zack', 19046, '1395285837406671001', '6829356724B4D58214848AE8266B11D08198A99C9C547800FA3D869520B934D8', '%+aDHJ%LL,p]8i`!', 0, 0),
-(1120, 'Lyan', 58206, '1203658684090163280', 'A11D017A58BF44055AED8A70831B926577E6773458AA193482A6B75B758961D4', 'Cy9F=mJg/_37uO#5', 0, 0),
-(1121, 'mikijon', 67573, '1245804225464762421', 'BD8CA1F6CDEAA18B4E67FAF13D71ABD84354C70C40EB3E53AED59A9AD38005CF', ']k;KhNu9%2h(@q%|', 0, 0),
-(1122, 'KudaCukiPendo', 12686, '1368435132758884442', '', '', 0, 0),
-(1123, 'Densta', 71033, '1384970833881202799', '23D772C5A481C4F1766BC421BF65647B65FFF3BB2F82D2AD3AAE40A218F8D9B7', '\"+S+7}C4srQW*Gj[', 0, 0),
-(1124, 'Playerff', 55151, '638636981576007700', '697AF4508183C95DE8B78B98392A7D2D8194D3EE01354A89DC56276BBA16540F', 'z-v(%G?$@JVD9.5?', 0, 0),
-(1125, 'FatulTzy', 49925, '1311578709429452800', '', '', 0, 0),
-(1126, 'Ball', 39090, '1390317918973329510', '031DD0C72E9EA2D5E3DE9A05DCFE20024B77CEC1308AC26F2FB86A3404B18B29', '_+g(%<xBe8g%m5$s', 0, 0),
-(1127, 'Izyn', 3595, '1368847187961712651', '94E23344262F0C2A9A8BFF483E025A7A5E981B8C4065277D032682E0AB8CC048', '_X<CJ(4pjc1%$)zM', 0, 0),
-(1128, 'Arzaoconner', 5307, '1386938194095767582', '', '', 0, 0),
-(1129, 'Mrmann', 23571, '1395594119690190848', '', '', 0, 0),
-(1130, 'MasZz', 75496, '1393817673384853538', '', '', 0, 0),
-(1131, 'Zeijhi', 16648, '1379413338278330458', '', '', 0, 0),
-(1132, 'Zeijhii', 60271, '1379413338278330458', '', '', 0, 0),
-(1133, 'Leticxxx', 30854, '1221305265861951508', 'CF041F3B73F7AAC289699469204233197154B573D4E96352C7F74DC01E429E13', 'HS\\Xil-7){Li@\':o', 0, 0),
-(1134, 'DALTON', 87890, '1393153570773274667', '', '', 0, 0),
-(1135, 'Kubuki', 17249, '1281498595127984174', '8EEC1541A2AB0AC08BA8CF48DB2C40D7294279A20B3AD4F6FBA017C28690407A', 'E|5~)xp<CMJ]6!.h', 0, 0),
-(1136, 'Nurama', 66004, '1384617185049313380', '750931A68C4CD75907A4B5251B6890238FF98205DC42B477C2A267B1E7BC9FA5', '&&RKb|(0+rXuvO2x', 0, 0),
-(1137, 'Dinzz', 15669, '915190834981376050', '941BDB5B1F321BA569B22569F3D5FCD52A1943B5B262917B9A278CEE215D3DB4', 'g(*AEB?w*/`_ecz[', 0, 0),
-(1138, 'RizzAmboy', 49856, '1385539393846116382', '', '', 0, 0),
-(1139, 'CACINGSUTRA', 35662, '1331843664783343661', '', '', 0, 0),
-(1140, 'fanda', 41519, '1394829538277720215', '', '', 0, 0),
-(1141, 'Popox', 55951, '1395636663136424026', '', '', 0, 0),
-(1142, 'BagusSty', 19327, '1394384244146704537', '671763EC574C02D3FC2B78F189E3E29AAC7F91A39BE68FF3FBDF43ED0FFA6462', '8YVpoMcqt{=rd]A6', 0, 0),
-(1143, 'Jojon', 61589, '1393585175706730608', '', '', 0, 0),
-(1144, 'Delvin', 7390, '1394609027316453397', '', '>>!a8`#*&nEnYq{j', 0, 0),
-(1145, 'Chiroo', 21254, '1380535271166316584', 'E3A98C983681724D38776AB2C67DC4069845CD20CB775F7AC169F16F118BB17E', '>;s*p-9bzL,@?Ogy', 0, 0),
-(1146, 'Renosumon', 50118, '1382263074861617192', '246EA2F39DAD0EA410638F21CBB791DFB85DB2EEB1AB1B78B3A413B90DBDF65E', 'X$7V+C3gm!12I1@C', 0, 0),
-(1147, 'Boksil', 78066, '1396866354597986314', '4EFD8CE6C3AD9FDEEDCEABD653776684DBBD5275A13A52FB7B05C70296771B88', 'MKLbVZ8@n4z>]qx&', 0, 0),
-(1148, 'alaskadirga', 25496, '1396474962587549768', 'C65F85FDE7972EC6730FF33E8A4050F0EC403AD611CFC3258A144BF71B933CA3', 'Pgt\\Hd8m2d{UL{]#', 0, 0),
-(1149, 'Bgdikk', 20827, '1372985479842238484', '4709BD26D8B3FF9B872C0E4BEEEEB6206DC371C1EC7FC0A835F017A3EA5BF68A', '37CLy#w|q!:B.&g9', 0, 0),
-(1150, 'ucpbakrie', 3392, '1397311781722132502', '', '', 0, 0),
-(1151, 'Hanzzchaa', 28829, '1390414702860959784', '', '', 0, 0),
-(1152, 'CepiArxy', 9519, '1328955908767612993', '', '', 0, 0),
-(1153, 'DanielWinston', 99602, '1387044377674645535', '', '', 0, 0),
-(1154, 'Rull', 92483, '1388198980210397410', '', '', 0, 0),
-(1155, 'ZyannUcok', 76516, '1398983261228630196', '', '', 0, 0),
-(1156, 'RidhoWae', 67633, '1389251512894492714', '', '', 0, 0),
-(1157, 'Riki', 1933, '', 'FE405FA6D0CF610EF9AABCF5B5B5FA5E3718FCCE5E858BC82C7C9A11C6339151', 'T`MeTHBE|@AI~_@]', 0, 0),
-(1158, 'Venzy', 9476, '1380423121923997727', '1BA085F058D69360C222A096FA08E949C207B13ED9A54E8337FE4B7FED830518', 'Nbme8,5\"y\'h>o\'K<', 0, 0),
-(1159, 'Jarot', 77496, '1398692266364637265', 'EE1B6D63D5E8D03DA877D51C3691DC383BDA3B2D6DF97559B2671EEBEF277325', 'hs;A/KFri,s6[HA{', 0, 0),
-(1160, 'nathanaelch', 58921, '1397832048109949030', '', '', 0, 0),
-(1161, 'Kukukakiku', 88652, '1385587465577824336', 'F458BE335921DFA4575D0ACF53F00754643FEFF67D34594F8D07AC5638A911B2', 'fUFlJKf96#)o,;~N', 0, 0),
-(1162, 'Jevan', 64598, '1397870912107315292', '50894027914A5E18B7E939B9F3B8A999DD7A57EFBB620D7971FE79BDBB726A13', 'wyjFGlH9W|ou2_&>', 0, 0),
-(1163, 'Yayan', 40841, '1399685050882195487', '', '', 0, 0),
-(1164, 'VinzToretto', 94379, '1325033101071618108', '', '', 0, 0),
-(1165, 'Kiyan', 71742, '1387469699415019612', '', '', 0, 0);
+INSERT INTO `playerucp` (`ID`, `ucp`, `verifycode`, `DiscordID`, `password`, `salt`, `extrac`, `reedem`, `char_slots`) VALUES
+(1095, 'Anggara', 15811, '743278675318800536', 'ACD8EEFD8BAA448B7D610C2259C13EEBDF7765E74826D23A5E6F9B2A8D2BEE4C', 'QOKdX{WVHc:/{n$K', 0, 0, 1),
+(1096, 'DIEX', 1291, '535340289204944906', 'AAF74C55968A5200C6D959F3C861CD3BCE97C7551E7534F1D8712A08ED726177', 'h@hH(bH|\"n=x;NR-', 0, 0, 1),
+(1097, 'Papoykenz', 75671, '1393658272417845329', '', '', 0, 0, 1),
+(1098, 'HafizKamek', 41845, '1369692674076184669', '2C1077F471F3401EDBD19A53EA05E12882C0943F116CD6FFB0EF99F4695830B5', ',Nnn3]_m$]hETPZ2', 0, 0, 1),
+(1099, 'hafiz', 38089, '1369692674076184669', '', '', 0, 0, 1),
+(1100, 'RexTER', 61067, '1368575866996523190', 'B1024C312288369AABE9D277434C1E20026DEBF264AA9CBA7C8DCA34EF8F1377', '[Ag*Jn#I-0IqQaSA', 0, 0, 1),
+(1101, 'Sanlt', 35548, '1118545639622582293', 'E17663D37C4D14946C0F706C0679C5117347286874B348B7C9787065EBBCFB0D', 'np2L,t#E!\"/)ZXi%', 0, 0, 1),
+(1102, 'Alfadz', 26800, '1392456351627870358', '', '', 0, 0, 1),
+(1103, 'Ewako', 43322, '1345661390379024445', '3175275C7C987C78070DD7B79548843E20479D0157D3BC4117BE4070FB72A1B8', '-$4/,@MaUC)Jt(u5', 0, 0, 1),
+(1104, 'Lammggwp', 64721, '1268431382850568212', '6F50B7C50468E7B404AC0ACE791EE2C69EC48ED84A32B67CFDA5305B2F512BBA', 'dQk_@:W&1*~qY?7#', 0, 0, 1),
+(1105, 'azmiOconner', 48105, '1306882951228817431', 'DADF9E32AE1F6D70B64CA8892C7834237359FA033225309A8B139F76C2771C71', 'z5w6o`|Gor<Hg=nj', 0, 0, 1),
+(1106, 'akucitakamu', 10959, '1297833532327985172', 'D60A35CA8EBB889AE222B7F10DC9515B27D2B97D042FB78DDEF59ED5C75CDF34', 'w:)\\n#>CW{h|Y%@z', 0, 0, 1),
+(1107, 'BenjaminBalaraj', 37625, '1239763101394403408', '', '', 0, 0, 1),
+(1108, 'Laulw', 5495, '1394243645447602200', 'C9928A1B24355DFF0B4A8421711EE1F8C6466C05A74893063900832C8D1BDFB5', '3VPc^kSF{\\(V0wHa', 0, 0, 1),
+(1109, 'Corcoran', 99272, '1389091133597941792', '', '', 0, 0, 1),
+(1110, 'rendii', 20138, '1300050059122966559', '0FDEB73BCDBBBA2C870FA4C93446D5FBD38878ADDBACA6401CEC1BC8457BE671', 'Fg[:)v\\EY*\"6=fq@', 0, 0, 1),
+(1111, 'Patem', 60010, '1311937964762337320', 'D46AF813E83AA1AF059CAF82CA2F4ED04550356BBF5B0E8F25CD73CD56632C19', '<:[DV43|v$\\gqnrG', 0, 0, 1),
+(1112, 'farhads', 87810, '1289081251449405461', '8289A3037006DEF2C4B877817DC14FC7E2406F462395847053EBA464114B2BC3', 'qXOR[@W9$,4Fxy;`', 0, 0, 1),
+(1113, 'devan', 64404, '695441865649946685', '27C730B915EC21AFD11D1AE3E08BD6377326898C81B5CA1F9200CF88221ECD09', 'P[k[~Q!HaJ!=q^(+', 0, 0, 1),
+(1114, 'RidhoTP', 79016, '821089966356561940', '982C84873BBC5A4E6F52CAC33647AC0DF6CE2AA8F3B977B268C9C0ACF25E2FD8', 'v0C:lsve6jP[b;^r', 0, 0, 1),
+(1115, 'tiketwe', 16258, '1392046114475348121', '5635E7AD8DB1F085311A7871E5DCBF21342AFA21D262585121BF69C01A775F5A', 'at+6{Qjwq?>mfFkl', 0, 0, 1),
+(1116, 'JonCorleone', 93171, '1219171706942259250', '', '', 0, 0, 1),
+(1117, 'Ramss', 52457, '1383808909231521812', 'A92E2BD78B9C0BD4C07CFA9452228EDFBF15F31ACEF5305677E0F869FB8C8B05', '|Mw1^%TI{($`GI|H', 0, 0, 1),
+(1118, 'Zalll', 57599, '1323961731835232287', 'CCBB24A9E2A301A1BC93CC0FD785F2164F2097F38CB15761F7AEB25911DBCC85', '7[O_dwoSj0=mz1<W', 0, 0, 1),
+(1119, 'zack', 19046, '1395285837406671001', '6829356724B4D58214848AE8266B11D08198A99C9C547800FA3D869520B934D8', '%+aDHJ%LL,p]8i`!', 0, 0, 1),
+(1120, 'Lyan', 58206, '1203658684090163280', 'A11D017A58BF44055AED8A70831B926577E6773458AA193482A6B75B758961D4', 'Cy9F=mJg/_37uO#5', 0, 0, 1),
+(1121, 'mikijon', 67573, '1245804225464762421', 'BD8CA1F6CDEAA18B4E67FAF13D71ABD84354C70C40EB3E53AED59A9AD38005CF', ']k;KhNu9%2h(@q%|', 0, 0, 1),
+(1122, 'KudaCukiPendo', 12686, '1368435132758884442', '', '', 0, 0, 1),
+(1123, 'Densta', 71033, '1384970833881202799', '23D772C5A481C4F1766BC421BF65647B65FFF3BB2F82D2AD3AAE40A218F8D9B7', '\"+S+7}C4srQW*Gj[', 0, 0, 1),
+(1124, 'Playerff', 55151, '638636981576007700', '697AF4508183C95DE8B78B98392A7D2D8194D3EE01354A89DC56276BBA16540F', 'z-v(%G?$@JVD9.5?', 0, 0, 1),
+(1125, 'FatulTzy', 49925, '1311578709429452800', '', '', 0, 0, 1),
+(1126, 'Ball', 39090, '1390317918973329510', '031DD0C72E9EA2D5E3DE9A05DCFE20024B77CEC1308AC26F2FB86A3404B18B29', '_+g(%<xBe8g%m5$s', 0, 0, 1),
+(1127, 'Izyn', 3595, '1368847187961712651', '94E23344262F0C2A9A8BFF483E025A7A5E981B8C4065277D032682E0AB8CC048', '_X<CJ(4pjc1%$)zM', 0, 0, 1),
+(1128, 'Arzaoconner', 5307, '1386938194095767582', '', '', 0, 0, 1),
+(1129, 'Mrmann', 23571, '1395594119690190848', '', '', 0, 0, 1),
+(1130, 'MasZz', 75496, '1393817673384853538', '', '', 0, 0, 1),
+(1131, 'Zeijhi', 16648, '1379413338278330458', '', '', 0, 0, 1),
+(1132, 'Zeijhii', 60271, '1379413338278330458', '', '', 0, 0, 1),
+(1133, 'Leticxxx', 30854, '1221305265861951508', 'CF041F3B73F7AAC289699469204233197154B573D4E96352C7F74DC01E429E13', 'HS\\Xil-7){Li@\':o', 0, 0, 1),
+(1134, 'DALTON', 87890, '1393153570773274667', '', '', 0, 0, 1),
+(1135, 'Kubuki', 17249, '1281498595127984174', '8EEC1541A2AB0AC08BA8CF48DB2C40D7294279A20B3AD4F6FBA017C28690407A', 'E|5~)xp<CMJ]6!.h', 0, 0, 1),
+(1136, 'Nurama', 66004, '1384617185049313380', '750931A68C4CD75907A4B5251B6890238FF98205DC42B477C2A267B1E7BC9FA5', '&&RKb|(0+rXuvO2x', 0, 0, 1),
+(1137, 'Dinzz', 15669, '915190834981376050', '941BDB5B1F321BA569B22569F3D5FCD52A1943B5B262917B9A278CEE215D3DB4', 'g(*AEB?w*/`_ecz[', 0, 0, 1),
+(1138, 'RizzAmboy', 49856, '1385539393846116382', '', '', 0, 0, 1),
+(1139, 'CACINGSUTRA', 35662, '1331843664783343661', '', '', 0, 0, 1),
+(1140, 'fanda', 41519, '1394829538277720215', '', '', 0, 0, 1),
+(1141, 'Popox', 55951, '1395636663136424026', '', '', 0, 0, 1),
+(1142, 'BagusSty', 19327, '1394384244146704537', '671763EC574C02D3FC2B78F189E3E29AAC7F91A39BE68FF3FBDF43ED0FFA6462', '8YVpoMcqt{=rd]A6', 0, 0, 1),
+(1143, 'Jojon', 61589, '1393585175706730608', '', '', 0, 0, 1),
+(1144, 'Delvin', 7390, '1394609027316453397', '', '>>!a8`#*&nEnYq{j', 0, 0, 1),
+(1145, 'Chiroo', 21254, '1380535271166316584', 'E3A98C983681724D38776AB2C67DC4069845CD20CB775F7AC169F16F118BB17E', '>;s*p-9bzL,@?Ogy', 0, 0, 1),
+(1146, 'Renosumon', 50118, '1382263074861617192', '246EA2F39DAD0EA410638F21CBB791DFB85DB2EEB1AB1B78B3A413B90DBDF65E', 'X$7V+C3gm!12I1@C', 0, 0, 1),
+(1147, 'Boksil', 78066, '1396866354597986314', '4EFD8CE6C3AD9FDEEDCEABD653776684DBBD5275A13A52FB7B05C70296771B88', 'MKLbVZ8@n4z>]qx&', 0, 0, 1),
+(1148, 'alaskadirga', 25496, '1396474962587549768', 'C65F85FDE7972EC6730FF33E8A4050F0EC403AD611CFC3258A144BF71B933CA3', 'Pgt\\Hd8m2d{UL{]#', 0, 0, 1),
+(1149, 'Bgdikk', 20827, '1372985479842238484', '4709BD26D8B3FF9B872C0E4BEEEEB6206DC371C1EC7FC0A835F017A3EA5BF68A', '37CLy#w|q!:B.&g9', 0, 0, 1),
+(1150, 'ucpbakrie', 3392, '1397311781722132502', '', '', 0, 0, 1),
+(1151, 'Hanzzchaa', 28829, '1390414702860959784', '', '', 0, 0, 1),
+(1152, 'CepiArxy', 9519, '1328955908767612993', '', '', 0, 0, 1),
+(1153, 'DanielWinston', 99602, '1387044377674645535', '', '', 0, 0, 1),
+(1154, 'Rull', 92483, '1388198980210397410', '', '', 0, 0, 1),
+(1155, 'ZyannUcok', 76516, '1398983261228630196', '', '', 0, 0, 1),
+(1156, 'RidhoWae', 67633, '1389251512894492714', '', '', 0, 0, 1),
+(1157, 'Riki', 1933, '', 'FE405FA6D0CF610EF9AABCF5B5B5FA5E3718FCCE5E858BC82C7C9A11C6339151', 'T`MeTHBE|@AI~_@]', 0, 0, 1),
+(1158, 'Venzy', 9476, '1380423121923997727', '1BA085F058D69360C222A096FA08E949C207B13ED9A54E8337FE4B7FED830518', 'Nbme8,5\"y\'h>o\'K<', 0, 0, 1),
+(1159, 'Jarot', 77496, '1398692266364637265', 'EE1B6D63D5E8D03DA877D51C3691DC383BDA3B2D6DF97559B2671EEBEF277325', 'hs;A/KFri,s6[HA{', 0, 0, 1),
+(1160, 'nathanaelch', 58921, '1397832048109949030', '', '', 0, 0, 1),
+(1161, 'Kukukakiku', 88652, '1385587465577824336', 'F458BE335921DFA4575D0ACF53F00754643FEFF67D34594F8D07AC5638A911B2', 'fUFlJKf96#)o,;~N', 0, 0, 1),
+(1162, 'Jevan', 64598, '1397870912107315292', '50894027914A5E18B7E939B9F3B8A999DD7A57EFBB620D7971FE79BDBB726A13', 'wyjFGlH9W|ou2_&>', 0, 0, 1),
+(1163, 'Yayan', 40841, '1399685050882195487', '', '', 0, 0, 1),
+(1164, 'VinzToretto', 94379, '1325033101071618108', '', '', 0, 0, 1),
+(1165, 'Kiyan', 71742, '1387469699415019612', '', '', 0, 0, 1),
+(1167, 'IKKA', 17660, '842943814251053097', 'B2E880D65C667A3A9CAD13E3D2C97C95C7693A742C2E5C1BD5D82DA0C01ADBB3', '?/LTdMU|4!pI<z>E', 0, 0, 1),
+(1168, 'VENOM', 69501, '889347473930342461', 'F86A209B8DF9B97B194F2A126E56691338A6AA18E049E9D09483AC5666228107', '}Ppd[j.Rj9{EX):u', 0, 0, 1),
+(1169, 'Azrail', 14737, '1335301877528789046', 'A6F70FB60B3D77E5C80408325106179CBDDB0C42A71D0422D7899510F8A87979', '(g3\".C*ODA,Se*Y:', 0, 0, 1),
+(1170, 'AMBI', 79534, '811087133862920203', '', '', 0, 0, 1),
+(1171, 'TOME', 35403, '1296070214802341932', '9C04A4E938825DCF0191B5C009F0838D179D94BE9BDA53A72A690F4F8BDB46E1', '%2f:7^~!d54<!?9o', 0, 0, 1),
+(1172, 'Waxx', 36829, '1100269347215257750', '21A914EBC326F4CF0C24C4CC274927D66A5C785F27B355CF1D4F91D92CD4C6BA', '{}7bw:0Pzw?w\".bR', 0, 0, 1),
+(1173, 'Balan', 1602, '1385996385211383912', '53798B34F1359F9FA2F125787DA4815232334CA9C01E2C507730117E2EC39D87', '3#0FL?R1>>f\":sdC', 0, 0, 1),
+(1174, 'Oggy', 53139, '1121067490173259897', 'C3D47E6DF4E97407249B8B261FB051A1CD8A14EAEF0B3A10AABF1F23A9CF7C44', 'e4w9:C#Hk|nx}@=I', 0, 0, 1),
+(1175, 'PHYNIX', 94733, '1140970676379983973', '87FFF4742AC779C5A95E5E4B3E958958938AC3184F1EBE0E5352594610ED6218', 'NVkLX:\'Dgbg!y1.\"', 0, 0, 1),
+(1176, 'Drax', 1246, '1005776113349435463', '89EB22D5A865428A75A9059D2D3B9515ADB31DC59333721DD04DD3E1B50C0F03', 'jV$@n$>]s;tqA\\{g', 0, 0, 1),
+(1177, 'Agent', 59827, '844446272273383425', '49001018269321C13E3DA129D805396114ECAB6DCE74A868FA98DD2284C6B5A1', 'JzUkh!7>PC8I1aTT', 0, 0, 1);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_bans`
+-- Table structure for table `player_bans`
 --
 
 CREATE TABLE `player_bans` (
@@ -25736,7 +25945,7 @@ CREATE TABLE `player_bans` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_characters`
+-- Table structure for table `player_characters`
 --
 
 CREATE TABLE `player_characters` (
@@ -25930,7 +26139,7 @@ CREATE TABLE `player_characters` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `player_characters`
+-- Dumping data for table `player_characters`
 --
 
 INSERT INTO `player_characters` (`pID`, `Char_RegisterDate`, `Char_LastLogin`, `Char_Name`, `Char_AdminName`, `Char_AdminRankName`, `Char_AdminPoint`, `Char_IP`, `Char_OnlineTimer`, `Char_TheStars`, `Char_TheStarsTime`, `Char_Admin`, `Char_AdminToggle`, `Char_Spy`, `Char_Level`, `Char_LevelUp`, `Char_Vip`, `Char_VipTime`, `Char_VipName`, `Char_SP`, `Char_Money`, `Char_RedMoney`, `Char_BankMoney`, `Char_Gopay`, `Char_BankRek`, `Char_BankPin`, `Char_PhoneNum`, `Char_PhoneOff`, `Char_PhoneBattery`, `Char_Hours`, `Char_Minutes`, `Char_Seconds`, `Char_Payday`, `Char_Skin`, `Char_Gender`, `Char_Age`, `Char_Origin`, `Char_BodyHeight`, `Char_BodyWeight`, `Char_InDoor`, `Char_InHouse`, `Char_InRusun`, `Char_InBiz`, `Char_InFamily`, `Char_PosX`, `Char_PosY`, `Char_PosZ`, `Char_PosA`, `Char_IntID`, `Char_WID`, `Char_Health`, `Char_Armour`, `Char_Hunger`, `Char_Thirst`, `Char_Stress`, `Char_KnockDown`, `Char_KnockTime`, `Char_Faction`, `Char_FactionRank`, `Char_Family`, `Char_FamilyRank`, `Char_Jail`, `Char_JailTime`, `Char_JailReason`, `Char_JailBy`, `Char_Arrest`, `Char_ArrestTime`, `Char_Uniform`, `Char_UsingUniform`, `Char_AskTime`, `Char_Warn`, `Char_Job`, `Char_JobExitTime`, `Char_MowerTime`, `Char_Helmet`, `Char_TogPM`, `Char_TogGlobal`, `Char_Render`, `Char_RenderValue`, `Char_XmasGift`, `Char_SKWB`, `Char_SKWBTime`, `Char_CallRingtone`, `Char_NotifStyle`, `Char_AirplaneMode`, `Char_HUDMode`, `Char_HudColor`, `Char_UrineTime`, `Char_Online`, `Char_VotePilkada`, `Char_Boombox`, `Char_Streamer`, `Gun1`, `Gun2`, `Gun3`, `Gun4`, `Gun5`, `Gun6`, `Gun7`, `Gun8`, `Gun9`, `Gun10`, `Gun11`, `Gun12`, `Gun13`, `Ammo1`, `Ammo2`, `Ammo3`, `Ammo4`, `Ammo5`, `Ammo6`, `Ammo7`, `Ammo8`, `Ammo9`, `Ammo10`, `Ammo11`, `Ammo12`, `Ammo13`, `Char_Head`, `Char_Stomach`, `Char_LeftArm`, `Char_RightArm`, `Char_LeftFoot`, `Char_RightFoot`, `Char_DCTime`, `Char_BackpackWeight`, `Char_HasGudangID`, `Char_HasRusunID`, `Char_GudangRentTime`, `Char_MaskID`, `Char_OnDuty`, `Char_DutyPD`, `Char_DutyPemerintah`, `Char_DutyEms`, `Char_DutyTrans`, `Char_DutyPedagang`, `Char_DutyBengkel`, `Char_SimA`, `Char_SimATime`, `Char_SimB`, `Char_SimBTime`, `Char_SimC`, `Char_SimCTime`, `Char_WeaponLic`, `Char_WeaponLicTime`, `Char_HuntingLic`, `Char_HuntingLicTime`, `Char_Earphone`, `Char_Radio`, `Char_Ktp`, `Char_KtpTime`, `Char_DownloadWhatsapp`, `Char_DownloadGojek`, `Char_DownloadSpotify`, `Char_DownloadTwitter`, `Char_Kompensasi`, `Char_AdminHide`, `Char_RusunStorage`, `Char_GudangStorage`, `Char_OwnedHouse`, `Char_FriendHouse`, `Char_TogAutoEngine`, `Char_SKS`, `Char_SKSTime`, `Char_SKSNameDoc`, `Char_SKSRankDoc`, `Char_SKSReason`, `Char_SKCK`, `Char_SKCKTime`, `Char_SKCKNamePol`, `Char_SKCKRankPol`, `Char_SKCKReason`, `Char_BPJS`, `Char_BPJSTime`, `Char_BPJSLevel`, `Char_Twitter`, `Char_TwitterName`, `Char_TwitterPassword`, `Char_DelayTrashmaster`, `Char_SweeperDelay`, `Char_DeliveryDelay`, `Char_ForkliftDelay`, `Char_BusDelay`, `Char_UCP`, `Char_Citizen`, `Char_CitizenTimer`, `Char_ClaimSP`) VALUES
@@ -25973,12 +26182,22 @@ INSERT INTO `player_characters` (`pID`, `Char_RegisterDate`, `Char_LastLogin`, `
 (1032, '2025-07-29 23:50:58', '2025-07-29 23:52:32', 'Guxx_Batara', 'Venzy', 'NULL', 0, '180.251.153.7', 58, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 1, 8000, 0, 2000, 0, 346531, 0, '081281622927', 1, 100, 0, 0, 0, 0, 59, 1, '08/08/2008', 'Indonesia', 170, 45, -1, -1, -1, -1, -1, 1683.61, -2315.49, -2.23719, 2.10873, 0, 0, 100, 0, 100, 100, 0, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1754463058, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0.450, -1, -1, 0, 32655, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Venzy', 1, 3513, 0),
 (1033, '2025-07-30 05:04:29', '2025-07-30 06:53:32', 'Dude_Jirot', 'Jarot', 'NULL', 0, '36.65.91.127', 73, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 1, 6500, 0, 2000, 0, 570446, 0, '081235449789', 1, 100, 0, 0, 0, 0, 59, 1, '21/11/2000', 'Indonesia ', 170, 50, -1, -1, -1, -1, -1, 1678.16, 777.761, 11.1203, 281.805, 0, 0, 100, 0, 95, 95, 9, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1754481869, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 1753886457, 0.450, -1, -1, 0, 31167, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Jarot', 1, 2329, 0),
 (1034, '2025-07-30 11:30:52', '2025-07-30 11:41:40', 'Jarot_Sugianto', 'Kukukakiku', 'NULL', 0, '255.255.255.255', 395, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 1, 8000, 0, 2000, 0, 181122, 0, '081227477526', 1, 100, 0, 0, 0, 0, 59, 1, '23/03/1999', 'Indonesian', 173, 72, -1, -1, -1, -1, -1, 390.826, -1718.02, 8.26771, 270, 0, 0, 100, 0, 95, 95, 5, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1754505052, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0.200, -1, -1, 0, 25363, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Kukukakiku', 1, 3006, 0),
-(1037, '2025-08-19 14:12:34', '2025-08-19 14:13:23', 'Angga_Junior', 'Anggara', 'NULL', 0, '255.255.255.255', 30, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 0, 6000, 0, 2000, 0, 430616, 0, '081284849439', 1, 100, 0, 0, 0, 0, 59, 1, '19/02/1999', 'Indonesia', 173, 57, -1, -1, -1, -1, -1, 1668.8, -2286.31, -0.877479, 271.994, 0, 0, 100, 0, 100, 100, 0, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1756192354, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0.000, -1, -1, 0, 93215, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Anggara', 1, 3555, 0);
+(1037, '2025-08-19 14:12:34', '2025-08-19 14:13:23', 'Angga_Junior', 'Anggara', 'NULL', 0, '255.255.255.255', 30, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 0, 6000, 0, 2000, 0, 430616, 0, '081284849439', 1, 100, 0, 0, 0, 0, 59, 1, '19/02/1999', 'Indonesia', 173, 57, -1, -1, -1, -1, -1, 1668.8, -2286.31, -0.877479, 271.994, 0, 0, 100, 0, 100, 100, 0, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1756192354, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0.000, -1, -1, 0, 93215, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Anggara', 1, 3555, 0),
+(1038, '2026-01-10 14:59:01', '2026-01-19 20:17:09', 'Idk_See', 'IKKA', 'NULL', 0, '1.39.115.217', 77, 0, 0, 7, 1, 0, 20, 66, 0, 0, '', 1, 9993160, 0, 2500, 0, 941017, 0, '081207853329', 1, 100, 0, 0, 0, 0, 59, 1, '08/10/2000', 'india', 180, 78, -1, -1, -1, -1, -1, -2514.89, -254.457, 38.957, 352.946, 0, 0, 63, 0, 15, 24, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 1768055680, 0, 1, 0, 0, 0, 1, 1, 2, 1000, 0, 0, 0, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1768853829, 0.665, -1, -1, 0, 52745, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'IKKA', 0, -11740, 0),
+(1039, '2026-01-10 16:33:22', '2026-01-16 16:15:56', 'Vesham_Op', 'VENOM', 'NULL', 0, '202.88.248.52', 1026, 0, 0, 7, 1, 0, 1, 7, 0, 0, '', 1, 5050, 0, 2150, 0, 463633, 0, '081236176200', 1, 100, 0, 0, 0, 0, 230, 1, '30/03/2002', 'india', 163, 60, -1, -1, -1, -1, -1, -116.394, -1009.38, 34.2049, 195.17, 0, 0, 63, 0, 70, 65, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1768664002, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768578032, 0.600, -1, -1, 0, 50897, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'VENOM', 0, -809, 0),
+(1040, '2026-01-10 18:00:07', '2026-01-10 18:25:25', 'Azazel_Azrail', 'Azrail', 'NULL', 0, '157.51.236.23', 950, 0, 0, 7, 1, 0, 1, 3, 0, 0, '', 1, 6000, 0, 2050, 0, 265754, 0, '081252284842', 1, 100, 0, 0, 0, 0, 59, 1, '15/04/2003', 'india', 179, 66, -1, -1, -1, -1, -1, 38.9133, -292.637, 2.32967, 307.397, 0, 0, 61, 0, 90, 90, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1768669207, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.450, -1, -1, 0, 46701, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Azrail', 1, 2174, 0),
+(1041, '2026-01-12 15:53:21', '2026-01-12 16:36:15', 'W_Waxx', 'Waxx', 'NULL', 0, '255.255.255.255', 1047, 0, 0, 6, 1, 0, 1, 53, 0, 0, '', 1, 1559, 0, 2050, 0, 468508, 0, '081256509482', 1, 100, 0, 0, 0, 0, 59, 1, '18/04/2003', 'amarica', 187, 65, -1, -1, -1, -1, -1, 486.096, -1266.6, 21.6432, 102.855, 0, 2, 63, 0, 90, 80, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1768834401, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768235278, 0.000, -1, -1, 0, 84887, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Waxx', 1, 1683, 0),
+(1042, '2026-01-12 16:02:57', '2026-01-12 16:14:31', 'Atz_Balan', 'Balan', 'NULL', 0, '255.255.255.255', 106, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 1, 6000, 0, 2000, 0, 834335, 0, '081298126953', 1, 100, 0, 0, 0, 0, 59, 1, '11/6/2011', 'india', 172, 55, -1, -1, -1, -1, -1, 1267.43, -1816.26, 13.9535, 4.83364, 0, 0, 100, 0, 100, 100, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1768834977, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768234471, 0.450, -1, -1, 0, 23942, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Balan', 1, 3325, 0),
+(1043, '2026-01-12 16:09:44', '2026-01-16 16:20:14', 'Oggy_LLV', 'Oggy', 'NULL', 0, '120.61.155.86', 659, 0, 0, 5, 1, 0, 1, 1, 0, 0, '', 1, 6000, 0, 2000, 0, 718080, 0, '081292473409', 1, 100, 0, 0, 0, 0, 59, 1, '17/09/2007', 'india', 164, 58, -1, -1, -1, -1, -1, 1059.17, -929.257, 43.1754, 109.694, 0, 0, 63, 0, 95, 95, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1768835384, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768580033, 0.450, -1, -1, 0, 20453, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Oggy', 1, 2358, 0),
+(1044, '2026-01-16 16:26:15', '2026-01-16 17:09:45', 'Phynix_Henrik', 'PHYNIX', 'NULL', 0, '152.58.217.73', 592, 0, 0, 6, 1, 0, 1, 1, 0, 0, '', 1, 6000, 0, 2000, 0, 898450, 0, '081278552537', 1, 100, 0, 0, 0, 0, 59, 1, '07/09/2004', 'usa', 173, 60, -1, -1, -1, -1, -1, -4070.19, -2129.67, 9.95301, 4.42961, 0, 0, 100, 0, 95, 95, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1769181975, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768581460, 0.450, -1, -1, 0, 83157, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'PHYNIX', 1, 2484, 0),
+(1045, '2026-01-16 16:33:51', '2026-01-16 16:36:43', 'Drax_Og', 'Drax', 'NULL', 0, '255.255.255.255', 106, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 0, 6000, 0, 2000, 0, 153224, 0, '081286457822', 1, 100, 0, 0, 0, 0, 59, 1, '23/05/2004', 'india', 180, 61, -1, -1, -1, -1, -1, 1578.75, -2297.11, -2.62068, 211.079, 0, 0, 100, 0, 100, 100, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1769182431, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.000, -1, -1, 0, 59742, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Drax', 1, 3441, 0),
+(1046, '2026-01-16 16:49:15', '2026-01-16 17:07:51', 'Drax_Admin', 'Drax', 'NULL', 0, '255.255.255.255', 688, 0, 0, 6, 1, 0, 1, 3, 0, 0, '', 1, 5000, 0, 2050, 0, 796191, 0, '081244492228', 1, 100, 0, 0, 0, 0, 59, 1, '05/04/2008', 'usa', 164, 45, -1, -1, -1, -1, -1, 1164.62, -1487.36, 15.5961, 256.658, 0, 0, 100, 0, 95, 90, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1769183355, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.450, -1, -1, 0, 73181, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Drax', 1, 2567, 0),
+(1047, '2026-01-16 17:11:26', '2026-01-16 17:16:16', 'Babby_God', 'TOME', 'NULL', 0, '103.177.252.48', 107, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 1, 6000, 0, 2000, 0, 370861, 0, '081208599996', 1, 100, 0, 0, 0, 0, 59, 1, '14/12/2008', 'Kerala ', 170, 75, -1, -1, -1, -1, -1, 1495.94, -2453.28, 2.94062, 126.878, 0, 0, 100, 0, 100, 100, 100, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1769184686, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1768583776, 0.450, -1, -1, 0, 61317, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'TOME', 1, 3360, 0);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_factionvehicle`
+-- Table structure for table `player_factionvehicle`
 --
 
 CREATE TABLE `player_factionvehicle` (
@@ -26006,7 +26225,7 @@ CREATE TABLE `player_factionvehicle` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_gudang`
+-- Table structure for table `player_gudang`
 --
 
 CREATE TABLE `player_gudang` (
@@ -26020,7 +26239,7 @@ CREATE TABLE `player_gudang` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_housestorage`
+-- Table structure for table `player_housestorage`
 --
 
 CREATE TABLE `player_housestorage` (
@@ -26034,7 +26253,7 @@ CREATE TABLE `player_housestorage` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_rusunstorage`
+-- Table structure for table `player_rusunstorage`
 --
 
 CREATE TABLE `player_rusunstorage` (
@@ -26048,7 +26267,7 @@ CREATE TABLE `player_rusunstorage` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `player_vehicles`
+-- Table structure for table `player_vehicles`
 --
 
 CREATE TABLE `player_vehicles` (
@@ -26123,7 +26342,7 @@ CREATE TABLE `player_vehicles` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `player_vehicles`
+-- Dumping data for table `player_vehicles`
 --
 
 INSERT INTO `player_vehicles` (`id`, `PVeh_OwnerID`, `PVeh_ModelID`, `PVeh_Color1`, `PVeh_Color2`, `PVeh_Paintjob`, `PVeh_Neon`, `PVeh_Locked`, `PVeh_Plate`, `PVeh_PlateTime`, `PVeh_PlateOwned`, `PVeh_Price`, `PVeh_Health`, `PVeh_Fuel`, `PVeh_PosX`, `PVeh_PosY`, `PVeh_PosZ`, `PVeh_PosA`, `PVeh_Interior`, `PVeh_World`, `PVeh_Damage0`, `PVeh_Damage1`, `PVeh_Damage2`, `PVeh_Damage3`, `PVeh_Mod0`, `PVeh_Mod1`, `PVeh_Mod2`, `PVeh_Mod3`, `PVeh_Mod4`, `PVeh_Mod5`, `PVeh_Mod6`, `PVeh_Mod7`, `PVeh_Mod8`, `PVeh_Mod9`, `PVeh_Mod10`, `PVeh_Mod11`, `PVeh_Mod12`, `PVeh_Mod13`, `PVeh_Mod14`, `PVeh_Mod15`, `PVeh_Mod16`, `PVeh_LockTire`, `PVeh_EngineUpgrade`, `PVeh_BodyUpgrade`, `PVeh_BodyRepair`, `PVeh_Weapon1`, `PVeh_Weapon2`, `PVeh_Weapon3`, `PVeh_Ammo1`, `PVeh_Ammo2`, `PVeh_Ammo3`, `PVeh_Rental`, `PVeh_RentTime`, `PVeh_Parked`, `PVeh_Broken`, `PVeh_Insuranced`, `PVeh_Faction`, `PVeh_Donation`, `PVeh_DCTime`, `PVeh_Impounded`, `PVeh_ImpoundedTime`, `PVeh_ImpoundedPrice`, `PVeh_ImpoundedReason`, `PVeh_Housed`, `PVeh_Helipad`, `PVeh_Families`, `PVeh_FactionGarage`, `PVeh_Capacity`) VALUES
@@ -26160,12 +26379,23 @@ INSERT INTO `player_vehicles` (`id`, `PVeh_OwnerID`, `PVeh_ModelID`, `PVeh_Color
 (42, 1029, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 74, 485.853, 1539.23, 0.668272, 84.1291, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1753539911, 0, 0, 0, '', -1, -1, -1, -1, 0),
 (43, 1030, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 100, 2.981, 26.5761, 1199.59, 0, 1, 1230, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1753268647, 0, 0, 0, '', -1, -1, -1, -1, 0),
 (51, 1033, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 853.245, 83, 1682.12, 852.25, 6.90497, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1753887212, 0, 0, 0, '', -1, -1, -1, -1, 0),
-(52, 1034, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 100, 1649.49, -2286.6, -1.17155, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 1753904500, 0, 0, 0, '', -1, -1, -1, -1, 0);
+(52, 1034, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 100, 1649.49, -2286.6, -1.17155, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 1753904500, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(53, 1038, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 926.926, 91, 1475.53, -1727.46, 13.1437, 156.717, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 2, 0, 0, 0, 0, 1768853829, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(54, 1039, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 997.783, 89, 1812.65, -1773.88, 13.2141, 191.437, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 1768580156, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(55, 1040, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 100, 1703.4, -2257.21, -3.14761, 0.039832, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 1768069525, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(56, 1041, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 900.62, 95, 1151.45, -1451.35, 15.466, 321.636, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768235775, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(57, 1043, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 927.373, 94, 1529.82, -1885.61, 13.1747, 6.63454, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 1, 0, 0, 1768580414, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(58, 1042, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 794.285, 96, 1267.43, -1816.26, 13.0535, 4.83434, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768234471, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(59, 1041, 489, 0, 0, -1, 0, 0, '-', 0, 0, 200000, 1000, 100, 371.4, -1338.31, 14.3725, 211.715, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768235775, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(60, 1038, 560, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 1000, 99, 2724.72, -2465.66, 13.3694, 251.94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, 1768853829, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(61, 1044, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 999.49, 95, 1045.96, -2250.93, 12.6244, 207.482, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768583385, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(62, 1046, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 868.493, 94, 893.809, -2186.08, 9.15743, 261.525, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768583271, 0, 0, 0, '', -1, -1, -1, -1, 0),
+(63, 1047, 468, 1, 1, -1, 0, 0, '-', 0, 0, 10000, 928.34, 97, 1495.33, -2452.67, 2.25432, 126.869, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1768583776, 0, 0, 0, '', -1, -1, -1, -1, 0);
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `polisi_brankas`
+-- Table structure for table `polisi_brankas`
 --
 
 CREATE TABLE `polisi_brankas` (
@@ -26179,7 +26409,7 @@ CREATE TABLE `polisi_brankas` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `poll`
+-- Table structure for table `poll`
 --
 
 CREATE TABLE `poll` (
@@ -26192,7 +26422,7 @@ CREATE TABLE `poll` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `poll`
+-- Dumping data for table `poll`
 --
 
 INSERT INTO `poll` (`id`, `posx`, `posy`, `posz`, `interior`, `world`) VALUES
@@ -26201,7 +26431,7 @@ INSERT INTO `poll` (`id`, `posx`, `posy`, `posz`, `interior`, `world`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `public_garage`
+-- Table structure for table `public_garage`
 --
 
 CREATE TABLE `public_garage` (
@@ -26219,7 +26449,7 @@ CREATE TABLE `public_garage` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `public_garage`
+-- Dumping data for table `public_garage`
 --
 
 INSERT INTO `public_garage` (`pgID`, `pgName`, `pgPosX`, `pgPosY`, `pgPosZ`, `pgSpawnX`, `pgSpawnY`, `pgSpawnZ`, `pgSpawnA`, `pgInterior`, `pgWorld`) VALUES
@@ -26233,7 +26463,7 @@ INSERT INTO `public_garage` (`pgID`, `pgName`, `pgPosX`, `pgPosY`, `pgPosZ`, `pg
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `reports`
+-- Table structure for table `reports`
 --
 
 CREATE TABLE `reports` (
@@ -26247,7 +26477,7 @@ CREATE TABLE `reports` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `robbery`
+-- Table structure for table `robbery`
 --
 
 CREATE TABLE `robbery` (
@@ -26263,7 +26493,7 @@ CREATE TABLE `robbery` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `robbery`
+-- Dumping data for table `robbery`
 --
 
 INSERT INTO `robbery` (`RobberyID`, `RobberyX`, `RobberyY`, `RobberyZ`, `RobberyRX`, `RobberyRY`, `RobberyRZ`, `RobberyInterior`, `RobberyWorld`) VALUES
@@ -26292,7 +26522,7 @@ INSERT INTO `robbery` (`RobberyID`, `RobberyX`, `RobberyY`, `RobberyZ`, `Robbery
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `slotmachine`
+-- Table structure for table `slotmachine`
 --
 
 CREATE TABLE `slotmachine` (
@@ -26308,7 +26538,7 @@ CREATE TABLE `slotmachine` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `slotmachine`
+-- Dumping data for table `slotmachine`
 --
 
 INSERT INTO `slotmachine` (`ID`, `PosX`, `PosY`, `PosZ`, `RotX`, `RotY`, `RotZ`, `Interior`, `World`) VALUES
@@ -26382,7 +26612,7 @@ INSERT INTO `slotmachine` (`ID`, `PosX`, `PosY`, `PosZ`, `RotX`, `RotY`, `RotZ`,
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `socket`
+-- Table structure for table `socket`
 --
 
 CREATE TABLE `socket` (
@@ -26396,7 +26626,7 @@ CREATE TABLE `socket` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data untuk tabel `socket`
+-- Dumping data for table `socket`
 --
 
 INSERT INTO `socket` (`SocketID`, `SocketX`, `SocketY`, `SocketZ`, `SocketA`, `Interior`, `World`) VALUES
@@ -26419,7 +26649,7 @@ INSERT INTO `socket` (`SocketID`, `SocketX`, `SocketY`, `SocketZ`, `SocketA`, `I
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `speedcameras`
+-- Table structure for table `speedcameras`
 --
 
 CREATE TABLE `speedcameras` (
@@ -26433,7 +26663,7 @@ CREATE TABLE `speedcameras` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `speedcameras`
+-- Dumping data for table `speedcameras`
 --
 
 INSERT INTO `speedcameras` (`speedID`, `speedRange`, `speedLimit`, `speedX`, `speedY`, `speedZ`, `speedAngle`) VALUES
@@ -26463,7 +26693,7 @@ INSERT INTO `speedcameras` (`speedID`, `speedRange`, `speedLimit`, `speedX`, `sp
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `stuffs`
+-- Table structure for table `stuffs`
 --
 
 CREATE TABLE `stuffs` (
@@ -26481,7 +26711,7 @@ CREATE TABLE `stuffs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `stuffs`
+-- Dumping data for table `stuffs`
 --
 
 INSERT INTO `stuffs` (`ID`, `policemoneyvault`, `pemerintahmoneyvault`, `emsmoneyvault`, `bengkelmoneyvault`, `restomoneyvault`, `gojekmoneyvault`, `transmoneyvault`, `globaltime_rusun`, `ShowroomStock`, `CraftingPassword`) VALUES
@@ -26490,7 +26720,7 @@ INSERT INTO `stuffs` (`ID`, `policemoneyvault`, `pemerintahmoneyvault`, `emsmone
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `tags`
+-- Table structure for table `tags`
 --
 
 CREATE TABLE `tags` (
@@ -26514,7 +26744,7 @@ CREATE TABLE `tags` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `toys`
+-- Table structure for table `toys`
 --
 
 CREATE TABLE `toys` (
@@ -26571,7 +26801,7 @@ CREATE TABLE `toys` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `toys`
+-- Dumping data for table `toys`
 --
 
 INSERT INTO `toys` (`Id`, `Owner`, `Slot0_Model`, `Slot0_Bone`, `Slot0_Status`, `Slot0_XPos`, `Slot0_YPos`, `Slot0_ZPos`, `Slot0_XRot`, `Slot0_YRot`, `Slot0_ZRot`, `Slot0_XScale`, `Slot0_YScale`, `Slot0_ZScale`, `Slot1_Model`, `Slot1_Bone`, `Slot1_Status`, `Slot1_XPos`, `Slot1_YPos`, `Slot1_ZPos`, `Slot1_XRot`, `Slot1_YRot`, `Slot1_ZRot`, `Slot1_XScale`, `Slot1_YScale`, `Slot1_ZScale`, `Slot2_Model`, `Slot2_Bone`, `Slot2_Status`, `Slot2_XPos`, `Slot2_YPos`, `Slot2_ZPos`, `Slot2_XRot`, `Slot2_YRot`, `Slot2_ZRot`, `Slot2_XScale`, `Slot2_YScale`, `Slot2_ZScale`, `Slot3_Model`, `Slot3_Bone`, `Slot3_Status`, `Slot3_XPos`, `Slot3_YPos`, `Slot3_ZPos`, `Slot3_XRot`, `Slot3_YRot`, `Slot3_ZRot`, `Slot3_XScale`, `Slot3_YScale`, `Slot3_ZScale`) VALUES
@@ -26583,7 +26813,7 @@ INSERT INTO `toys` (`Id`, `Owner`, `Slot0_Model`, `Slot0_Bone`, `Slot0_Status`, 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `transferlogs`
+-- Table structure for table `transferlogs`
 --
 
 CREATE TABLE `transferlogs` (
@@ -26597,7 +26827,7 @@ CREATE TABLE `transferlogs` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `trans_brankas`
+-- Table structure for table `trans_brankas`
 --
 
 CREATE TABLE `trans_brankas` (
@@ -26609,7 +26839,7 @@ CREATE TABLE `trans_brankas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `trans_brankas`
+-- Dumping data for table `trans_brankas`
 --
 
 INSERT INTO `trans_brankas` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
@@ -26625,7 +26855,7 @@ INSERT INTO `trans_brankas` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `trash`
+-- Table structure for table `trash`
 --
 
 CREATE TABLE `trash` (
@@ -26643,7 +26873,7 @@ CREATE TABLE `trash` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `trash`
+-- Dumping data for table `trash`
 --
 
 INSERT INTO `trash` (`ID`, `Model`, `Cooldown`, `Interior`, `World`, `PosX`, `PosY`, `PosZ`, `RotX`, `RotY`, `RotZ`) VALUES
@@ -26723,7 +26953,7 @@ INSERT INTO `trash` (`ID`, `Model`, `Cooldown`, `Interior`, `World`, `PosX`, `Po
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `tweetlogs`
+-- Table structure for table `tweetlogs`
 --
 
 CREATE TABLE `tweetlogs` (
@@ -26734,7 +26964,7 @@ CREATE TABLE `tweetlogs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `tweetlogs`
+-- Dumping data for table `tweetlogs`
 --
 
 INSERT INTO `tweetlogs` (`Name`, `UCP`, `Text`, `Time`) VALUES
@@ -26749,12 +26979,13 @@ INSERT INTO `tweetlogs` (`Name`, `UCP`, `Text`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', 'RAPLIE', '2025-07-15 01:05:04'),
 ('Frank_Cortez', 'DIEX', 'penis', '2025-07-15 01:05:22'),
 ('Angga_Ali', 'Anggara', 'tes', '2025-08-14 16:16:25'),
-('Angga_Ali', 'Anggara', 'YAHAHA', '2025-08-20 14:37:31');
+('Angga_Ali', 'Anggara', 'YAHAHA', '2025-08-20 14:37:31'),
+('Drax_Admin', 'Drax', 'hy', '2026-01-16 16:50:56');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `tweets`
+-- Table structure for table `tweets`
 --
 
 CREATE TABLE `tweets` (
@@ -26765,7 +26996,7 @@ CREATE TABLE `tweets` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `tweets`
+-- Dumping data for table `tweets`
 --
 
 INSERT INTO `tweets` (`ID`, `TwitterFrom`, `TwitterDate`, `TwitterText`) VALUES
@@ -26780,12 +27011,13 @@ INSERT INTO `tweets` (`ID`, `TwitterFrom`, `TwitterDate`, `TwitterText`) VALUES
 (1, 'Anggara', '2025/07/15 15:05:04', 'RAPLIE'),
 (1, 'DXswan', '2025/07/15 15:05:22', 'penis'),
 (1, 'Angga_Ali', '2025/08/14 16:16:25', 'tes'),
-(1, 'Anggara', '2025/08/20 14:37:31', 'YAHAHA');
+(1, 'Anggara', '2025/08/20 14:37:31', 'YAHAHA'),
+(1, 'Drax_Admin', '2026/01/16 16:50:56', 'hy');
 
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `uranium`
+-- Table structure for table `uranium`
 --
 
 CREATE TABLE `uranium` (
@@ -26802,7 +27034,7 @@ CREATE TABLE `uranium` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `uranium`
+-- Dumping data for table `uranium`
 --
 
 INSERT INTO `uranium` (`ID`, `UraniumX`, `UraniumY`, `UraniumZ`, `UraniumRX`, `UraniumRY`, `UraniumRZ`, `Interior`, `World`, `Timer`) VALUES
@@ -26841,7 +27073,7 @@ INSERT INTO `uranium` (`ID`, `UraniumX`, `UraniumY`, `UraniumZ`, `UraniumRX`, `U
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `vehicle_bagasi`
+-- Table structure for table `vehicle_bagasi`
 --
 
 CREATE TABLE `vehicle_bagasi` (
@@ -26853,7 +27085,7 @@ CREATE TABLE `vehicle_bagasi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `vehicle_bagasi`
+-- Dumping data for table `vehicle_bagasi`
 --
 
 INSERT INTO `vehicle_bagasi` (`vID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
@@ -26867,7 +27099,7 @@ INSERT INTO `vehicle_bagasi` (`vID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `vehicle_object`
+-- Table structure for table `vehicle_object`
 --
 
 CREATE TABLE `vehicle_object` (
@@ -26890,7 +27122,7 @@ CREATE TABLE `vehicle_object` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `vehicle_object`
+-- Dumping data for table `vehicle_object`
 --
 
 INSERT INTO `vehicle_object` (`id`, `model`, `toggle`, `color`, `vehicle`, `type`, `x`, `y`, `z`, `rx`, `ry`, `rz`, `text`, `font`, `fontcolor`, `fontsize`) VALUES
@@ -26899,7 +27131,7 @@ INSERT INTO `vehicle_object` (`id`, `model`, `toggle`, `color`, `vehicle`, `type
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `voucher`
+-- Table structure for table `voucher`
 --
 
 CREATE TABLE `voucher` (
@@ -26912,7 +27144,7 @@ CREATE TABLE `voucher` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `warninglogs`
+-- Table structure for table `warninglogs`
 --
 
 CREATE TABLE `warninglogs` (
@@ -26926,7 +27158,7 @@ CREATE TABLE `warninglogs` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `warrants`
+-- Table structure for table `warrants`
 --
 
 CREATE TABLE `warrants` (
@@ -26940,7 +27172,7 @@ CREATE TABLE `warrants` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `warung`
+-- Table structure for table `warung`
 --
 
 CREATE TABLE `warung` (
@@ -26954,7 +27186,7 @@ CREATE TABLE `warung` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `warung`
+-- Dumping data for table `warung`
 --
 
 INSERT INTO `warung` (`ShopID`, `ShopX`, `ShopY`, `ShopZ`, `ShopInterior`, `ShopWorld`, `ShopType`) VALUES
@@ -26995,7 +27227,7 @@ INSERT INTO `warung` (`ShopID`, `ShopX`, `ShopY`, `ShopZ`, `ShopInterior`, `Shop
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `weaponsettings`
+-- Table structure for table `weaponsettings`
 --
 
 CREATE TABLE `weaponsettings` (
@@ -27012,7 +27244,7 @@ CREATE TABLE `weaponsettings` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `weaponsettings`
+-- Dumping data for table `weaponsettings`
 --
 
 INSERT INTO `weaponsettings` (`Owner`, `WeaponID`, `PosX`, `PosY`, `PosZ`, `RotX`, `RotY`, `RotZ`, `Bone`, `Hidden`) VALUES
@@ -27027,7 +27259,7 @@ INSERT INTO `weaponsettings` (`Owner`, `WeaponID`, `PosX`, `PosY`, `PosZ`, `RotX
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `weapon_factions`
+-- Table structure for table `weapon_factions`
 --
 
 CREATE TABLE `weapon_factions` (
@@ -27040,7 +27272,7 @@ CREATE TABLE `weapon_factions` (
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `weeds`
+-- Table structure for table `weeds`
 --
 
 CREATE TABLE `weeds` (
@@ -27053,7 +27285,7 @@ CREATE TABLE `weeds` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `weeds`
+-- Dumping data for table `weeds`
 --
 
 INSERT INTO `weeds` (`ID`, `Type`, `Time`, `PosX`, `PosY`, `PosZ`) VALUES
@@ -27098,7 +27330,7 @@ INSERT INTO `weeds` (`ID`, `Type`, `Time`, `PosX`, `PosY`, `PosZ`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `whatsapp_chats`
+-- Table structure for table `whatsapp_chats`
 --
 
 CREATE TABLE `whatsapp_chats` (
@@ -27109,7 +27341,7 @@ CREATE TABLE `whatsapp_chats` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `whatsapp_chats`
+-- Dumping data for table `whatsapp_chats`
 --
 
 INSERT INTO `whatsapp_chats` (`ID`, `chatTimestamp`, `chatSender`, `chatMessage`) VALUES
@@ -27122,7 +27354,7 @@ INSERT INTO `whatsapp_chats` (`ID`, `chatTimestamp`, `chatSender`, `chatMessage`
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `yellowpages`
+-- Table structure for table `yellowpages`
 --
 
 CREATE TABLE `yellowpages` (
@@ -27134,7 +27366,7 @@ CREATE TABLE `yellowpages` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data untuk tabel `yellowpages`
+-- Dumping data for table `yellowpages`
 --
 
 INSERT INTO `yellowpages` (`ID`, `YellowDate`, `YellowFrom`, `YellowPhone`, `YellowText`) VALUES
@@ -27146,577 +27378,587 @@ INSERT INTO `yellowpages` (`ID`, `YellowDate`, `YellowFrom`, `YellowPhone`, `Yel
 (1, '2025/06/26 22:01:44', 'Jamal Sumad', '081276963802', 'jualll'),
 (1, '2025/06/27 00:27:15', 'Udin Markudin', '081281899395', 'JUALL'),
 (1, '2025/07/29 15:03:23', 'Anggara', '081215605818', 'Entd Si unyil kita belajar bersama'),
-(1, '2025/08/14 16:16:10', 'Angga Ali', '081215605818', 'kiyomasa');
+(1, '2025/08/14 16:16:10', 'Angga Ali', '081215605818', 'kiyomasa'),
+(1, '2026/01/19 08:36:17', 'IKKA', '081207853329', 'hy'),
+(1, '2026/01/19 08:36:22', 'IKKA', '081207853329', 'f'),
+(1, '2026/01/19 08:36:27', 'IKKA', '081207853329', 'awf'),
+(1, '2026/01/19 08:36:31', 'IKKA', '081207853329', 'wd');
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indeks untuk tabel `actors`
+-- Indexes for table `actors`
 --
 ALTER TABLE `actors`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `atms`
+-- Indexes for table `atms`
 --
 ALTER TABLE `atms`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `badside_brankas`
+-- Indexes for table `badside_brankas`
 --
 ALTER TABLE `badside_brankas`
   ADD PRIMARY KEY (`fItemID`);
 
 --
--- Indeks untuk tabel `bengkel_brankas`
+-- Indexes for table `bengkel_brankas`
 --
 ALTER TABLE `bengkel_brankas`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `bike_rentals`
+-- Indexes for table `bike_rentals`
 --
 ALTER TABLE `bike_rentals`
   ADD PRIMARY KEY (`RentID`);
 
 --
--- Indeks untuk tabel `brankas_bengkel`
+-- Indexes for table `brankas_bengkel`
 --
 ALTER TABLE `brankas_bengkel`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `brankas_ems`
+-- Indexes for table `brankas_ems`
 --
 ALTER TABLE `brankas_ems`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `brankas_gojek`
+-- Indexes for table `brankas_gojek`
 --
 ALTER TABLE `brankas_gojek`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `brankas_lounges`
+-- Indexes for table `brankas_lounges`
 --
 ALTER TABLE `brankas_lounges`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `business`
+-- Indexes for table `business`
 --
 ALTER TABLE `business`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `buttons`
+-- Indexes for table `buttons`
 --
 ALTER TABLE `buttons`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `capres`
+-- Indexes for table `capres`
 --
 ALTER TABLE `capres`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `charges`
+-- Indexes for table `charges`
 --
 ALTER TABLE `charges`
   ADD PRIMARY KEY (`ChargesID`);
 
 --
--- Indeks untuk tabel `contacts`
+-- Indexes for table `contacts`
 --
 ALTER TABLE `contacts`
   ADD PRIMARY KEY (`contactID`);
 
 --
--- Indeks untuk tabel `doors`
+-- Indexes for table `doors`
 --
 ALTER TABLE `doors`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `dropped`
+-- Indexes for table `dropped`
 --
 ALTER TABLE `dropped`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `dynamic_rusun`
+-- Indexes for table `dynamic_rusun`
 --
 ALTER TABLE `dynamic_rusun`
   ADD PRIMARY KEY (`rID`);
 
 --
--- Indeks untuk tabel `ems_brankas`
+-- Indexes for table `ems_brankas`
 --
 ALTER TABLE `ems_brankas`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `factiongarage`
+-- Indexes for table `factiongarage`
 --
 ALTER TABLE `factiongarage`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `families`
+-- Indexes for table `families`
 --
 ALTER TABLE `families`
   ADD PRIMARY KEY (`F_ID`);
 
 --
--- Indeks untuk tabel `families_garage`
+-- Indexes for table `families_garage`
 --
 ALTER TABLE `families_garage`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `gate`
+-- Indexes for table `gate`
 --
 ALTER TABLE `gate`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `gudang`
+-- Indexes for table `gudang`
 --
 ALTER TABLE `gudang`
   ADD PRIMARY KEY (`GudangID`);
 
 --
--- Indeks untuk tabel `house`
+-- Indexes for table `house`
 --
 ALTER TABLE `house`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `house_garkot`
+-- Indexes for table `house_garkot`
 --
 ALTER TABLE `house_garkot`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `hunting`
+-- Indexes for table `hunting`
 --
 ALTER TABLE `hunting`
   ADD PRIMARY KEY (`DeerID`);
 
 --
--- Indeks untuk tabel `iconmaps`
+-- Indexes for table `iconmaps`
 --
 ALTER TABLE `iconmaps`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `icons`
+-- Indexes for table `icons`
 --
 ALTER TABLE `icons`
   ADD PRIMARY KEY (`iconID`);
 
 --
--- Indeks untuk tabel `inventory`
+-- Indexes for table `inventory`
 --
 ALTER TABLE `inventory`
   ADD PRIMARY KEY (`invID`);
 
 --
--- Indeks untuk tabel `invoices`
+-- Indexes for table `invoices`
 --
 ALTER TABLE `invoices`
   ADD PRIMARY KEY (`invoiceID`);
 
 --
--- Indeks untuk tabel `label_fivem`
+-- Indexes for table `label_fivem`
 --
 ALTER TABLE `label_fivem`
   ADD PRIMARY KEY (`LabelID`);
 
 --
--- Indeks untuk tabel `ladang`
+-- Indexes for table `ladang`
 --
 ALTER TABLE `ladang`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `loglogin`
+-- Indexes for table `loglogin`
 --
 ALTER TABLE `loglogin`
   ADD PRIMARY KEY (`no`);
 
 --
--- Indeks untuk tabel `lumbung`
+-- Indexes for table `lumbung`
 --
 ALTER TABLE `lumbung`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `objects`
+-- Indexes for table `objects`
 --
 ALTER TABLE `objects`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `objecttext`
+-- Indexes for table `objecttext`
 --
 ALTER TABLE `objecttext`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `pasar`
+-- Indexes for table `online_players`
+--
+ALTER TABLE `online_players`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `pasar`
 --
 ALTER TABLE `pasar`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `pemerintah_brankas`
+-- Indexes for table `pemerintah_brankas`
 --
 ALTER TABLE `pemerintah_brankas`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `playerucp`
+-- Indexes for table `playerucp`
 --
 ALTER TABLE `playerucp`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `player_bans`
+-- Indexes for table `player_bans`
 --
 ALTER TABLE `player_bans`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `player_characters`
+-- Indexes for table `player_characters`
 --
 ALTER TABLE `player_characters`
   ADD PRIMARY KEY (`pID`) USING BTREE;
 
 --
--- Indeks untuk tabel `player_factionvehicle`
+-- Indexes for table `player_factionvehicle`
 --
 ALTER TABLE `player_factionvehicle`
   ADD PRIMARY KEY (`vID`);
 
 --
--- Indeks untuk tabel `player_gudang`
+-- Indexes for table `player_gudang`
 --
 ALTER TABLE `player_gudang`
   ADD PRIMARY KEY (`itemID`);
 
 --
--- Indeks untuk tabel `player_housestorage`
+-- Indexes for table `player_housestorage`
 --
 ALTER TABLE `player_housestorage`
   ADD PRIMARY KEY (`hsItemID`);
 
 --
--- Indeks untuk tabel `player_rusunstorage`
+-- Indexes for table `player_rusunstorage`
 --
 ALTER TABLE `player_rusunstorage`
   ADD PRIMARY KEY (`rsItemID`);
 
 --
--- Indeks untuk tabel `player_vehicles`
+-- Indexes for table `player_vehicles`
 --
 ALTER TABLE `player_vehicles`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `polisi_brankas`
+-- Indexes for table `polisi_brankas`
 --
 ALTER TABLE `polisi_brankas`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `public_garage`
+-- Indexes for table `public_garage`
 --
 ALTER TABLE `public_garage`
   ADD PRIMARY KEY (`pgID`);
 
 --
--- Indeks untuk tabel `reports`
+-- Indexes for table `reports`
 --
 ALTER TABLE `reports`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `slotmachine`
+-- Indexes for table `slotmachine`
 --
 ALTER TABLE `slotmachine`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `speedcameras`
+-- Indexes for table `speedcameras`
 --
 ALTER TABLE `speedcameras`
   ADD PRIMARY KEY (`speedID`);
 
 --
--- Indeks untuk tabel `tags`
+-- Indexes for table `tags`
 --
 ALTER TABLE `tags`
   ADD PRIMARY KEY (`tagId`);
 
 --
--- Indeks untuk tabel `toys`
+-- Indexes for table `toys`
 --
 ALTER TABLE `toys`
   ADD PRIMARY KEY (`Id`);
 
 --
--- Indeks untuk tabel `trans_brankas`
+-- Indexes for table `trans_brankas`
 --
 ALTER TABLE `trans_brankas`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `trash`
+-- Indexes for table `trash`
 --
 ALTER TABLE `trash`
   ADD PRIMARY KEY (`ID`) USING BTREE;
 
 --
--- Indeks untuk tabel `uranium`
+-- Indexes for table `uranium`
 --
 ALTER TABLE `uranium`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `vehicle_bagasi`
+-- Indexes for table `vehicle_bagasi`
 --
 ALTER TABLE `vehicle_bagasi`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indeks untuk tabel `vehicle_object`
+-- Indexes for table `vehicle_object`
 --
 ALTER TABLE `vehicle_object`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indeks untuk tabel `warrants`
+-- Indexes for table `warrants`
 --
 ALTER TABLE `warrants`
   ADD PRIMARY KEY (`WarrantsID`);
 
 --
--- Indeks untuk tabel `weaponsettings`
+-- Indexes for table `weaponsettings`
 --
 ALTER TABLE `weaponsettings`
   ADD PRIMARY KEY (`Owner`,`WeaponID`),
   ADD UNIQUE KEY `Owner` (`Owner`,`WeaponID`);
 
 --
--- Indeks untuk tabel `weapon_factions`
+-- Indexes for table `weapon_factions`
 --
 ALTER TABLE `weapon_factions`
   ADD PRIMARY KEY (`Owner_ID`,`Slot`);
 
 --
--- Indeks untuk tabel `weeds`
+-- Indexes for table `weeds`
 --
 ALTER TABLE `weeds`
   ADD PRIMARY KEY (`ID`);
 
 --
--- AUTO_INCREMENT untuk tabel yang dibuang
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT untuk tabel `actors`
+-- AUTO_INCREMENT for table `actors`
 --
 ALTER TABLE `actors`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT untuk tabel `badside_brankas`
+-- AUTO_INCREMENT for table `badside_brankas`
 --
 ALTER TABLE `badside_brankas`
   MODIFY `fItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `bengkel_brankas`
+-- AUTO_INCREMENT for table `bengkel_brankas`
 --
 ALTER TABLE `bengkel_brankas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT untuk tabel `capres`
+-- AUTO_INCREMENT for table `capres`
 --
 ALTER TABLE `capres`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT untuk tabel `charges`
+-- AUTO_INCREMENT for table `charges`
 --
 ALTER TABLE `charges`
   MODIFY `ChargesID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `contacts`
+-- AUTO_INCREMENT for table `contacts`
 --
 ALTER TABLE `contacts`
   MODIFY `contactID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT untuk tabel `dropped`
+-- AUTO_INCREMENT for table `dropped`
 --
 ALTER TABLE `dropped`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1162;
 
 --
--- AUTO_INCREMENT untuk tabel `ems_brankas`
+-- AUTO_INCREMENT for table `ems_brankas`
 --
 ALTER TABLE `ems_brankas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `icons`
+-- AUTO_INCREMENT for table `icons`
 --
 ALTER TABLE `icons`
   MODIFY `iconID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
--- AUTO_INCREMENT untuk tabel `inventory`
+-- AUTO_INCREMENT for table `inventory`
 --
 ALTER TABLE `inventory`
-  MODIFY `invID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1515;
+  MODIFY `invID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1581;
 
 --
--- AUTO_INCREMENT untuk tabel `invoices`
+-- AUTO_INCREMENT for table `invoices`
 --
 ALTER TABLE `invoices`
   MODIFY `invoiceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT untuk tabel `loglogin`
+-- AUTO_INCREMENT for table `loglogin`
 --
 ALTER TABLE `loglogin`
   MODIFY `no` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `objecttext`
+-- AUTO_INCREMENT for table `objecttext`
 --
 ALTER TABLE `objecttext`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `pemerintah_brankas`
+-- AUTO_INCREMENT for table `pemerintah_brankas`
 --
 ALTER TABLE `pemerintah_brankas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT untuk tabel `playerucp`
+-- AUTO_INCREMENT for table `playerucp`
 --
 ALTER TABLE `playerucp`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1167;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1178;
 
 --
--- AUTO_INCREMENT untuk tabel `player_bans`
+-- AUTO_INCREMENT for table `player_bans`
 --
 ALTER TABLE `player_bans`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `player_characters`
+-- AUTO_INCREMENT for table `player_characters`
 --
 ALTER TABLE `player_characters`
-  MODIFY `pID` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1038;
+  MODIFY `pID` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1048;
 
 --
--- AUTO_INCREMENT untuk tabel `player_factionvehicle`
+-- AUTO_INCREMENT for table `player_factionvehicle`
 --
 ALTER TABLE `player_factionvehicle`
   MODIFY `vID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `player_gudang`
+-- AUTO_INCREMENT for table `player_gudang`
 --
 ALTER TABLE `player_gudang`
   MODIFY `itemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `player_housestorage`
+-- AUTO_INCREMENT for table `player_housestorage`
 --
 ALTER TABLE `player_housestorage`
   MODIFY `hsItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `player_rusunstorage`
+-- AUTO_INCREMENT for table `player_rusunstorage`
 --
 ALTER TABLE `player_rusunstorage`
   MODIFY `rsItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `player_vehicles`
+-- AUTO_INCREMENT for table `player_vehicles`
 --
 ALTER TABLE `player_vehicles`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
--- AUTO_INCREMENT untuk tabel `polisi_brankas`
+-- AUTO_INCREMENT for table `polisi_brankas`
 --
 ALTER TABLE `polisi_brankas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `reports`
+-- AUTO_INCREMENT for table `reports`
 --
 ALTER TABLE `reports`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `speedcameras`
+-- AUTO_INCREMENT for table `speedcameras`
 --
 ALTER TABLE `speedcameras`
   MODIFY `speedID` int(12) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
--- AUTO_INCREMENT untuk tabel `tags`
+-- AUTO_INCREMENT for table `tags`
 --
 ALTER TABLE `tags`
   MODIFY `tagId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2295;
 
 --
--- AUTO_INCREMENT untuk tabel `toys`
+-- AUTO_INCREMENT for table `toys`
 --
 ALTER TABLE `toys`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT untuk tabel `trans_brankas`
+-- AUTO_INCREMENT for table `trans_brankas`
 --
 ALTER TABLE `trans_brankas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1086;
 
 --
--- AUTO_INCREMENT untuk tabel `vehicle_bagasi`
+-- AUTO_INCREMENT for table `vehicle_bagasi`
 --
 ALTER TABLE `vehicle_bagasi`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
--- AUTO_INCREMENT untuk tabel `vehicle_object`
+-- AUTO_INCREMENT for table `vehicle_object`
 --
 ALTER TABLE `vehicle_object`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- AUTO_INCREMENT untuk tabel `warrants`
+-- AUTO_INCREMENT for table `warrants`
 --
 ALTER TABLE `warrants`
   MODIFY `WarrantsID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT untuk tabel `weeds`
+-- AUTO_INCREMENT for table `weeds`
 --
 ALTER TABLE `weeds`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=85348;

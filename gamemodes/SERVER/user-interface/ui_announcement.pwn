@@ -142,7 +142,7 @@ hook OnPlayerConnect(playerid) {
 
 function tickAnnouncement(playerid) {
     forex(i, 13) PlayerTextDrawHide(playerid, ANNOUNCEMENT[playerid][i]);
-   	for(new x = 0; x < 12; x ++)
+   	for(new x = 0; x < 3; x ++)
 	{
 		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}
@@ -163,7 +163,7 @@ CMD:ann(playerid, params[])
     if(strlen(teks) < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Text is too short.");
     foreach(new i : Player) if(AccountData[i][pSpawned]) {
         forex(ii, 13) PlayerTextDrawShow(i, ANNOUNCEMENT[i][ii]);
-        for(new x = 0; x < 12; x ++)
+        for(new x = 0; x < 3; x ++)
 		{
 			PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
 		}

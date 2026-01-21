@@ -136,7 +136,7 @@ CMD:adm(playerid, params[])
     {
         PlayerTextDrawShow(userid, DMADM[userid][i]);
     }
-    for(new x = 0; x < 12; x ++)
+    for(new x = 0; x < 3; x ++)
 	{
 		PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
 	}
@@ -152,7 +152,7 @@ function hideadm(playerid)
     {
         PlayerTextDrawHide(playerid, DMADM[playerid][i]);
     }    
- 	for(new x = 0; x < 12; x ++)
+ 	for(new x = 0; x < 3; x ++)
 	{
 		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
 	}

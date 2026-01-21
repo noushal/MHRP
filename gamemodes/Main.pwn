@@ -343,6 +343,7 @@ enum E_PLAYERS
     pID,
     pUCP[22],
     pExtraChar,
+    pCharSlots,
     pChar,
     pName[MAX_PLAYER_NAME],
     pAdminname[MAX_PLAYER_NAME],
@@ -3896,7 +3897,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	        {
 	            PlayerTextDrawShow(playerid, JADENCOMPAS[playerid][i]);
 	        }
-	        for(new i = 0; i < 12; i++)
+	        for(new i = 0; i < 3; i++)
             {
                 PlayerTextDrawHide(playerid, MHRPTD[playerid][i]);
             }
@@ -3912,7 +3913,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
             {
                 PlayerTextDrawHide(playerid, JADENCOMPAS[playerid][i]);
             }
-            for(new i = 0; i < 12; i++)
+            for(new i = 0; i < 3; i++)
             {
                 PlayerTextDrawShow(playerid, MHRPTD[playerid][i]);
             }
@@ -7276,35 +7277,41 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	 	cmdplay(playerid,9);
 	 	return 1;
 	}
-    if(playertextid == Character_Select[playerid][4]) //SPAWN
+    if(playertextid == Character_Select[playerid][4]) //SPAWN Slot 1
     {
         SpawnChar(playerid, 0);
     }
-    if(playertextid == Character_Select[playerid][6]) //SPAWN
+    if(playertextid == Character_Select[playerid][6]) //SPAWN Slot 2
     {
-        SpawnChar(playerid, 1);
+        if(AccountData[playerid][pCharSlots] >= 2) SpawnChar(playerid, 1);
     }
-    if(playertextid == Character_Select[playerid][35]) //SPAWN
+    if(playertextid == Character_Select[playerid][35]) //SPAWN Slot 3
     {
-        SpawnChar(playerid, 2);
+        if(AccountData[playerid][pCharSlots] >= 3) SpawnChar(playerid, 2);
     }
-    if(playertextid == Character_Select[playerid][3]) // KIRI
+    if(playertextid == Character_Select[playerid][3]) // Slot 1 Box
     {
         if(PlayerChar[playerid][0][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][0]);
         else SetPlayerSkin(playerid, RandomEx(1, 255));
         ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
     }
-    if(playertextid == Character_Select[playerid][34]) // KANAN
+    if(playertextid == Character_Select[playerid][34]) // Slot 3 Box
     {
-        if(PlayerChar[playerid][2][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][2]);
-        else SetPlayerSkin(playerid, RandomEx(1, 255));
-        ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
+        if(AccountData[playerid][pCharSlots] >= 3)
+        {
+            if(PlayerChar[playerid][2][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][2]);
+            else SetPlayerSkin(playerid, RandomEx(1, 255));
+            ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
+        }
     }
-    if(playertextid == Character_Select[playerid][5]) // KANAN
+    if(playertextid == Character_Select[playerid][5]) // Slot 2 Box
     {
-        if(PlayerChar[playerid][1][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][1]);
-        else SetPlayerSkin(playerid, RandomEx(1, 255));
-        ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
+        if(AccountData[playerid][pCharSlots] >= 2)
+        {
+            if(PlayerChar[playerid][1][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][1]);
+            else SetPlayerSkin(playerid, RandomEx(1, 255));
+            ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
+        }
     }
     if(playertextid == emoteList[playerid][29])
 	{
