@@ -35,7 +35,7 @@
 #define ARWIN				0xC6E2FFFF
 #define COLOR_CLIENT      	0xAAC4E5FF
 #define COLOR_IJMUD			0x76D172FF
-#define VERONA_YELLOW		0xFFFF00FF
+#define VERONA_YELLOW		0x840091FF
 
 #define FAMILY_E	"{F77AFF}"
 #define PURPLE_E2	"{7348EB}"
@@ -67,11 +67,11 @@
 #define COLOR_GPS	"{9AD0EC}"
 
 #define MHRP		"{840091}"//"{F0635E}"
-#define VERONA		"{ffff00}"
+#define VERONA		"{840091}"
 #define VTWITTER	"{0599fb}"
 #define VERONADOT	"{FFFF00}[!] {FFFFFF}"
-#define VERONA_ORANGE "{FFA000}"
-#define VERONA_G	"{72D172}"
+#define VERONA_ORANGE "{840091}"
+#define VERONA_G	"{840091}"
 #define VERONA_GREEN		"{00ff00}"
 #define VERONA_ARWIN "{BEBEBE}"
 #define VERONA_PURPLE "{DE76D5}"
