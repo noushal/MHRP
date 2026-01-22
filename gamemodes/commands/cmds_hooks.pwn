@@ -890,7 +890,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 AddCapacityVehicle(vehicleid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -1242,7 +1242,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
 
 ReduceCapacityVehicle(vehicleid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }

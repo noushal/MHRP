@@ -634,7 +634,7 @@ public OnGudangDeposit(playerid)
 
 AddCapacityGudang(playerid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -986,7 +986,7 @@ AddCapacityGudang(playerid, const item[], quantity)
 
 ReduceCapacityGudang(playerid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }

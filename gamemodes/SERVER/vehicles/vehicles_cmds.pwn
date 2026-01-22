@@ -198,7 +198,7 @@ CMD:vinvis(playerid, params[])
 CMD:sellveh(playerid, params[]) 
 {
 	new otherid, vid, price;
-	if(sscanf(params, "udd", otherid, vid, price)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellveh [name/playerid] [VID] [harga]");
+	if(sscanf(params, "udd", otherid, vid, price)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellveh [name/playerid] [VID] [price]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(!IsPlayerNearPlayer(playerid, otherid, 2.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player must be near you!");
 	if(!GetNearestVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be near the vehicle you want to sell!");
@@ -240,7 +240,7 @@ Dialog:SellVehMenu(playerid, response, listitem, inputtext[])
 			case 0: // Cash
 			{
 				Dialog_Show(otherid, BuyvehCashMenu, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
-				""WHITE"%s menawarkan anda {FFFF00}%s{FFFFFF} seharga {00FF00}%s\
+				""WHITE"%s is offering you {FFFF00}%s{FFFFFF} for {00FF00}%s\
 				\n"WHITE"Payment Method: "YELLOW"Cash\
 				\n"WHITE"Press "GREEN"Yes"WHITE" to buy the vehicle\
 				\nPress "RED"No"WHITE" to cancel the purchase.\
@@ -249,7 +249,7 @@ Dialog:SellVehMenu(playerid, response, listitem, inputtext[])
 			case 1: // Bank
 			{
 				Dialog_Show(otherid, BuyvehRekeningMenu, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
-				""WHITE"%s menawarkan anda {FFFF00}%s{FFFFFF} seharga {00FF00}%s\
+				""WHITE"%s is offering you {FFFF00}%s{FFFFFF} for {00FF00}%s\
 				\n"WHITE"Payment Method: "YELLOW"Bank Balance\
 				\n"WHITE"Press "GREEN"Yes"WHITE" to buy the vehicle\
 				\nPress "RED"No"WHITE" to cancel the purchase.\
@@ -399,7 +399,7 @@ Dialog:BuyvehRekeningMenu(playerid, response, listitem, inputtext[])
 /*CMD:sellveh(playerid, params[]) 
 {
 	new otherid, vid, price;
-	if(sscanf(params, "udd", otherid, vid, price)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellveh [name/playerid] [VID] [harga]");
+	if(sscanf(params, "udd", otherid, vid, price)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellveh [name/playerid] [VID] [price]");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(!IsPlayerNearPlayer(playerid, otherid, 2.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut harus dekat dengan anda!");
 	if(!GetNearestVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus dekat dengan Vehicle yang ingin dijual!");
@@ -455,7 +455,7 @@ CMD:sl(playerid, params[])
 	if(IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
 		new Float:speed;
-		if(sscanf(params, "f", speed)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sl [speed]~n~/sl 0 untuk disable");
+		if(sscanf(params, "f", speed)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sl [speed]~n~/sl 0 to disable");
 
 		if(speed > 0.0)
 		{
@@ -736,7 +736,7 @@ CMD:sendveh(playerid, params[])
 	if(AccountData[playerid][pAdmin] < 1 && AccountData[playerid][pTheStars] < 1) return PermissionError(playerid);
 
 	new otherid, VID, Float:x, Float:y, Float:z;
-	if(sscanf(params, "ud", otherid, VID)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sendveh [name/playerid] [vID]~n~/apv - mencari VID pemain");
+	if(sscanf(params, "ud", otherid, VID)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sendveh [name/playerid] [vID]~n~/apv - find player VID");
 	if(!IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	if(!IsValidVehicle(VID)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid VID!");
 
@@ -754,7 +754,7 @@ CMD:getveh(playerid, params[])
 	if(AccountData[playerid][pAdmin] < 1 && AccountData[playerid][pTheStars] < 1) return PermissionError(playerid);
 
 	new VID, Float:x, Float:y, Float:z;
-	if(sscanf(params, "d", VID)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/getveh [VID]~n~/apv - mencari VID pemain");
+	if(sscanf(params, "d", VID)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/getveh [VID]~n~/apv - find player VID");
 	if(VID == INVALID_VEHICLE_ID || !IsValidVehicle(VID)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid VID!");
 	GetPlayerPos(playerid, z, z, z);
 

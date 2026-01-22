@@ -2096,7 +2096,7 @@ public KeluarRumah(playerid, houseid)
 
 AddCapacityHouse(houseid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2446,7 +2446,7 @@ AddCapacityHouse(houseid, const item[], quantity)
 
 ReduceCapacityHouse(houseid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }

@@ -543,14 +543,14 @@ CMD:evipname(playerid, params[])
 	if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");	
 
 	ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
-	"Use format dibawah ini untuk menambahkan warna\
-	\n- (b) = Warna BLUE\
-	\n- (p) = Warna Pink\
-	\n- (bl) = Warna BLACK\
-	\n- (w) = Warna WHITE\
-	\n- (r) = Warna RED\
-	\n- (g) = Warna GREEN\
-	\n- (y) = Warna YELLOW\
+	"Use the format below to add colors\
+	\n- (b) = BLUE Color\
+	\n- (p) = Pink Color\
+	\n- (bl) = BLACK Color\
+	\n- (w) = WHITE Color\
+	\n- (r) = RED Color\
+	\n- (g) = GREEN Color\
+	\n- (y) = YELLOW Color\
 	\n\nExample: (r)Red (y)Yellow (g)Green = The color will be Red Yellow Green\
 	\n(Enter your custom vip name below):", "Submit", "Cancel");
 	return 1;
@@ -1587,11 +1587,11 @@ CMD:pay(playerid, params[])
 	{
 		if(money > 5000)
 		{
-			SendClientMessageEx(i, -1, ""YELLOW"[RTM Alert]: %s (%d) memberikan %s kepada %s (%d)", AccountData[playerid][pName], playerid, FormatMoney(money), AccountData[otherid][pName], otherid);
+			SendClientMessageEx(i, -1, ""YELLOW"[RTM Alert]: %s (%d) gave %s to %s (%d)", AccountData[playerid][pName], playerid, FormatMoney(money), AccountData[otherid][pName], otherid);
 		}
 		else 
 		{
-			SendClientMessageEx(i, -1, ""YELLOW"[Pay]: %s (%d) memberikan %s kepada %s (%d)", AccountData[playerid][pName], playerid, FormatMoney(money), AccountData[otherid][pName], otherid);
+			SendClientMessageEx(i, -1, ""YELLOW"[Pay]: %s (%d) gave %s to %s (%d)", AccountData[playerid][pName], playerid, FormatMoney(money), AccountData[otherid][pName], otherid);
 		}
 	}
 	new frmxt[255];

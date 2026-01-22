@@ -3192,8 +3192,8 @@ RefreshFactionMap(playerid)
 
 CarryPlayerNearest(playerid, targetid)
 {
-	if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus di luar dari Vehicle!");
-	if(IsPlayerInAnyVehicle(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut harus di luar dari Vehicle!");
+	if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside a vehicle!");
+	if(IsPlayerInAnyVehicle(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player must be outside a vehicle!");
 	foreach(new i : Player) if (IsPlayerConnected(i))
 	{
 		if(IsDragging[i] == targetid) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is being carried by someone else!");
@@ -3201,7 +3201,7 @@ CarryPlayerNearest(playerid, targetid)
 
 	IsDragging[playerid] = targetid;
 	AccountData[targetid][pDraggedBy] = playerid;
-	ShowTDN(targetid, NOTIFICATION_WARNING, sprintf("Anda digendong oleh %s.", ReturnName(targetid)));
+	ShowTDN(targetid, NOTIFICATION_WARNING, sprintf("You are being carried by %s.", ReturnName(playerid)));
 	return 1;
 }
 
@@ -3287,7 +3287,7 @@ ShowMyKTPTD(playerid, targetid)
 	if(!IsPlayerConnected(targetid)) 
 	{
 		NearestSingle[playerid] = INVALID_PLAYER_ID;
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No terkoneksi ke dalam server!");
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
 	}
 	if(!AccountData[playerid][Ktp])
 	{
@@ -3793,7 +3793,7 @@ TerminateConnection(playerid)
 {
 	foreach(new id : Player) if(AccountData[id][pSpec] == playerid && GetPlayerState(id) == PLAYER_STATE_SPECTATING)
     {
-        Info(id, "Player %s telah Exit dari server pada saat anda mengawasinya.", ReturnName(playerid));
+        Info(id, "Player %s has left the server while you were spectating them.", ReturnName(playerid));
         callcmd::spec(id, "off");
     }
 

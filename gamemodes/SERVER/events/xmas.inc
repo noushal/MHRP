@@ -49,17 +49,17 @@ CMD:xmas(playerid, params[])
 		}
 		case 14..20:
 		{
-			Inventory_Add(playerid, "Nasi Goreng", 2355, 10);
-			Inventory_Add(playerid, "Kopi Kenangan", 19835, 10);
-			ShowItemBox(playerid, "Received 10x", "Nasi Goreng", 2355);
-			ShowItemBox(playerid, "Received 10x", "Kopi Kenangan", 19835);
+			Inventory_Add(playerid, "Fried Rice", 2355, 10);
+			Inventory_Add(playerid, "Coffee", 19835, 10);
+			ShowItemBox(playerid, "Received 10x", "Fried Rice", 2355);
+			ShowItemBox(playerid, "Received 10x", "Coffee", 19835);
 		}
 		case 21..56:
 		{
-			Inventory_Add(playerid, "Pancingan", 18632, 5);
-			Inventory_Add(playerid, "Umpan", 1603, 50);
-			ShowItemBox(playerid, "Received 5x", "Pancingan", 18632);
-			ShowItemBox(playerid, "Received 50x", "Umpan", 1603);
+			Inventory_Add(playerid, "Fishing Rod", 18632, 5);
+			Inventory_Add(playerid, "Bait", 1603, 50);
+			ShowItemBox(playerid, "Received 5x", "Fishing Rod", 18632);
+			ShowItemBox(playerid, "Received 50x", "Bait", 1603);
 		}
 		case 57..90:
 		{
@@ -68,10 +68,10 @@ CMD:xmas(playerid, params[])
 		}
 		case 91..99:
 		{
-			Inventory_Add(playerid, "Nasi Goreng", 2355, 5);
-			Inventory_Add(playerid, "Kopi Kenangan", 19835, 5);
-			ShowItemBox(playerid, "Received 5x", "Nasi Goreng", 2355);
-			ShowItemBox(playerid, "Received 5x", "Kopi Kenangan", 19835);
+			Inventory_Add(playerid, "Fried Rice", 2355, 5);
+			Inventory_Add(playerid, "Coffee", 19835, 5);
+			ShowItemBox(playerid, "Received 5x", "Fried Rice", 2355);
+			ShowItemBox(playerid, "Received 5x", "Coffee", 19835);
 		}
 	}	
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully claimed your Christmas gift!");

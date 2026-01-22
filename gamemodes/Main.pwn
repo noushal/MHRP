@@ -237,7 +237,7 @@ new zahPhonelCall[MAX_PLAYERS][10],
 	rrechnungPhoneCall[MAX_PLAYERS],
 	ergebPhoneCall[MAX_PLAYERS],
 	rechiPhoneCall[MAX_PLAYERS][25];
-#define MAX_AREA_WARNINGS 3 // Maksimal pelanggaran sebelum dihukum
+#define MAX_AREA_WARNINGS 3 // Maximum violations before being punished
 new g_WarningCount[MAX_PLAYERS];
 
 #define SLOTHELM 1 //By default uses slot 1, change it if you need slot 1 for other thing.
@@ -4229,10 +4229,10 @@ public OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
         if (AccountData[playerid][pFaction] == FACTION_POLICE && PlayerHasTazer(playerid) && !AccountData[damagedid][pStunned])
         {
             if (GetPlayerState(damagedid) != PLAYER_STATE_ONFOOT)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut harus keadaan onfoot untuk dilumpuhkan!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "That player must be on foot to be tackled!");
 
             if (GetPlayerDistanceFromPlayer(playerid, damagedid) > 5.0)
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamu harus lebih dekat untuk melumpuhkan pemain tersebut!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be closer to tackle that player!");
 
             AccountData[damagedid][pStunned] = 10;
             TogglePlayerControllable(damagedid, 0);
@@ -4500,7 +4500,7 @@ public OnVehicleSpawn(vehicleid)
         }
     }
 
-    //ini untuk mengDelete Vehicle yang dispawn oleh admin
+    //this is to delete vehicles spawned by admin
     if (VehicleCore[vehicleid][vehAdmin])
     {
         DestroyVehicle(VehicleCore[vehicleid][vehAdminPhysic]);
@@ -4898,7 +4898,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 
             if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough money! (Price: $200)");
             TakePlayerMoneyEx(playerid, price);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Clothes seharga ~g~$200");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought clothes for ~g~$200");
 
             AccountData[playerid][pSkin] = GetPlayerSkin(playerid);
             for(new txd = 0; txd < 84; txd++)
@@ -4965,7 +4965,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 			\n"GRAY"Jaw", "Select", "Cancel");
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Topi seharga ~g~$80");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a hat for ~g~$80");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -5029,7 +5029,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Kacamata seharga ~g~$50");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought glasses for ~g~$50");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -5093,7 +5093,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Aksesoris seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought accessories for ~g~$100");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -5156,7 +5156,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 			\n"GRAY"Jaw", "Select", "Cancel");
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Bag seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a bag for ~g~$100");
             for(new txd = 0; txd < 84; txd++)
 			{
 				TextDrawHideForPlayer(playerid, ClothesSelect[txd]);
@@ -7084,17 +7084,17 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	}
 	if(playertextid == RegisterTD[playerid][24])//Name
 	{
-	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Pembuatan Karakter",
-		""WHITE"Selamat Datang di "MHRP"MHRP\n"WHITE"Sebelum Playing anda harus membuat karakter terlebih dahulu\
-		\nMasukkan Name karakter hanya dengan Name orang Indonesia\nCth: Dudung_Sutarman, Aldy_Firmansyah", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Character Creation",
+		""WHITE"Welcome to "MHRP"MHRP\n"WHITE"Before playing you must create a character first\
+		\nEnter character name in Firstname_Lastname format\nExample: John_Smith, Mike_Johnson", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][25])//Date lahir
 	{
-	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date Lahir", "Mohon masukkan Date lahir sesuai format hh/bb/tttt cth: (25/09/2001)", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter date of birth in DD/MM/YYYY format e.g: (25/09/2001)", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][26])//negara
 	{
-	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Negara Kelahiran", "Mohon masukkan Back negara asal kelahiran karakter.\nPerhatian: Masukkan Name negara yang valid (cth: Indonesia).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (e.g: India/USA).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][27])//tinggi
 	{
@@ -9671,7 +9671,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             if (AccountData[playerid][pMoney] < price) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough money! (Price: $200)");
             TakePlayerMoneyEx(playerid, price);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Clothes seharga ~g~$200");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought clothes for ~g~$200");
 
             AccountData[playerid][pSkin] = GetPlayerSkin(playerid);
             for (new tx; tx < 16; tx++)
@@ -9726,7 +9726,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Topi seharga ~g~$80");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a hat for ~g~$80");
             for (new txd; txd < 16; txd++)
             {
                 PlayerTextDrawHide(playerid, P_CLOTHESSELECT[playerid][txd]);
@@ -9777,7 +9777,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Kacamata seharga ~g~$50");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought glasses for ~g~$50");
             for (new txd; txd < 16; txd++)
             {
                 PlayerTextDrawHide(playerid, P_CLOTHESSELECT[playerid][txd]);
@@ -9828,7 +9828,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Aksesoris seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought accessories for ~g~$100");
             for (new txd; txd < 16; txd++)
             {
                 PlayerTextDrawHide(playerid, P_CLOTHESSELECT[playerid][txd]);
@@ -9879,7 +9879,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
             SetCameraBehindPlayer(playerid);
             TogglePlayerControllable(playerid, 1);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda membeli Bag seharga ~g~$100");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You bought a bag for ~g~$100");
             for (new txd; txd < 16; txd++)
             {
                 PlayerTextDrawHide(playerid, P_CLOTHESSELECT[playerid][txd]);
@@ -11199,7 +11199,7 @@ CMD:ShowContactList(playerid)
 		}
 		else
 		{
-			format(shstr, sizeof(shstr), "%s\t%s\t%s "LIGHTGREY"[%d belum dibaca]\t%s\n",
+			format(shstr, sizeof(shstr), "%s\t%s\t%s "LIGHTGREY"[%d unread]\t%s\n",
 				ContactData[playerid][i][contactName],
 				ContactData[playerid][i][contactNumber],
 				IsPlayerConnected(numberowner) ? ""LIGHTGREEN"(Online)" : ""ORANGE"(Offline)",

@@ -41,7 +41,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.030;
     }
-    else if(!strcmp(itemname, "Nasi Uduk"))
+    else if(!strcmp(itemname, "Coconut Rice"))
     {
         weight = quantity*0.01;
     }
@@ -61,7 +61,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Tembaga"))
+    else if(!strcmp(itemname, "Copper"))
     {
         weight = quantity*0.01;
     }
@@ -69,7 +69,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.25;
     }
-    else if(!strcmp(itemname, "Emas"))
+    else if(!strcmp(itemname, "Gold"))
     {
         weight = quantity*0.10;
     }
@@ -97,7 +97,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.02;
     }
-    else if(!strcmp(itemname, "Benang"))
+    else if(!strcmp(itemname, "Thread"))
     {
         weight = quantity*0.01;
     }
@@ -213,7 +213,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Es Teh"))
+    else if(!strcmp(itemname, "Iced Tea"))
     {
         weight = quantity*0.01;
     }
@@ -245,7 +245,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.02;
     }
-    else if(!strcmp(itemname, "Susu Olahan"))
+    else if(!strcmp(itemname, "Processed Milk"))
     {
         weight = quantity*0.01;
     }
@@ -265,7 +265,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.006;
     }
-    else if(!strcmp(itemname, "Tebu"))
+    else if(!strcmp(itemname, "Sugarcane"))
     {
         weight = quantity*0.01;
     }
@@ -285,7 +285,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Daging"))
+    else if(!strcmp(itemname, "Meat"))
     {
         weight = quantity*0.02;
     }
@@ -305,7 +305,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.04;
     }
-    else if(!strcmp(itemname, "Baja"))
+    else if(!strcmp(itemname, "Steel"))
     {
         weight = quantity*0.05;
     }

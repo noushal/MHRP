@@ -1,6 +1,6 @@
 DisplayFactionMenu(playerid)
 {
-    if (!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus login!");
+    if (!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged in!");
 
     ShowFactionMenu(playerid);
     return 1;
@@ -194,13 +194,13 @@ Dialog:PANEL_DRAG(playerid, response, listitem, inputtext[])
 
     if (AccountData[playerid][pInjured])
     {
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat melakukan ini saat sedang pingsan!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot do this while unconscious!");
     }
 
     new targetid = NearestPlayer[playerid][listitem];
     if (!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
-    if (!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut No dekat dengan anda!");
-    if (AccountData[playerid][pDraggedBy] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sedang digendong seseorang!");
+    if (!IsPlayerNearPlayer(playerid, targetid, 3.0)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not near you!");
+    if (AccountData[playerid][pDraggedBy] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are being carried by someone!");
     
     if (!GetPVarInt(playerid, "OnCarry") && IsDragging[playerid] == INVALID_PLAYER_ID)
     {

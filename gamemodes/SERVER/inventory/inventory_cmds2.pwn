@@ -598,7 +598,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, ExistsInv[playerid][19], 4);
     PlayerTextDrawSetProportional(playerid, ExistsInv[playerid][19], 1);
 
-    NameInv[playerid][0] = CreatePlayerTextDraw(playerid, 124.000, 117.000, "Nasi Goreng");
+    NameInv[playerid][0] = CreatePlayerTextDraw(playerid, 124.000, 117.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][0], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][0], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][0], -1);
@@ -608,7 +608,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][0], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][0], 1);
 
-    NameInv[playerid][1] = CreatePlayerTextDraw(playerid, 171.000, 117.000, "Nasi Goreng");
+    NameInv[playerid][1] = CreatePlayerTextDraw(playerid, 171.000, 117.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][1], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][1], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][1], -1);
@@ -618,7 +618,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][1], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][1], 1);
 
-    NameInv[playerid][2] = CreatePlayerTextDraw(playerid, 218.000, 117.000, "Nasi Goreng");
+    NameInv[playerid][2] = CreatePlayerTextDraw(playerid, 218.000, 117.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][2], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][2], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][2], -1);
@@ -628,7 +628,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][2], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][2], 1);
 
-    NameInv[playerid][3] = CreatePlayerTextDraw(playerid, 265.000, 117.000, "Nasi Goreng");
+    NameInv[playerid][3] = CreatePlayerTextDraw(playerid, 265.000, 117.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][3], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][3], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][3], -1);
@@ -638,7 +638,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][3], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][3], 1);
 
-    NameInv[playerid][4] = CreatePlayerTextDraw(playerid, 312.000, 117.000, "Nasi Goreng");
+    NameInv[playerid][4] = CreatePlayerTextDraw(playerid, 312.000, 117.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][4], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][4], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][4], -1);
@@ -648,7 +648,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][4], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][4], 1);
 
-    NameInv[playerid][5] = CreatePlayerTextDraw(playerid, 124.000, 177.000, "Nasi Goreng");
+    NameInv[playerid][5] = CreatePlayerTextDraw(playerid, 124.000, 177.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][5], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][5], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][5], -1);
@@ -658,7 +658,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][5], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][5], 1);
 
-    NameInv[playerid][6] = CreatePlayerTextDraw(playerid, 171.000, 177.000, "Nasi Goreng");
+    NameInv[playerid][6] = CreatePlayerTextDraw(playerid, 171.000, 177.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][6], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][6], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][6], -1);
@@ -668,7 +668,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][6], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][6], 1);
 
-    NameInv[playerid][7] = CreatePlayerTextDraw(playerid, 218.000, 177.000, "Nasi Goreng");
+    NameInv[playerid][7] = CreatePlayerTextDraw(playerid, 218.000, 177.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][7], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][7], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][7], -1);
@@ -678,7 +678,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][7], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][7], 1);
 
-    NameInv[playerid][8] = CreatePlayerTextDraw(playerid, 265.000, 177.000, "Nasi Goreng");
+    NameInv[playerid][8] = CreatePlayerTextDraw(playerid, 265.000, 177.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][8], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][8], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][8], -1);
@@ -688,7 +688,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][8], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][8], 1);
 
-    NameInv[playerid][9] = CreatePlayerTextDraw(playerid, 312.000, 177.000, "Nasi Goreng");
+    NameInv[playerid][9] = CreatePlayerTextDraw(playerid, 312.000, 177.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][9], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][9], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][9], -1);
@@ -698,7 +698,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][9], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][9], 1);
 
-    NameInv[playerid][10] = CreatePlayerTextDraw(playerid, 124.000, 236.000, "Nasi Goreng");
+    NameInv[playerid][10] = CreatePlayerTextDraw(playerid, 124.000, 236.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][10], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][10], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][10], -1);
@@ -708,7 +708,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][10], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][10], 1);
 
-    NameInv[playerid][11] = CreatePlayerTextDraw(playerid, 171.000, 236.000, "Nasi Goreng");
+    NameInv[playerid][11] = CreatePlayerTextDraw(playerid, 171.000, 236.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][11], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][11], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][11], -1);
@@ -718,7 +718,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][11], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][11], 1);
 
-    NameInv[playerid][12] = CreatePlayerTextDraw(playerid, 218.000, 236.000, "Nasi Goreng");
+    NameInv[playerid][12] = CreatePlayerTextDraw(playerid, 218.000, 236.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][12], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][12], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][12], -1);
@@ -728,7 +728,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][12], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][12], 1);
 
-    NameInv[playerid][13] = CreatePlayerTextDraw(playerid, 265.000, 236.000, "Nasi Goreng");
+    NameInv[playerid][13] = CreatePlayerTextDraw(playerid, 265.000, 236.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][13], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][13], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][13], -1);
@@ -738,7 +738,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][13], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][13], 1);
 
-    NameInv[playerid][14] = CreatePlayerTextDraw(playerid, 312.000, 236.000, "Nasi Goreng");
+    NameInv[playerid][14] = CreatePlayerTextDraw(playerid, 312.000, 236.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][14], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][14], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][14], -1);
@@ -748,7 +748,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][14], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][14], 1);
 
-    NameInv[playerid][15] = CreatePlayerTextDraw(playerid, 124.000, 295.000, "Nasi Goreng");
+    NameInv[playerid][15] = CreatePlayerTextDraw(playerid, 124.000, 295.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][15], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][15], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][15], -1);
@@ -758,7 +758,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][15], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][15], 1);
 
-    NameInv[playerid][16] = CreatePlayerTextDraw(playerid, 171.000, 295.000, "Nasi Goreng");
+    NameInv[playerid][16] = CreatePlayerTextDraw(playerid, 171.000, 295.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][16], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][16], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][16], -1);
@@ -768,7 +768,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][16], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][16], 1);
 
-    NameInv[playerid][17] = CreatePlayerTextDraw(playerid, 218.000, 295.000, "Nasi Goreng");
+    NameInv[playerid][17] = CreatePlayerTextDraw(playerid, 218.000, 295.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][17], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][17], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][17], -1);
@@ -778,7 +778,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][17], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][17], 1);
 
-    NameInv[playerid][18] = CreatePlayerTextDraw(playerid, 265.000, 295.000, "Nasi Goreng");
+    NameInv[playerid][18] = CreatePlayerTextDraw(playerid, 265.000, 295.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][18], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][18], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][18], -1);
@@ -788,7 +788,7 @@ CreateInventoryTextdraw(playerid)
     PlayerTextDrawFont(playerid, NameInv[playerid][18], 1);
     PlayerTextDrawSetProportional(playerid, NameInv[playerid][18], 1);
 
-    NameInv[playerid][19] = CreatePlayerTextDraw(playerid, 312.000, 295.000, "Nasi Goreng");
+    NameInv[playerid][19] = CreatePlayerTextDraw(playerid, 312.000, 295.000, "Fried Rice");
     PlayerTextDrawLetterSize(playerid, NameInv[playerid][19], 0.140, 0.899);
     PlayerTextDrawAlignment(playerid, NameInv[playerid][19], 1);
     PlayerTextDrawColor(playerid, NameInv[playerid][19], -1);

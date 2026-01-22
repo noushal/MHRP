@@ -411,7 +411,7 @@ public VehicleRefill(playerid, vehicleid)
 
         ClearAnimations(playerid, 1);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        Error(playerid, "Anda terlalu jauh dari Vehicle");
+        Error(playerid, "You are too far from the vehicle");
         if(IsValidDynamic3DTextLabel(RefillLabel[playerid])) DestroyDynamic3DTextLabel(RefillLabel[playerid]);
         AccountData[playerid][pTempVehID] = INVALID_VEHICLE_ID;
         return 0;

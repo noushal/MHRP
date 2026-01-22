@@ -965,7 +965,7 @@ public OnRusunDeposit(playerid)
 
 AddCapacityRusun(playerid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1317,7 +1317,7 @@ AddCapacityRusun(playerid, const item[], quantity)
 
 ReduceCapacityRusun(playerid, const item[], quantity)
 {
-    if(!strcmp(item, "Nasi Goreng"))
+    if(!strcmp(item, "Fried Rice"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }

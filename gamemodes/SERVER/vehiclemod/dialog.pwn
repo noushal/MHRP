@@ -303,14 +303,12 @@ Dialog:DIALOG_MODSHOPMOVE(playerid, response, listitem, inputtext[])
 
 					Vehicle_ObjectEdit(playerid, vehicleid, slot);
                     EditDynamicObject(playerid, VehicleObjects[vehicleid][slot][vehObject]);
-					SendCustomMessage(playerid, "MODSHOP", "Anda dapat mengedit posisi object sekarang");
 					SendCustomMessage(playerid, "MODSHOP", "You can now edit the object's position.");
 				}
 				else
 				{
                     SetVehicleZAngle(GetPlayerVehicleID(playerid), 0.0);
 					Vehicle_ObjectEdit(playerid, vehicleid, slot, true);
-					SendCustomMessage(playerid, "MODSHOP", "Anda dapat mengedit posisi object sekarang");
 					SendCustomMessage(playerid, "MODSHOP", "You can now edit the object's position.");
 				}
 			}
@@ -346,14 +344,12 @@ Dialog:DIALOG_SPOTLIGHT(playerid, response, listitem, inputtext[])
 
 					Vehicle_ObjectEdit(playerid, vehicleid, slot);
                     EditDynamicObject(playerid, VehicleObjects[vehicleid][slot][vehObject]);
-					SendCustomMessage(playerid, "MODSHOP", "Anda dapat mengedit posisi object sekarang");
 					SendCustomMessage(playerid, "MODSHOP", "You can now edit the object's position.");
 				}
 				else
 				{
                     SetVehicleZAngle(GetPlayerVehicleID(playerid), 0.0);
 					Vehicle_ObjectEdit(playerid, vehicleid, slot, true);
-					SendCustomMessage(playerid, "MODSHOP", "Anda dapat mengedit posisi object sekarang");
 					SendCustomMessage(playerid, "MODSHOP", "You can now edit the object's position.");
 				}
 			}

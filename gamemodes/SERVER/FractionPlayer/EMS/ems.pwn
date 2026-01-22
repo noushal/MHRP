@@ -944,7 +944,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(listitem == -1) 
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda belum memilih item!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven't selected an item!");
             }
 
             new tss[128];
@@ -1294,7 +1294,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             EMSMoneyVault += depocash;
             mysql_format(g_SQL, frmtmny, sizeof(frmtmny), "UPDATE `stuffs` SET `emsmoneyvault` = %d WHERE `ID` = 0", EMSMoneyVault);
             mysql_tquery(g_SQL, frmtmny);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda berhasil deposit %s untuk EMS MHRP", FormatMoney(depocash)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s for EMS MHRP", FormatMoney(depocash)));
 
             static frmtx[255];
             format(frmtx, sizeof(frmtx), "EMS - Deposited %s into the company", FormatMoney(depocash));

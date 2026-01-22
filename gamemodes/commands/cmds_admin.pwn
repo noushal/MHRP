@@ -2706,7 +2706,7 @@ CMD:ban(playerid, params[])
 		SendClientMessageToAllEx(X11_YELLOW, "Reason: %s", reason);
 		
 		new shstr[128];
-		format(shstr, sizeof(shstr), "Menggunakan cmd /ban kepada %s selama %d hari dengan alasan %s", playerName, datez, reason);
+		format(shstr, sizeof(shstr), "Used cmd /ban on %s for %d days with reason %s", playerName, datez, reason);
 		AddAdminLog(AccountData[playerid][pName], AccountData[playerid][pUCP], GetStaffRank(playerid), shstr);
 	}
 	else
@@ -3281,7 +3281,7 @@ CMD:oban(playerid, params[])
 	new player[24], datez, reason[128];
 	if(sscanf(params, "s[24]D(0)s[50]", player, datez, reason))
 	{
-		ShowTDN(playerid, NOTIFICATION_SYNTAX, "/oban [player name] [durasi (0 untuk permanent)] [reason]");
+		ShowTDN(playerid, NOTIFICATION_SYNTAX, "/oban [player name] [duration (0 for permanent)] [reason]");
 		return 1;
 	}
 

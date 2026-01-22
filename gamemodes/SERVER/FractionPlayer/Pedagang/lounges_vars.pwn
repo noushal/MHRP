@@ -963,7 +963,7 @@ Dialog:BrankasNasgor(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             NasiGoreng -= amount;
-            Inventory_Add(playerid, "Nasi Goreng", 2355, amount);
+            Inventory_Add(playerid, "Fried Rice", 2355, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Fried Rice!");
             BrankasLounge_Save();
 
@@ -973,12 +973,12 @@ Dialog:BrankasNasgor(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Nasi Goreng")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fried Rice!");
+            if(amount > Inventory_Count(playerid, "Fried Rice")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fried Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             NasiGoreng += amount;
-            Inventory_Remove(playerid, "Nasi Goreng", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Nasi Goreng!");
+            Inventory_Remove(playerid, "Fried Rice", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Fried Rice!");
             BrankasLounge_Save();
 
             static frmtx[255];
