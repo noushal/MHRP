@@ -1014,9 +1014,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			if(IsPlayerInRangeOfPoint(playerid, 2.5, PublicGarage[id][pgPOS][0], PublicGarage[id][pgPOS][1], PublicGarage[id][pgPOS][2]))
 			{
 				HideShortKey(playerid);
-				
-				if(!CountPlayerVehicleParked(playerid, id)) return ShowTDN(playerid, NOTIFICATION_WARNING, "You don't have any vehicles stored in this garage!");
-				
+
 				TakeVehicleFromGarage(playerid);
 
 				/*new vehid, count = CountPlayerVehicleParked(playerid, id), lstr[596];

@@ -25,7 +25,7 @@ new PlayerText: XpLevel[MAX_PLAYERS][25];
 new PlayerText: FPStextdraws[MAX_PLAYERS][1];
 new PlayerText: PipemTD[MAX_PLAYERS][21];
 new PlayerText: TDGym[MAX_PLAYERS][3];
-new PlayerText: Garage_TD[MAX_PLAYERS][31];
+new PlayerText: Garage_TD[MAX_PLAYERS][32];
 new PlayerText: FlistDuty[MAX_PLAYERS][72];
 //
 new PlayerText: DeathTD[MAX_PLAYERS][21];
@@ -174,7 +174,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, FishInfo[playerid][9], 4);
 	PlayerTextDrawSetProportional(playerid, FishInfo[playerid][9], 1);
 
-	FishInfo[playerid][10] = CreatePlayerTextDraw(playerid, 574.000, 161.000, "Fish Info"); // Already in English
+	FishInfo[playerid][10] = CreatePlayerTextDraw(playerid, 574.000, 161.000, "Fish Info");
 	PlayerTextDrawLetterSize(playerid, FishInfo[playerid][10], 0.209, 0.898);
 	PlayerTextDrawAlignment(playerid, FishInfo[playerid][10], 1);
 	PlayerTextDrawColor(playerid, FishInfo[playerid][10], -1);
@@ -197,7 +197,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawSetPreviewRot(playerid, FishInfo[playerid][11], 0.000, 0.000, 0.000, 1.000);
 	PlayerTextDrawSetPreviewVehCol(playerid, FishInfo[playerid][11], 0, 0);
 
-	FishInfo[playerid][12] = CreatePlayerTextDraw(playerid, 580.000, 214.000, "Type"); // Already in English
+	FishInfo[playerid][12] = CreatePlayerTextDraw(playerid, 580.000, 214.000, "Type");
 	PlayerTextDrawLetterSize(playerid, FishInfo[playerid][12], 0.209, 0.898);
 	PlayerTextDrawAlignment(playerid, FishInfo[playerid][12], 1);
 	PlayerTextDrawColor(playerid, FishInfo[playerid][12], -1);
@@ -217,7 +217,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, FishInfo[playerid][13], 1);
 	PlayerTextDrawSetProportional(playerid, FishInfo[playerid][13], 1);
 
-	FishInfo[playerid][14] = CreatePlayerTextDraw(playerid, 568.000, 245.000, "Fish Weight"); // Already in English
+	FishInfo[playerid][14] = CreatePlayerTextDraw(playerid, 568.000, 245.000, "Fish Weight");
 	PlayerTextDrawLetterSize(playerid, FishInfo[playerid][14], 0.209, 0.898);
 	PlayerTextDrawAlignment(playerid, FishInfo[playerid][14], 1);
 	PlayerTextDrawColor(playerid, FishInfo[playerid][14], -1448498689);
@@ -237,7 +237,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, FishInfo[playerid][15], 1);
 	PlayerTextDrawSetProportional(playerid, FishInfo[playerid][15], 1);
 
-	FishInfo[playerid][16] = CreatePlayerTextDraw(playerid, 569.000, 274.000, "Fish Price"); // Already in English
+	FishInfo[playerid][16] = CreatePlayerTextDraw(playerid, 569.000, 274.000, "Fish Price");
 	PlayerTextDrawLetterSize(playerid, FishInfo[playerid][16], 0.230, 0.999);
 	PlayerTextDrawAlignment(playerid, FishInfo[playerid][16], 1);
 	PlayerTextDrawColor(playerid, FishInfo[playerid][16], 12582911);
@@ -257,7 +257,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, FishInfo[playerid][17], 1);
 	PlayerTextDrawSetProportional(playerid, FishInfo[playerid][17], 1);
 	//batu
-	NambangBatuTD[playerid][0] = CreatePlayerTextDraw(playerid, 270.000, 500.000, "New textdraw"); // Already in English
+	NambangBatuTD[playerid][0] = CreatePlayerTextDraw(playerid, 270.000, 500.000, "New textdraw");
 	PlayerTextDrawLetterSize(playerid, NambangBatuTD[playerid][0], 0.300, 1.500);
 	PlayerTextDrawAlignment(playerid, NambangBatuTD[playerid][0], 1);
 	PlayerTextDrawColor(playerid, NambangBatuTD[playerid][0], -1);
@@ -9276,6 +9276,21 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawBackgroundColor(playerid, Garage_TD[playerid][30], -2147483393);
     PlayerTextDrawFont(playerid, Garage_TD[playerid][30], 1);
     PlayerTextDrawSetProportional(playerid, Garage_TD[playerid][30], 1);
+
+    // Transfer button
+    Garage_TD[playerid][31] = CreatePlayerTextDraw(playerid, 413.000, 265.000, "Transfer Vehicle");
+    PlayerTextDrawLetterSize(playerid, Garage_TD[playerid][31], 0.108, 0.998);
+    PlayerTextDrawTextSize(playerid, Garage_TD[playerid][31], 31.000, 71.000);
+    PlayerTextDrawAlignment(playerid, Garage_TD[playerid][31], 2);
+    PlayerTextDrawColor(playerid, Garage_TD[playerid][31], 817731839);
+    PlayerTextDrawUseBox(playerid, Garage_TD[playerid][31], 1);
+    PlayerTextDrawBoxColor(playerid, Garage_TD[playerid][31], 16423459);
+    PlayerTextDrawSetShadow(playerid, Garage_TD[playerid][31], 0);
+    PlayerTextDrawSetOutline(playerid, Garage_TD[playerid][31], 0);
+    PlayerTextDrawBackgroundColor(playerid, Garage_TD[playerid][31], -2147483393);
+    PlayerTextDrawFont(playerid, Garage_TD[playerid][31], 2);
+    PlayerTextDrawSetProportional(playerid, Garage_TD[playerid][31], 1);
+    PlayerTextDrawSetSelectable(playerid, Garage_TD[playerid][31], 1);
 
 	MHRPTD[playerid][0] = CreatePlayerTextDraw(playerid, 348.000000, 4.000000, "_");
 	PlayerTextDrawFont(playerid, MHRPTD[playerid][0], 1);

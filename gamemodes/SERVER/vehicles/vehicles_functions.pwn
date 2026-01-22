@@ -415,7 +415,7 @@ stock Vehicle_IsOwner(playerid, carid)
 	
 	return 0;
 }
-CountPlayerVehicleParked(playerid, gpid)
+stock CountPlayerVehicleParked(playerid, gpid)
 {
 	new tmpcount;
 	foreach(new id : PvtVehicles)

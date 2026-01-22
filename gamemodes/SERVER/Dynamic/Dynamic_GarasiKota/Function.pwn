@@ -136,7 +136,7 @@ TakeVehicleFromGarage(playerid)
 	if(AccountData[playerid][pUseGarage] == 1)
 	{
 		AccountData[playerid][pUseGarage] = 0;
-		forex(i, 31)
+		forex(i, 32)
 		{
 			PlayerTextDrawHide(playerid, Garage_TD[playerid][i]);
 		}
@@ -165,7 +165,8 @@ TakeVehicleFromGarage(playerid)
 				}
 				SelectTextDraw(playerid, COLOR_SYNTAX);
 
-				foreach(new i : PvtVehicles) if(PlayerVehicle[i][pVehOwnerID] == AccountData[playerid][pID] && PlayerVehicle[i][pVehParked] == gkid)
+				// Show all player vehicles (stored in garage or outside)
+				foreach(new i : PvtVehicles) if(PlayerVehicle[i][pVehOwnerID] == AccountData[playerid][pID])
 				{
 					AccountData[playerid][pGarage][garkot_id] = i;
 					garkot_id++;
@@ -204,11 +205,23 @@ TakeVehicleFromGarage(playerid)
 
 FUNC:: GarageString(playerid, vehid)
 {
-	new str[128];
-	format(str, sizeof(str), "Vehicle: %s ~n~Plate: %s ~n~Fuel: %d ~n~Body:%.1f", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate], PlayerVehicle[vehid][pVehFuel], PlayerVehicle[vehid][pVehHealth]);
+	new str[256], garageName[64];
+
+	// Get the garage name where vehicle is stored
+	new storedGarage = PlayerVehicle[vehid][pVehParked];
+	if(storedGarage >= 0 && Iter_Contains(PublicGarage, storedGarage))
+	{
+		format(garageName, sizeof(garageName), "%s", PublicGarage[storedGarage][pgName]);
+	}
+	else
+	{
+		format(garageName, sizeof(garageName), "Outside");
+	}
+
+	format(str, sizeof(str), "Vehicle: %s ~n~Plate: %s ~n~Fuel: %d ~n~Body:%.1f ~n~Location: %s", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate], PlayerVehicle[vehid][pVehFuel], PlayerVehicle[vehid][pVehHealth], garageName);
 	PlayerTextDrawSetString(playerid, Garage_TD[playerid][30], str);
 
-	for(new i = 24; i < 31; i++)
+	for(new i = 24; i < 32; i++)
 	{
 		PlayerTextDrawShow(playerid, Garage_TD[playerid][i]);
 	}

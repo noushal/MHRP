@@ -2950,12 +2950,11 @@ public OnPlayerDeath(playerid, killerid, reason)
     if (!AccountData[playerid][pSpawned])
         return 0;
 
-    // Show KillTD to the killer with appropriate sound
     if(killerid != INVALID_PLAYER_ID && IsPlayerConnected(killerid))
     {
         new bool:wasHeadshot = (LastHitWasHeadshot[killerid] == 1);
         ShowKillTD(killerid, wasHeadshot);
-        LastHitWasHeadshot[killerid] = 0; // Reset for next kill
+        LastHitWasHeadshot[killerid] = 0;
     }
 
     foreach (new i : Player) if (IsPlayerConnected(i))
@@ -8909,20 +8908,30 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
 			if(PlayerVehicle[i][pVehParked] != -1)
 			{
+				// Check if vehicle is stored in THIS garage
+				if(PlayerVehicle[i][pVehParked] != gkid)
+				{
+					return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is stored in another garage! Transfer it here first.");
+				}
+
 				GetVehicles(playerid, i, PublicGarage[gkid][pgSpawnPOS][0], PublicGarage[gkid][pgSpawnPOS][1], PublicGarage[gkid][pgSpawnPOS][2], PublicGarage[gkid][pgSpawnPOS][3]);
 				SetTimerEx("ForcedPlayerHopInVehicle", 1500, false, "idd", playerid, PlayerVehicle[i][pVehPhysic], 0);
-				forex(a, 31)
+				forex(a, 32)
 				{
 					PlayerTextDrawHide(playerid, Garage_TD[playerid][a]);
 				}
 				CancelSelectTextDraw(playerid);
+			}
+			else
+			{
+				return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is already outside!");
 			}
 		}
 	}
 	if(playertextid == Garage_TD[playerid][5])
 	{
 		AccountData[playerid][pUseGarage] = 0;
-		forex(a, 31)
+		forex(a, 32)
 		{
 			PlayerTextDrawHide(playerid, Garage_TD[playerid][a]);
 		}
@@ -8959,6 +8968,70 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		AccountData[playerid][pTakeVehicle] = vehid;
 
 		GarageString(playerid, vehid);
+	}
+
+	// Transfer vehicle button - transfers vehicle from another garage to current garage
+	if(playertextid == Garage_TD[playerid][31])
+	{
+		new vehid = AccountData[playerid][pTakeVehicle];
+		if(vehid == -1 || !Iter_Contains(PvtVehicles, vehid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Please select a vehicle first!");
+		if(PlayerVehicle[vehid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is not yours!");
+
+		new currentGarage = AccountData[playerid][pGetPARKID];
+
+		// Check if vehicle is already in this garage
+		if(PlayerVehicle[vehid][pVehParked] == currentGarage)
+		{
+			return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is already stored in this garage!");
+		}
+
+		// Determine transfer fee based on vehicle location
+		new oldGarage = PlayerVehicle[vehid][pVehParked];
+		new transferFee = 0;
+		new oldGarageName[64];
+
+		if(oldGarage < 0)
+		{
+			// Vehicle is outside - charge $10,000
+			transferFee = 10000;
+			format(oldGarageName, sizeof(oldGarageName), "Outside");
+		}
+		else if(Iter_Contains(PublicGarage, oldGarage))
+		{
+			// Vehicle is in another garage - charge $5,000
+			transferFee = 5000;
+			format(oldGarageName, sizeof(oldGarageName), "%s", PublicGarage[oldGarage][pgName]);
+		}
+		else
+		{
+			format(oldGarageName, sizeof(oldGarageName), "Unknown");
+			transferFee = 5000;
+		}
+
+		// Check if player has enough money
+		if(AccountData[playerid][pMoney] < transferFee)
+		{
+			return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("You need $%s to transfer this vehicle!", FormatNumber(transferFee)));
+		}
+
+		// Deduct the transfer fee
+		AccountData[playerid][pMoney] -= transferFee;
+
+		// If vehicle is spawned (outside), despawn it first
+		if(IsValidVehicle(PlayerVehicle[vehid][pVehPhysic]))
+		{
+			DestroyVehicle(PlayerVehicle[vehid][pVehPhysic]);
+			PlayerVehicle[vehid][pVehPhysic] = INVALID_VEHICLE_ID;
+		}
+
+		// Transfer the vehicle to current garage
+		PlayerVehicle[vehid][pVehParked] = currentGarage;
+		SavePlayerVehicle(vehid);
+
+		// Update the garage info display
+		GarageString(playerid, vehid);
+
+		ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Vehicle transferred from %s to %s! Fee: $%s", oldGarageName, PublicGarage[currentGarage][pgName], FormatNumber(transferFee)));
 	}
     //===================================================================================
 
