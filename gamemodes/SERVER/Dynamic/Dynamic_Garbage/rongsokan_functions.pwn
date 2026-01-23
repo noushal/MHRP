@@ -18,12 +18,12 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 3.0, 2183.0188, -1986.7108, 13.1645))
         {
-            if(!PlayerHasItem(playerid, "Botol")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Bottles!");
-            new total = Inventory_Count(playerid, "Botol");
+            if(!PlayerHasItem(playerid, "Bottle")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Bottles!");
+            new total = Inventory_Count(playerid, "Bottle");
             new pay = total * 4;
 
             GivePlayerMoneyEx(playerid, pay);
-            Inventory_Remove(playerid, "Botol", total);
+            Inventory_Remove(playerid, "Bottle", total);
             ShowItemBox(playerid, sprintf("Received %s", FormatMoney(pay)), "MONEY", 1212);
             SendClientMessageEx(playerid, -1, ""YELLOW"[!]"WHITE": You sold %d bottles.", total);
         }

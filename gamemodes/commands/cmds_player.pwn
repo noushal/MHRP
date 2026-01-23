@@ -514,7 +514,7 @@ CMD:mask(playerid, params[])
 
 	if(AccountData[playerid][pAdminDuty]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are on Administrator Duty!");
 	if(AccountData[playerid][pLevel] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be level 5 to use this!");
-	if(!PlayerHasItem(playerid, "Masker")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Mask!");
+	if(!PlayerHasItem(playerid, "Mask")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a Mask!");
 	if(!AccountData[playerid][pMaskOn])
 	{
 		AccountData[playerid][pMaskOn] = 1;

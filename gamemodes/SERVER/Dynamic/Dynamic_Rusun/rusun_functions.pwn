@@ -356,7 +356,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             ShowPlayerDialog(playerid, DIALOG_RUSUN_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", RusunData[AccountData[playerid][pInRusun]][rusunName]),
             "Invite\
-            \n"GRAY"Pakaian\
+            \n"GRAY"Clothing\
             \nDiscard Clothes\
             \n"GRAY"Safe", "Select", "Cancel");
         }
@@ -973,11 +973,11 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -985,27 +985,27 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.10;
     }
@@ -1017,15 +1017,15 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Piece"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Packaged Wood"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.08;
     }
@@ -1033,7 +1033,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1041,7 +1041,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.04;
     }
@@ -1057,19 +1057,19 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Live Chicken"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Cut Chicken"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Sampah Makanan"))
+    else if(!strcmp(item, "Food Waste"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.005;
     }
@@ -1077,7 +1077,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1093,35 +1093,35 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.25;
     }
@@ -1133,27 +1133,27 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1165,7 +1165,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1173,67 +1173,67 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Pure Milk"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Crystal Salt"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Meat"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Horn"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Leather"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.01;
     }
@@ -1241,7 +1241,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.05;
     }
@@ -1249,7 +1249,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.015;
     }
@@ -1261,7 +1261,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Alumunium"))
+    else if(!strcmp(item, "Aluminium"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.010;
     }
@@ -1269,7 +1269,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.005;
     }
@@ -1281,19 +1281,19 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Can"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.005;
     }
@@ -1305,7 +1305,7 @@ AddCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         AccountData[playerid][pRusunCapacity] += quantity*0.006;
     }
@@ -1325,11 +1325,11 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1337,27 +1337,27 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.10;
     }
@@ -1369,15 +1369,15 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Piece"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Packaged Wood"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.08;
     }
@@ -1385,7 +1385,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1393,7 +1393,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.04;
     }
@@ -1409,19 +1409,19 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Live Chicken"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Cut Chicken"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Sampah Makanan"))
+    else if(!strcmp(item, "Food Waste"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.005;
     }
@@ -1429,7 +1429,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1445,35 +1445,35 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.25;
     }
@@ -1485,27 +1485,27 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1517,7 +1517,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1525,67 +1525,67 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Pure Milk"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Crystal Salt"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Meat"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Horn"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Leather"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.01;
     }
@@ -1593,7 +1593,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.05;
     }
@@ -1601,7 +1601,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.015;
     }
@@ -1613,7 +1613,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Alumunium"))
+    else if(!strcmp(item, "Aluminium"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.010;
     }
@@ -1621,7 +1621,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.005;
     }
@@ -1633,19 +1633,19 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Can"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.005;
     }
@@ -1657,7 +1657,7 @@ ReduceCapacityRusun(playerid, const item[], quantity)
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         AccountData[playerid][pRusunCapacity] -= quantity*0.006;
     }

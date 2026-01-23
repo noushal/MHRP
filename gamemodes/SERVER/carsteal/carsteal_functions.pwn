@@ -176,7 +176,7 @@ CMD:carsteal(playerid, params[])
 
     if(IsPlayerInDynamicArea(playerid, Steal_Stuffs[carstealStartArea]))
     {
-        if(!PlayerHasItem(playerid, "Linggis"))
+        if(!PlayerHasItem(playerid, "Crowbar"))
         {
             UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster:"WHITE" You don't have a crowbar!\nWant to buy one from me?");
             ApplyDynamicActorAnimation(Steal_Stuffs[carstealActor], "GANGS", "prtial_gngtlkA", 4.1, 0, 0, 0, 0, 5000);
@@ -191,7 +191,7 @@ CMD:carsteal(playerid, params[])
             }
             LabelTimer[playerid] = SetTimerEx("UpdateGangLabel", 6000, false, "d", playerid);
         }
-        else if(!PlayerHasItem(playerid, "Kunci T"))
+        else if(!PlayerHasItem(playerid, "T-Wrench"))
         {
             UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster:"WHITE" You don't have a T-wrench!\nWant to buy one from me?");
             ApplyDynamicActorAnimation(Steal_Stuffs[carstealActor], "GANGS", "prtial_gngtlkA", 4.1, 0, 0, 0, 0, 5000);
@@ -383,8 +383,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     else
                     {
                         TakePlayerMoneyEx(playerid, 1000);
-                        Inventory_Add(playerid, "Linggis", 18634);
-                        ShowItemBox(playerid, "Received 1x", "Linggis", 18634);
+                        Inventory_Add(playerid, "Crowbar", 18634);
+                        ShowItemBox(playerid, "Received 1x", "Crowbar", 18634);
                         UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster"WHITE": Here's the item! Thanks for buying, keep it safe so the police don't find out");
                         if(LabelTimer[playerid] != -1)
                         {
@@ -410,8 +410,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     else
                     {
                         TakePlayerMoneyEx(playerid, 1000);
-                        Inventory_Add(playerid, "Kunci T", 334);
-                        ShowItemBox(playerid, "Received 1x", "Kunci T", 334);
+                        Inventory_Add(playerid, "T-Wrench", 334);
+                        ShowItemBox(playerid, "Received 1x", "T-Wrench", 334);
                         UpdateDynamic3DTextLabelText(CarStealLabel[playerid], -1, ""GREEN"Gangster"WHITE": Here's the item! Thanks for buying, keep it safe so the police don't find out");
                         if(LabelTimer[playerid] != -1)
                         {
@@ -562,12 +562,12 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
             LabelTimer[playerid] = SetTimerEx("UpdateGangLabel", 6000, false, "d", playerid);
 
             AccountData[playerid][pRedMoney] += rands;
-            ShowItemBox(playerid, "Removed 1x", "Linggis", 18636);
+            ShowItemBox(playerid, "Removed 1x", "Crowbar", 18636);
             ShowItemBox(playerid, "Removed 1x", "T-Wrench", 334);
             ShowItemBox(playerid, sprintf("Received %s", FormatMoney(rands)), "Red Money", 1212);
 
-            Inventory_Remove(playerid, "Linggis");
-            Inventory_Remove(playerid, "Kunci T");
+            Inventory_Remove(playerid, "Crowbar");
+            Inventory_Remove(playerid, "T-Wrench");
 
             if(DestroyDynamicCP(CarStealStoreParts[playerid]))
                 CarStealStoreParts[playerid] = STREAMER_TAG_CP: INVALID_STREAMER_ID;

@@ -898,11 +898,11 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -910,27 +910,27 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.10;
     }
@@ -942,15 +942,15 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Piece"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Packaged Wood"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.08;
     }
@@ -958,7 +958,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -966,7 +966,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.04;
     }
@@ -982,15 +982,15 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Live Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Cut Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.05;
     }
@@ -1002,7 +1002,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -1018,35 +1018,35 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.25;
     }
@@ -1058,27 +1058,27 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -1090,7 +1090,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -1098,67 +1098,67 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Pure Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Crystal Salt"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Meat"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Horn"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Leather"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.01;
     }
@@ -1166,7 +1166,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.05;
     }
@@ -1174,7 +1174,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.015;
     }
@@ -1186,7 +1186,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Alumunium"))
+    else if(!strcmp(item, "Aluminium"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.010;
     }
@@ -1194,7 +1194,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.005;
     }
@@ -1206,19 +1206,19 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Can"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.005;
     }
@@ -1230,7 +1230,7 @@ AddCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] += quantity*0.006;
     }
@@ -1250,11 +1250,11 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1262,27 +1262,27 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.10;
     }
@@ -1294,15 +1294,15 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Piece"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Packaged Wood"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.08;
     }
@@ -1310,7 +1310,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1318,7 +1318,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.04;
     }
@@ -1334,15 +1334,15 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Live Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Cut Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.05;
     }
@@ -1354,7 +1354,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1370,35 +1370,35 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.25;
     }
@@ -1410,27 +1410,27 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1442,7 +1442,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1450,67 +1450,67 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Pure Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Crystal Salt"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Meat"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Horn"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Leather"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.01;
     }
@@ -1518,7 +1518,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.05;
     }
@@ -1526,7 +1526,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.015;
     }
@@ -1538,7 +1538,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Alumunium"))
+    else if(!strcmp(item, "Aluminium"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.010;
     }
@@ -1546,7 +1546,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.005;
     }
@@ -1558,19 +1558,19 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Can"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.005;
     }
@@ -1582,7 +1582,7 @@ ReduceCapacityVehicle(vehicleid, const item[], quantity)
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         PlayerVehicle[vehicleid][pVehCapacity] -= quantity*0.006;
     }

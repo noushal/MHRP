@@ -1074,7 +1074,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Batu Kotor"))
+        else if(!strcmp(item, "Dirty Stone"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.030;
         }
@@ -1106,7 +1106,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.25;
         }
-        else if(!strcmp(item, "Emas"))
+        else if(!strcmp(item, "Gold"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.10;
         }
@@ -1134,7 +1134,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.02;
         }
-        else if(!strcmp(item, "Benang"))
+        else if(!strcmp(item, "Thread"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1194,7 +1194,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.60;
         }
-        else if(!strcmp(item, "Ikan"))
+        else if(!strcmp(item, "Fish"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.02;
         }
@@ -1258,7 +1258,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Es Teh"))
+        else if(!strcmp(item, "Iced Tea"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1290,7 +1290,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.02;
         }
-        else if(!strcmp(item, "Susu Olahan"))
+        else if(!strcmp(item, "Processed Milk"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1310,7 +1310,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.006;
         }
-        else if(!strcmp(item, "Tebu"))
+        else if(!strcmp(item, "Sugarcane"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1330,7 +1330,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Daging"))
+        else if(!strcmp(item, "Meat"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.02;
         }
@@ -1465,8 +1465,8 @@ public OpenInventory(playerid)
 
 ItemCantUse(const item[])
 {
-    if(!strcmp(item, "Batu Kotor", true)) return 1;
-    if(!strcmp(item, "Batu Bersih", true)) return 1;
+    if(!strcmp(item, "Dirty Stone", true)) return 1;
+    if(!strcmp(item, "Clean Stone", true)) return 1;
     if(!strcmp(item, "Food Waste", true)) return 1;
     if(!strcmp(item, "Shark", true)) return 1;
     if(!strcmp(item, "Bait", true)) return 1;
@@ -2067,13 +2067,13 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
 		AccountData[playerid][pIsSmoking] = true;
 		ShowTDN(playerid, NOTIFICATION_WARNING, "Press ~r~'Y' ~l~to inhale and ~r~'/stopvape' ~l~to stop.");
 	}
-    else if(!strcmp(itemname, "Rokok", true))
+    else if(!strcmp(itemname, "Cigarette", true))
     {
         if(!PlayerHasItem(playerid, "Lighter")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a lighter!");
         if(AccountData[playerid][pIsSmoking]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently smoking. Finish it or use '/stopvape' to stop!");
 
-        Inventory_Remove(playerid, "Rokok");
-        ShowItemBox(playerid, "Removed 1x", "Rokok", 19896);
+        Inventory_Remove(playerid, "Cigarette");
+        ShowItemBox(playerid, "Removed 1x", "Cigarette", 19896);
         ApplyAnimation(playerid, "SMOKING", "M_smk_in", 4.1, 0, 0, 0, 0, 0, 1);
         SendRPMeAboveHead(playerid, "takes a cigarette and lights it with a lighter", X11_PLUM1);
         SendClientMessageEx(playerid, -1, ""WHITE"[i] Use "GREEN"`Y`"WHITE" to smoke and "YELLOW"`/stopsmoke'`"WHITE" to discard the cigarette");

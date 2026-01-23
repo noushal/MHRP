@@ -219,11 +219,11 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(PasarData[id][pasarType] == 1)
                 {
-                    new total = Inventory_Count(playerid, "Susu Olahan");
+                    new total = Inventory_Count(playerid, "Processed Milk");
                     new valuepay = total*SusuOlahPrice;
-                    if(!PlayerHasItem(playerid, "Susu Olahan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Processed Milk!");
+                    if(!PlayerHasItem(playerid, "Processed Milk")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Processed Milk!");
 
-                    Inventory_Remove(playerid, "Susu Olahan", total);
+                    Inventory_Remove(playerid, "Processed Milk", total);
                     GivePlayerMoneyEx(playerid, valuepay);
                     ShowItemBox(playerid, sprintf("REMOVED %dx", total), "PROCESSED MILK", 19570);
                     ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(valuepay)), "MONEY", 1212);
@@ -235,7 +235,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     \n"GRAY"Copper\t"GREEN"%s"ARWIN1"/pcs\
                     \nGold\t"GREEN"%s"ARWIN1"/pcs\
                     \n"GRAY"Diamond\t"GREEN"%s"ARWIN1"/pcs\
-                    \nMaterial\t"GREEN"%s"ARWIN1"/pcs", "Select", "Cancel", FormatMoney(BesiPrice), FormatMoney(TembagaPrice), FormatMoney(EmasPrice), FormatMoney(BerlianPrice), FormatMoney(MaterialPrice));
+                    \nMaterial\t"GREEN"%s"ARWIN1"/pcs", "Select", "Cancel", FormatMoney(IronPrice), FormatMoney(CopperPrice), FormatMoney(GoldPrice), FormatMoney(DiamondPrice), FormatMoney(MaterialPrice));
                 }
                 else if(PasarData[id][pasarType] == 3)
                 {
@@ -250,13 +250,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 4)
                 {
-                    new total = Inventory_Count(playerid, "Ayam Kemas");
+                    new total = Inventory_Count(playerid, "Packaged Chicken");
                     new valuepay = total*AyamKemasPrice;
-                    if(!PlayerHasItem(playerid, "Ayam Kemas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Packaged Chicken!");
+                    if(!PlayerHasItem(playerid, "Packaged Chicken")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have Packaged Chicken!");
 
-                    Inventory_Remove(playerid, "Ayam Kemas", total);
+                    Inventory_Remove(playerid, "Packaged Chicken", total);
                     GivePlayerMoneyEx(playerid, valuepay);
-                    ShowItemBox(playerid, sprintf("REMOVED %dx", total), "AYAM KEMAS", 2768);
+                    ShowItemBox(playerid, sprintf("REMOVED %dx", total), "PACKAGED CHICKEN", 2768);
                     ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212);
                 }
                 else if(PasarData[id][pasarType] == 5)
@@ -269,13 +269,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 7)
                 {
-                    new total = Inventory_Count(playerid, "Pakaian");
-                    new valuepay = total*PakaianPrice;
-                    if(!PlayerHasItem(playerid, "Pakaian")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Clothes!");
+                    new total = Inventory_Count(playerid, "Clothing");
+                    new valuepay = total*ClothingPrice;
+                    if(!PlayerHasItem(playerid, "Clothing")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Clothes!");
 
-                    Inventory_Remove(playerid, "Pakaian", total);
+                    Inventory_Remove(playerid, "Clothing", total);
                     GivePlayerMoneyEx(playerid, valuepay);
-                    ShowItemBox(playerid, sprintf("REMOVED %dx", total), "PAKAIAN", 2399);
+                    ShowItemBox(playerid, sprintf("REMOVED %dx", total), "CLOTHING", 2399);
                     ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212);
                 }
                 else if(PasarData[id][pasarType] == 8)
@@ -291,13 +291,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 9)
                 {
-                    new total = Inventory_Count(playerid, "Ikan Tawar");
+                    new total = Inventory_Count(playerid, "Freshwater Fish");
                     new hasil = total*8;
-                    if(!PlayerHasItem(playerid, "Ikan Tawar")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Fish!");
+                    if(!PlayerHasItem(playerid, "Freshwater Fish")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Fish!");
 
-                    Inventory_Remove(playerid, "Ikan Tawar", total);
+                    Inventory_Remove(playerid, "Freshwater Fish", total);
                     GivePlayerMoneyEx(playerid, hasil);
-                    ShowItemBox(playerid, sprintf("Removed %dx", total), "Ikan", 19630);
+                    ShowItemBox(playerid, sprintf("Removed %dx", total), "Fish", 19630);
                     ShowItemBox(playerid, sprintf("Received %s", FormatMoney(hasil)), "Money", 1212);
                 }
             }
@@ -364,46 +364,46 @@ Dialog:Pasar_HasilTambang(playerid, response, listitem, inputtext[])
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     switch(listitem)
     {
-        case 0://Besi
+        case 0://Iron
         {
-            new total = Inventory_Count(playerid, "Besi");
-            new valuepay = total*BesiPrice;
-            if(!PlayerHasItem(playerid, "Besi")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Iron!");
+            new total = Inventory_Count(playerid, "Iron");
+            new valuepay = total*IronPrice;
+            if(!PlayerHasItem(playerid, "Iron")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Iron!");
 
-            Inventory_Remove(playerid, "Besi", total);
+            Inventory_Remove(playerid, "Iron", total);
             GivePlayerMoneyEx(playerid, valuepay);
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "IRON", 19809);
             ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(valuepay)), "MONEY", 1212); 
         }
-        case 1://Tembaga
+        case 1://Copper
         {
-            new total = Inventory_Count(playerid, "Tembaga");
-            new valuepay = total*TembagaPrice;
-            if(!PlayerHasItem(playerid, "Tembaga")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Copper!");
+            new total = Inventory_Count(playerid, "Copper");
+            new valuepay = total*CopperPrice;
+            if(!PlayerHasItem(playerid, "Copper")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Copper!");
 
-            Inventory_Remove(playerid, "Tembaga", total);
+            Inventory_Remove(playerid, "Copper", total);
             GivePlayerMoneyEx(playerid, valuepay);
-            ShowItemBox(playerid, sprintf("REMOVED %dx", total), "TEMBAGA", 11748);
+            ShowItemBox(playerid, sprintf("REMOVED %dx", total), "COPPER", 11748);
             ShowItemBox(playerid, sprintf("ADDED $%d", valuepay), "Money", 1212); 
         }
-        case 2://Emas
+        case 2://Gold
         {
-            new total = Inventory_Count(playerid, "Emas");
-            new valuepay = total*EmasPrice;
-            if(!PlayerHasItem(playerid, "Emas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Gold!");
+            new total = Inventory_Count(playerid, "Gold");
+            new valuepay = total*GoldPrice;
+            if(!PlayerHasItem(playerid, "Gold")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Gold!");
 
-            Inventory_Remove(playerid, "Emas", total);
+            Inventory_Remove(playerid, "Gold", total);
             GivePlayerMoneyEx(playerid, valuepay);
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "GOLD", 19941);
             ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(valuepay)), "MONEY", 1212); 
         }
-        case 3://Berlian
+        case 3://Diamond
         {
-            new total = Inventory_Count(playerid, "Berlian");
-            new valuepay = total*BerlianPrice;
-            if(!PlayerHasItem(playerid, "Berlian")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Diamonds!");
+            new total = Inventory_Count(playerid, "Diamond");
+            new valuepay = total*DiamondPrice;
+            if(!PlayerHasItem(playerid, "Diamond")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Diamonds!");
 
-            Inventory_Remove(playerid, "Berlian", total);
+            Inventory_Remove(playerid, "Diamond", total);
             GivePlayerMoneyEx(playerid, valuepay);
             ShowItemBox(playerid, sprintf("REMOVED %dx", total), "DIAMOND", 19941);
             ShowItemBox(playerid, sprintf("ADDED %s", FormatMoney(valuepay)), "MONEY", 1212); 

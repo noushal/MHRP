@@ -2,7 +2,7 @@
 
 hook OnPlayerConnect(playerid)
 {
-    pBenangTimer[playerid] = -1;
+    pThreadTimer[playerid] = -1;
     pClothTimer[playerid] = -1;
     pJahitTimer[playerid] = -1;
     return 1;
@@ -10,22 +10,22 @@ hook OnPlayerConnect(playerid)
 
 hook OnPlayerDisconnect(playerid, reason)
 {
-    KillTimer(pBenangTimer[playerid]);
+    KillTimer(pThreadTimer[playerid]);
     KillTimer(pClothTimer[playerid]);
     KillTimer(pJahitTimer[playerid]);
-    pBenangTimer[playerid] = -1;
+    pThreadTimer[playerid] = -1;
     pClothTimer[playerid] = -1;
     pJahitTimer[playerid] = -1;
     return 1;
 }
 
-forward CollectBenang(playerid);
-public CollectBenang(playerid)
+forward CollectThread(playerid);
+public CollectThread(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
         return 0;
@@ -34,8 +34,8 @@ public CollectBenang(playerid)
     if(IsPlayerInjured(playerid))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -48,8 +48,8 @@ public CollectBenang(playerid)
     if(GetTotalWeightStatus(playerid) >= 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -59,10 +59,10 @@ public CollectBenang(playerid)
         return 0;
     }
 
-    if(!TailorBenang_Area(playerid))
+    if(!TailorThread_Area(playerid))
     {
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -72,11 +72,11 @@ public CollectBenang(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Bulu"))
+    if(!PlayerHasItem(playerid, "Feather"))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Fur! (Min: 1)");
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -88,8 +88,8 @@ public CollectBenang(playerid)
 
     if(AccountData[playerid][ActivityTime] >= 150)
     {
-        KillTimer(pBenangTimer[playerid]);
-        pBenangTimer[playerid] = -1;
+        KillTimer(pThreadTimer[playerid]);
+        pThreadTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -97,8 +97,8 @@ public CollectBenang(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        Inventory_Remove(playerid, "Bulu", 1);
-        Inventory_Add(playerid, "Benang", 1902, 2);
+        Inventory_Remove(playerid, "Feather", 1);
+        Inventory_Add(playerid, "Thread", 1902, 2);
         ShowItemBox(playerid, "Removed 1x", "Fur", 19517);
         ShowItemBox(playerid, "Received 2x", "Thread", 1902);
         GivePlayerXP(playerid, DEFAULT_XP);
@@ -155,7 +155,7 @@ public CollectCloth(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Benang"))
+    if(!PlayerHasItem(playerid, "Thread"))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Thread! (Min: 1)");
         KillTimer(pClothTimer[playerid]);
@@ -194,7 +194,7 @@ public CollectCloth(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        Inventory_Remove(playerid, "Benang", 1);
+        Inventory_Remove(playerid, "Thread", 1);
         Inventory_Add(playerid, "Cloth", 11747, 2);
         ShowItemBox(playerid, "Received 2x", "Cloth", 11747);
         GivePlayerXP(playerid, DEFAULT_XP);
@@ -212,8 +212,8 @@ public CollectCloth(playerid)
     return 1;
 }
 
-forward CollectPakaian(playerid);
-public CollectPakaian(playerid)
+forward CollectClothing(playerid);
+public CollectClothing(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
@@ -291,7 +291,7 @@ public CollectPakaian(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Cloth", 1);
-        Inventory_Add(playerid, "Pakaian", 2399, 1);
+        Inventory_Add(playerid, "Clothing", 2399, 1);
         ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
         ShowItemBox(playerid, "Received 1x", "Clothes", 2399);
         GivePlayerXP(playerid, DEFAULT_XP);

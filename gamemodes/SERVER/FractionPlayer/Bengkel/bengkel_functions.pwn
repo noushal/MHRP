@@ -911,20 +911,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     static jskc[512];
                     format(jskc, sizeof(jskc), ""WHITE"You are about to make a "RED"Repair Kit"WHITE" with the following materials:\
-                    \n\n"WHITE"Besi: "ORANGE"%d/15\
-                    \n"WHITE"Tembaga: "ORANGE"%d/15\
+                    \n\n"WHITE"Iron: "ORANGE"%d/15\
+                    \n"WHITE"Copper: "ORANGE"%d/15\
                     \n"WHITE"Petrol: "ORANGE"%d/1\
-                    \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Petrol"));
+                    \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Iron"), Inventory_Count(playerid, "Copper"), Inventory_Count(playerid, "Petrol"));
                     ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
                 }
                 case 1:// Tools
                 {
                     static jskc[512];
                     format(jskc, sizeof(jskc), ""WHITE"You are about to make a "RED"Tools Kit"WHITE" with the following materials:\
-                    \n\n"WHITE"Besi: "ORANGE"%d/15\
-                    \n"WHITE"Tembaga: "ORANGE"%d/15\
+                    \n\n"WHITE"Iron: "ORANGE"%d/15\
+                    \n"WHITE"Copper: "ORANGE"%d/15\
                     \n"WHITE"Pure Oil: "ORANGE"%d/1\
-                    \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Pure Oil"));
+                    \n\n"YELLOW"( Are you sure you want to make this item? )", Inventory_Count(playerid, "Iron"), Inventory_Count(playerid, "Copper"), Inventory_Count(playerid, "Pure Oil"));
                     ShowPlayerDialog(playerid, DIALOG_BENGKEL_BRANKASCONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Items", jskc, "Yes", "Cancel");
                 }
             }
@@ -4183,7 +4183,7 @@ public CreateToolsKit(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Besi") < 15)
+    if(Inventory_Count(playerid, "Iron") < 15)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough Iron!");
         KillTimer(pTimerCreateKit[playerid]);
@@ -4197,7 +4197,7 @@ public CreateToolsKit(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tembaga") < 15)
+    if(Inventory_Count(playerid, "Copper") < 15)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough Copper!");
         KillTimer(pTimerCreateKit[playerid]);
@@ -4236,8 +4236,8 @@ public CreateToolsKit(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
     
-        Inventory_Remove(playerid, "Besi", 15);
-        Inventory_Remove(playerid, "Tembaga", 15);
+        Inventory_Remove(playerid, "Iron", 15);
+        Inventory_Remove(playerid, "Copper", 15);
         Inventory_Remove(playerid, "Pure Oil", 1);
         Inventory_Add(playerid, "Tools Kit", 19918, 1);
         ShowItemBox(playerid, "Received 1x", "Tools Kit", 19918);
@@ -4307,7 +4307,7 @@ public CreateRepairKit(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Besi") < 15)
+    if(Inventory_Count(playerid, "Iron") < 15)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough Iron!");
         KillTimer(pTimerCreateKit[playerid]);
@@ -4321,7 +4321,7 @@ public CreateRepairKit(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tembaga") < 15)
+    if(Inventory_Count(playerid, "Copper") < 15)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough Copper!");
         KillTimer(pTimerCreateKit[playerid]);
@@ -4360,8 +4360,8 @@ public CreateRepairKit(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
     
-        Inventory_Remove(playerid, "Besi", 15);
-        Inventory_Remove(playerid, "Tembaga", 15);
+        Inventory_Remove(playerid, "Iron", 15);
+        Inventory_Remove(playerid, "Copper", 15);
         Inventory_Remove(playerid, "Petrol", 1);
         Inventory_Add(playerid, "Repair Kit", 19921, 1);
         ShowItemBox(playerid, "Received 1x", "REPAIR KIT", 19921);

@@ -642,11 +642,11 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -654,27 +654,27 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.10;
     }
@@ -686,15 +686,15 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Potongan"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Wood Kemas"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.08;
     }
@@ -702,7 +702,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -710,7 +710,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.04;
     }
@@ -734,7 +734,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.05;
     }
@@ -746,7 +746,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -762,35 +762,35 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.25;
     }
@@ -802,15 +802,15 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -818,7 +818,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -834,7 +834,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -850,7 +850,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -858,35 +858,35 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Salt Kristal"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.01;
     }
@@ -938,7 +938,7 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.005;
     }
@@ -950,15 +950,15 @@ AddCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         AccountData[playerid][pGudangCapacity] += quantity*0.015;
     }
@@ -994,11 +994,11 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Kotor"))
+    else if(!strcmp(item, "Dirty Stone"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Nasi Uduk"))
+    else if(!strcmp(item, "Coconut Rice"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1006,27 +1006,27 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Batu Bersih"))
+    else if(!strcmp(item, "Clean Stone"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.030;
     }
-    else if(!strcmp(item, "Air Mineral"))
+    else if(!strcmp(item, "Mineral Water"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Besi"))
+    else if(!strcmp(item, "Iron"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Tembaga"))
+    else if(!strcmp(item, "Copper"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Berlian"))
+    else if(!strcmp(item, "Diamond"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.25;
     }
-    else if(!strcmp(item, "Emas"))
+    else if(!strcmp(item, "Gold"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.10;
     }
@@ -1038,15 +1038,15 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Kayu"))
+    else if(!strcmp(item, "Wood"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.06;
     }
-    else if(!strcmp(item, "Kayu Potongan"))
+    else if(!strcmp(item, "Wood Potongan"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kayu Kemas"))
+    else if(!strcmp(item, "Wood Kemas"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.08;
     }
@@ -1054,7 +1054,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Benang"))
+    else if(!strcmp(item, "Thread"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1062,7 +1062,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Pakaian"))
+    else if(!strcmp(item, "Clothing"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.04;
     }
@@ -1086,7 +1086,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.10;
     }
-    else if(!strcmp(item, "Ayam Kemas"))
+    else if(!strcmp(item, "Packaged Chicken"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.05;
     }
@@ -1098,7 +1098,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Botol"))
+    else if(!strcmp(item, "Bottle"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1114,35 +1114,35 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.60;
     }
-    else if(!strcmp(item, "Ikan"))
+    else if(!strcmp(item, "Fish"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Rokok"))
+    else if(!strcmp(item, "Cigarette"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Pancingan"))
+    else if(!strcmp(item, "Fishing Rod"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.08;
     }
-    else if(!strcmp(item, "Umpan"))
+    else if(!strcmp(item, "Bait"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Hiu"))
+    else if(!strcmp(item, "Shark"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.90;
     }
-    else if(!strcmp(item, "Penyu"))
+    else if(!strcmp(item, "Turtle"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.80;
     }
-    else if(!strcmp(item, "Ikan Tawar"))
+    else if(!strcmp(item, "Freshwater Fish"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Jerigen"))
+    else if(!strcmp(item, "Jerry Can"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.25;
     }
@@ -1154,15 +1154,15 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.35;
     }
-    else if(!strcmp(item, "Linggis"))
+    else if(!strcmp(item, "Crowbar"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Kunci T"))
+    else if(!strcmp(item, "T-Wrench"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Nasi Pecel"))
+    else if(!strcmp(item, "Pecel Rice"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1170,7 +1170,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Es Teh"))
+    else if(!strcmp(item, "Iced Tea"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1186,7 +1186,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bakso"))
+    else if(!strcmp(item, "Meatball"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1202,7 +1202,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Susu Olahan"))
+    else if(!strcmp(item, "Processed Milk"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1210,35 +1210,35 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Cabe"))
+    else if(!strcmp(item, "Chili"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Padi"))
+    else if(!strcmp(item, "Paddy"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam Kristal"))
+    else if(!strcmp(item, "Salt Kristal"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.006;
     }
-    else if(!strcmp(item, "Tebu"))
+    else if(!strcmp(item, "Sugarcane"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Beras"))
+    else if(!strcmp(item, "Rice"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Sambal"))
+    else if(!strcmp(item, "Chili Sauce"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Gula"))
+    else if(!strcmp(item, "Sugar"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Garam"))
+    else if(!strcmp(item, "Salt"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.01;
     }
@@ -1290,7 +1290,7 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.50;
     }
-    else if(!strcmp(item, "Masker"))
+    else if(!strcmp(item, "Mask"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.005;
     }
@@ -1302,15 +1302,15 @@ ReduceCapacityGudang(playerid, const item[], quantity)
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Padi"))
+    else if(!strcmp(item, "Bibit Paddy"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Tebu"))
+    else if(!strcmp(item, "Bibit Sugarcane"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Cabe"))
+    else if(!strcmp(item, "Bibit Chili"))
     {
         AccountData[playerid][pGudangCapacity] -= quantity*0.015;
     }

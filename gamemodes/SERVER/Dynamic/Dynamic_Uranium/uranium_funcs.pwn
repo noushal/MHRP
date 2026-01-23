@@ -290,7 +290,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(AccountData[playerid][pLevel] < 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus memiliki level 15 untuk mengambil Uranium!");
             if(!PlayerHasItem(playerid, "Uranium ACD")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Uranium ACD!");
             if(!PlayerHasItem(playerid, "GAS")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki GAS!");
-            if(!PlayerHasItem(playerid, "Botol")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Botol!");
+            if(!PlayerHasItem(playerid, "Bottle")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Bottle!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
             
             AccountData[playerid][ActivityTime] = 1;

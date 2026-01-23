@@ -70,7 +70,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         if(IsPlayerInDynamicArea(playerid, SellFishArea))
         {
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, wait until the progress is complete!");
-            if(!PlayerHasItem(playerid, "Ikan Tawar")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any freshwater fish to sell!");
+            if(!PlayerHasItem(playerid, "Freshwater Fish")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any freshwater fish to sell!");
 
             AccountData[playerid][ActivityTime] = 1;
             PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SELLING FISH");
@@ -100,8 +100,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(IsPlayerInDynamicArea(playerid, FishingArea[x]))
             {
                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, wait until the progress is complete!");
-                if(!PlayerHasItem(playerid, "Pancingan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a fishing rod!");
-                if(!PlayerHasItem(playerid, "Umpan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any bait!");
+                if(!PlayerHasItem(playerid, "Fishing Rod")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a fishing rod!");
+                if(!PlayerHasItem(playerid, "Bait")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any bait!");
                 if(Fishing::Player[playerid][Fishing::isFishing]) return Info(playerid, "You are already fishing.");
                 Fishing::Player[playerid][Fishing::isFishing] = true;
                 Fishing::ShowProgressbar(playerid);
@@ -127,7 +127,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: //hiu
                 {
-                    if(!PlayerHasItem(playerid, "Hiu")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a shark!");
+                    if(!PlayerHasItem(playerid, "Shark")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a shark!");
                     
                     AccountData[playerid][ActivityTime] = 1;
                     PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SELL SHARK");
@@ -138,14 +138,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1: //turtle
                 {
-                    if(!PlayerHasItem(playerid, "Penyu")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a turtle!");
+                    if(!PlayerHasItem(playerid, "Turtle")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a turtle!");
                     
                     AccountData[playerid][ActivityTime] = 1;
                     PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SELL TURTLE");
                     ShowProgressBar(playerid);
 
                     ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
-                    pTimerSellFish[playerid] = SetTimerEx("SellPenyu", 1000, true, "i", playerid);
+                    pTimerSellFish[playerid] = SetTimerEx("SellTurtle", 1000, true, "i", playerid);
                 }
             }
         }
@@ -154,8 +154,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 }
 
 /* Other Func */
-forward SellPenyu(playerid);
-public SellPenyu(playerid)
+forward SellTurtle(playerid);
+public SellTurtle(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
@@ -192,7 +192,7 @@ public SellPenyu(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Penyu"))
+    if(!PlayerHasItem(playerid, "Turtle"))
     {
         KillTimer(pTimerSellFish[playerid]);
         pTimerSellFish[playerid] = -1;
@@ -231,12 +231,12 @@ public SellPenyu(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        new count = Inventory_Count(playerid, "Penyu");
+        new count = Inventory_Count(playerid, "Turtle");
         new price = count * 150;
 
         SendClientMessageEx(playerid, -1, "[i] You received "RED"%s"WHITE" red money from selling "YELLOW"%dx"WHITE" turtles", FormatMoney(price), count);
-        Inventory_Remove(playerid, "Penyu", count);
-        ShowItemBox(playerid, sprintf("Removed %dx", count), "Penyu", 1609);
+        Inventory_Remove(playerid, "Turtle", count);
+        ShowItemBox(playerid, sprintf("Removed %dx", count), "Turtle", 1609);
         AccountData[playerid][pRedMoney] += price;
     }
     else
@@ -290,7 +290,7 @@ public SellShark(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Hiu"))
+    if(!PlayerHasItem(playerid, "Shark"))
     {
         KillTimer(pTimerSellFish[playerid]);
         pTimerSellFish[playerid] = -1;
@@ -329,12 +329,12 @@ public SellShark(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        new count = Inventory_Count(playerid, "Hiu");
+        new count = Inventory_Count(playerid, "Shark");
         new price = count * 250;
 
         SendClientMessageEx(playerid, -1, "[i] You received "RED"%s"WHITE" red money from selling "YELLOW"%dx"WHITE" sharks", FormatMoney(price), count);
-        Inventory_Remove(playerid, "Hiu", count);
-        ShowItemBox(playerid, sprintf("Removed %dx", count), "Hiu", 1608);
+        Inventory_Remove(playerid, "Shark", count);
+        ShowItemBox(playerid, sprintf("Removed %dx", count), "Shark", 1608);
         AccountData[playerid][pRedMoney] += price;
     }
     else
@@ -431,21 +431,21 @@ public FishingTime(playerid, x)
         ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
         RemovePlayerAttachedObject(playerid, 9);
 
-        Inventory_Remove(playerid, "Umpan");
-        ShowItemBox(playerid, "Removed 1x", "Umpan", 1603);
+        Inventory_Remove(playerid, "Bait");
+        ShowItemBox(playerid, "Removed 1x", "Bait", 1603);
 
         new rands = RandomEx(1, 58), randikan = RandomEx(3, 10);
         switch(rands)
         {
             case 1..10:
             {
-                Inventory_Add(playerid, "Ikan Tawar", 1599, randikan);
-                ShowItemBox(playerid, sprintf("Received %dx", randikan), "Ikan Tawar", 1599);
+                Inventory_Add(playerid, "Freshwater Fish", 1599, randikan);
+                ShowItemBox(playerid, sprintf("Received %dx", randikan), "Freshwater Fish", 1599);
             }
             case 11..21:
             {
                 SendClientMessageEx(playerid, -1, "[i] Your fishing rod was carried away by a large fish and fell to the bottom of the sea");
-                Inventory_Remove(playerid, "Pancingan");
+                Inventory_Remove(playerid, "Fishing Rod");
             }
             case 22..31:
             {
@@ -455,25 +455,25 @@ public FishingTime(playerid, x)
             }
             case 32..50:
             {
-                Inventory_Add(playerid, "Ikan Tawar", 1599);
+                Inventory_Add(playerid, "Freshwater Fish", 1599);
                 ShowItemBox(playerid, "Removed 1x", "Bait", 1603);
                 ShowItemBox(playerid, "Received 1x", "Freshwater Fish", 1599);
             }
             case 51..53:
             {
-                Inventory_Add(playerid, "Ikan Tawar", 1599, 50);
+                Inventory_Add(playerid, "Freshwater Fish", 1599, 50);
                 ShowItemBox(playerid, "Received 50x", "Freshwater Fish", 1599);
                 Info(playerid, "You are lucky to get "YELLOW"50"WHITE" fish today");
             }
             case 54..55:
             {
-                Inventory_Add(playerid, "Penyu", 1609);
-                ShowItemBox(playerid, "Received 1x", "Penyu", 1609);
+                Inventory_Add(playerid, "Turtle", 1609);
+                ShowItemBox(playerid, "Received 1x", "Turtle", 1609);
             }
             case 56..57:
             {
-                Inventory_Add(playerid, "Hiu", 1608);
-                ShowItemBox(playerid, "Received 1x", "Hiu", 1608);
+                Inventory_Add(playerid, "Shark", 1608);
+                ShowItemBox(playerid, "Received 1x", "Shark", 1608);
             }
         }
         GivePlayerXP(playerid, 1);
@@ -553,10 +553,10 @@ public SellingFish(playerid)
         ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
     
-        new value = Inventory_Count(playerid, "Ikan Tawar");
-        ShowItemBox(playerid, sprintf("Removed %dx", value), "Ikan Tawar", 1599);
+        new value = Inventory_Count(playerid, "Freshwater Fish");
+        ShowItemBox(playerid, sprintf("Removed %dx", value), "Freshwater Fish", 1599);
         ShowItemBox(playerid, sprintf("Received %s", FormatMoney(value * 3)), "Money", 1212);
-        Inventory_Remove(playerid, "Ikan Tawar", value);
+        Inventory_Remove(playerid, "Freshwater Fish", value);
         GivePlayerMoneyEx(playerid, (value * 3));
     }
     else
@@ -890,20 +890,20 @@ Function:CheckContact(playerid)
 					        ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
 					        RemovePlayerAttachedObject(playerid, 9);
 
-					        Inventory_Remove(playerid, "Umpan");
-					        ShowItemBox(playerid, "Removed 1x", "Umpan", 1603);
+					        Inventory_Remove(playerid, "Bait");
+					        ShowItemBox(playerid, "Removed 1x", "Bait", 1603);
 					        new rands = RandomEx(1, 58);
 					        switch(rands)
 					        {
 					            case 1..10:
 					            {
-					                Inventory_Add(playerid, "Ikan Tawar", 1599, 10);
-					                ShowItemBox(playerid, sprintf("Received %dx", 10), "Ikan Tawar", 1599);
+					                Inventory_Add(playerid, "Freshwater Fish", 1599, 10);
+					                ShowItemBox(playerid, sprintf("Received %dx", 10), "Freshwater Fish", 1599);
 					            }
 					            case 11..21:
 					            {
 					                SendClientMessageEx(playerid, -1, "[i] Your fishing rod was carried away by a large fish and fell to the bottom of the sea");
-					                Inventory_Remove(playerid, "Pancingan");
+					                Inventory_Remove(playerid, "Fishing Rod");
 					            }
 					            case 22..31:
 					            {
@@ -913,25 +913,25 @@ Function:CheckContact(playerid)
 					            }
 					            case 32..50:
 					            {
-					                Inventory_Add(playerid, "Ikan Tawar", 1599);
-					                ShowItemBox(playerid, "Removed 1x", "Umpan", 1603);
-					                ShowItemBox(playerid, "Received 1x", "Ikan Tawar", 1599);
+					                Inventory_Add(playerid, "Freshwater Fish", 1599);
+					                ShowItemBox(playerid, "Removed 1x", "Bait", 1603);
+					                ShowItemBox(playerid, "Received 1x", "Freshwater Fish", 1599);
 					            }
 					            case 51..53:
 					            {
-					                Inventory_Add(playerid, "Ikan Tawar", 1599, 50);
-					                ShowItemBox(playerid, "Received 50x", "Ikan Tawar", 1599);
+					                Inventory_Add(playerid, "Freshwater Fish", 1599, 50);
+					                ShowItemBox(playerid, "Received 50x", "Freshwater Fish", 1599);
 					                Info(playerid, "You are lucky to get "YELLOW"50"WHITE" fish today"); //"You are lucky to get "YELLOW"50"WHITE" fish today"
 					            }
 					            case 54..55:
 					            {
-					                Inventory_Add(playerid, "Penyu", 1609);
+					                Inventory_Add(playerid, "Turtle", 1609);
 					                ShowItemBox(playerid, "Received 1x", "Turtle", 1609);
 					            }
 					            case 56..57:
 					            {
-					                Inventory_Add(playerid, "Hiu", 1608);
-					                ShowItemBox(playerid, "Received 1x", "Hiu", 1608);
+					                Inventory_Add(playerid, "Shark", 1608);
+					                ShowItemBox(playerid, "Received 1x", "Shark", 1608);
 					            }
 					        }
 					        GivePlayerXP(playerid, 1);

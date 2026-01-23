@@ -608,8 +608,8 @@ enum E_PLAYERS
     pSignalTime,
     pEarphone,
     pRadio,
-    pAsapRokok,
-    pHisapRokok,
+    pAsapCigarette,
+    pHisapCigarette,
     pMancing,
     Float:
     pBeratItem,
@@ -944,7 +944,7 @@ enum
     DialogWarung,
     BeliNasduk,
     BeliAqua,
-    BeliUmpan,
+    BeliBait,
     DialogGadget,
     DANN_BOOMBOX,
     DANN_BOOMBOX1,
@@ -2033,7 +2033,7 @@ public OnGameModeInit()
     OldAyamKemasPrice = AyamKemasPrice;
     OldSusuOlahPrice = SusuOlahPrice;
     OldPakaianPrice = PakaianPrice;
-    OldKayuKemasPrice = KayuKemasPrice;
+    OldWoodKemasPrice = WoodKemasPrice;
     OldGasPrice = GasPrice;
 
     SetTimer("WeatherRotator", 1800000, true);
@@ -7674,7 +7674,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_LUMBERJACK;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Carpenter!");
        	LoadVarsLumber(playerid);
-       	NotifJobs(playerid,"Tukang Kayu");
+       	NotifJobs(playerid,"Tukang Wood");
 	}
 	if(playertextid == JoinJobTD[playerid][16])
 	{
@@ -9991,7 +9991,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
         new frmxt[355], string[512];
         strunpack(string, InventoryData[playerid][AccountData[playerid][pSelectItem]][invItem]);
-        if(!strcmp(string, "Sampah Makanan")) // Food Waste
+        if(!strcmp(string, "Food Waste")) // Food Waste
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot give trash to others!");
         if(!strcmp(string, "Boombox"))
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot give Boombox to others!");
@@ -10148,42 +10148,42 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 					}
 					else
 					{
-						if(!strcmp(string, "Sampah Makanan"))
+						if(!strcmp(string, "Food Waste"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Hiu"))
+						else if(!strcmp(string, "Shark"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Penyu"))
+						else if(!strcmp(string, "Turtle"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Kayu"))
+						else if(!strcmp(string, "Wood"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Kayu Potongan"))
+						else if(!strcmp(string, "Wood Piece"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Ayam Hidup"))
+						else if(!strcmp(string, "Live Chicken"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Ayam Potongan"))
+						else if(!strcmp(string, "Cut Chicken"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Bulu"))
+						else if(!strcmp(string, "Feather"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
@@ -10193,22 +10193,22 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Pancingan"))
+						else if(!strcmp(string, "Fishing Rod"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Umpan"))
+						else if(!strcmp(string, "Bait"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Batu Kotor"))
+						else if(!strcmp(string, "Dirty Stone"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Batu Bersih"))
+						else if(!strcmp(string, "Clean Stone"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
@@ -10238,7 +10238,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
 						}
-						else if(!strcmp(string, "Penyu"))
+						else if(!strcmp(string, "Turtle"))
 						{
 							ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot discard this item!");
 							return 1;
@@ -10516,8 +10516,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
        	if(AccountData[playerid][pMoney] < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
        	TakePlayerMoneyEx(playerid, 150);
        	Inventory_Update(playerid);
-		Inventory_Add(playerid, "Rokok", 19896, 12);
-  		ShowItemBox(playerid, "Received 12x", "Rokok", 19896);
+		Inventory_Add(playerid, "Cigarette", 19896, 12);
+  		ShowItemBox(playerid, "Received 12x", "Cigarette", 19896);
   		Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][15])
@@ -10540,8 +10540,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][pMoney] < 80) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 80);
-        Inventory_Add(playerid, "Pancingan", 18632);
-        ShowItemBox(playerid, "Received 1x", "Pancingan", 18632);
+        Inventory_Add(playerid, "Fishing Rod", 18632);
+        ShowItemBox(playerid, "Received 1x", "Fishing Rod", 18632);
         Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][18])
@@ -10553,8 +10553,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 650);
-        Inventory_Add(playerid, "Masker", 19036);
-        ShowItemBox(playerid, "Received 1x", "Masker", 19036);
+        Inventory_Add(playerid, "Mask", 19036);
+        ShowItemBox(playerid, "Received 1x", "Mask", 19036);
         Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][20])

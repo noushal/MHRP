@@ -56050,7 +56050,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19327, 556.827514, -1812.403808, 8.402504, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 560.129150, -1812.403808, 8.742511, 0.000000, -0.000007, 179.999954, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "Nasi Uduk", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "Coconut Rice", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 560.149169, -1812.403808, 8.572507, 0.000000, -0.000007, 179.999954, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "Bubur Ayam", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 560.199218, -1812.403808, 8.902516, 0.000000, -0.000007, 179.999954, object_world, object_int, -1, 300.00, 300.00);

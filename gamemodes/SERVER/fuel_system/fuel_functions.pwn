@@ -299,15 +299,15 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(GetTotalWeightFloat(playerid) > 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
                 TakePlayerMoneyEx(playerid, 1500);
 
-                Inventory_Add(playerid, "Jerigen", 1650);
-                ShowItemBox(playerid, "Recieved 1x", "Jerigen", 1650);
+                Inventory_Add(playerid, "Jerry Can", 1650);
+                ShowItemBox(playerid, "Recieved 1x", "Jerry Can", 1650);
                 ShowItemBox(playerid, "Removed $1500", "Money", 1212);
             }
         }   
     }
     if(newkeys & KEY_YES && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
     {
-        if(AccountData[playerid][pJerigenUse])
+        if(AccountData[playerid][pJerry CanUse])
         {
             new carid = GetNearestVehicleToPlayer(playerid, 3.5, false);
             if(carid != INVALID_VEHICLE_ID)
@@ -322,7 +322,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     SendRPMeAboveHead(playerid, "fills the vehicle's fuel tank", X11_PLUM1);
            
                     DurringRefill[playerid] = true;
-                    pTimerRefill[playerid] = SetTimerEx("VehicleRefillJerigen", 550, true, "dd", playerid, carid);
+                    pTimerRefill[playerid] = SetTimerEx("VehicleRefillJerry Can", 550, true, "dd", playerid, carid);
                 }
                 else 
                 {
@@ -330,12 +330,12 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     pTimerRefill[playerid] = -1;
                     DurringRefill[playerid] = false;
                     RefillPrice[playerid] = 0;
-                    AccountData[playerid][pJerigenUse] = false;
+                    AccountData[playerid][pJerry CanUse] = false;
 
                     if(DestroyDynamic3DTextLabel(RefillLabel[playerid]))
                         RefillLabel[playerid] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
                     
-                    Inventory_Remove(playerid, "Jerigen");
+                    Inventory_Remove(playerid, "Jerry Can");
                     RemovePlayerAttachedObject(playerid, 9);
                     ClearAnimations(playerid, 1);
                     SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
@@ -346,8 +346,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     return 1;
 }
-forward VehicleRefillJerigen(playerid, vehicleid);
-public VehicleRefillJerigen(playerid, vehicleid) 
+forward VehicleRefillJerry Can(playerid, vehicleid);
+public VehicleRefillJerry Can(playerid, vehicleid) 
 {
     if(vehicleid == -1) return 0;
     
@@ -358,7 +358,7 @@ public VehicleRefillJerigen(playerid, vehicleid)
         KillTimer(pTimerRefill[playerid]);
         pTimerRefill[playerid] = -1;
         DurringRefill[playerid] = false;
-        AccountData[playerid][pJerigenUse] = false;
+        AccountData[playerid][pJerry CanUse] = false;
 
         ClearAnimations(playerid, 1);
         RemovePlayerAttachedObject(playerid, 9);
@@ -382,7 +382,7 @@ public VehicleRefillJerigen(playerid, vehicleid)
             DurringRefill[playerid] = false;
             KillTimer(pTimerRefill[playerid]);
             pTimerRefill[playerid] = -1;
-            AccountData[playerid][pJerigenUse] = false;
+            AccountData[playerid][pJerry CanUse] = false;
 
             ClearAnimations(playerid, 1);
             RemovePlayerAttachedObject(playerid, 9);

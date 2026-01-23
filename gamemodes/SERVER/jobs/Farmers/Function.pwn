@@ -176,8 +176,8 @@ timer HarvestPlant[3000](playerid, plantid)
         case PADI:
         {
             new rand = Random(10, 15);
-            Inventory_Add(playerid, "Padi", 804, rand);
-            ShowItemBox(playerid, sprintf("Received %dx", rand), "Padi", 804);
+            Inventory_Add(playerid, "Paddy", 804, rand);
+            ShowItemBox(playerid, sprintf("Received %dx", rand), "Paddy", 804);
 
             DestroyPlant(plantid);
             AccountData[playerid][pHarvest] = -1;
@@ -186,8 +186,8 @@ timer HarvestPlant[3000](playerid, plantid)
         case TEBU:
         {
             new rand = Random(10, 15);
-            Inventory_Add(playerid, "Tebu", 806, rand);
-            ShowItemBox(playerid, sprintf("Received %dx", rand), "Tebu", 806);
+            Inventory_Add(playerid, "Sugarcane", 806, rand);
+            ShowItemBox(playerid, sprintf("Received %dx", rand), "Sugarcane", 806);
 
             DestroyPlant(plantid);
             AccountData[playerid][pHarvest] = -1;
@@ -196,8 +196,8 @@ timer HarvestPlant[3000](playerid, plantid)
         case CABAI:
         {
             new rand = Random(10, 15);
-            Inventory_Add(playerid, "Cabe", 2253, rand);
-            ShowItemBox(playerid, sprintf("Received %dx", rand), "Cabe", 2253);
+            Inventory_Add(playerid, "Chili", 2253, rand);
+            ShowItemBox(playerid, sprintf("Received %dx", rand), "Chili", 2253);
 
             DestroyPlant(plantid);
             AccountData[playerid][pHarvest] = -1;

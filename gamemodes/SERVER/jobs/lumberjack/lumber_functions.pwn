@@ -3,18 +3,18 @@
 enum JobLumberStuff {
     LumberCooldown[11],
     STREAMER_TAG_MAP_ICON:LumberIcon,
-    STREAMER_TAG_AREA:LumberTakeKayu[11],
+    STREAMER_TAG_AREA:LumberTakeWood[11],
     STREAMER_TAG_3D_TEXT_LABEL:LumberTreeLabel[11],
-    STREAMER_TAG_AREA:LumberPotongKayu[2],
-    STREAMER_TAG_AREA:LumberKemasKayu,
+    STREAMER_TAG_AREA:LumberPotongWood[2],
+    STREAMER_TAG_AREA:LumberKemasWood,
 
     // STREAMER_TAG_OBJECT:TreeObjects[11],
 };
 new PlayerVarsLumber[MAX_PLAYERS][JobLumberStuff];
 
-new pTakingKayuTimer[MAX_PLAYERS] = {-1, ...},
-    pGergajiKayuTimer[MAX_PLAYERS] = {-1, ...},
-    pKemasKayuTimer[MAX_PLAYERS] = {-1, ...};
+new pTakingWoodTimer[MAX_PLAYERS] = {-1, ...},
+    pGergajiWoodTimer[MAX_PLAYERS] = {-1, ...},
+    pKemasWoodTimer[MAX_PLAYERS] = {-1, ...};
 
 static Float:TreePos[][] = 
 {
@@ -38,13 +38,13 @@ stock LoadVarsLumber(playerid)
 
     PlayerVarsLumber[playerid][LumberIcon] = CreateDynamicMapIcon(-1975.8914, -2422.2649, 30.6250, 60, -1, -1, -1, playerid, 9999.0, MAPICON_GLOBAL, -1, 1);
 
-    PlayerVarsLumber[playerid][LumberPotongKayu][0] = CreateDynamicSphere(-1988.6385, -2411.7222, 30.6250, 2.0, -1, -1, playerid);
-    PlayerVarsLumber[playerid][LumberPotongKayu][1] = CreateDynamicSphere(-1986.2798, -2413.6760, 30.6250, 2.0, -1, -1, playerid);
-    PlayerVarsLumber[playerid][LumberKemasKayu] = CreateDynamicSphere(-1975.8914, -2422.2649, 30.6250, 3.0, -1, -1, playerid);
+    PlayerVarsLumber[playerid][LumberPotongWood][0] = CreateDynamicSphere(-1988.6385, -2411.7222, 30.6250, 2.0, -1, -1, playerid);
+    PlayerVarsLumber[playerid][LumberPotongWood][1] = CreateDynamicSphere(-1986.2798, -2413.6760, 30.6250, 2.0, -1, -1, playerid);
+    PlayerVarsLumber[playerid][LumberKemasWood] = CreateDynamicSphere(-1975.8914, -2422.2649, 30.6250, 3.0, -1, -1, playerid);
 
     for(new i = 0; i < 11; i++)
     {
-        PlayerVarsLumber[playerid][LumberTakeKayu][i] = CreateDynamicSphere(TreePos[i][0], TreePos[i][1], TreePos[i][2], 2.0, 0, 0, playerid);
+        PlayerVarsLumber[playerid][LumberTakeWood][i] = CreateDynamicSphere(TreePos[i][0], TreePos[i][1], TreePos[i][2], 2.0, 0, 0, playerid);
         // PlayerVarsLumber[playerid][TreeObjects][i] = CreateDynamicObject(657, TreePos[i][0], TreePos[i][1], TreePos[i][2], TreePos[i][3], TreePos[i][4], TreePos[i][5], 0, 0, playerid, 300.00, 300.00); 
         PlayerVarsLumber[playerid][LumberTreeLabel][i] = CreateDynamic3DTextLabel(sprintf(""GREEN"[Y]"WHITE" Cut Wood\n%d Seconds", PlayerVarsLumber[playerid][LumberCooldown][i]), -1, TreePos[i][0], TreePos[i][1], TreePos[i][2] + 1.5, 20.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 0, 0, playerid, 20.0, -1, 0);
     }
@@ -56,19 +56,19 @@ stock UnloadVarsLumber(playerid)
     if(DestroyDynamicMapIcon(PlayerVarsLumber[playerid][LumberIcon]))
         PlayerVarsLumber[playerid][LumberIcon] = STREAMER_TAG_MAP_ICON: INVALID_STREAMER_ID;
     
-    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberPotongKayu][0]))
-        PlayerVarsLumber[playerid][LumberPotongKayu][0] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
+    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberPotongWood][0]))
+        PlayerVarsLumber[playerid][LumberPotongWood][0] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
     
-    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberPotongKayu][1]))
-        PlayerVarsLumber[playerid][LumberPotongKayu][1] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
+    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberPotongWood][1]))
+        PlayerVarsLumber[playerid][LumberPotongWood][1] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
 
-    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberKemasKayu]))
-        PlayerVarsLumber[playerid][LumberKemasKayu] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
+    if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberKemasWood]))
+        PlayerVarsLumber[playerid][LumberKemasWood] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
     
     for(new i = 0; i < 11; i++)
     {
-        if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberTakeKayu][i]))
-            PlayerVarsLumber[playerid][LumberTakeKayu][i] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
+        if(DestroyDynamicArea(PlayerVarsLumber[playerid][LumberTakeWood][i]))
+            PlayerVarsLumber[playerid][LumberTakeWood][i] = STREAMER_TAG_AREA: INVALID_STREAMER_ID;
         
         if(DestroyDynamic3DTextLabel(PlayerVarsLumber[playerid][LumberTreeLabel][i]))
             PlayerVarsLumber[playerid][LumberTreeLabel][i] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
@@ -78,9 +78,9 @@ stock UnloadVarsLumber(playerid)
 
 Lumber_GergajiArea(playerid)
 {
-    if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberPotongKayu][0])) 
+    if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberPotongWood][0])) 
         return 1;    
-    else if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberPotongKayu][1])) 
+    else if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberPotongWood][1])) 
         return 1;
     
     return 0;
@@ -88,21 +88,21 @@ Lumber_GergajiArea(playerid)
 
 hook OnPlayerConnect(playerid)
 {
-    pTakingKayuTimer[playerid] = -1;
-    pGergajiKayuTimer[playerid] = -1;
-    pKemasKayuTimer[playerid] = -1;
+    pTakingWoodTimer[playerid] = -1;
+    pGergajiWoodTimer[playerid] = -1;
+    pKemasWoodTimer[playerid] = -1;
     UnloadVarsLumber(playerid);
     return 1;
 }
 
 hook OnPlayerDisconnect(playerid, reason)
 {
-    KillTimer(pTakingKayuTimer[playerid]);
-    KillTimer(pGergajiKayuTimer[playerid]);
-    KillTimer(pKemasKayuTimer[playerid]);
-    pTakingKayuTimer[playerid] = -1;
-    pGergajiKayuTimer[playerid] = -1;
-    pKemasKayuTimer[playerid] = -1;
+    KillTimer(pTakingWoodTimer[playerid]);
+    KillTimer(pGergajiWoodTimer[playerid]);
+    KillTimer(pKemasWoodTimer[playerid]);
+    pTakingWoodTimer[playerid] = -1;
+    pGergajiWoodTimer[playerid] = -1;
+    pKemasWoodTimer[playerid] = -1;
     return 1;
 }
 
@@ -110,12 +110,12 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
 {
     if(AccountData[playerid][pJob] == JOB_LUMBERJACK)
     {
-        if(areaid == PlayerVarsLumber[playerid][LumberPotongKayu][0] || areaid == PlayerVarsLumber[playerid][LumberPotongKayu][1])
+        if(areaid == PlayerVarsLumber[playerid][LumberPotongWood][0] || areaid == PlayerVarsLumber[playerid][LumberPotongWood][1])
         {
             ShowKey(playerid, "Saw Wood", "Y");
         }
 
-        if(areaid == PlayerVarsLumber[playerid][LumberKemasKayu])
+        if(areaid == PlayerVarsLumber[playerid][LumberKemasWood])
         {
             ShowKey(playerid, "Pack Wood", "Y");
         }
@@ -127,12 +127,12 @@ hook OnPlayerLeaveDynArea(playerid, STREAMER_TAG_AREA:areaid)
 {
     if(AccountData[playerid][pJob] == JOB_LUMBERJACK)
     {
-        if(areaid == PlayerVarsLumber[playerid][LumberPotongKayu][0] || areaid == PlayerVarsLumber[playerid][LumberPotongKayu][1])
+        if(areaid == PlayerVarsLumber[playerid][LumberPotongWood][0] || areaid == PlayerVarsLumber[playerid][LumberPotongWood][1])
         {
             HideShortKey(playerid);
         }
 
-        if(areaid == PlayerVarsLumber[playerid][LumberKemasKayu])
+        if(areaid == PlayerVarsLumber[playerid][LumberKemasWood])
         {
             HideShortKey(playerid);
         }
@@ -148,14 +148,14 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             for(new i = 0; i < 11; i ++)
             {
-                if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberTakeKayu][i]))
+                if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberTakeWood][i]))
                 {
                     if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait until the progress is complete!");
                     if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
                     if(PlayerVarsLumber[playerid][LumberCooldown][i] != 0) return 0;
 
                     AccountData[playerid][ActivityTime] = 1;
-                    pTakingKayuTimer[playerid] = SetTimerEx("TakeKayu", 1000, true, "dd", playerid, i);
+                    pTakingWoodTimer[playerid] = SetTimerEx("TakeWood", 1000, true, "dd", playerid, i);
                     PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "CUTTING WOOD");
                     ShowProgressBar(playerid);
                     ApplyAnimation(playerid, "CHAINSAW", "CSAW_G", 4.1, 1, 0, 0, 0, 0, 1); // Chainsaw Animation
@@ -169,20 +169,20 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
                 AccountData[playerid][ActivityTime] = 1;
-                pGergajiKayuTimer[playerid] = SetTimerEx("GergajiKayu", 1000, true, "d", playerid);
+                pGergajiWoodTimer[playerid] = SetTimerEx("GergajiWood", 1000, true, "d", playerid);
                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "SAWING WOOD");
                 ShowProgressBar(playerid);
                 ApplyAnimation(playerid, "CHAINSAW", "CSAW_G", 4.1, 1, 0, 0, 0, 0, 1); // Chainsaw Animation
                 SetPlayerAttachedObject(playerid, JOB_SLOT, 341, 6, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 1.000, 1.000, 1.000); // Attach Chainsaw Object
             }
 
-            if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberKemasKayu]))
+            if(IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberKemasWood]))
             {
                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
                 if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
                 AccountData[playerid][ActivityTime] = 1;
-                pKemasKayuTimer[playerid] = SetTimerEx("KemasKayu", 1000, true, "d", playerid);
+                pKemasWoodTimer[playerid] = SetTimerEx("KemasWood", 1000, true, "d", playerid);
                 PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "PACKING WOOD");
                 ShowProgressBar(playerid);
                 ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1); // Hand washing Animation
@@ -193,22 +193,22 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 }
 
 // ----------------------------- CALLBACK FUNCTIONS
-forward KemasKayu(playerid);
-public KemasKayu(playerid)
+forward KemasWood(playerid);
+public KemasWood(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = -1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
         return 0;
     }
 
-    if(!IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberKemasKayu]))
+    if(!IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberKemasWood]))
     {
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -218,10 +218,10 @@ public KemasKayu(playerid)
         return 0;
     }
 
-    if(!IsValidDynamicArea(PlayerVarsLumber[playerid][LumberKemasKayu]))
+    if(!IsValidDynamicArea(PlayerVarsLumber[playerid][LumberKemasWood]))
     {
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -234,8 +234,8 @@ public KemasKayu(playerid)
     if(IsPlayerInjured(playerid))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -248,8 +248,8 @@ public KemasKayu(playerid)
     if(GetTotalWeightFloat(playerid) >= 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -259,11 +259,11 @@ public KemasKayu(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Potongan") < 2)
+    if(Inventory_Count(playerid, "Wood Potongan") < 2)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Cut Wood! (Min: 2)");
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -275,8 +275,8 @@ public KemasKayu(playerid)
 
     if(AccountData[playerid][ActivityTime] >= 120)
     {
-        KillTimer(pKemasKayuTimer[playerid]);
-        pKemasKayuTimer[playerid] = 1;
+        KillTimer(pKemasWoodTimer[playerid]);
+        pKemasWoodTimer[playerid] = 1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -284,8 +284,8 @@ public KemasKayu(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
     
-        Inventory_Remove(playerid, "Kayu Potongan", 2);
-        Inventory_Add(playerid, "Kayu Kemas", 2912, 2);
+        Inventory_Remove(playerid, "Wood Potongan", 2);
+        Inventory_Add(playerid, "Wood Kemas", 2912, 2);
         ShowItemBox(playerid, "Removed 2x", "Cut Wood", 1463);
         ShowItemBox(playerid, "Received 2x", "Packed Wood", 2912);
         GivePlayerXP(playerid, DEFAULT_XP);
@@ -303,13 +303,13 @@ public KemasKayu(playerid)
     return 1;
 }
 
-forward GergajiKayu(playerid);
-public GergajiKayu(playerid)
+forward GergajiWood(playerid);
+public GergajiWood(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
         return 0;
@@ -317,8 +317,8 @@ public GergajiKayu(playerid)
 
     if(!Lumber_GergajiArea(playerid))
     {
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -332,8 +332,8 @@ public GergajiKayu(playerid)
     if(IsPlayerInjured(playerid))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -347,8 +347,8 @@ public GergajiKayu(playerid)
     if(GetTotalWeightFloat(playerid) > 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -359,11 +359,11 @@ public GergajiKayu(playerid)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Kayu"))
+    if(!PlayerHasItem(playerid, "Wood"))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Wood!");
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -376,8 +376,8 @@ public GergajiKayu(playerid)
 
     if(AccountData[playerid][ActivityTime] >= 150)
     {
-        KillTimer(pGergajiKayuTimer[playerid]);
-        pGergajiKayuTimer[playerid] = -1;
+        KillTimer(pGergajiWoodTimer[playerid]);
+        pGergajiWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -386,8 +386,8 @@ public GergajiKayu(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         RemovePlayerAttachedObject(playerid, JOB_SLOT); // Remove Chainsaw Object
         
-        Inventory_Remove(playerid, "Kayu");
-        Inventory_Add(playerid, "Kayu Potongan", 1463, 2);
+        Inventory_Remove(playerid, "Wood");
+        Inventory_Add(playerid, "Wood Potongan", 1463, 2);
         ShowItemBox(playerid, "Removed 1x", "Wood", 19793);
         ShowItemBox(playerid, "Received 2x", "Cut Wood", 1463);
         GivePlayerXP(playerid, DEFAULT_XP);
@@ -405,22 +405,22 @@ public GergajiKayu(playerid)
     return 1;
 }
 
-forward TakeKayu(playerid, x);
-public TakeKayu(playerid, x)
+forward TakeWood(playerid, x);
+public TakeWood(playerid, x)
 {
     if(!IsPlayerConnected(playerid))
     {
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
         return 0;    
     }
 
-    if(!IsValidDynamicArea(PlayerVarsLumber[playerid][LumberTakeKayu][x]))
+    if(!IsValidDynamicArea(PlayerVarsLumber[playerid][LumberTakeWood][x]))
     {
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -431,10 +431,10 @@ public TakeKayu(playerid, x)
         return 0;
     }
 
-    if(!IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberTakeKayu][x]))
+    if(!IsPlayerInDynamicArea(playerid, PlayerVarsLumber[playerid][LumberTakeWood][x]))
     {
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -448,8 +448,8 @@ public TakeKayu(playerid, x)
     if(IsPlayerInjured(playerid))
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -463,8 +463,8 @@ public TakeKayu(playerid, x)
     if(GetTotalWeightFloat(playerid) >= 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -477,8 +477,8 @@ public TakeKayu(playerid, x)
 
     if(AccountData[playerid][ActivityTime] >= 15)
     {
-        KillTimer(pTakingKayuTimer[playerid]);
-        pTakingKayuTimer[playerid] = -1;
+        KillTimer(pTakingWoodTimer[playerid]);
+        pTakingWoodTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
         HideProgressBar(playerid);
 
@@ -489,7 +489,7 @@ public TakeKayu(playerid, x)
         
         PlayerVarsLumber[playerid][LumberCooldown][x] = 45;
         AccountData[playerid][pThirst] --;
-        Inventory_Add(playerid, "Kayu", 19793, 1);
+        Inventory_Add(playerid, "Wood", 19793, 1);
         ShowItemBox(playerid, "Received 1x", "Wood", 19793);
         GivePlayerXP(playerid, DEFAULT_XP);
     }

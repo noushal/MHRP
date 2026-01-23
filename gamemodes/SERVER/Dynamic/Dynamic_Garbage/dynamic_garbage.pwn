@@ -276,8 +276,8 @@ public TakingTrash(playerid, id)
         {
             case 1..24:
             {
-                Inventory_Add(playerid, "Botol", 19570, randbotol);
-                ShowItemBox(playerid, sprintf("Received %dx", randbotol), "Botol", 19570);
+                Inventory_Add(playerid, "Bottle", 19570, randbotol);
+                ShowItemBox(playerid, sprintf("Received %dx", randbotol), "Bottle", 19570);
             }
             case 25..30:
             {

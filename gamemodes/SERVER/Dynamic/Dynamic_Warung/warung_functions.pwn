@@ -566,14 +566,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 					"You are about to buy mineral water for "GREEN"$200/pcs\n"YELLOW"(Enter how many you want to buy):", "Buy", "Cancel");
 				}
-				case 2: //Rokok
+				case 2: //Cigarette
 				{
 					if(AccountData[playerid][pMoney] < 55) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 55);
 
-					Inventory_Add(playerid, "Rokok", 19896, 12);
+					Inventory_Add(playerid, "Cigarette", 19896, 12);
 					Inventory_Update(playerid);
-					ShowItemBox(playerid, "Received 12x", "Rokok", 19896);
+					ShowItemBox(playerid, "Received 12x", "Cigarette", 19896);
 				}
 				case 3: //Lighter
 				{
@@ -584,16 +584,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					Inventory_Add(playerid, "Lighter", 19998);
 					ShowItemBox(playerid, "Received 1x", "Lighter", 19998);
 				}
-				case 4: // Pancingan
+				case 4: // Fishing Rod
 				{
 					if(AccountData[playerid][pMoney] < 80) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 80);
 
-					Inventory_Add(playerid, "Pancingan", 18632);
+					Inventory_Add(playerid, "Fishing Rod", 18632);
 					Inventory_Update(playerid);
-					ShowItemBox(playerid, "Received 1x", "Pancingan", 18632);
+					ShowItemBox(playerid, "Received 1x", "Fishing Rod", 18632);
 				}
-				case 5: // Umpan
+				case 5: // Bait
 				{
 					ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Warung",
 					"You are about to buy bait for "GREEN"$18/bait\n"YELLOW"(Enter how many you want to buy)", "Buy", "Cancel");
@@ -611,24 +611,24 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					if(AccountData[playerid][pMoney] < 650) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 650);
 
-					Inventory_Add(playerid, "Masker", 19036);
-					ShowItemBox(playerid, "Received 1x", "Masker", 19036);
+					Inventory_Add(playerid, "Mask", 19036);
+					ShowItemBox(playerid, "Received 1x", "Mask", 19036);
 				}
 				case 8:
 				{
 					if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 10000);
 
-					Inventory_Add(playerid, "Pilox", 365);
-					ShowItemBox(playerid, "Received 1x", "Pilox", 365);
+					Inventory_Add(playerid, "Spray Can", 365);
+					ShowItemBox(playerid, "Received 1x", "Spray Can", 365);
 				}
 				case 9:
 				{
 					if(AccountData[playerid][pMoney] < 1000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
 					TakePlayerMoneyEx(playerid, 1000);
 
-					Inventory_Add(playerid, "Senter", 18641);
-					ShowItemBox(playerid, "Received 1x", "Senter", 18641);
+					Inventory_Add(playerid, "Flashlight", 18641);
+					ShowItemBox(playerid, "Received 1x", "Flashlight", 18641);
 				}
 			}
 		}
@@ -664,8 +664,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			TakePlayerMoneyEx(playerid, value);
 			Inventory_Update(playerid);
 
-			Inventory_Add(playerid, "Nasi Uduk", 19567, quantity);
-			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Nasi Uduk", 19567);
+			Inventory_Add(playerid, "Coconut Rice", 19567, quantity);
+			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Coconut Rice", 19567);
 		}
 		case DIALOG_BUY_AIRMINERAL:
 		{
@@ -699,8 +699,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			TakePlayerMoneyEx(playerid, value);
 			Inventory_Update(playerid);
 
-			Inventory_Add(playerid, "Air Mineral", 19570, quantity);
-			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Air Mineral", 19570);
+			Inventory_Add(playerid, "Mineral Water", 19570, quantity);
+			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Mineral Water", 19570);
 		}
 		case DIALOG_BUY_UMPAN:
 		{
@@ -734,8 +734,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			TakePlayerMoneyEx(playerid, value);
 			Inventory_Update(playerid);
 
-			Inventory_Add(playerid, "Umpan", 1603, quantity);
-			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Umpan", 1603);
+			Inventory_Add(playerid, "Bait", 1603, quantity);
+			ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bait", 1603);
 		}
 	}
 	return 1;
@@ -1083,7 +1083,7 @@ CreateTokoMartTextdraw(playerid)
 	PlayerTextDrawFont(playerid, WarungBiasaTD[playerid][28], 1);
 	PlayerTextDrawSetProportional(playerid, WarungBiasaTD[playerid][28], 1);
 
-	WarungBiasaTD[playerid][29] = CreatePlayerTextDraw(playerid, 373.000, 182.000, "Nasi Uduk");
+	WarungBiasaTD[playerid][29] = CreatePlayerTextDraw(playerid, 373.000, 182.000, "Coconut Rice");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][29], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][29], 1);
 	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][29], -1);

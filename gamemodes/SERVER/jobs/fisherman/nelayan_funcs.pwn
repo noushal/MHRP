@@ -141,24 +141,24 @@ public NetFishing(playerid)
         HideProgressBar(playerid);
         
         AccountData[playerid][pThirst] --;
-        Inventory_Add(playerid, "Ikan", 19630, 1);
+        Inventory_Add(playerid, "Fish", 19630, 1);
         ShowItemBox(playerid, "Received 1x", "Fish", 19630);
         new rands = RandomEx(1, 51), randgaram = RandomEx(1, 3);
         switch(rands)
         {
             case 1..11:
             {
-                Inventory_Add(playerid, "Garam Kristal", 1611, randgaram);
+                Inventory_Add(playerid, "Crystal Salt", 1611, randgaram);
                 Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"%dx", randgaram);
             }
             case 12..31:
             {
-                Inventory_Add(playerid, "Garam Kristal", 1611, 2);
+                Inventory_Add(playerid, "Crystal Salt", 1611, 2);
                 Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"2x");
             }
             case 32..50:
             {
-                Inventory_Add(playerid, "Garam Kristal", 1611, randgaram);
+                Inventory_Add(playerid, "Crystal Salt", 1611, randgaram);
                 Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"%dx", randgaram);
             }
         }

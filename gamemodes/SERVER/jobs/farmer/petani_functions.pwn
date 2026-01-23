@@ -170,18 +170,18 @@ public HarvestWeed(playerid, wid)
         new rands = RandomEx(10, 15);
         if(WeedData[wid][weedType] == 1) //beras
         {
-            Inventory_Add(playerid, "Padi", 804, rands);
-            ShowItemBox(playerid, sprintf("Received %dx", rands), "Padi", 804);
+            Inventory_Add(playerid, "Paddy", 804, rands);
+            ShowItemBox(playerid, sprintf("Received %dx", rands), "Paddy", 804);
         }
-        else if(WeedData[wid][weedType] == 2) // Tebu
+        else if(WeedData[wid][weedType] == 2) // Sugarcane
         {
-            Inventory_Add(playerid, "Tebu", 806, rands);
-            ShowItemBox(playerid, sprintf("Received %dx", rands), "Tebu", 806);
+            Inventory_Add(playerid, "Sugarcane", 806, rands);
+            ShowItemBox(playerid, sprintf("Received %dx", rands), "Sugarcane", 806);
         }
         else if(WeedData[wid][weedType] == 3) // Cabai
         {
-            Inventory_Add(playerid, "Cabe", 2253, rands);
-            ShowItemBox(playerid, sprintf("Received %dx", rands), "Cabe", 2253);
+            Inventory_Add(playerid, "Chili", 2253, rands);
+            ShowItemBox(playerid, sprintf("Received %dx", rands), "Chili", 2253);
         }
         Weed_Delete(wid);
     }
@@ -409,10 +409,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Olah Tanaman",
                 "Item\tReqruitment\
-                \nSambal\tCabe: 4 | Botol: 1\
-                \n"GRAY"Beras\t"GRAY"Padi: 4 | Cloth: 1\
-                \nGula\tTebu: 4 | Cloth: 1\
-                \n"GRAY"Garam\t"GRAY"Garam Kristal: 4 | Botol: 1", "Select", "Cancel");
+                \nChili Sauce\tChili: 4 | Bottle: 1\
+                \n"GRAY"Rice\t"GRAY"Paddy: 4 | Cloth: 1\
+                \nSugar\tSugarcane: 4 | Cloth: 1\
+                \n"GRAY"Salt\t"GRAY"Salt Kristal: 4 | Bottle: 1", "Select", "Cancel");
             }
         }
     }
@@ -501,8 +501,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             TakePlayerMoneyEx(playerid, value);
 
-            Inventory_Add(playerid, "Bibit Cabe", 2663, quantity);
-            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Cabe", 2663);
+            Inventory_Add(playerid, "Bibit Chili", 2663, quantity);
+            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Chili", 2663);
         }
         case DIALOG_BIBIT_TEBU:
         {
@@ -535,8 +535,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             TakePlayerMoneyEx(playerid, value);
 
-            Inventory_Add(playerid, "Bibit Tebu", 2663, quantity);
-            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Tebu", 2663);
+            Inventory_Add(playerid, "Bibit Sugarcane", 2663, quantity);
+            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Sugarcane", 2663);
         }
         case DIALOG_BIBIT_PADI:
         {
@@ -569,8 +569,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             TakePlayerMoneyEx(playerid, value);
 
-            Inventory_Add(playerid, "Bibit Padi", 2663, quantity);
-            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Padi", 2663);
+            Inventory_Add(playerid, "Bibit Paddy", 2663, quantity);
+            ShowItemBox(playerid, sprintf("Received %dx", quantity), "Bibit Paddy", 2663);
         }
         case DIALOG_FARMER_OLAH:
         {
@@ -581,8 +581,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: //sambal
                 {
-                    if(Inventory_Count(playerid, "Cabe") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough chili!");
-                    if(Inventory_Count(playerid, "Botol") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough bottles!");
+                    if(Inventory_Count(playerid, "Chili") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough chili!");
+                    if(Inventory_Count(playerid, "Bottle") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough bottles!");
 
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("PlantProcessed", 1000, true, "d", playerid);
@@ -590,9 +590,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowProgressBar(playerid);
                     ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
                 }
-                case 1: // Beras
+                case 1: // Rice
                 {
-                    if(Inventory_Count(playerid, "Padi") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough paddy!");
+                    if(Inventory_Count(playerid, "Paddy") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough paddy!");
                     if(Inventory_Count(playerid, "Cloth") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
 
                     AccountData[playerid][ActivityTime] = 1;
@@ -601,9 +601,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowProgressBar(playerid);
                     ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
                 }
-                case 2: //Gula
+                case 2: //Sugar
                 {
-                    if(Inventory_Count(playerid, "Tebu") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough sugarcane!");
+                    if(Inventory_Count(playerid, "Sugarcane") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough sugarcane!");
                     if(Inventory_Count(playerid, "Cloth") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough cloth!");
 
                     AccountData[playerid][ActivityTime] = 1;
@@ -612,10 +612,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowProgressBar(playerid);
                     ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
                 }
-                case 3: // Garam
+                case 3: // Salt
                 {
-                    if(Inventory_Count(playerid, "Garam Kristal") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough crystal salt!");
-                    if(Inventory_Count(playerid, "Botol") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough bottles!");
+                    if(Inventory_Count(playerid, "Salt Kristal") < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough crystal salt!");
+                    if(Inventory_Count(playerid, "Bottle") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough bottles!");
 
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("PlantProcessed", 1000, true, "d", playerid);
@@ -730,41 +730,41 @@ public PlantProcessed(playerid)
         if(GetTotalWeightFloat(playerid) >= 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
         switch(AccountData[playerid][pTempOlah])
         {
-            case 0: //Sambal
+            case 0: //Chili Sauce
             {
-                Inventory_Remove(playerid, "Cabe", 4);
-                Inventory_Remove(playerid, "Botol");
-                Inventory_Add(playerid, "Sambal", 11722);
-                ShowItemBox(playerid, "Removed 4x", "Cabe", 2253);
-                ShowItemBox(playerid, "Removed 1x", "Botol", 19570);
-                ShowItemBox(playerid, "Received 1x", "Sambal", 11722);
+                Inventory_Remove(playerid, "Chili", 4);
+                Inventory_Remove(playerid, "Bottle");
+                Inventory_Add(playerid, "Chili Sauce", 11722);
+                ShowItemBox(playerid, "Removed 4x", "Chili", 2253);
+                ShowItemBox(playerid, "Removed 1x", "Bottle", 19570);
+                ShowItemBox(playerid, "Received 1x", "Chili Sauce", 11722);
             }
             case 1: // beras
             {
-                Inventory_Remove(playerid, "Padi", 4);
+                Inventory_Remove(playerid, "Paddy", 4);
                 Inventory_Remove(playerid, "Cloth");
-                Inventory_Add(playerid, "Beras", 2060);
-                ShowItemBox(playerid, "Removed 4x", "Padi", 804);
+                Inventory_Add(playerid, "Rice", 2060);
+                ShowItemBox(playerid, "Removed 4x", "Paddy", 804);
                 ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
-                ShowItemBox(playerid, "Received 1x", "Beras", 2060);
+                ShowItemBox(playerid, "Received 1x", "Rice", 2060);
             }
-            case 2: //Tebu
+            case 2: //Sugarcane
             {
-                Inventory_Remove(playerid, "Tebu", 4);
+                Inventory_Remove(playerid, "Sugarcane", 4);
                 Inventory_Remove(playerid, "Cloth");
-                Inventory_Add(playerid, "Gula", 1575);
-                ShowItemBox(playerid, "Removed 4x", "Tebu", 806);
+                Inventory_Add(playerid, "Sugar", 1575);
+                ShowItemBox(playerid, "Removed 4x", "Sugarcane", 806);
                 ShowItemBox(playerid, "Removed 1x", "Cloth", 11747);
-                ShowItemBox(playerid, "Received 1x", "Gula", 1575);
+                ShowItemBox(playerid, "Received 1x", "Sugar", 1575);
             }
-            case 3: // Garam
+            case 3: // Salt
             {
-                Inventory_Remove(playerid, "Garam Kristal", 4);
-                Inventory_Remove(playerid, "Botol");
-                Inventory_Add(playerid, "Garam", 1279);
-                ShowItemBox(playerid, "Removed 4x", "Garam Kristal", 1611);
-                ShowItemBox(playerid, "Removed 1x", "Botol", 19570);
-                ShowItemBox(playerid, "Received 1x", "Garam", 1279);
+                Inventory_Remove(playerid, "Salt Kristal", 4);
+                Inventory_Remove(playerid, "Bottle");
+                Inventory_Add(playerid, "Salt", 1279);
+                ShowItemBox(playerid, "Removed 4x", "Salt Kristal", 1611);
+                ShowItemBox(playerid, "Removed 1x", "Bottle", 19570);
+                ShowItemBox(playerid, "Received 1x", "Salt", 1279);
             }
         }
         AccountData[playerid][pTempOlah] = -1;

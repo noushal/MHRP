@@ -235,16 +235,16 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
                 new shstr[1218];
                 format(shstr, sizeof(shstr), "Item Name\tStock\n");
-                format(shstr, sizeof(shstr), "%sChili Sauce\t%d\n", shstr, Sambal);
-                format(shstr, sizeof(shstr), "%s"GRAY"Rice\t%d\n", shstr, Beras);
-                format(shstr, sizeof(shstr), "%sSugar\t%d\n", shstr, Gula);
-                format(shstr, sizeof(shstr), "%s"GRAY"Salt\t%d\n", shstr, Garam);
-                format(shstr, sizeof(shstr), "%sFish\t%d\n", shstr, Ikan);
+                format(shstr, sizeof(shstr), "%sChili Sauce\t%d\n", shstr, Chili Sauce);
+                format(shstr, sizeof(shstr), "%s"GRAY"Rice\t%d\n", shstr, Rice);
+                format(shstr, sizeof(shstr), "%sSugar\t%d\n", shstr, Sugar);
+                format(shstr, sizeof(shstr), "%s"GRAY"Salt\t%d\n", shstr, Salt);
+                format(shstr, sizeof(shstr), "%sFish\t%d\n", shstr, Fish);
                 format(shstr, sizeof(shstr), "%s"GRAY"Packaged Chicken\t%d\n", shstr, AyamFillet);
                 format(shstr, sizeof(shstr), "%sProcessed Milk\t%d\n", shstr, SusuOlahan);
                 format(shstr, sizeof(shstr), "%s"GRAY"Mineral Water\t%d\n", shstr, AirMineral);
                 format(shstr, sizeof(shstr), "%sFried Rice\t%d\n", shstr, NasiGoreng);
-                format(shstr, sizeof(shstr), "%s"GRAY"Meatballs\t%d\n", shstr, Bakso);
+                format(shstr, sizeof(shstr), "%s"GRAY"Meatballs\t%d\n", shstr, Meatball);
                 format(shstr, sizeof(shstr), "%sPecel Rice\t%d\n", shstr, NasiPecel);
                 format(shstr, sizeof(shstr), "%s"GRAY"Spicy Porridge\t%d\n", shstr, BuburPedas);
                 format(shstr, sizeof(shstr), "%sFresh Milk\t%d\n", shstr, SusuFresh);
@@ -498,23 +498,23 @@ Dialog:BrankasLounge(playerid, response, listitem, inputtext[])
         {
             case 0:
             {
-                Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasChili Sauce, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 1:
             {
-                Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasRice, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 2:
             {
-                Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasSugar, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 3:
             {
-                Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasSalt, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 4:
             {
-                Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasFish, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 5:
             {
@@ -534,7 +534,7 @@ Dialog:BrankasLounge(playerid, response, listitem, inputtext[])
             }
             case 9:
             {
-                Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
+                Dialog_Show(playerid, BrankasMeatball, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Safe Pedagang", "Mohon ikuti format berikut\n[take] [amount] or [deposit] [amount]\nMasukkan tanpa tanda ][ pada kolom dibawah ini:", "Input", "Cancel");
             }
             case 10:
             {
@@ -568,24 +568,24 @@ Dialog:BrankasLounge(playerid, response, listitem, inputtext[])
     }
 }
 
-Dialog:BrankasSambal(playerid, response, listitem, inputtext[])
+Dialog:BrankasChili Sauce(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasSambal, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasChili Sauce, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Sambal) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much chili sauce in the safe!");
+            if(amount > Chili Sauce) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much chili sauce in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Sambal -= amount;
-            Inventory_Add(playerid, "Sambal", 11722, amount);
+            Chili Sauce -= amount;
+            Inventory_Add(playerid, "Chili Sauce", 11722, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Chili Sauce!");
             BrankasLounge_Save();
 
@@ -595,12 +595,12 @@ Dialog:BrankasSambal(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Sambal")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much chili sauce!");
+            if(amount > Inventory_Count(playerid, "Chili Sauce")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much chili sauce!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Sambal += amount;
-            Inventory_Remove(playerid, "Sambal", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Sambal!");
+            Chili Sauce += amount;
+            Inventory_Remove(playerid, "Chili Sauce", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Chili Sauce!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -615,24 +615,24 @@ Dialog:BrankasSambal(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:BrankasBeras(playerid, response, listitem, inputtext[])
+Dialog:BrankasRice(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasBeras, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasRice, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Beras) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Rice in the safe!");
+            if(amount > Rice) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Rice in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Beras -= amount;
-            Inventory_Add(playerid, "Beras", 2060, amount);
+            Rice -= amount;
+            Inventory_Add(playerid, "Rice", 2060, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Rice!");
             BrankasLounge_Save();
 
@@ -642,12 +642,12 @@ Dialog:BrankasBeras(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Beras")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Rice!");
+            if(amount > Inventory_Count(playerid, "Rice")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Beras += amount;
-            Inventory_Remove(playerid, "Beras", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Beras!");
+            Rice += amount;
+            Inventory_Remove(playerid, "Rice", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Rice!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -662,24 +662,24 @@ Dialog:BrankasBeras(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:BrankasGula(playerid, response, listitem, inputtext[])
+Dialog:BrankasSugar(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasGula, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasSugar, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Gula) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Sugar in the safe!");
+            if(amount > Sugar) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Sugar in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Gula -= amount;
-            Inventory_Add(playerid, "Gula", 1575, amount);
+            Sugar -= amount;
+            Inventory_Add(playerid, "Sugar", 1575, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Sugar!");
             BrankasLounge_Save();
 
@@ -689,12 +689,12 @@ Dialog:BrankasGula(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Gula")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Sugar!");
+            if(amount > Inventory_Count(playerid, "Sugar")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Sugar!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Gula += amount;
-            Inventory_Remove(playerid, "Gula", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Gula!");
+            Sugar += amount;
+            Inventory_Remove(playerid, "Sugar", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Sugar!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -709,24 +709,24 @@ Dialog:BrankasGula(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:BrankasGaram(playerid, response, listitem, inputtext[])
+Dialog:BrankasSalt(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasGaram, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasSalt, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Garam) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Salt in the safe!");
+            if(amount > Salt) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Salt in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Garam -= amount;
-            Inventory_Add(playerid, "Garam", 1279, amount);
+            Salt -= amount;
+            Inventory_Add(playerid, "Salt", 1279, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Salt!");
             BrankasLounge_Save();
 
@@ -736,12 +736,12 @@ Dialog:BrankasGaram(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Garam")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Salt!");
+            if(amount > Inventory_Count(playerid, "Salt")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Salt!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Garam += amount;
-            Inventory_Remove(playerid, "Garam", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Garam!");
+            Salt += amount;
+            Inventory_Remove(playerid, "Salt", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Salt!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -756,24 +756,24 @@ Dialog:BrankasGaram(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:BrankasIkan(playerid, response, listitem, inputtext[])
+Dialog:BrankasFish(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasIkan, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasFish, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Ikan) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Fish in the safe!");
+            if(amount > Fish) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is not that much Fish in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Ikan -= amount;
-            Inventory_Add(playerid, "Ikan", 19630, amount);
+            Fish -= amount;
+            Inventory_Add(playerid, "Fish", 19630, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Fish!");
             BrankasLounge_Save();
 
@@ -783,12 +783,12 @@ Dialog:BrankasIkan(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Ikan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fish!");
+            if(amount > Inventory_Count(playerid, "Fish")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fish!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Ikan += amount;
-            Inventory_Remove(playerid, "Ikan", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Ikan!");
+            Fish += amount;
+            Inventory_Remove(playerid, "Fish", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Fish!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -820,8 +820,8 @@ Dialog:BrankasAyamFillet(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             AyamFillet -= amount;
-            Inventory_Add(playerid, "Ayam Kemas", 2768, amount);
-            ShowItemBox(playerid, sprintf("Received %dx", amount), "Ayam Kemas", 2768);
+            Inventory_Add(playerid, "Packaged Chicken", 2768, amount);
+            ShowItemBox(playerid, sprintf("Received %dx", amount), "Packaged Chicken", 2768);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Packaged Chicken!");
             BrankasLounge_Save();
 
@@ -831,13 +831,13 @@ Dialog:BrankasAyamFillet(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Ayam Kemas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Packaged Chicken!");
+            if(amount > Inventory_Count(playerid, "Packaged Chicken")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Packaged Chicken!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             AyamFillet += amount;
-            Inventory_Remove(playerid, "Ayam Kemas", amount);
-            ShowItemBox(playerid, sprintf("Removed %dx", amount), "Ayam Kemas", 2768);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Ayam Kemas!");
+            Inventory_Remove(playerid, "Packaged Chicken", amount);
+            ShowItemBox(playerid, sprintf("Removed %dx", amount), "Packaged Chicken", 2768);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Packaged Chicken!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -869,7 +869,7 @@ Dialog:BrankasSusuOlahan(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             SusuOlahan -= amount;
-            Inventory_Add(playerid, "Susu Olahan", 19570, amount);
+            Inventory_Add(playerid, "Processed Milk", 19570, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Processed Milk!");
             BrankasLounge_Save();
 
@@ -879,12 +879,12 @@ Dialog:BrankasSusuOlahan(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Susu Olahan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Processed Milk!");
+            if(amount > Inventory_Count(playerid, "Processed Milk")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Processed Milk!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             SusuOlahan += amount;
-            Inventory_Remove(playerid, "Susu Olahan", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Susu Olahan!");
+            Inventory_Remove(playerid, "Processed Milk", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Processed Milk!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -916,7 +916,7 @@ Dialog:BrankasAirMineral(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             AirMineral -= amount;
-            Inventory_Add(playerid, "Air Mineral", 19570, amount);
+            Inventory_Add(playerid, "Mineral Water", 19570, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Mineral Water!");
             BrankasLounge_Save();
 
@@ -926,12 +926,12 @@ Dialog:BrankasAirMineral(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Air Mineral")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Mineral Water!");
+            if(amount > Inventory_Count(playerid, "Mineral Water")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Mineral Water!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             AirMineral += amount;
-            Inventory_Remove(playerid, "Air Mineral", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Air Mineral!");
+            Inventory_Remove(playerid, "Mineral Water", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Mineral Water!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -993,24 +993,24 @@ Dialog:BrankasNasgor(playerid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:BrankasBakso(playerid, response, listitem, inputtext[])
+Dialog:BrankasMeatball(playerid, response, listitem, inputtext[])
 {
     if(response)
     {
         new option[128], amount;
         if(sscanf(inputtext,"s[128]d", option, amount))
         {
-            Dialog_Show(playerid, BrankasBakso, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, BrankasMeatball, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Trader Safe", "Please follow this format\n[take] [amount] or [deposit] [amount]\nEnter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
         if(!strcmp(option, "take", true))
         {
-            if(amount > Bakso) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are not that many Meatballs in the safe!");
+            if(amount > Meatball) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are not that many Meatballs in the safe!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Bakso -= amount;
-            Inventory_Add(playerid, "Bakso", 19567, amount);
+            Meatball -= amount;
+            Inventory_Add(playerid, "Meatball", 19567, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Meatballs!");
             BrankasLounge_Save();
 
@@ -1020,12 +1020,12 @@ Dialog:BrankasBakso(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Bakso")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that many Meatballs!");
+            if(amount > Inventory_Count(playerid, "Meatball")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that many Meatballs!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
-            Bakso += amount;
-            Inventory_Remove(playerid, "Bakso", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Bakso!");
+            Meatball += amount;
+            Inventory_Remove(playerid, "Meatball", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Meatball!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1057,7 +1057,7 @@ Dialog:BrankasNasiPecel(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             NasiPecel -= amount;
-            Inventory_Add(playerid, "Nasi Pecel", 2218, amount);
+            Inventory_Add(playerid, "Pecel Rice", 2218, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Pecel Rice!");
             BrankasLounge_Save();
 
@@ -1067,12 +1067,12 @@ Dialog:BrankasNasiPecel(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Nasi Pecel")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Pecel Rice!");
+            if(amount > Inventory_Count(playerid, "Pecel Rice")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Pecel Rice!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             NasiPecel += amount;
-            Inventory_Remove(playerid, "Nasi Pecel", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Nasi Pecel!");
+            Inventory_Remove(playerid, "Pecel Rice", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Pecel Rice!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1104,7 +1104,7 @@ Dialog:BrankasBuburPedas(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             BuburPedas -= amount;
-            Inventory_Add(playerid, "Bubur Pedas", 19568, amount);
+            Inventory_Add(playerid, "Spicy Porridge", 19568, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Spicy Porridge!");
             BrankasLounge_Save();
 
@@ -1114,12 +1114,12 @@ Dialog:BrankasBuburPedas(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Bubur Pedas")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Spicy Porridge!");
+            if(amount > Inventory_Count(playerid, "Spicy Porridge")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Spicy Porridge!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             BuburPedas += amount;
-            Inventory_Remove(playerid, "Bubur Pedas", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Bubur Pedas!");
+            Inventory_Remove(playerid, "Spicy Porridge", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Spicy Porridge!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1151,7 +1151,7 @@ Dialog:BrankasSusuFresh(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             SusuFresh -= amount;
-            Inventory_Add(playerid, "Susu Fresh", 19569, amount);
+            Inventory_Add(playerid, "Fresh Milk", 19569, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Fresh Milk!");
             BrankasLounge_Save();
 
@@ -1161,12 +1161,12 @@ Dialog:BrankasSusuFresh(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Susu Fresh")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fresh Milk!");
+            if(amount > Inventory_Count(playerid, "Fresh Milk")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Fresh Milk!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             SusuFresh += amount;
-            Inventory_Remove(playerid, "Susu Fresh", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Susu Fresh!");
+            Inventory_Remove(playerid, "Fresh Milk", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Fresh Milk!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1198,7 +1198,7 @@ Dialog:BrankasEsTeh(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             EsTeh -= amount;
-            Inventory_Add(playerid, "Es Teh", 1546, amount);
+            Inventory_Add(playerid, "Iced Tea", 1546, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Iced Tea!");
             BrankasLounge_Save();
 
@@ -1208,12 +1208,12 @@ Dialog:BrankasEsTeh(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Es Teh")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Iced Tea!");
+            if(amount > Inventory_Count(playerid, "Iced Tea")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Iced Tea!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             EsTeh += amount;
-            Inventory_Remove(playerid, "Es Teh", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Es Teh!");
+            Inventory_Remove(playerid, "Iced Tea", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Iced Tea!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1245,7 +1245,7 @@ Dialog:BrankasKopiKenangan(playerid, response, listitem, inputtext[])
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             KopiKenangan -= amount;
-            Inventory_Add(playerid, "Kopi Kenangan", 19835, amount);
+            Inventory_Add(playerid, "Coffee", 19835, amount);
             ShowTDN(playerid, NOTIFICATION_SUKSES, "You took Coffee!");
             BrankasLounge_Save();
 
@@ -1255,12 +1255,12 @@ Dialog:BrankasKopiKenangan(playerid, response, listitem, inputtext[])
         }
         else if(!strcmp(option, "deposit", true))
         {
-            if(amount > Inventory_Count(playerid, "Kopi Kenangan")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Coffee!");
+            if(amount > Inventory_Count(playerid, "Coffee")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have that much Coffee!");
             if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid input!");
 
             KopiKenangan += amount;
-            Inventory_Remove(playerid, "Kopi Kenangan", amount);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Kopi Kenangan!");
+            Inventory_Remove(playerid, "Coffee", amount);
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda menyimpan Coffee!");
             BrankasLounge_Save();
 
             static frmtx[255];
@@ -1726,7 +1726,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 1:
                 {
                     AccountData[playerid][ActivityTime] = 1;
-                    pMasakTimer[playerid] = SetTimerEx("ProcessBakso", 1000, true, "d", playerid);
+                    pMasakTimer[playerid] = SetTimerEx("ProcessMeatball", 1000, true, "d", playerid);
                     PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "COOKING");
                     ShowProgressBar(playerid);
                     ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);

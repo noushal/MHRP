@@ -173,7 +173,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.02;
     }
-    else if(!strcmp(itemname, "Hiu"))
+    else if(!strcmp(itemname, "Shark"))
     {
         weight = quantity*0.90;
     }
@@ -185,7 +185,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.03;
     }
-    else if(!strcmp(itemname, "Jerigen"))
+    else if(!strcmp(itemname, "Jerry Can"))
     {
         weight = quantity*0.25;
     }

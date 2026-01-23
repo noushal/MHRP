@@ -237,7 +237,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
                 if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-                if(Inventory_Count(playerid, "Batu Kotor") < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough dirty stones! (Min: 5)");
+                if(Inventory_Count(playerid, "Dirty Stone") < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough dirty stones! (Min: 5)");
 
                 AccountData[playerid][ActivityTime] = 1;
                 pTimerWash[playerid] = SetTimerEx("MinerWashing", 1000, true, "d", playerid);
@@ -253,7 +253,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
                     if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-                    if(!PlayerHasItem(playerid, "Batu Bersih")) return ShowTDN(playerid, NOTIFICATION_WARNING, "You don't have any clean stones");
+                    if(!PlayerHasItem(playerid, "Clean Stone")) return ShowTDN(playerid, NOTIFICATION_WARNING, "You don't have any clean stones");
 
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerLebur[playerid] = SetTimerEx("MinerLebur", 1000, true, "dd", playerid, x);
@@ -370,12 +370,12 @@ public MinerStoneTake(playerid, t)
         {
             case 1..79:
             {
-                Inventory_Add(playerid, "Batu Kotor", 3930, randbatu);
+                Inventory_Add(playerid, "Dirty Stone", 3930, randbatu);
                 ShowItemBox(playerid, sprintf("Received %dx", randbatu), "Dirty Stone", 3930);
             }
             case 80..100:
             {
-                Inventory_Add(playerid, "Batu Kotor", 3930, 1);
+                Inventory_Add(playerid, "Dirty Stone", 3930, 1);
 
                 new randv = RandomEx(1, 4);
                 Inventory_Add(playerid, "Material", 19843, randv); // Item name is likely a variable, but translating for clarity
@@ -478,8 +478,8 @@ public MinerWashing(playerid)
         
         if(GetTotalWeightFloat(playerid) > 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
 
-        Inventory_Remove(playerid, "Batu Kotor", 5);
-        Inventory_Add(playerid, "Batu Bersih", 2936, 5);
+        Inventory_Remove(playerid, "Dirty Stone", 5);
+        Inventory_Add(playerid, "Clean Stone", 2936, 5);
         ShowItemBox(playerid, "Removed 5x", "Dirty Stone", 3930);
         ShowItemBox(playerid, "Received 5x", "Clean Stone", 2936);
         
@@ -565,7 +565,7 @@ public MinerLebur(playerid, t)
         return 0;
     }
 
-    if(!PlayerHasItem(playerid, "Batu Bersih"))
+    if(!PlayerHasItem(playerid, "Clean Stone"))
     {
         ShowTDN(playerid, NOTIFICATION_WARNING, "You don't have any clean stones!");
         KillTimer(pTimerLebur[playerid]);
@@ -597,28 +597,28 @@ public MinerLebur(playerid, t)
         {
             case 1..50:
             {
-                Inventory_Remove(playerid, "Batu Bersih");
-                Inventory_Add(playerid, "Besi", 19809, randbesi);
-                Inventory_Add(playerid, "Tembaga", 11748, randtembaga);
+                Inventory_Remove(playerid, "Clean Stone");
+                Inventory_Add(playerid, "Iron", 19809, randbesi);
+                Inventory_Add(playerid, "Copper", 11748, randtembaga);
                 ShowItemBox(playerid, sprintf("Received %dx", randbesi), "Iron", 19809);
                 ShowItemBox(playerid, sprintf("Received %dx", randtembaga), "Copper", 11748);
             }
             case 51..55:
             {
-                Inventory_Remove(playerid, "Batu Bersih");
-                Inventory_Add(playerid, "Emas", 19941, randemas);
+                Inventory_Remove(playerid, "Clean Stone");
+                Inventory_Add(playerid, "Gold", 19941, randemas);
                 ShowItemBox(playerid, sprintf("Received %dx", randemas), "Gold", 19941);
             }
             case 56..58:
             {
-                Inventory_Remove(playerid, "Batu Bersih");
-                Inventory_Add(playerid, "Berlian", 19941, 1);
+                Inventory_Remove(playerid, "Clean Stone");
+                Inventory_Add(playerid, "Diamond", 19941, 1);
                 ShowItemBox(playerid, "Received 1x", "Diamond", 19941);
             }
             case 59..70:
             {
-                Inventory_Remove(playerid, "Batu Bersih");
-                Inventory_Add(playerid, "Tembaga", 11748, randtembaga);
+                Inventory_Remove(playerid, "Clean Stone");
+                Inventory_Add(playerid, "Copper", 11748, randtembaga);
                 ShowItemBox(playerid, sprintf("Received %dx", randtembaga), "Copper", 11748);
             }
         }
