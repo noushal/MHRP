@@ -391,14 +391,14 @@ Vehicle_AddUpgrade(vehicleid, type)
 	{
 		if(type == 1)
 		{
-			PlayerVehicle[index][pVehEngineUpgrade] = type; // Engine untuk di database
-			PlayerVehicle[vehicleid][pVehEngineUpgrade] = type; // Engine untuk in game
+			PlayerVehicle[index][pVehEngineUpgrade] = type; // Engine None di database
+			PlayerVehicle[vehicleid][pVehEngineUpgrade] = type; // Engine None in game
 			SavePlayerVehicle(index);
 		}
 		else if(type == 3)
 		{
-			PlayerVehicle[index][pVehBodyUpgrade] = type; // Engine untuk di database
-			PlayerVehicle[vehicleid][pVehBodyUpgrade] = type; // Engine untuk in game
+			PlayerVehicle[index][pVehBodyUpgrade] = type; // Engine None di database
+			PlayerVehicle[vehicleid][pVehBodyUpgrade] = type; // Engine None in game
 			SavePlayerVehicle(index);
 		}
 	}
@@ -786,10 +786,10 @@ new const VehFacName[10][] =
 	"Federal",
 	"Government",
 	"EMS",
-	"MHRP Trans",
+	"MHRP Transportation",
 	"Mechanic",
-	"Trader",
-	"Gojek",
+	"Merchant",
+	"Rider",
 	"Police Helipad",
 	"Police"
 };
@@ -889,7 +889,7 @@ Vehicle_ShowBagasi(playerid, vehid)
 		ItemName[32],
 		ModelID,
 		Quants;
-	format(jljs, sizeof(jljs), "Item Name\tamount\tBerat (%.3f/30 kg)\n", PlayerVehicle[vehid][pVehCapacity]);
+	format(jljs, sizeof(jljs), "Item Name\tamount\tWeight (%.3f/30 kg)\n", PlayerVehicle[vehid][pVehCapacity]);
 	if(rows)
 	{
 		for(new i; i < rows; ++i)
@@ -1682,7 +1682,7 @@ public OnLoadVehicleMod(vehid)
 				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, "{FFFF00}<", 120, "Arial", 60, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], PlayerVehicle[vehid][pVehPhysic], -1.110, 0.889, -0.089, 0.000, 0.000, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, "{FFFF00}POLDA MHRP", 130, "Arial", 18, 1, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, "{FFFF00}Regional Police MHRP", 130, "Arial", 18, 1, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], PlayerVehicle[vehid][pVehPhysic], -1.110, -0.019, -0.289, 0.000, 0.000, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][4] = CreateDynamicObject(19620,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][4], PlayerVehicle[vehid][pVehPhysic], 0.000, -0.360, 0.850, 0.000, 0.000, 0.000);
@@ -1702,7 +1702,7 @@ public OnLoadVehicleMod(vehid)
 				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][9], 0, "{FFFF00}<", 120, "Arial", 60, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][9], PlayerVehicle[vehid][pVehPhysic], 1.119, 0.889, -0.089, 0.000, 0.000, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][10] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][10], 0, "{FFFF00}POLDA MHRP", 130, "Arial", 18, 1, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][10], 0, "{FFFF00}Regional Police MHRP", 130, "Arial", 18, 1, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][10], PlayerVehicle[vehid][pVehPhysic], 1.109, -0.019, -0.289, 0.000, 0.000, 0.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][11] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][11], 0, "{FFFF00}911", 130, "Arial", 50, 1, 0, 0, 1);
@@ -1757,11 +1757,11 @@ public OnLoadVehicleMod(vehid)
 			{
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{ff5b77}PEMERINTAH", 130, "Arial Black", 50, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{ff5b77}Government", 130, "Arial Black", 50, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], PlayerVehicle[vehid][pVehPhysic], 1.070, -0.089, 0.009, -0.100, -7.000, 0.150);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ff5b77}PEMERINTAH", 130, "Arial Black", 50, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ff5b77}Government", 130, "Arial Black", 50, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], PlayerVehicle[vehid][pVehPhysic], -1.070, -0.089, 0.009, -0.100, -7.000, 179.860);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
@@ -1832,11 +1832,11 @@ public OnLoadVehicleMod(vehid)
 			{
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{ffffff} BENGKEL", 130, "Arial Black", 40, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{ffffff} Workshop", 130, "Arial Black", 40, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], PlayerVehicle[vehid][pVehPhysic], 1.190, 0.509, 0.339, 0.000, 0.000, 0.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ffffff} BENGKEL", 130, "Arial Black", 40, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ffffff} Workshop", 130, "Arial Black", 40, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], PlayerVehicle[vehid][pVehPhysic], -1.190, 0.509, 0.339, 0.000, 0.000, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
@@ -1876,10 +1876,10 @@ public OnLoadVehicleMod(vehid)
 			if(GetVehicleModel(PlayerVehicle[vehid][pVehPhysic]) == 468) // Sanchez PD 
 			{
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{FFB5C5}BENGKEL", 130, "Arial", 25, 1, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], 0, "{FFB5C5}Workshop", 130, "Arial", 25, 1, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], PlayerVehicle[vehid][pVehPhysic], -0.120, 0.190, 0.318, 0.000, 45.799, -90.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{FFB5C5}BENGKEL", 130, "Arial", 25, 1, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{FFB5C5}Workshop", 130, "Arial", 25, 1, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], PlayerVehicle[vehid][pVehPhysic], 0.118, 0.153, 0.285, 0.000, -43.799, 90.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, "{FFB5C5}>>", 120, "Arial", 30, 1, 0, 0, 1);
@@ -1980,11 +1980,11 @@ public OnLoadVehicleMod(vehid)
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][0], PlayerVehicle[vehid][pVehPhysic], 0.000, -0.399, 0.840, 0.000, 0.000, 0.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ff748c} TRANS", 130, "Arial Black", 35, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], 0, "{ff748c} Transportation", 130, "Arial Black", 35, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][1], PlayerVehicle[vehid][pVehPhysic], 0.072, -0.400, 0.850, 0.000, -7.000, 0.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);
-				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, "{ff748c} TRANS", 130, "Arial Black", 35, 0, 0, 0, 1);
+				SetDynamicObjectMaterialText(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], 0, "{ff748c} Transportation", 130, "Arial Black", 35, 0, 0, 0, 1);
 				AttachDynamicObjectToVehicle(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][2], PlayerVehicle[vehid][pVehPhysic], -0.066, -0.400, 0.850, 0.000, -8.509, 180.000);
 				FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3] = CreateDynamicObject(19483,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 				SetDynamicObjectMaterial(FactionVehObject[PlayerVehicle[vehid][pVehPhysic]][3], 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0);

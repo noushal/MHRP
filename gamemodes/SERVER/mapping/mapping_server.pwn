@@ -5911,7 +5911,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(1504, 2200.898193, -1158.141113, 28.807590, 0.000000, 0.000052, -90.000007, -1, -1, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(1226, 2209.055419, -1141.426025, 28.497274, 0.000000, 0.000000, -92.300018, -1, -1, -1, 300.0, 300.00);
 
-	// Olah Kanabis
+	// Olah Cannabis
 	tmpobjid = CreateDynamicObject(19389, 860.575683, -22.326232, 63.938545, 0.000000, 0.000000, 70.700012, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14415, "carter_block_2", "mp_carter_cage", 0x00000000);
 	tmpobjid = CreateDynamicObject(19368, 857.551818, -21.267549, 63.945293, 0.000000, 0.000000, 70.599975, 0, 0, -1, 300.0, 300.00);

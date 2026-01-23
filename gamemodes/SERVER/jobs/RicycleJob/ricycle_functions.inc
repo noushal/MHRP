@@ -898,7 +898,7 @@ public DaurUlang1(playerid)
             case 1..11:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Baja", 19772, randbaja);
+                Inventory_Add(playerid, "Steel", 19772, randbaja);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randbaja), "STEEL", 19772);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -930,7 +930,7 @@ public DaurUlang1(playerid)
             case 72..89:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Kaca", 1649, randkaca);
+                Inventory_Add(playerid, "Glass", 1649, randkaca);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randkaca), "GLASS", 1649);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1038,7 +1038,7 @@ public DaurUlang2(playerid)
             case 1..11:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Baja", 19772, randbaja);
+                Inventory_Add(playerid, "Steel", 19772, randbaja);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randbaja), "STEEL", 19772);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1070,7 +1070,7 @@ public DaurUlang2(playerid)
             case 72..89:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Kaca", 1649, randkaca);
+                Inventory_Add(playerid, "Glass", 1649, randkaca);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randkaca), "GLASS", 1649);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1178,7 +1178,7 @@ public DaurUlang3(playerid)
             case 1..11:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Baja", 19772, randbaja);
+                Inventory_Add(playerid, "Steel", 19772, randbaja);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randbaja), "STEEL", 19772);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1210,7 +1210,7 @@ public DaurUlang3(playerid)
             case 72..89:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Kaca", 1649, randkaca);
+                Inventory_Add(playerid, "Glass", 1649, randkaca);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randkaca), "GLASS", 1649);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1318,7 +1318,7 @@ public DaurUlang4(playerid)
             case 1..11:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Baja", 19772, randbaja);
+                Inventory_Add(playerid, "Steel", 19772, randbaja);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randbaja), "STEEL", 19772);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);
@@ -1350,7 +1350,7 @@ public DaurUlang4(playerid)
             case 72..89:
             {
                 Inventory_Remove(playerid, "Boxmats", 10);
-                Inventory_Add(playerid, "Kaca", 1649, randkaca);
+                Inventory_Add(playerid, "Glass", 1649, randkaca);
                 Inventory_Add(playerid, "Metal Plate", 3117, randplatbesi);
                 ShowItemBox(playerid, sprintf("Received %dx", randkaca), "GLASS", 1649);
                 ShowItemBox(playerid, sprintf("Received %dx", randplatbesi), "IRON PLATE", 3117);

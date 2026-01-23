@@ -1,5 +1,7 @@
 #include <YSI\y_hooks>
 
+new pThreadTimer[MAX_PLAYERS] = {-1, ...};
+
 hook OnPlayerConnect(playerid)
 {
     pThreadTimer[playerid] = -1;
@@ -59,7 +61,7 @@ public CollectThread(playerid)
         return 0;
     }
 
-    if(!TailorThread_Area(playerid))
+    if(!TailorBenang_Area(playerid))
     {
         KillTimer(pThreadTimer[playerid]);
         pThreadTimer[playerid] = -1;

@@ -152,13 +152,13 @@ Dialog:eventTdmSetups(playerid, response, listitem, inputtext[])
 		}
 		case 14: // Finish Setup
 		{
-			if(!EventData[eventSkin][0]) return Error(playerid, "Skin Team Red belum anda isi!"), DialogTDMShow(playerid);
-			if(EventData[eventSpawnX][0] == 0.0 || EventData[eventSpawnY][0] == 0.0 || EventData[eventSpawnZ][0] == 0.0) return Error(playerid, "Anda belum menetapkan Spawn untuk Team "RED"Red!"), DialogTDMShow(playerid);
-			if(EventData[eventSpawnX][1] == 0.0 || EventData[eventSpawnY][1] == 0.0 || EventData[eventSpawnZ][1] == 0.0) return Error(playerid, "Anda belum menetapkan Spawn untuk Team {0049FF}Blue!"), DialogTDMShow(playerid);
-			if(!EventData[eventTarget]) return Error(playerid, "Anda harus melengkapi amount Target Score event terlebih dahulu!"), DialogTDMShow(playerid);
-			if(!EventData[eventHealth]) return Error(playerid, "Anda harus melengkapi amount Health event terlebih dahulu!"), DialogTDMShow(playerid);
-			if(!EventData[eventBonus]) return Error(playerid, "Anda harus melengkapi amount hadiah partisipasi event terlebih dahulu!"), DialogTDMShow(playerid);
-			if(!EventData[eventWinnerPrice]) return Error(playerid, "Anda harus melengkapi amount hadiah pemenang event terlebih dahulu!"), DialogTDMShow(playerid);
+			if(!EventData[eventSkin][0]) return Error(playerid, "You haven’t set the Team Red skin yet!"), DialogTDMShow(playerid);
+			if(EventData[eventSpawnX][0] == 0.0 || EventData[eventSpawnY][0] == 0.0 || EventData[eventSpawnZ][0] == 0.0) return Error(playerid, "You haven’t set the spawn point for Team "RED" yet!"), DialogTDMShow(playerid);
+			if(EventData[eventSpawnX][1] == 0.0 || EventData[eventSpawnY][1] == 0.0 || EventData[eventSpawnZ][1] == 0.0) return Error(playerid, "You haven’t set the spawn point for Team {0049FF}Blue yet!"), DialogTDMShow(playerid);
+			if(!EventData[eventTarget]) return Error(playerid, "You must complete the target score amount for the event first!"), DialogTDMShow(playerid);
+			if(!EventData[eventHealth]) return Error(playerid, "You must complete the event health amount first!"), DialogTDMShow(playerid);
+			if(!EventData[eventBonus]) return Error(playerid, "You must complete the event participation reward amount first!"), DialogTDMShow(playerid);
+			if(!EventData[eventWinnerPrice]) return Error(playerid, "You must complete the event winner reward amount first!"), DialogTDMShow(playerid);
 
 			EventData[eventCreated] = 1;
 			Info(playerid, "You have created a TDM Event, use "YELLOW"'/event open'"WHITE" to open the event");
@@ -392,7 +392,7 @@ Dialog:eventType(playerid, response, listitem, inputtext[])
 			Dialog_Show(playerid, eventBonus, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Event Bonus", "Enter the bonus amount to be given:", "Set", "Back");
 
 		if(EventData[eventType] == TYPE_DM)
-			Dialog_Show(playerid, eventTarget, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Target Score", "Masukkan berapa target score event:", "Set", "Back");
+			Dialog_Show(playerid, eventTarget, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Target Score", "Enter the event target score:", "Set", "Back");
 	}
 	return 1;
 }

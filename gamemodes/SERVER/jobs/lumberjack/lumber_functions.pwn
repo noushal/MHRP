@@ -259,7 +259,7 @@ public KemasWood(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Wood Potongan") < 2)
+    if(Inventory_Count(playerid, "Wood Pieces") < 2)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Cut Wood! (Min: 2)");
         KillTimer(pKemasWoodTimer[playerid]);
@@ -284,8 +284,8 @@ public KemasWood(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
     
-        Inventory_Remove(playerid, "Wood Potongan", 2);
-        Inventory_Add(playerid, "Wood Kemas", 2912, 2);
+        Inventory_Remove(playerid, "Wood Pieces", 2);
+        Inventory_Add(playerid, "Processed Wood", 2912, 2);
         ShowItemBox(playerid, "Removed 2x", "Cut Wood", 1463);
         ShowItemBox(playerid, "Received 2x", "Packed Wood", 2912);
         GivePlayerXP(playerid, DEFAULT_XP);
@@ -387,7 +387,7 @@ public GergajiWood(playerid)
         RemovePlayerAttachedObject(playerid, JOB_SLOT); // Remove Chainsaw Object
         
         Inventory_Remove(playerid, "Wood");
-        Inventory_Add(playerid, "Wood Potongan", 1463, 2);
+        Inventory_Add(playerid, "Wood Pieces", 1463, 2);
         ShowItemBox(playerid, "Removed 1x", "Wood", 19793);
         ShowItemBox(playerid, "Received 2x", "Cut Wood", 1463);
         GivePlayerXP(playerid, DEFAULT_XP);

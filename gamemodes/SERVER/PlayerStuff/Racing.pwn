@@ -267,8 +267,8 @@ ptask Race_Countdown[1000](playerid)
 /*Function:OnRaceListCreated(playerid) {
 
     new get_id = cache_insert_id();
-    new string[2048]; // Buffer untuk query batch insert
-    new query_batch[2048]; // Buffer untuk query batch insert
+    new string[2048]; // Buffer None query batch insert
+    new query_batch[2048]; // Buffer None query batch insert
     new batch_size = 0;
 
     // Mulai batch query insert
@@ -346,16 +346,16 @@ CMD:race(playerid, params[], help) {
     else if(!strcmp(type, "save", true)) {
 
         if(!IsPlayerHasRaceCP(playerid))
-            return Info(playerid, "Kamu belum mengatur checkpoint satupun!");
+            return Info(playerid, "You haven’t set any checkpoints yet!");
 
         if(RaceData[playerid][raceFinish] == -1)
-            return Info(playerid, "Kamu belum mengatur checkpoint finish!");
+            return Info(playerid, "You haven’t set the finish checkpoint yet!");
 
         if(isnull(string))
             return Info(playerid, "/race [save] <name>");
 
         if(strlen(string) > 24)
-            return Info(playerid, "Name map balapan No boleh lebih dari 24 huruf.");
+            return Info(playerid, "The race map name must not be longer than 24 characters.");
 
         new query[156];
         mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `races` WHERE `RaceName` = '%s'", string);
@@ -409,7 +409,7 @@ CMD:race(playerid, params[], help) {
             return Info(playerid, "You are not in any race.");
 
         if(RaceWith[playerid] == playerid)
-            return Info(playerid, "Kamu adalah Owner balapan dan No bisa Exit sendiri. Use /race cancel jika ingin membatalkan.");
+            return Info(playerid, "You are the race owner and cannot exit by yourself. Use /race cancel if you want to cancel it.");
 
         new host = RaceWith[playerid];
 
@@ -461,7 +461,7 @@ CMD:race(playerid, params[], help) {
             return Info(playerid, "You haven't set any checkpoints yet!");
 
         if(RaceData[playerid][raceFinish] != -1)
-            return Info(playerid, "Kamu sudah mengatur Checkpoint finish! (/race removefinish terlebih dahulu)");
+            return Info(playerid, "You have already set the finish checkpoint! (Use /race removefinish first)");
         new index = Race_GetLastAvailableCP(playerid),
             Float:x, Float:y, Float:z;
 
@@ -530,7 +530,7 @@ public OnLoadRaceCheck(playerid) {
 
             strcat(e_str, sprintf("%s\t%s\n", race_name, build_date));
 
-            // Menyimpan ID race untuk pemain
+            // Menyimpan ID race None pemain
             ListedItems[playerid][count++] = id;
         }
         Dialog_Show(playerid, DIALOG_LOAD_RACE, DIALOG_STYLE_TABLIST, "Race List", e_str, "Load", "Close");
@@ -541,7 +541,7 @@ public OnLoadRaceCheck(playerid) {
 forward CheckRaceName(playerid, name[]);
 public CheckRaceName(playerid, name[])
 {
-    if(cache_num_rows()) { // "This map name is already in use!"
+    if(cache_num_rows()) {
         return Info(playerid, "This map name is already in use!");
     }
 
@@ -549,7 +549,6 @@ public CheckRaceName(playerid, name[])
     mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `races` (`OwnerID`, `RaceName`, `CreationDate`) VALUES('%d', '%s', '%s')",
         AccountData[playerid][pID], name, SQLDateFromTimestamp(gettime()));
 
-    // Insert race metadata, lalu callback-nya kita take RaceID yang baru
     mysql_tquery(g_SQL, query, "OnRaceListCreated", "ds", playerid, name);
     return 1;
 }
@@ -557,7 +556,7 @@ public CheckRaceName(playerid, name[])
 forward OnRaceListCreated(playerid, name[]);
 public OnRaceListCreated(playerid, name[])
 {
-    new lastid = cache_insert_id(); // take RaceID dari INSERT terakhir
+    new lastid = cache_insert_id();
 
     if(lastid <= 0)
         return Info(playerid, "Failed to save race, please try again.");

@@ -32,7 +32,7 @@ new BlackListInfo[MAX_PLAYERS][_:EBlacklistData];
 CMD:unblacklist(playerid, params[])
 {
     if(AccountData[playerid][pFaction] == FACTION_NONE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a government agency!");
-    if(AccountData[playerid][pFaction] == FACTION_RIDE_HAILING) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gojek cannot blacklist!");
+    if(AccountData[playerid][pFaction] == FACTION_RIDE_HAILING) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rider cannot blacklist!");
 
     new 
         otherid
@@ -58,7 +58,7 @@ CMD:unblacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `PoliceIssuer`='', `PoliceIssuerRank`='', `PoliceReason`='', `PoliceDuration`=0 WHERE `PID`=%d", AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 2:// pemerintah
+        case 2:// Government
         {
             if(BlackListInfo[otherid][PEMERDur] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not blacklisted by the government!");
 
@@ -88,7 +88,7 @@ CMD:unblacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `EMSIssuer`='', `EMSIssuerRank`='', `EMSReason`='', `EMSDuration`=0 WHERE `PID`=%d", AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 5:// bengkel
+        case 5:// Workshop
         {
             if(BlackListInfo[otherid][BENGKELDur] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not blacklisted by the workshop!");
 
@@ -103,7 +103,7 @@ CMD:unblacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `BengkelIssuer`='', `BengkelIssuerRank`='', `BengkelReason`='', `BengkelDuration`=0 WHERE `PID`=%d", AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 6:// pedagang
+        case 6:// Merchant
         {
             if(BlackListInfo[otherid][PEDADur] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not blacklisted by the merchant!");
 
@@ -125,7 +125,7 @@ CMD:unblacklist(playerid, params[])
 CMD:blacklist(playerid, params[])
 {
     if(AccountData[playerid][pFaction] == FACTION_NONE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a government agency!");
-    if(AccountData[playerid][pFaction] == FACTION_RIDE_HAILING) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gojek cannot blacklist!");
+    if(AccountData[playerid][pFaction] == FACTION_RIDE_HAILING) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rider cannot blacklist!");
 
     new 
         otherid,
@@ -146,7 +146,7 @@ CMD:blacklist(playerid, params[])
             format(BlackListInfo[otherid][PDIssuer], MAX_PLAYER_NAME, AccountData[playerid][pName]);
             format(BlackListInfo[otherid][PDIssuerRank], 128, PolisiRank[AccountData[playerid][pFactionRank]]);
             format(BlackListInfo[otherid][PDReason], 128, reason);
-            BlackListInfo[otherid][PDDur] = 1;// 3600 detik x 24 x hasil input = hari
+            BlackListInfo[otherid][PDDur] = 1;// 3600 detik x 24 x hasil input = Day
 
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully added someone to the Blacklist!");
             SendClientMessageToAllEx(X11_GRAY, "POLICE %s | %s has been added to the blacklist. Reason: %s", AccountData[playerid][pName], ReturnName(otherid), reason);
@@ -154,14 +154,14 @@ CMD:blacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `PoliceIssuer`='%s', `PoliceIssuerRank`='%s', `PoliceReason`='%s', `PoliceDuration`='%d 'WHERE `PID`='%d'", BlackListInfo[otherid][PDIssuer], BlackListInfo[otherid][PDIssuerRank], BlackListInfo[otherid][PDReason], BlackListInfo[otherid][PDDur], AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 2:// pemerintah
+        case 2:// Government
         {
             if(BlackListInfo[otherid][PEMERDur] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already blacklisted by the government!");
 
             format(BlackListInfo[otherid][PEMERIssuer], MAX_PLAYER_NAME, AccountData[playerid][pName]);
             format(BlackListInfo[otherid][PEMERIssuerRank], 128, PemerintahRank[AccountData[playerid][pFactionRank]]);
             format(BlackListInfo[otherid][PEMERReason], 128, reason);
-            BlackListInfo[otherid][PEMERDur] = 1;// 3600 detik x 24 x hasil input = hari
+            BlackListInfo[otherid][PEMERDur] = 1;// 3600 detik x 24 x hasil input = Day
 
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully added someone to the Blacklist!");
             SendClientMessageToAllEx(X11_GRAY, "GOVERNMENT %s | %s has been added to the blacklist. Reason: %s", AccountData[playerid][pName], ReturnName(otherid), reason);
@@ -176,7 +176,7 @@ CMD:blacklist(playerid, params[])
             format(BlackListInfo[otherid][EMSIssuer], MAX_PLAYER_NAME, AccountData[playerid][pName]);
             format(BlackListInfo[otherid][EMSIssuerRank], 128, EMSRank[AccountData[playerid][pFactionRank]]);
             format(BlackListInfo[otherid][EMSReason], 128, reason);
-            BlackListInfo[otherid][EMSDur] = 1;// 3600 detik x 24 x hasil input = hari
+            BlackListInfo[otherid][EMSDur] = 1;// 3600 detik x 24 x hasil input = Day
 
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully added someone to the Blacklist!");
             SendClientMessageToAllEx(X11_GRAY, "EMS %s | %s has been added to the blacklist. Reason: %s", AccountData[playerid][pName], ReturnName(otherid), reason);
@@ -184,14 +184,14 @@ CMD:blacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `EMSIssuer`='%s', `EMSIssuerRank`='%s', `EMSReason`='%s', `EMSDuration`='%d' WHERE `PID`='%d'", BlackListInfo[otherid][EMSIssuer], BlackListInfo[otherid][EMSIssuerRank], BlackListInfo[otherid][EMSReason], BlackListInfo[otherid][EMSDur], AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 5:// Bengkel
+        case 5:// Workshop
         {
             if(BlackListInfo[otherid][BENGKELDur] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already blacklisted by the workshop!");
 
             format(BlackListInfo[otherid][BENGKELIssuer], MAX_PLAYER_NAME, AccountData[playerid][pName]);
             format(BlackListInfo[otherid][BENGKELIssuerRank], 128, BengkelRank[AccountData[playerid][pFactionRank]]);
             format(BlackListInfo[otherid][BENGKELReason], 128, reason);
-            BlackListInfo[otherid][BENGKELDur] = 1;// 3600 detik x 24 x hasil input = hari
+            BlackListInfo[otherid][BENGKELDur] = 1;// 3600 detik x 24 x hasil input = Day
 
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully added someone to the Blacklist!");
             SendClientMessageToAllEx(X11_GRAY, "WORKSHOP %s | %s has been added to the blacklist. Reason: %s", AccountData[playerid][pName], ReturnName(otherid), reason);
@@ -199,14 +199,14 @@ CMD:blacklist(playerid, params[])
             mysql_format(g_SQL, query, sizeof(query), "UPDATE `blacklist_players` SET `BengkelIssuer`='%s', `BengkelIssuerRank`='%s', `BengkelReason`='%s', `BengkelDuration`='%d' WHERE `PID`='%d'", BlackListInfo[otherid][BENGKELIssuer], BlackListInfo[otherid][BENGKELIssuerRank], BlackListInfo[otherid][BENGKELReason], BlackListInfo[otherid][BENGKELDur], AccountData[otherid][pID]);
             mysql_tquery(g_SQL, query);
         }
-        case 6:// Pedagang
+        case 6:// Merchant
         {
             if(BlackListInfo[otherid][PEDADur] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already blacklisted by the merchant!");
 
             format(BlackListInfo[otherid][PEDAIssuer], MAX_PLAYER_NAME, AccountData[playerid][pName]);
             format(BlackListInfo[otherid][PEDAIssuerRank], 128, PedagangRank[AccountData[playerid][pFactionRank]]);
             format(BlackListInfo[otherid][PEDAReason], 128, reason);
-            BlackListInfo[otherid][PEDADur] = 1;// 3600 detik x 24 x hasil input = hari
+            BlackListInfo[otherid][PEDADur] = 1;// 3600 detik x 24 x hasil input = Day
 
             ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully added someone to the Blacklist!");
             SendClientMessageToAllEx(X11_GRAY, "MERCHANT %s | %s has been added to the blacklist. Reason: %s", AccountData[playerid][pName], ReturnName(otherid), reason);

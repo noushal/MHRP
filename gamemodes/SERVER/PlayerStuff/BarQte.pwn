@@ -138,7 +138,7 @@ Function: StopBar(playerid)
 		if(LoadingCallback[playerid][0] != EOS)
 		{
 			CallLocalFunction(LoadingCallback[playerid], "d", playerid);
-			printf("memanggil %s", LoadingCallback[playerid]);
+			printf("Calling %s", LoadingCallback[playerid]);
 		}
    	}
     else

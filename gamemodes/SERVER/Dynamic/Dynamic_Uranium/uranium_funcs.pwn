@@ -286,8 +286,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         }
         /*if(IsPlayerInRangeOfPoint(playerid, 2.0, -953.216, -494.536, 25.960))
         {
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Hanya Anggota Family yang dapat mengambil Uranium!");
-            if(AccountData[playerid][pLevel] < 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus memiliki level 15 untuk mengambil Uranium!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Hanya Member Family yang dapat mengambil Uranium!");
+            if(AccountData[playerid][pLevel] < 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus memiliki level 15 None mengambil Uranium!");
             if(!PlayerHasItem(playerid, "Uranium ACD")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Uranium ACD!");
             if(!PlayerHasItem(playerid, "GAS")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki GAS!");
             if(!PlayerHasItem(playerid, "Bottle")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Bottle!");

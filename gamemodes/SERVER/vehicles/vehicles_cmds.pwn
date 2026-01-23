@@ -419,7 +419,7 @@ Dialog:BuyvehRekeningMenu(playerid, response, listitem, inputtext[])
 			AccountData[otherid][pCarValue] = price;
 			format(AccountData[otherid][pTempText], 256, "%s", PlayerVehicle[iterid][pVehPlate]);
 			
-			SendClientMessageEx(otherid, -1, "[i] Seseorang %s menawarkan anda {FFFF00}%s{FFFFFF} seharga {00FF00}%s{FFFF00} '/accept buyveh'{FFFFFF} untuk menerima", ReturnName(playerid), GetVehicleName(vid), FormatMoney(price));
+			SendClientMessageEx(otherid, -1, "[i] Seseorang %s menawarkan anda {FFFF00}%s{FFFFFF} seharga {00FF00}%s{FFFF00} '/accept buyveh'{FFFFFF} None menerima", ReturnName(playerid), GetVehicleName(vid), FormatMoney(price));
 			SendClientMessageEx(playerid, -1, "[i] Anda menawarkan {FFFF00}%s{FFFFFF} dengan harga {00FF00}%s{FFFFFF} kepada %s", GetVehicleName(vid), FormatMoney(price), ReturnName(otherid));
 		}
 	}
@@ -1029,7 +1029,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 					else format(lstr, sizeof(lstr), "%s%d\t%s\t%s\n", lstr, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
 				}
 				AccountData[playerid][pPark] = id;
-				ShowPlayerDialog(playerid, DIALOG_GARKOT_OUT, DIALOG_STYLE_TABLIST_HEADERS, "Garasi Umum - take Vehicle", lstr, "Select", "Cancel");*/
+				ShowPlayerDialog(playerid, DIALOG_GARKOT_OUT, DIALOG_STYLE_TABLIST_HEADERS, "Garage Umum - take Vehicle", lstr, "Select", "Cancel");*/
 			}
 		}
 	}

@@ -5405,7 +5405,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, EpropList2[playerid][24], 1);
 	PlayerTextDrawSetProportional(playerid, EpropList2[playerid][24], 1);
 
-	EpropList2[playerid][25] = CreatePlayerTextDraw(playerid, 483.500, 216.000, "Basket"); // Already in English
+	EpropList2[playerid][25] = CreatePlayerTextDraw(playerid, 483.500, 216.000, "Basketball"); // Already in English
 	PlayerTextDrawLetterSize(playerid, EpropList2[playerid][25], 0.209, 1.098);
 	PlayerTextDrawAlignment(playerid, EpropList2[playerid][25], 1);
 	PlayerTextDrawColor(playerid, EpropList2[playerid][25], -1);
@@ -5415,7 +5415,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, EpropList2[playerid][25], 1);
 	PlayerTextDrawSetProportional(playerid, EpropList2[playerid][25], 1);
 
-	EpropList2[playerid][26] = CreatePlayerTextDraw(playerid, 483.500, 232.000, "Basket2"); // Already in English
+	EpropList2[playerid][26] = CreatePlayerTextDraw(playerid, 483.500, 232.000, "Basketball2"); // Already in English
 	PlayerTextDrawLetterSize(playerid, EpropList2[playerid][26], 0.209, 1.098);
 	PlayerTextDrawAlignment(playerid, EpropList2[playerid][26], 1);
 	PlayerTextDrawColor(playerid, EpropList2[playerid][26], -1);
@@ -5425,7 +5425,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, EpropList2[playerid][26], 1);
 	PlayerTextDrawSetProportional(playerid, EpropList2[playerid][26], 1);
 
-	EpropList2[playerid][27] = CreatePlayerTextDraw(playerid, 483.500, 248.000, "Basket3"); // Already in English
+	EpropList2[playerid][27] = CreatePlayerTextDraw(playerid, 483.500, 248.000, "Basketball3"); // Already in English
 	PlayerTextDrawLetterSize(playerid, EpropList2[playerid][27], 0.209, 1.098);
 	PlayerTextDrawAlignment(playerid, EpropList2[playerid][27], 1);
 	PlayerTextDrawColor(playerid, EpropList2[playerid][27], -1);
@@ -5800,7 +5800,7 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawFont(playerid, EpropList1[playerid][27], 1);
 	PlayerTextDrawSetProportional(playerid, EpropList1[playerid][27], 1);
 
-	EpropList1[playerid][28] = CreatePlayerTextDraw(playerid, 483.500, 264.000, "Bendera");
+	EpropList1[playerid][28] = CreatePlayerTextDraw(playerid, 483.500, 264.000, "Flag");
 	PlayerTextDrawLetterSize(playerid, EpropList1[playerid][28], 0.209, 1.098);
 	PlayerTextDrawAlignment(playerid, EpropList1[playerid][28], 1);
 	PlayerTextDrawColor(playerid, EpropList1[playerid][28], -1);
@@ -12585,7 +12585,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, FPStextdraws[playerid][0], 1);
     PlayerTextDrawSetProportional(playerid, FPStextdraws[playerid][0], 1);
     
-    // Kartu Tanda Anggota
+    // Kartu Tanda Member
     KTAtextdraws[playerid][0] = CreatePlayerTextDraw(playerid, 340.000, 201.000, "LD_BEAT:chit");
     PlayerTextDrawTextSize(playerid, KTAtextdraws[playerid][0], 17.000, 20.000);
     PlayerTextDrawAlignment(playerid, KTAtextdraws[playerid][0], 1);
@@ -12726,7 +12726,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, KTAtextdraws[playerid][13], 1);
     PlayerTextDrawSetProportional(playerid, KTAtextdraws[playerid][13], 1);
 
-    KTAtextdraws[playerid][14] = CreatePlayerTextDraw(playerid, 388.000, 259.000, "Laki-Laki");
+    KTAtextdraws[playerid][14] = CreatePlayerTextDraw(playerid, 388.000, 259.000, "Male");
     PlayerTextDrawLetterSize(playerid, KTAtextdraws[playerid][14], 0.128, 0.799);
     PlayerTextDrawAlignment(playerid, KTAtextdraws[playerid][14], 1);
     PlayerTextDrawColor(playerid, KTAtextdraws[playerid][14], 255);
@@ -13325,7 +13325,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, ktpTextdraws[playerid][13], 1);
     PlayerTextDrawSetProportional(playerid, ktpTextdraws[playerid][13], 1);
 
-    ktpTextdraws[playerid][14] = CreatePlayerTextDraw(playerid, 388.000, 259.000, "Laki-Laki");
+    ktpTextdraws[playerid][14] = CreatePlayerTextDraw(playerid, 388.000, 259.000, "Male");
     PlayerTextDrawLetterSize(playerid, ktpTextdraws[playerid][14], 0.129, 0.799);
     PlayerTextDrawAlignment(playerid, ktpTextdraws[playerid][14], 1);
     PlayerTextDrawColor(playerid, ktpTextdraws[playerid][14], 255);
@@ -14238,7 +14238,7 @@ CreatePlayerTextDraws(playerid)
     PlayerTextDrawFont(playerid, VR_BANNEDTD[playerid][4], 1);
     PlayerTextDrawSetProportional(playerid, VR_BANNEDTD[playerid][4], 1);
 
-    VR_BANNEDTD[playerid][5] = CreatePlayerTextDraw(playerid, 117.000, 116.000, "Indonesia");
+    VR_BANNEDTD[playerid][5] = CreatePlayerTextDraw(playerid, 117.000, 116.000, "India");
     PlayerTextDrawLetterSize(playerid, VR_BANNEDTD[playerid][5], 0.300, 1.500);
     PlayerTextDrawAlignment(playerid, VR_BANNEDTD[playerid][5], 1);
     PlayerTextDrawColor(playerid, VR_BANNEDTD[playerid][5], -1);

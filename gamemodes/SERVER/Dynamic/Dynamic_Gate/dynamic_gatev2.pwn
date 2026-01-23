@@ -186,7 +186,7 @@ CMD:editgate(playerid, params[])
     else if(!strcmp(option, "faction", true))
     {
         new fid;
-        if(sscanf(nextParams, "d", fid)) return Syntax(playerid, "/editgate [id] [faction] [faction id] (1.Police 2.Government 3.EMS 4.Trans 5.Workshop 6.Merchant)");
+        if(sscanf(nextParams, "d", fid)) return Syntax(playerid, "/editgate [id] [faction] [faction id] (1.Police 2.Government 3.EMS 4.Transportation 5.Workshop 6.Merchant)");
         if(fid < 0 || fid > 6) return Error(playerid, "Invalid Faction ID!");
 
         GateData[id][gateFaction] = fid;

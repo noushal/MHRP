@@ -1,6 +1,6 @@
 #define MAX_PLANT   (500)
-#define PADI        (1)
-#define TEBU        (2)
+#define Rice        (1)
+#define Sugarcane        (2)
 #define CABAI       (3)
 
 enum PLANT_DATA

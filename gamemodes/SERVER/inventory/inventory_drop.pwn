@@ -137,7 +137,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.005;
     }
-    else if(!strcmp(itemname, "Kevlar"))
+    else if(!strcmp(itemname, "Vest"))
     {
         weight = quantity*0.90;
     }
@@ -225,7 +225,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.20;
     }
-    else if(!strcmp(itemname, "Kebab A5"))
+    else if(!strcmp(itemname, "Kebab"))
     {
         weight = quantity*0.01;
     }
@@ -233,7 +233,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Choco Matcha"))
+    else if(!strcmp(itemname, "Choco Drink"))
     {
         weight = quantity*0.01;
     }
@@ -241,7 +241,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Pure Milk"))
+    else if(!strcmp(itemname, "Raw Milk"))
     {
         weight = quantity*0.02;
     }
@@ -257,11 +257,11 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Paddy"))
+    else if(!strcmp(itemname, "Rice"))
     {
         weight = quantity*0.01;
     }
-    else if(!strcmp(itemname, "Crystal Salt"))
+    else if(!strcmp(itemname, "SaltCrystal"))
     {
         weight = quantity*0.006;
     }
@@ -345,7 +345,7 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.010;
     }
-    else if(!strcmp(itemname, "Paddy Seed"))
+    else if(!strcmp(itemname, "Rice Seed"))
     {
         weight = quantity*0.015;
     }
@@ -423,7 +423,7 @@ stock PickupItem(playerid, itemid)
 		ShowItemBox(playerid, sprintf("Received %dx", DroppedItems[itemid][droppedQuantity]), str, model);
 
 	    if (id == -1)
-	        return ShowTDN(playerid, NOTIFICATION_ERROR, "Inventory Kamu Penuh!");
+	        return ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
 
 	    Item_Delete(itemid);
         Inventory_Close(playerid);
@@ -520,7 +520,7 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 
 	strunpack(string, InventoryData[playerid][itemid][invItem]);
 
-    if(Inventory_Count(playerid, string) < AccountData[playerid][pAmountInv]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("Anda No memiliki %s sebanyak itu!", string));
+    if(Inventory_Count(playerid, string) < AccountData[playerid][pAmountInv]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("You don’t have that many %s!", string));
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
 
@@ -534,7 +534,7 @@ DropPlayerItem(playerid, itemid, quantity = 1)
         ShowPlayerDialog(playerid, -1, DIALOG_STYLE_MSGBOX, "", "", "", "");
     }
 
-	SendRPMeAboveHead(playerid, sprintf("Menjatuhkan %s ke tanah", string), X11_PLUM1);
+	SendRPMeAboveHead(playerid, sprintf("Dropping %s on the ground", string), X11_PLUM1);
 	return 1;
 }
 
@@ -555,12 +555,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(response)
 			{
 				if(isnull(inputtext))
-				return format(str, sizeof str, "Item: %s - amount : %dx\n\nMohon masukan amount yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
+				return format(str, sizeof str, "Item: %s - amount : %dx\n\nPlease enter the amount you want to drop:", string, InventoryData[playerid][itemid][invQuantity]);
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Item", str, "Drop", "Cancel");
 
 				if(strval(inputtext) < 1 || strval(inputtext) > InventoryData[playerid][itemid][invQuantity])
-				return format(str, sizeof str, "ERROR: Kamu No memiliki barang sebanyak itu\n\nItem: %s - amount : %dx\n\nMohon masukan amount yang ingin anda drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Barang", str, "Drop", "Cancel");
+				return format(str, sizeof str, "ERROR: You don’t have that many items!\n\nItem: %s - amount : %dx\n\nPlease enter the amount you want to drop:", string, InventoryData[playerid][itemid][invQuantity]);
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Item", str, "Drop", "Cancel");
 
 				DropPlayerItem(playerid, itemid, strval(inputtext));
 			}
@@ -601,7 +601,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(Inventory_Items(playerid) >= MAX_INVENTORY) return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot Your inventory is full!");
             shstr = "";
 
-            format(shstr, sizeof(shstr), "Item Name\tamount Item\tBerat Item (kg)\n");
+            format(shstr, sizeof(shstr), "Item Name\tamount Item\tWeight Item (kg)\n");
             for(new i = 0; i < MAX_DROPPED_ITEMS; i++) if (count < MAX_LISTED_ITEMS && DroppedItems[i][droppedModel] && IsPlayerInRangeOfPoint(playerid, 1.5, DroppedItems[i][droppedPos][0], DroppedItems[i][droppedPos][1], DroppedItems[i][droppedPos][2]) && GetPlayerInterior(playerid) == DroppedItems[i][droppedInt] && GetPlayerVirtualWorld(playerid) == DroppedItems[i][droppedWorld])
             {
                 format(shstr, sizeof(shstr), "%s%s\t%d\t%.3f kg\n", shstr, DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity], GetItemWeight(DroppedItems[i][droppedItem], DroppedItems[i][droppedQuantity]));
@@ -624,7 +624,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 stock OpenDropItemTD(playerid)
 {
-    if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "No Bisa Membuka Menu Ini Jika Didalam Vehicle");
+    if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot open this menu while in a vehicle!");
     new count = 0, id;
     for(new txd = 119; txd < 161; txd++)
     {
@@ -666,10 +666,10 @@ stock OpenDropItemTD(playerid)
 
 FUNC::TakeItems(playerid, listitem)
 {
-    SendClientMessageEx(playerid, -1, "Index Dropnya %d", listitem);
+    SendClientMessageEx(playerid, -1, "Drop index: %d", listitem);
     if(listitem != -1)
     {
-        SendClientMessageEx(playerid, -1, "%s", DroppedItems[listitem][droppedExists] ? "Drop Index nya isi" : "Gak Isi Anjay");
+        SendClientMessageEx(playerid, -1, "%s", DroppedItems[listitem][droppedExists] ? "Drop index is filled" : "Empty!");
     }
     if(listitem != -1)
     {
@@ -680,7 +680,7 @@ FUNC::TakeItems(playerid, listitem)
             
             if(PickupItem(playerid, listitem))
             {
-                SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
+                SendRPMeAboveHead(playerid, "Picking something up from the ground", X11_PLUM1);
                 ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
             }
             else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
@@ -696,11 +696,11 @@ FUNC::TakeItems(playerid, listitem)
                 strunpack(string, InventoryData[playerid][itemid][invItem]);     
                 if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned]) 
                 {
-                    return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+                    return Error(playerid, "You cannot drop an item right now.");
                 }
                 if (giveAmount > bnk || giveAmount < 1) 
                 {
-                    return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+                    return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
                 }
                 DropPlayerItem(playerid, itemid, giveAmount);
                 AccountData[playerid][pSelectItem] = -1;
@@ -718,11 +718,11 @@ FUNC::TakeItems(playerid, listitem)
             strunpack(string, InventoryData[playerid][itemid][invItem]);     
             if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned]) 
             {
-                return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+                return Error(playerid, "You cannot drop an item right now.");
             }
             if (giveAmount > bnk || giveAmount < 1) 
             {
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
             }
             DropPlayerItem(playerid, itemid, giveAmount);
             AccountData[playerid][pSelectItem] = -1;

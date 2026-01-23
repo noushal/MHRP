@@ -103,7 +103,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:33:14] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [13:33:14]   Loaded 1 filterscripts.
 
@@ -133,20 +133,20 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:33:24] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [13:33:24] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
 [13:33:24] [Brankas] Loaded Data Kedokteran...
-[13:33:24] [Brankas] Loaded Data Brankas Bengkel...
+[13:33:24] [Brankas] Loaded Data Brankas Workshop...
 [13:33:24] [Brankas] Loaded Data Lounges...
 [13:33:24] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
 [13:33:24] [Dynamic Door]: amount total Doors yang dimuat 13.
 [13:33:24] [Dynamic House]: amount total Rumah yang dimuat 2.
 [13:33:24] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [13:33:24] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
-[13:33:24] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[13:33:24] [Dynamic Shop]: amount total Shop yang dimuat 33.
 [13:33:24] [Dynamic PASAR]: amount total Pasar yang dimuat 10
 [13:33:24] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [13:33:24] [Dynamic ATM]: amount total ATM yang dimuat 1
 [13:33:24] [Dynamic Trash]: amount total Trash yang dimuat 72
 [13:33:24] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
-[13:33:24] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[13:33:24] [Dynamic Cannabis]: amount total Cannabis yang dimuat 24
 [13:33:24] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [13:33:24] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [13:33:24] [Dynamic Deer]: amount total Rusa yang dimuat 22
@@ -173,7 +173,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:35:42] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 6 Listitem: -1
 [13:35:48] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 6 Listitem: -1
 [13:35:56] [nick] Mallu Hub nick changed to Mallu Hub_Takashi
-[13:35:56] [Player Vehicle] Memuat player vehicle untuk: Mallu Hub_Takashi(0)
+[13:35:56] [Player Vehicle] Memuat player vehicle None: Mallu Hub_Takashi(0)
 [13:36:35] [sv:dbg:network:connect] : disconnecting player (0) ...
 [13:36:35] [part] Mallu Hub_Takashi has left the server (0:1)
 [13:37:23] [connection] 127.0.0.1:60148 requests connection cookie.
@@ -184,7 +184,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:37:23] [sv:dbg:network:receive] : player (0) identified (port:60149)
 [13:37:33] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 449 Listitem: -1
 [13:37:39] [nick] Mallu Hub nick changed to Mallu Hub_Takashi
-[13:37:40] [Player Vehicle] Memuat player vehicle untuk: Mallu Hub_Takashi(0)
+[13:37:40] [Player Vehicle] Memuat player vehicle None: Mallu Hub_Takashi(0)
 [13:37:56] [nick] Mallu Hub_Takashi nick changed to Mallu Hub
 [13:38:34] [sv:dbg:network:connect] : disconnecting player (0) ...
 [13:38:34] [part] Mallu Hub has left the server (0:1)
@@ -300,7 +300,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:13:27] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [09:13:27]   Loaded 1 filterscripts.
 
@@ -330,20 +330,20 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:13:38] [Pool Tables] Rows - 1. Load - 1. Time: 1 ms.
 [09:13:38] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [09:13:39] [Brankas] Loaded Data Kedokteran...
-[09:13:39] [Brankas] Loaded Data Brankas Bengkel...
+[09:13:39] [Brankas] Loaded Data Brankas Workshop...
 [09:13:39] [Brankas] Loaded Data Lounges...
 [09:13:39] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
 [09:13:39] [Dynamic Door]: amount total Doors yang dimuat 13.
 [09:13:39] [Dynamic House]: amount total Rumah yang dimuat 2.
 [09:13:39] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [09:13:39] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
-[09:13:39] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[09:13:39] [Dynamic Shop]: amount total Shop yang dimuat 33.
 [09:13:39] [Dynamic PASAR]: amount total Pasar yang dimuat 10
 [09:13:39] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [09:13:39] [Dynamic ATM]: amount total ATM yang dimuat 1
 [09:13:40] [Dynamic Trash]: amount total Trash yang dimuat 72
 [09:13:40] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
-[09:13:40] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[09:13:40] [Dynamic Cannabis]: amount total Cannabis yang dimuat 24
 [09:13:40] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [09:13:40] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [09:13:40] [Dynamic Deer]: amount total Rusa yang dimuat 22
@@ -360,7 +360,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:21:15] [sv:dbg:network:receive] : player (0) identified (port:50528)
 [09:21:25] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 449 Listitem: -1
 [09:21:32] [nick] Mallu Hub nick changed to Mallu Hub_Takashi
-[09:21:33] [Player Vehicle] Memuat player vehicle untuk: Mallu Hub_Takashi(0)
+[09:21:33] [Player Vehicle] Memuat player vehicle None: Mallu Hub_Takashi(0)
 [09:21:50] [nick] Mallu Hub_Takashi nick changed to Mallu Hub
 [09:22:23] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 32700 Listitem: -1
 [09:22:25] [OnDialogResponse]: Mallu Hub(0) has used dialog id: 32700 Listitem: 0
@@ -542,7 +542,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [23:50:24] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [23:50:24]   Loaded 1 filterscripts.
 
@@ -733,7 +733,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [23:50:41] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [23:50:41]   Loaded 1 filterscripts.
 
@@ -924,7 +924,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:16:18] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:16:18]   Loaded 1 filterscripts.
 
@@ -1115,7 +1115,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:16:32] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:16:32]   Loaded 1 filterscripts.
 
@@ -1306,7 +1306,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:22:26] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:22:26]   Loaded 1 filterscripts.
 
@@ -1497,7 +1497,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:22:50] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:22:50]   Loaded 1 filterscripts.
 
@@ -1688,7 +1688,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:23:04] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:23:04]   Loaded 1 filterscripts.
 
@@ -1879,7 +1879,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:26:15] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:26:15]   Loaded 1 filterscripts.
 
@@ -2070,7 +2070,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:51] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [00:29:51]   Loaded 1 filterscripts.
 
@@ -2099,7 +2099,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:54] Number of vehicle models: 4
 [00:29:55] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
 [00:29:55] [Brankas] Loaded Data Kedokteran...
-[00:29:55] [Brankas] Loaded Data Brankas Bengkel...
+[00:29:55] [Brankas] Loaded Data Brankas Workshop...
 [00:29:55] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [00:29:55] [Brankas] Loaded Data Lounges...
 [00:29:55] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
@@ -2107,13 +2107,13 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:55] [Dynamic House]: amount total Rumah yang dimuat 2.
 [00:29:55] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [00:29:55] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
-[00:29:55] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[00:29:55] [Dynamic Shop]: amount total Shop yang dimuat 33.
 [00:29:55] [Dynamic PASAR]: amount total Pasar yang dimuat 10
 [00:29:55] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [00:29:55] [Dynamic ATM]: amount total ATM yang dimuat 1
 [00:29:55] [Dynamic Trash]: amount total Trash yang dimuat 72
 [00:29:55] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
-[00:29:55] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[00:29:55] [Dynamic Cannabis]: amount total Cannabis yang dimuat 24
 [00:29:55] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [00:29:55] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [00:29:55] [Dynamic Deer]: amount total Rusa yang dimuat 22
@@ -2204,7 +2204,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:15:53] [OnDialogResponse]: Agent(0) has used dialog id: 6 Listitem: -1
 [01:16:09] [OnDialogResponse]: Agent(0) has used dialog id: 6 Listitem: -1
 [01:16:33] [nick] Agent nick changed to Agent_Ken
-[01:16:33] [Player Vehicle] Memuat player vehicle untuk: Agent_Ken(0)
+[01:16:33] [Player Vehicle] Memuat player vehicle None: Agent_Ken(0)
 [01:17:50] [OnDialogResponse]: Agent(0) has used dialog id: 310 Listitem: 0
 [01:18:02] [OnDialogResponse]: Agent(0) has used dialog id: 417 Listitem: 0
 [01:18:02] [debug] Run time error 4: "Array index out of bounds"
@@ -2249,7 +2249,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:34:47] [sv:dbg:network:receive] : player (0) identified (port:58908)
 [01:34:59] [OnDialogResponse]: Agent(0) has used dialog id: 449 Listitem: -1
 [01:35:02] [nick] Agent nick changed to Agent_Ken
-[01:35:03] [Player Vehicle] Memuat player vehicle untuk: Agent_Ken(0)
+[01:35:03] [Player Vehicle] Memuat player vehicle None: Agent_Ken(0)
 [01:35:28] [sv:dbg:network:connect] : disconnecting player (0) ...
 [01:35:28] [part] Agent_Ken has left the server (0:1)
 [01:35:59]  -------------------------------------------
@@ -2364,7 +2364,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:16:44] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [20:16:44]   Loaded 1 filterscripts.
 
@@ -2394,20 +2394,20 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:16:47] [Pool Tables] Rows - 1. Load - 1. Time: 0 ms.
 [20:16:47] [Dynamic Speed Camera]: amount total dynamic speed camera yang dimuat 22.
 [20:16:47] [Brankas] Loaded Data Kedokteran...
-[20:16:47] [Brankas] Loaded Data Brankas Bengkel...
+[20:16:47] [Brankas] Loaded Data Brankas Workshop...
 [20:16:47] [Brankas] Loaded Data Lounges...
 [20:16:47] [Dynamic Buttons]: amount total Dynamic Button yang dimuat 13
 [20:16:47] [Dynamic Door]: amount total Doors yang dimuat 13.
 [20:16:47] [Dynamic House]: amount total Rumah yang dimuat 2.
 [20:16:47] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [20:16:47] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
-[20:16:47] [Dynamic Warung]: amount total Warung yang dimuat 33.
+[20:16:47] [Dynamic Shop]: amount total Shop yang dimuat 33.
 [20:16:47] [Dynamic PASAR]: amount total Pasar yang dimuat 10
 [20:16:47] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [20:16:47] [Dynamic ATM]: amount total ATM yang dimuat 1
 [20:16:47] [Dynamic Trash]: amount total Trash yang dimuat 72
 [20:16:47] [Saldo Goodside]: amount total Saldo Faction yang dimuat 5.
-[20:16:47] [Dynamic Kanabis]: amount total Kanabis yang dimuat 24
+[20:16:47] [Dynamic Cannabis]: amount total Cannabis yang dimuat 24
 [20:16:47] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [20:16:47] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [20:16:47] [Dynamic Deer]: amount total Rusa yang dimuat 22
@@ -2425,7 +2425,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:18:32] [sv:dbg:network:receive] : player (0) identified (port:56104)
 [20:18:45] [OnDialogResponse]: Agent(0) has used dialog id: 449 Listitem: -1
 [20:18:48] [nick] Agent nick changed to Agent_Ken
-[20:18:48] [Player Vehicle] Memuat player vehicle untuk: Agent_Ken(0)
+[20:18:48] [Player Vehicle] Memuat player vehicle None: Agent_Ken(0)
 [20:20:22] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: 0
 [20:20:48] [OnDialogResponse]: Agent(0) has used dialog id: 32700 Listitem: -1
 [20:21:16] RCON (In-Game): Player #0 (Agent_Ken) has logged in.
@@ -2563,7 +2563,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:12:15] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:12:15]   Loaded 1 filterscripts.
 
@@ -2754,7 +2754,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:12:40] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:12:40]   Loaded 1 filterscripts.
 
@@ -2945,7 +2945,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:22:36] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:22:36]   Loaded 1 filterscripts.
 
@@ -3136,7 +3136,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:24:15] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:24:15]   Loaded 1 filterscripts.
 
@@ -3327,7 +3327,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:26:00] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:26:00]   Loaded 1 filterscripts.
 
@@ -3518,7 +3518,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:26:22] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:26:22]   Loaded 1 filterscripts.
 
@@ -3709,7 +3709,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:28:58] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:28:58]   Loaded 1 filterscripts.
 
@@ -3900,7 +3900,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:32:43] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:32:43]   Loaded 1 filterscripts.
 
@@ -3937,7 +3937,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:32:47] [Dynamic House]: Total loaded Houses 2.
 [17:32:47] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [17:32:47] [Dynamic Public Garage]: Total loaded Public Garages 6
-[17:32:47] [Dynamic Warung]: Total number of loaded shops: 33.
+[17:32:47] [Dynamic Shop]: Total number of loaded shops: 33.
 [17:32:47] [Dynamic Market]: Total loaded Markets 10
 [17:32:47] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [17:32:47] [Dynamic ATM]: Total loaded ATMs 1
@@ -4141,7 +4141,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:35:51] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [17:35:51]   Loaded 1 filterscripts.
 
@@ -4177,7 +4177,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [17:35:54] [Dynamic House]: Total loaded Houses 2.
 [17:35:54] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [17:35:54] [Dynamic Public Garage]: Total loaded Public Garages 6
-[17:35:54] [Dynamic Warung]: Total number of loaded shops: 33.
+[17:35:54] [Dynamic Shop]: Total number of loaded shops: 33.
 [17:35:54] [Dynamic Speed Camera]: Total number of dynamic speed cameras loaded: 22.
 [17:35:54] [Dynamic Market]: Total loaded Markets 10
 [17:35:54] [Dynamic Robbery]: Total loaded dynamic robberies 21
@@ -4406,7 +4406,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [18:10:32] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [18:10:32]   Loaded 1 filterscripts.
 
@@ -4443,7 +4443,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [18:10:34] [Dynamic House]: Total loaded Houses 2.
 [18:10:34] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [18:10:34] [Dynamic Public Garage]: Total loaded Public Garages 6
-[18:10:34] [Dynamic Warung]: Total number of loaded shops: 33.
+[18:10:34] [Dynamic Shop]: Total number of loaded shops: 33.
 [18:10:34] [Dynamic Market]: Total loaded Markets 10
 [18:10:34] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [18:10:34] [Dynamic ATM]: Total loaded ATMs 1
@@ -4570,7 +4570,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [18:52:08] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [18:52:08]   Loaded 1 filterscripts.
 
@@ -4607,7 +4607,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [18:52:10] [Dynamic Speed Camera]: Total number of dynamic speed cameras loaded: 22.
 [18:52:10] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [18:52:10] [Dynamic Public Garage]: Total loaded Public Garages 6
-[18:52:10] [Dynamic Warung]: Total number of loaded shops: 33.
+[18:52:10] [Dynamic Shop]: Total number of loaded shops: 33.
 [18:52:10] [Dynamic Market]: Total loaded Markets 10
 [18:52:10] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [18:52:10] [Dynamic ATM]: Total loaded ATMs 1
@@ -4757,7 +4757,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:34:36] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [20:34:36]   Loaded 1 filterscripts.
 
@@ -5012,7 +5012,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:35:28] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [20:35:28]   Loaded 1 filterscripts.
 
@@ -5049,7 +5049,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:35:31] [Dynamic House]: Total loaded Houses 2.
 [20:35:31] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [20:35:31] [Dynamic Public Garage]: Total loaded Public Garages 6
-[20:35:31] [Dynamic Warung]: Total number of loaded shops: 33.
+[20:35:31] [Dynamic Shop]: Total number of loaded shops: 33.
 [20:35:31] [Dynamic Market]: Total loaded Markets 10
 [20:35:31] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [20:35:31] [Dynamic ATM]: Total loaded ATMs 1
@@ -5257,7 +5257,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:20:48] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [21:20:48]   Loaded 1 filterscripts.
 
@@ -5294,7 +5294,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:20:51] [Dynamic House]: Total loaded Houses 2.
 [21:20:51] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [21:20:51] [Dynamic Public Garage]: Total loaded Public Garages 6
-[21:20:51] [Dynamic Warung]: Total number of loaded shops: 33.
+[21:20:51] [Dynamic Shop]: Total number of loaded shops: 33.
 [21:20:51] [Dynamic Market]: Total loaded Markets 10
 [21:20:51] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [21:20:51] [Dynamic ATM]: Total loaded ATMs 1
@@ -5434,7 +5434,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:23:59] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [21:23:59]   Loaded 1 filterscripts.
 
@@ -5471,7 +5471,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:24:02] [Dynamic House]: Total loaded Houses 2.
 [21:24:02] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [21:24:02] [Dynamic Public Garage]: Total loaded Public Garages 6
-[21:24:02] [Dynamic Warung]: Total number of loaded shops: 33.
+[21:24:02] [Dynamic Shop]: Total number of loaded shops: 33.
 [21:24:02] [Dynamic Market]: Total loaded Markets 10
 [21:24:02] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [21:24:02] [Dynamic ATM]: Total loaded ATMs 1
@@ -5610,7 +5610,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:29:01] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [21:29:01]   Loaded 1 filterscripts.
 
@@ -5647,7 +5647,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:29:03] [Dynamic House]: Total loaded Houses 2.
 [21:29:03] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [21:29:03] [Dynamic Public Garage]: Total loaded Public Garages 6
-[21:29:03] [Dynamic Warung]: Total number of loaded shops: 33.
+[21:29:03] [Dynamic Shop]: Total number of loaded shops: 33.
 [21:29:03] [Dynamic Market]: Total loaded Markets 10
 [21:29:03] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [21:29:03] [Dynamic ATM]: Total loaded ATMs 1
@@ -5792,7 +5792,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:33:47] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [21:33:47]   Loaded 1 filterscripts.
 
@@ -5829,7 +5829,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [21:33:50] [Dynamic House]: Total loaded Houses 2.
 [21:33:50] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [21:33:50] [Dynamic Public Garage]: Total loaded Public Garages 6
-[21:33:50] [Dynamic Warung]: Total number of loaded shops: 33.
+[21:33:50] [Dynamic Shop]: Total number of loaded shops: 33.
 [21:33:50] [Dynamic Market]: Total loaded Markets 10
 [21:33:50] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [21:33:50] [Dynamic ATM]: Total loaded ATMs 1
@@ -5980,7 +5980,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:06:00] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [01:06:00]   Loaded 1 filterscripts.
 
@@ -6235,7 +6235,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:06:19] -------------------- [Croire Voice Chat System] --------------------    
 ===>> Berhasil dimuat dengan baik!    
 ===>> by: Angga Ali    
-===>> dipersembahkan untuk Croire Roleplay    
+===>> dipersembahkan None Croire Roleplay    
 -----------------------------------------------------------------
 [01:06:19]   Loaded 1 filterscripts.
 
@@ -6271,7 +6271,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:06:22] [Dynamic House]: Total loaded Houses 2.
 [01:06:22] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [01:06:22] [Dynamic Public Garage]: Total loaded Public Garages 6
-[01:06:22] [Dynamic Warung]: Total number of loaded shops: 33.
+[01:06:22] [Dynamic Shop]: Total number of loaded shops: 33.
 [01:06:22] [Dynamic Market]: Total loaded Markets 10
 [01:06:22] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [01:06:22] [Dynamic ATM]: Total loaded ATMs 1
@@ -7040,7 +7040,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [01:49:18] [Dynamic House]: Total loaded Houses 2.
 [01:49:18] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [01:49:18] [Dynamic Public Garage]: Total loaded Public Garages 6
-[01:49:18] [Dynamic Warung]: Total number of loaded shops: 36.
+[01:49:18] [Dynamic Shop]: Total number of loaded shops: 36.
 [01:49:18] [Dynamic Market]: Total loaded Markets 10
 [01:49:18] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [01:49:18] [Dynamic ATM]: Total loaded ATMs 1
@@ -7212,7 +7212,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [12:14:42] [Dynamic House]: Total loaded Houses 2.
 [12:14:42] [Dynamic Actor] Loaded 10 Dynamic Actors from database
 [12:14:42] [Dynamic Public Garage]: Total loaded Public Garages 6
-[12:14:42] [Dynamic Warung]: Total number of loaded shops: 36.
+[12:14:42] [Dynamic Shop]: Total number of loaded shops: 36.
 [12:14:42] [Dynamic Market]: Total loaded Markets 10
 [12:14:42] [Dynamic Robbery]: Total loaded dynamic robberies 21
 [12:14:42] [Dynamic ATM]: Total loaded ATMs 1

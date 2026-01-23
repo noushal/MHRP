@@ -27,7 +27,7 @@ new PlayerText: HandphoneGps[MAX_PLAYERS][54];
 new TweetPage[MAX_PLAYERS];
 new YellowPage[MAX_PLAYERS];
 
-CrrpPhoneLoad(playerid)
+mhrpPhoneLoad(playerid)
 {
 	//handphone gps
 	HandphoneGps[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
@@ -1851,7 +1851,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawBackgroundColor(playerid, HandphoneMenuGame[playerid][60], 150);
 	PlayerTextDrawFont(playerid, HandphoneMenuGame[playerid][60], 1);
 	PlayerTextDrawSetProportional(playerid, HandphoneMenuGame[playerid][60], 1);
-	//telpon angka
+	//Call angka
 	HandphoneTelponAngka[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, HandphoneTelponAngka[playerid][0], 22.000, 25.000);
 	PlayerTextDrawAlignment(playerid, HandphoneTelponAngka[playerid][0], 1);
@@ -2768,7 +2768,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawBackgroundColor(playerid, HandphoneAirdrop[playerid][34], 255);
 	PlayerTextDrawFont(playerid, HandphoneAirdrop[playerid][34], 4);
 	PlayerTextDrawSetProportional(playerid, HandphoneAirdrop[playerid][34], 1);
-	//trans
+	//Transportation
 	HandphoneTrans[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, HandphoneTrans[playerid][0], 22.000, 25.000);
 	PlayerTextDrawAlignment(playerid, HandphoneTrans[playerid][0], 1);
@@ -3040,7 +3040,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneTrans[playerid][26], 4);
 	PlayerTextDrawSetProportional(playerid, HandphoneTrans[playerid][26], 1);
 
-	HandphoneTrans[playerid][27] = CreatePlayerTextDraw(playerid, 551.000, 203.000, "TRANS");
+	HandphoneTrans[playerid][27] = CreatePlayerTextDraw(playerid, 551.000, 203.000, "Transportation");
 	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][27], 0.260, 2.698);
 	PlayerTextDrawAlignment(playerid, HandphoneTrans[playerid][27], 1);
 	PlayerTextDrawColor(playerid, HandphoneTrans[playerid][27], -1);
@@ -3060,8 +3060,8 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneTrans[playerid][28], 1);
 	PlayerTextDrawSetProportional(playerid, HandphoneTrans[playerid][28], 1);
 
-	HandphoneTrans[playerid][29] = CreatePlayerTextDraw(playerid, 546.000, 252.000, "amount Trans Online");
-	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][29], 0.170, 1.199); // "Total Trans Online"
+	HandphoneTrans[playerid][29] = CreatePlayerTextDraw(playerid, 546.000, 252.000, "amount Transportation Online");
+	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][29], 0.170, 1.199); // "Total Transportation Online"
 	PlayerTextDrawAlignment(playerid, HandphoneTrans[playerid][29], 1);
 	PlayerTextDrawColor(playerid, HandphoneTrans[playerid][29], -1);
 	PlayerTextDrawSetShadow(playerid, HandphoneTrans[playerid][29], 0);
@@ -3111,8 +3111,8 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawSetProportional(playerid, HandphoneTrans[playerid][33], 1);
 	PlayerTextDrawSetSelectable(playerid, HandphoneTrans[playerid][33], 1);
 
-	HandphoneTrans[playerid][34] = CreatePlayerTextDraw(playerid, 552.000, 331.000, "ORDER TRANS");
-	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][34], 0.220, 1.499); // "ORDER TRANS"
+	HandphoneTrans[playerid][34] = CreatePlayerTextDraw(playerid, 552.000, 331.000, "ORDER Transportation");
+	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][34], 0.220, 1.499); // "ORDER Transportation"
 	PlayerTextDrawAlignment(playerid, HandphoneTrans[playerid][34], 1);
 	PlayerTextDrawColor(playerid, HandphoneTrans[playerid][34], -1);
 	PlayerTextDrawSetShadow(playerid, HandphoneTrans[playerid][34], 0);
@@ -3120,7 +3120,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawBackgroundColor(playerid, HandphoneTrans[playerid][34], 150);
 	PlayerTextDrawFont(playerid, HandphoneTrans[playerid][34], 1);
 	PlayerTextDrawSetProportional(playerid, HandphoneTrans[playerid][34], 1);
-	//telpon
+	//Call
 	HandphoneTelpon[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, HandphoneTelpon[playerid][0], 22.000, 25.000);
 	PlayerTextDrawAlignment(playerid, HandphoneTelpon[playerid][0], 1);
@@ -4754,7 +4754,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneAds[playerid][60], 4);
 	PlayerTextDrawSetProportional(playerid, HandphoneAds[playerid][60], 1);
 	PlayerTextDrawSetSelectable(playerid, HandphoneAds[playerid][60], 1);
-	//kontak
+	//Contact
 	HandphoneKontak[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, HandphoneKontak[playerid][0], 22.000, 25.000);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][0], 1);
@@ -9134,7 +9134,7 @@ CrrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneMenuApk[playerid][65], 1);
 	PlayerTextDrawSetProportional(playerid, HandphoneMenuApk[playerid][65], 1);
 
-	HandphoneMenuApk[playerid][66] = CreatePlayerTextDraw(playerid, 557.000, 268.000, "Trans");
+	HandphoneMenuApk[playerid][66] = CreatePlayerTextDraw(playerid, 557.000, 268.000, "Transportation");
 	PlayerTextDrawLetterSize(playerid, HandphoneMenuApk[playerid][66], 0.140, 0.699);
 	PlayerTextDrawAlignment(playerid, HandphoneMenuApk[playerid][66], 1);
 	PlayerTextDrawColor(playerid, HandphoneMenuApk[playerid][66], -1);
@@ -9645,7 +9645,7 @@ hook OnPlayerConnect(playerid)
         SharelocSender[playerid] = INVALID_STREAMER_ID;
     }
 
-    CrrpPhoneLoad(playerid);
+    mhrpPhoneLoad(playerid);
     TweetPage[playerid] = 0;
     return 1;
 }
@@ -9690,7 +9690,7 @@ Toggle_PhoneTD(playerid, bool:toggle, string[] = "lockscreen")
         {
             for(new i = 0; i < 29; i++) PlayerTextDrawShow(playerid, HandphoneLockScreen[playerid][i]);
         }
-        else if(!strcmp(string, "aplikasi"))
+        else if(!strcmp(string, "App"))
         {
             for(new i = 0; i < 84; i++) PlayerTextDrawShow(playerid, HandphoneMenuApk[playerid][i]);
         }
@@ -9698,7 +9698,7 @@ Toggle_PhoneTD(playerid, bool:toggle, string[] = "lockscreen")
         {
             for(new i = 0; i < 38; i++) PlayerTextDrawShow(playerid, HandphoneSetting[playerid][i]);
         }
-        else if(!strcmp(string, "kontak"))
+        else if(!strcmp(string, "Contact"))
         {
             ShowContactList(playerid); //"Contact"
         }
@@ -9730,7 +9730,7 @@ Toggle_PhoneTD(playerid, bool:toggle, string[] = "lockscreen")
             PlayerTextDrawSetString(playerid, HandphoneAirdrop[playerid][30], sprintf("~w~%s",AccountData[playerid][AirdropPermission] ? "~w~Allowed" : "~w~Not Allowed"));
             for(new i = 0; i < 35; i++) PlayerTextDrawShow(playerid, HandphoneAirdrop[playerid][i]);
         }
-        else if (!strcmp(string, "telpon"))
+        else if (!strcmp(string, "Call"))
         {
             rechiPhoneCall[playerid] = "";
 			rrechnungPhoneCall[playerid] = 0;
@@ -9743,7 +9743,7 @@ Toggle_PhoneTD(playerid, bool:toggle, string[] = "lockscreen")
         {
             for(new i = 0; i < 54; i++) PlayerTextDrawShow(playerid, HandphoneGps[playerid][i]);
         }
-        else if (!strcmp(string, "trans"))
+        else if (!strcmp(string, "Transportation"))
         {
             new counttrans = 0;
 
@@ -9758,7 +9758,7 @@ Toggle_PhoneTD(playerid, bool:toggle, string[] = "lockscreen")
         {
             for(new i; i < 61; i++) PlayerTextDrawShow(playerid, HandphoneMenuGame[playerid][i]);
         }
-        else if (!strcmp(string, "garasi"))
+        else if (!strcmp(string, "Garage"))
         {
             ShowPlayerVehicles(playerid);
         }
@@ -10099,16 +10099,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             \nUsername length 7 - 24 characters!", "Set", "Cancel");
 
             format(AccountData[playerid][pTempText], 24, inputtext);
-            ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Daftar Twitter",
+            ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
             sprintf("Hi %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", inputtext), "Set", "");
         }
         case DIALOG_TWITTER_SIGNPASSWORD:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Daftar Twitter",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
             sprintf("Error: Cannot be empty!\nHi, %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", AccountData[playerid][pTempText]), "Set", "");
 
-            if(strlen(inputtext) < 7 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Daftar Twitter",
+            if(strlen(inputtext) < 7 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
             sprintf("Error: Password cannot be less than 7 or more than 32 characters!\nHi, %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", AccountData[playerid][pTempText]), "Set", "");
 
             format(AccountData[playerid][TwitterName], 128, AccountData[playerid][pTempText]);
@@ -10122,7 +10122,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: // 
                 {
-                    ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Tambah Kontak",
+                    ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact",
                 "Please enter the name of the contact to be saved below:", "Set", "Cancel"); // "Add Contact"
                 }
                 case 1: //
@@ -10364,7 +10364,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 "Enter your problem that you want to report to the Hospital below\
                 \nExplain the details and problems you are experiencing and want to report to the Hospital:", "Send", "Cancel");
             }
-            else if(!strcmp(inputtext, "117", true)) // Pemerintah
+            else if(!strcmp(inputtext, "117", true)) // Government
             {
                 Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Call Center", //"Government Call Center"
                 "Enter your problem that you want to report to the Government below\
@@ -10791,7 +10791,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully sent location to %s", ReturnName(ownernumber))); //"%s sent you a shareloc"
                     Syntax(ownernumber, "%s sent you a shareloc", GetMySavedContactName(ownernumber, AccountData[playerid][pPhone]));
                 }
-                case 3: // Edit Name Kontak
+                case 3: // Edit Name Contact
                 {
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
@@ -10801,7 +10801,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
                     sprintf("Please enter a new number to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
-                case 5: // Block Kontak
+                case 5: // Block Contact
                 {
                     switch(ContactData[playerid][cidt][contactBlocked])
                     {
@@ -10823,7 +10823,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                 }
-                case 6:// Delete Kontak
+                case 6:// Delete Contact
                 {
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have deleted %s from your contact list!", ContactData[playerid][cidt][contactName]));
                     
@@ -10892,7 +10892,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully sent location to %s", ReturnName(ownernumber))); //"%s sent you a shareloc"
                     Syntax(ownernumber, "%s sent you a shareloc", GetMySavedContactName(ownernumber, AccountData[playerid][pPhone]));
                 }
-                case 2: // Edit Name Kontak
+                case 2: // Edit Name Contact
                 {
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
@@ -10902,7 +10902,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
                     sprintf("Please enter a new number to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
-                case 4: // Block Kontak
+                case 4: // Block Contact
                 {
                     switch(ContactData[playerid][cidt][contactBlocked])
                     {
@@ -10924,9 +10924,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                 }
-                case 5:// Delete Kontak
+                case 5:// Delete Contact
                 {
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda telah mengDelete %s dari Contact List!", ContactData[playerid][cidt][contactName]));
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have deleted %s from your contact list!", ContactData[playerid][cidt][contactName]));
 
                     static frmtx[188];
                     mysql_format(g_SQL, frmtx, sizeof(frmtx), "DELETE FROM `contacts` WHERE `ID` = '%d' AND `contactID` = '%d'", AccountData[playerid][pID], ContactData[playerid][cidt][contactID]);
@@ -11095,8 +11095,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     GetLocation(1480.7584, -1738.7942, 13.5469), GetPlayerDistanceFromPoint(playerid, 1480.7584, -1738.7942, 13.5469), //BalaiKota
                     GetLocation(1808.0857, -1772.9553, 13.5990), GetPlayerDistanceFromPoint(playerid, 1808.0857, -1772.9553, 13.5990), //Kanpol
                     GetLocation(1309.9310,-1380.4731,13.6265), GetPlayerDistanceFromPoint(playerid, 1309.9310,-1380.4731,13.6265), //EMS
-                    GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Bengkel
-                    GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Pedagang
+                    GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Workshop
+                    GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Merchant
                     GetLocation(-2536.2944, -281.2034, 37.4442), GetPlayerDistanceFromPoint(playerid, -2536.2944, -281.2034, 37.4442), //Wedding
                     GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //pasar
                     GetLocation(1052.7136, -937.0538, 42.7113), GetPlayerDistanceFromPoint(playerid, 371.4002,-1338.3128,14.3725), //Dealer
@@ -11243,7 +11243,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     pMapCP[playerid] = true;
                     Info(playerid, "Please follow the blip marked on your map"); //"Please follow the blip marked on your map"
                 }
-                case 9: // Bengkel Modshop
+                case 9: // Workshop Modshop
                 {
                     SetPlayerRaceCheckpoint(playerid, 1, 1101.4049, -1233.4498, 15.8203, 1101.4049, -1233.4498, 15.8203, 5.0);
                     pMapCP[playerid] = true;
@@ -11293,7 +11293,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 switch(listitem)
                 {
-                    case 0: // pakaian
+                    case 0: // Cloth
                     {
                         new id = ClothesStoreNearby(playerid);
                         if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no Clothing Store near your position!");
@@ -11827,7 +11827,7 @@ Dialog:SettingPhone(playerid, response, listitem, inputtext[])
                 \nSerial Number: VR81AXS23S33\nIMEI (slot 1): 7182991211\nIMEI (slot 2): 9928192882", ReturnName(playerid), AccountData[playerid][pPhone]);
                 ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- About Phone", minsty, "Close", "");
             }
-            case 1: // Ubah Nada Dering
+            case 1: // Change Ringtone
             {
                 Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone", //"Change Ringtone"
                 "Please enter the mp3 link that you have uploaded anywhere to be used as a ringtone for incoming calls\
@@ -11873,9 +11873,9 @@ Dialog:PhoneRingtone(playerid, response, listitem, inputtext[])
     "Error: Cannot be empty!\nPlease enter the mp3 link that you have uploaded anywhere to be used as a ringtone for incoming calls\
     \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
     
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Nada Dering",
-    "Error: No dapat diisi angka!\nMohon masukkan link mp3 yang sudah anda upload dimanapun itu untuk dijadikan sebagai nada dering saat ada panggilan masuk\
-    \nNOTE: No dapat memasukkan link langsung dari YouTube!", "Submit", "Cancel");
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone",
+    "Error: Numbers are not allowed!\nPlease enter an MP3 link that you have uploaded anywhere. This will be used as your ringtone for incoming calls\
+    \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
 
     format(AccountData[playerid][phoneCallRingtone], 128, inputtext);
     ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully changed call ringtone!");
@@ -11911,7 +11911,7 @@ Dialog:GpsMenu(playerid, response, listitem, inputtext[])
                 if(!AccountData[playerid][pDutyEms]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on EMS duty!");
 
                 new list[525], count = 0;
-                format(list, sizeof(list), "#No\tKorban\tLokasi\n");
+                format(list, sizeof(list), "#No\tVictim\tLocation\n");
                 foreach(new i : Player) if (AccountData[i][pSpawned] && SignalExists[i])
                 {
                     format(list, sizeof(list), "%s%d\t%s(%d)\t%s\n", list, count, ReturnName(i), i, GetLocation(SignalPos[i][0], SignalPos[i][1], SignalPos[i][2]));
@@ -12046,7 +12046,7 @@ Dialog:CALLCENTER_PEMDA(playerid, response, listitem, inputtext[])
     
     if(AccountData[playerid][pHotlineTime] >= gettime())
 	{
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions Back!", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Please wait %d seconds before sending another hotline message to factions!", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 

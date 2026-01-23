@@ -79,7 +79,7 @@ stock OfflineWarnUser(playerid, name[], reason[])
 stock ShowPlayerWarning(playerid, targetid)
 {
     new const warntype[][] = {
-        "Unknows",
+        "Unknown",
         "{00FF00}Warning", // "Warning"
 		"{FFFF00}OOC Jail", // "OOC Jail"
 		"{FF0000}Banned" // "Banned"

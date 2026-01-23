@@ -46,7 +46,7 @@ public DCC_DM_LUPAPW(pin, id[])
 	new DCC_Embed:embed = DCC_CreateEmbed(.title="Account Recovery - MHRP Roleplay", .image_url="https://media.discordapp.net/attachments/1159376834337701941/1160296311287988325/A4.png?ex=65342525&is=6521b025&hm=287210874fb4c4797d73e750d1c9da1d9a8c39f9873617d5f1a38e56127a2c9b&=&width=669&height=669", .footer_text = "MHRP Roleplay #1");
 	new str1[1000];
 
-	format(str1, sizeof str1, "⚠ **Warning**\nYou have requested the forgot password service.\nIf this was not your request, please ignore this message!\n\n**Recovery Code**:\n```\n%d\n```\nEnter the server and input the Recovery Code to\ncreate a new password!\n**#NexodusRoleplay**\n_~Our beloved server_", pin);
+	format(str1, sizeof str1, "⚠ **Warning**\nYou have requested the forgot password service.\nIf this was not your request, please ignore this message!\n\n**Recovery Code**:\n```\n%d\n```\nEnter the server and input the Recovery Code to\ncreate a new password!\n**#MHRPRoleplay**\n_~Our beloved server_", pin);
 	
 	DCC_SetEmbedDescription(embed, str1);
 	DCC_SetEmbedColor(embed, 0xff9999);
@@ -85,7 +85,7 @@ public CheckDiscordUCP(DiscordID[], Nama_UCP[])
 	new VerifCode = RandomEx(111111, 999999);
 	if(cache_num_rows())
 	{
-		SendEmbedMessage("MHRP ROLEPLAY", "> :x1: That **UCP Name** already exists in the Database!\n> Use another **UCP Name**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "> :x1: That **UCP Name** already exists in the Database!\n> Use another **UCP Name**", "#MHRPROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 	else 
@@ -96,7 +96,7 @@ public CheckDiscordUCP(DiscordID[], Nama_UCP[])
 		DCC_SetGuildMemberNickname(GuildID, UserID, sprintf("Warga | %s", Nama_UCP));
 		DCC_AddGuildMemberRole(GuildID, UserID, WargaRole);
 		
-		SendEmbedMessage("MHRP ROLEPLAY", sprintf("> :white_check_mark: UCP **%s** has been successfully registered!\n> Please check your direct messages from the Bot", Nama_UCP), "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", sprintf("> :white_check_mark: UCP **%s** has been successfully registered!\n> Please check your direct messages from the Bot", Nama_UCP), "#MHRPROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		DCC_CreatePrivateChannel(UserID, "DCC_DM_EMBED", "sds", Nama_UCP, VerifCode, DiscordID);
 	}
 	return 1;
@@ -128,7 +128,7 @@ public CheckDiscordID(DiscordID[], Nama_UCP[])
 
 		new frmxt[155];
 		format(frmxt, sizeof(frmxt), "> :x: You have previously taken a ticket with the name **%s**", UCP);
-		SendEmbedMessage("MHRP ROLEPLAY!", frmxt, "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY!", frmxt, "#MHRPROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 	else 
@@ -253,13 +253,13 @@ DCMD:ambiltiket(user, channel, params[])
 	
 	if(isnull(params))
 	{
-		SendEmbedMessage("MHRP ROLEPLAY", "**Use Format: !ambiltiket [ucp name]**\n**NOTE: Use a valid UCP name, not less than 5 or more than 10 letters!**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "**Use Format: !ambiltiket [ucp name]**\n**NOTE: Use a valid UCP name, not less than 5 or more than 10 letters!**", "#MHRPROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 
 	if(!IsValidNameUCP(params))
 	{
-		SendEmbedMessage("MHRP ROLEPLAY", "> **Use a Valid UCP Name!**\n\n:white_check_mark:**Valid UCP Examples**: _**Cecep**_, _**Pragos**_\n:x:**Invalid UCP Examples**: _**Banteng_Merah**_, _**Ucok?**_\n\n>>> **NOTE: Do not use symbols in your UCP name like `#`, `&` or anything else**\n**Try to make the UCP Name not too difficult to remember**", "#NEXODUSROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
+		SendEmbedMessage("MHRP ROLEPLAY", "> **Use a Valid UCP Name!**\n\n:white_check_mark:**Valid UCP Examples**: _**Cecep**_, _**Pragos**_\n:x:**Invalid UCP Examples**: _**Banteng_Merah**_, _**Ucok?**_\n\n>>> **NOTE: Do not use symbols in your UCP name like `#`, `&` or anything else**\n**Try to make the UCP Name not too difficult to remember**", "#MHRPROLEPLAY", "", "", "1159376835772153862", 0xf0635e);
 		return 1;
 	}
 

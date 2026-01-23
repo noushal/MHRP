@@ -148,18 +148,18 @@ public NetFishing(playerid)
         {
             case 1..11:
             {
-                Inventory_Add(playerid, "Crystal Salt", 1611, randgaram);
-                Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"%dx", randgaram);
+                Inventory_Add(playerid, "SaltCrystal", 1611, randgaram);
+                Info(playerid, "You got "YELLOW"SaltCrystal"WHITE" as much as "YELLOW"%dx", randgaram);
             }
             case 12..31:
             {
-                Inventory_Add(playerid, "Crystal Salt", 1611, 2);
-                Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"2x");
+                Inventory_Add(playerid, "SaltCrystal", 1611, 2);
+                Info(playerid, "You got "YELLOW"SaltCrystal"WHITE" as much as "YELLOW"2x");
             }
             case 32..50:
             {
-                Inventory_Add(playerid, "Crystal Salt", 1611, randgaram);
-                Info(playerid, "You got "YELLOW"Crystal Salt"WHITE" as much as "YELLOW"%dx", randgaram);
+                Inventory_Add(playerid, "SaltCrystal", 1611, randgaram);
+                Info(playerid, "You got "YELLOW"SaltCrystal"WHITE" as much as "YELLOW"%dx", randgaram);
             }
         }
         GivePlayerXP(playerid, DEFAULT_XP);

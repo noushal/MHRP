@@ -364,7 +364,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", status))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [custom] [0/1]");
 
-        if(status < 0 || status > 1) // This check seems redundant with the context
+        if(status < 0 || status > 1)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "You must specify at least 0 or 1.");
 
         DoorData[did][dCustom] = status;
@@ -415,7 +415,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", locked))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [locked] [locked 0/1]");
 
-        if(locked < 0 || locked > 1) // This check seems redundant with the context
+        if(locked < 0 || locked > 1)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use 0 for unlocked and 1 for locked.");
 
         DoorData[did][dLocked] = locked;
@@ -449,7 +449,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", level))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [admin] [level]");
 
-        if(level < 0 || level > 5) // This check seems redundant with the context
+        if(level < 0 || level > 5)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use 0 - 5 for level.");
 
         DoorData[did][dAdmin] = level;
@@ -486,7 +486,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", level))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [VIP] [level]");
 
-        if(level < 0 || level > 3) // This check seems redundant with the context
+        if(level < 0 || level > 3)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use 0 - 3 for level.");
 
         DoorData[did][dVip] = level;
@@ -502,7 +502,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", fid))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [faction] [faction id]");
 
-        if(fid < 0 || fid > 4) // This check seems redundant with the context
+        if(fid < 0 || fid > 4)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use 0 - 4 for type.");
 
         DoorData[did][dFaction] = fid;
@@ -518,7 +518,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", fid))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [family] [family id]");
 
-        if(fid < -1 || fid > 9) // This check seems redundant with the context
+        if(fid < -1 || fid > 9)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use -1 - 9 for family id.");
 
         DoorData[did][dFamily] = fid;
@@ -534,7 +534,7 @@ CMD:editdoor(playerid, params[])
         if(sscanf(string, "d", gid))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [garage] [0 - 1]");
 
-        if(gid < 0 || gid > 1) // This check seems redundant with the context
+        if(gid < 0 || gid > 1)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value! Use 0 to disable, 1 to enable.");
 		
 		if(gid == 0)
@@ -556,11 +556,11 @@ CMD:editdoor(playerid, params[])
 	    if(sscanf(string, "i", iconid))
 	    {
 	        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [iconmap] [iconid (0-63)]");
-		} // This check seems redundant with the context
-		if(!(0 <= iconid <= 63)) // This check seems redundant with the context
-		{ // This check seems redundant with the context
+		}
+		if(!(0 <= iconid <= 63))
+		{
 		    return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid map icon..");
-		} // This check seems redundant with the context
+		}
 
 		DoorData[did][dMapIcon] = iconid;
 
@@ -799,7 +799,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				{
 					if(DoorData[did][dFaction] > 0)
 					{
-						if(DoorData[did][dFaction] != AccountData[playerid][pFaction]) // This check seems redundant with the context
+						if(DoorData[did][dFaction] != AccountData[playerid][pFaction])
 							return ShowTDN(playerid, NOTIFICATION_ERROR, "This door is for faction members only.");
 					}
 				

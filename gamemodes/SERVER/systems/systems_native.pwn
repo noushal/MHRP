@@ -458,7 +458,7 @@ ShowKTA(playerid, targetid)
 	PlayerTextDrawShow(targetid, KTAtextdraws[targetid][10]);
 	PlayerTextDrawSetString(targetid, KTAtextdraws[targetid][12], sprintf("%s", AccountData[playerid][pAge]));
 	PlayerTextDrawShow(targetid, KTAtextdraws[targetid][12]);
-	PlayerTextDrawSetString(targetid, KTAtextdraws[targetid][14], sprintf("%s", (AccountData[playerid][pGender] == 2) ? ("Perempuan") : ("Laki-Laki")));
+	PlayerTextDrawSetString(targetid, KTAtextdraws[targetid][14], sprintf("%s", (AccountData[playerid][pGender] == 2) ? ("Female") : ("Male")));
 	PlayerTextDrawShow(targetid, KTAtextdraws[targetid][14]);
 	PlayerTextDrawSetString(targetid, KTAtextdraws[targetid][16], sprintf("%s", AccountData[playerid][pOrigin]));
 	PlayerTextDrawSetPreviewModel(targetid, KTAtextdraws[targetid][17], AccountData[playerid][pSkin]);
@@ -1223,11 +1223,11 @@ GetStaffRank(playerid)
 	
 	if(!strcmp(AccountData[playerid][pUCP], "Agent", true))
 	{
-		format(contnstr, sizeof(contnstr), ""PINK1"Intern Developer");
+		format(contnstr, sizeof(contnstr), ""PINK1"Developer");
 	}
 	else if(!strcmp(AccountData[playerid][pUCP], "Alien", true))
 	{
-		format(contnstr, sizeof(contnstr), ""ORANGE"Founder"); // "Founder" is already in English.
+		format(contnstr, sizeof(contnstr), ""ORANGE"Founder");
 	}
 	else if(!strcmp(AccountData[playerid][pUCP], "Nexuz", true))
 	{
@@ -1540,7 +1540,7 @@ GetFactRank(faction, factionrank)
 				rank = "JENDPOL";
 			}
 		}
-		case 2: //pemerintah
+		case 2: //Government
 		{ // The user is expected to input a name, which is not translatable.
 			if(factionrank == 1)
 			{ // The user is expected to input a name, which is not translatable.
@@ -1642,7 +1642,7 @@ GetFactRank(faction, factionrank)
 			}
 			if(factionrank == 5)
 			{ // The user is expected to input a name, which is not translatable.
-				rank = "Trans CEO";
+				rank = "Transportation CEO";
 			}
 		}
 		case 5:
@@ -1802,7 +1802,7 @@ GetFactionRank(playerid)
 	{
 		if(AccountData[playerid][pFactionRank] == 1)
 		{
-			rank = "Magang";
+			rank = "Trainee";
 		}
 		if(AccountData[playerid][pFactionRank] == 2) // The user is expected to input a number, which is not translatable.
 		{
@@ -1882,7 +1882,7 @@ GetFactionRank(playerid)
 		}
 		if(AccountData[playerid][pFactionRank] == 5) // The user is expected to input a number, which is not translatable.
 		{
-			rank = "Trans CEO"; // This is an acronym, it should not be translated.
+			rank = "Transportation CEO"; // This is an acronym, it should not be translated.
 		}
 	}
 
@@ -2153,7 +2153,7 @@ static const JOBName[15][] = {
 };
 
 new const PlayerLevelName[][] = {
-	"Unknows",
+	"Unknown",
 	""WHITE"Warga Baru",
 	""WHITE"Starty I",
 	""WHITE"Starty II",
@@ -3102,16 +3102,16 @@ RefreshFactionMap(playerid)
 	{
 		if(AccountData[playerid][pFaction] == FACTION_POLICE)
 		{
-			PoliceObject[playerid][0] = CreateCirclePickup(COLOR_CLIENT, 1782.2759,-1779.1848,14.1059, 6, 6, playerid); // Polda Duty
+			PoliceObject[playerid][0] = CreateCirclePickup(COLOR_CLIENT, 1782.2759,-1779.1848,14.1059, 6, 6, playerid); // Regional Police Duty
 			PoliceObject[playerid][8] = CreateCirclePickup(COLOR_CLIENT, 243.8185, 1858.8152, 14.0840, -1, -1, playerid); // Federal Duty
 
 			if(AccountData[playerid][pDutyPD])
 			{
-				PoliceObject[playerid][1] = CreateCirclePickup(COLOR_CLIENT, 1779.1835,-1788.7664,14.1069, 6, 6, playerid); // Desk Polda
+				PoliceObject[playerid][1] = CreateCirclePickup(COLOR_CLIENT, 1779.1835,-1788.7664,14.1069, 6, 6, playerid); // Desk Regional Police
 				PoliceObject[playerid][2] = CreateCirclePickup(COLOR_CLIENT, 1774.3555,-1778.8868,18.9219, 6, 6, playerid); // Locker Gun
 				PoliceObject[playerid][3] = CreateCirclePickup(COLOR_CLIENT, 1776.0189,-1775.7782,18.9219, 6, 6, playerid); // Safe Barang
 				PoliceObject[playerid][4] = CreateCirclePickup(COLOR_CLIENT, 1770.4396,-1775.2961,18.9229, 6, 6, playerid); // Locker Clothes
-				PoliceObject[playerid][5] = CreateCirclePickup(COLOR_CLIENT, 1759.8170,-1785.3849,13.5990, 0, 0, playerid); // Garasi
+				PoliceObject[playerid][5] = CreateCirclePickup(COLOR_CLIENT, 1759.8170,-1785.3849,13.5990, 0, 0, playerid); // Garage
 				PoliceObject[playerid][6] = CreateCirclePickup(COLOR_CLIENT, 1750.6733,-1768.0406,13.6090, 0, 0, playerid); // Impound
 				PoliceObject[playerid][7] = CreateCirclePickup(COLOR_CLIENT, 1776.3218,-1777.3641,24.6028, 0, 0, playerid); // helipad
 				PoliceObject[playerid][9] = CreateCirclePickup(COLOR_CLIENT, 248.4755, 1859.1525, 14.0840, -1, -1, playerid);
@@ -3128,7 +3128,7 @@ RefreshFactionMap(playerid)
 				PemerObject[playerid][1] = CreateCirclePickup(0xC855E8E0, 1398.7368,3441.1350,221.8984, -1, -1, playerid); // Locker
 				PemerObject[playerid][2] = CreateCirclePickup(0xC855E8E0, 1398.3098,3437.7278,221.8984, -1, -1, playerid); // Safe
 				PemerObject[playerid][3] = CreateCirclePickup(0xC855E8E0, 1391.3766,3430.5327,221.8984, -1, -1, playerid); // Desk
-				PemerObject[playerid][4] = CreateCirclePickup(0xC855E8E0, 1499.1049,-1755.0933,13.5925, -1, -1, playerid); // Garasi
+				PemerObject[playerid][4] = CreateCirclePickup(0xC855E8E0, 1499.1049,-1755.0933,13.5925, -1, -1, playerid); // Garage
 			}
 		}
 		if(AccountData[playerid][pFaction] == FACTION_EMS)
@@ -3178,7 +3178,7 @@ RefreshFactionMap(playerid)
 			if(AccountData[playerid][pDutyPedagang])
 			{
 				Pedagang_Objects[playerid][2] = CreateCirclePickup(0xFFCC0033, 519.5314, -1818.5277, 6.6212, -1, -1, playerid); // Locker
-				Pedagang_Objects[playerid][3] = CreateCirclePickup(0xFFCC0033, 564.4105, -1765.8428, 5.8098, -1, -1, playerid); // Garasi
+				Pedagang_Objects[playerid][3] = CreateCirclePickup(0xFFCC0033, 564.4105, -1765.8428, 5.8098, -1, -1, playerid); // Garage
 				Pedagang_Objects[playerid][4] = CreateCirclePickup(0xFFCC0033, 558.9795, -1821.7777, 6.9225, -1, -1, playerid); // Masak
 				Pedagang_Objects[playerid][5] = CreateCirclePickup(0xFFCC0033, 556.8260, -1819.4840, 6.9225, -1, -1, playerid); // Kulkas
 				
@@ -3263,7 +3263,7 @@ ShowKTPTD(playerid)
 	PlayerTextDrawSetString(playerid, ktpTextdraws[playerid][12], frmxt);
 	PlayerTextDrawShow(playerid, ktpTextdraws[playerid][12]);
 
-	format(frmxt, sizeof(frmxt), "%s", (AccountData[playerid][pGender] == 2) ? ("Perempuan") : ("Laki-Laki"));
+	format(frmxt, sizeof(frmxt), "%s", (AccountData[playerid][pGender] == 2) ? ("Female") : ("Male"));
 	PlayerTextDrawSetString(playerid, ktpTextdraws[playerid][14], frmxt);
 	PlayerTextDrawShow(playerid, ktpTextdraws[playerid][14]);
 	 // The user is expected to input a name, which is not translatable.
@@ -3801,7 +3801,7 @@ TerminateConnection(playerid)
 	{
 		if(AccountData[i][pAdmin] > 0 || AccountData[i][pTheStars] > 0)
 		{
-			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] Has left the cityMallu Hub Roleplay", AccountData[playerid][pAdminname], playerid);
+			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] Has left the city Mallu Hub Roleplay", AccountData[playerid][pAdminname], playerid);
 		}
 	} // The user is expected to input a name, which is not translatable.
 
@@ -4344,18 +4344,18 @@ ReturnDate(timestamp)
 	static monthname[15];
 	switch (month) // The user is expected to input a month, which is not translatable.
 	{
-	    case 1: monthname = "Januari";
-	    case 2: monthname = "Februari";
-	    case 3: monthname = "Maret";
+	    case 1: monthname = "January";
+	    case 2: monthname = "February";
+	    case 3: monthname = "March";
 	    case 4: monthname = "April";
-	    case 5: monthname = "Mei";
-	    case 6: monthname = "Juni";
-	    case 7: monthname = "Juli";
-	    case 8: monthname = "Agustus";
+	    case 5: monthname = "May";
+	    case 6: monthname = "June";
+	    case 7: monthname = "July";
+	    case 8: monthname = "August";
 	    case 9: monthname = "September";
-	    case 10: monthname = "Oktober";
+	    case 10: monthname = "October";
 	    case 11: monthname = "November";
-	    case 12: monthname = "Desember";
+	    case 12: monthname = "December";
 	}
 
 	new date[30];
@@ -4372,18 +4372,18 @@ ReturnDateNoTime(timestamp)
 	static monthname[15];
 	switch (month) // The user is expected to input a month, which is not translatable.
 	{
-	    case 1: monthname = "Januari";
-	    case 2: monthname = "Februari";
-	    case 3: monthname = "Maret";
+	    case 1: monthname = "January";
+	    case 2: monthname = "February";
+	    case 3: monthname = "March";
 	    case 4: monthname = "April";
-	    case 5: monthname = "Mei";
-	    case 6: monthname = "Juni";
-	    case 7: monthname = "Juli";
-	    case 8: monthname = "Agustus";
+	    case 5: monthname = "May";
+	    case 6: monthname = "June";
+	    case 7: monthname = "July";
+	    case 8: monthname = "August";
 	    case 9: monthname = "September";
-	    case 10: monthname = "Oktober";
+	    case 10: monthname = "October";
 	    case 11: monthname = "November";
-	    case 12: monthname = "Desember";
+	    case 12: monthname = "December";
 	}
 
 	new date[30];
@@ -5675,7 +5675,7 @@ RemainingTimelapse(time)
     new minutes = (currentTime % 3600) / 60;
 
 	new shstr[258];
-	format(shstr, sizeof(shstr), "%d Hari %d Hour %d Minutes", days, hours, minutes);
+	format(shstr, sizeof(shstr), "%d Day %d Hour %d Minutes", days, hours, minutes);
 	return shstr;
 } // The user is expected to input a time, which is not translatable.
 /*

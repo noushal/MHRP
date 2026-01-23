@@ -427,7 +427,7 @@ VRRP::TakeBatu(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -561,7 +561,7 @@ VRRP::TakeBatu2(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -681,7 +681,7 @@ VRRP::TakeBatu3(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -829,7 +829,7 @@ VRRP::TakeBatu4(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -977,7 +977,7 @@ VRRP::TakeBatu5(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -1111,7 +1111,7 @@ VRRP::TakeBatu6(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -1245,7 +1245,7 @@ VRRP::TakeBatu7(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -1379,7 +1379,7 @@ VRRP::TakeBatu8(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -1513,7 +1513,7 @@ VRRP::TakeBatu9(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);
@@ -1647,7 +1647,7 @@ VRRP::TakeBatu10(playerid)
 		return 0;
 	}
 
-	if(Inventory_Count(playerid, "Batu Kotor") >= 25)
+	if(Inventory_Count(playerid, "Dirty Stone") >= 25)
 	{
 		ShowTDN(playerid, NOTIFICATION_ERROR, "Dirty Stone has reached the maximum limit! (Max: 25)");
 		KillTimer(pTakeBatuTimer[playerid]);

@@ -25,13 +25,13 @@ CMD:fhelp(playerid, params[])
 			/giveplate\tInstall a vehicle license plate\n\
 			"GRAY"/blacklist\t"GRAY"Blacklist a player from agency services", "Close", "");
 		}
-		case 2: // Pemerintah
+		case 2: // Government
 		{
 			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Commands",
 			"Command\tDescription\n\
-			/ubahnamaktp\tChange someone's ID card name\n\
+			/changenameid\tChange someone's ID card name\n\
 			"GRAY"/makehuntlic\t"GRAY"Create a hunting license for someone\n\
-			/makektp\tCreate an ID card for someone\n\
+			/makeidcard\tCreate an ID card for someone\n\
 			"GRAY"/takektp\t"GRAY"Forcibly take someone's ID card\n\
 			/blacklist\tBlacklist a player from agency services", "Close", "");
 		}
@@ -44,11 +44,11 @@ CMD:fhelp(playerid, params[])
 			/togsiren\tTo turn on the siren on an EMS vehicle\n\
 			"GRAY"/blacklist\t"GRAY"Blacklist a player from agency services", "Close", "");
 		}
-		case 4: // Trans
+		case 4: // Transportation
 		{
 			ShowTDN(playerid, NOTIFICATION_INFO, "No commands available yet.");
 		}
-		case 5: // Bengkel
+		case 5: // Workshop
 		{
 			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Commands",
 			"Command\tDescription\n\
@@ -58,7 +58,7 @@ CMD:fhelp(playerid, params[])
 			"GRAY"/untow\t"GRAY"Release a towed vehicle\n\
 			/blacklist\tBlacklist a player from agency services", "Close", "");
 		}
-		case 6: // Pedagang
+		case 6: // Merchant
 		{
 			ShowTDN(playerid, NOTIFICATION_INFO, "No commands available yet.");
 		}
@@ -301,7 +301,7 @@ CMD:trace(playerid, params[])
 // 	if(!IsPlayerConnected(playerid)) return 1;
 
 // 	if(AccountData[playerid][pTraceTime] > gettime())
-// 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Anda sudah melakukan pelacakan, tunggu %d detik untuk melacak Back", AccountData[playerid][pTraceTime] - gettime()));
+// 		return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Anda sudah melakukan pelacakan, tunggu %d detik None melacak Back", AccountData[playerid][pTraceTime] - gettime()));
 
 // 	if(GetPlayerFaction(playerid) != FACTION_POLICE)
 // 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Police!");
@@ -494,7 +494,7 @@ CMD:makeskck(playerid, params[])
 	format(AccountData[otherid][pSKCKReason], 128, reason);
 	format(AccountData[otherid][pSKCKRankPol], 128, GetFactionRank(playerid));
 	AccountData[otherid][pSKCK] = 1;
-	AccountData[otherid][pSKCKTime] = gettime() + (3600 * 24 * 5); // 5 Hari
+	AccountData[otherid][pSKCKTime] = gettime() + (3600 * 24 * 5); // 5 Day
 
 	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully created a Police Clearance Certificate for %s", GetRPName(otherid)));
 	ShowTDN(otherid, NOTIFICATION_INFO, sprintf("%s created a Police Clearance Certificate for you", GetRPName(otherid)));
@@ -662,13 +662,13 @@ CMD:fa(playerid, params[])
 	if(AccountData[playerid][pFaction] == FACTION_POLICE)
 	{
 		static lstr[1024];
-		format(lstr, sizeof(lstr), "{201ee5}POLDA | %s: "WHITE"%s", ReturnName(playerid), params);
+		format(lstr, sizeof(lstr), "{201ee5}Regional Police | %s: "WHITE"%s", ReturnName(playerid), params);
 		SendClientMessageToAllEx(-1, lstr);
 	}
 	if(AccountData[playerid][pFaction] == FACTION_GOVERNMENT)
 	{
 		static lstr[1024];
-		format(lstr, sizeof(lstr), "{1cecca}PEMERINTAH | %s: "WHITE"%s", ReturnName(playerid), params);
+		format(lstr, sizeof(lstr), "{1cecca}Government | %s: "WHITE"%s", ReturnName(playerid), params);
 		SendClientMessageToAllEx(-1, lstr);
 	}
 	if(AccountData[playerid][pFaction] == FACTION_EMS)
@@ -680,13 +680,13 @@ CMD:fa(playerid, params[])
 	if(AccountData[playerid][pFaction] == FACTION_TRANSPORT)
 	{
 		static lstr[1024];
-		format(lstr, sizeof(lstr), ""YELLOW"TRANS | %s: "WHITE"%s", ReturnName(playerid), params);
+		format(lstr, sizeof(lstr), ""YELLOW"Transportation | %s: "WHITE"%s", ReturnName(playerid), params);
 		SendClientMessageToAllEx(-1, lstr);
 	}
 	if(AccountData[playerid][pFaction] == FACTION_MECHANIC)
 	{
 		static lstr[1024];
-		format(lstr, sizeof(lstr), "{f20f7e}BENGKEL | %s: "WHITE"%s", ReturnName(playerid), params);
+		format(lstr, sizeof(lstr), "{f20f7e}Workshop | %s: "WHITE"%s", ReturnName(playerid), params);
 		SendClientMessageToAllEx(-1, lstr);
 	}
 	if(AccountData[playerid][pFaction] == FACTION_MERCHANT)

@@ -717,7 +717,7 @@ CMD:takekit(playerid, params[])
     
     static Float:x, Float:y, Float:z;
     GetVehiclePos(PlayerElectricJob[playerid][ElectricVehicle], x, y, z);
-    if(!IsPlayerInRangeOfPoint(playerid, 3.0, x, y, z)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus berada di Vehicle job anda!");
+    if(!IsPlayerInRangeOfPoint(playerid, 3.0, x, y, z)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be in your job vehicle!");
 
     SetPlayerAttachedObject(playerid, JOB_SLOT, 19921, 6,  0.000000, 0.000000, 0.000000,  87.199996, -0.099994, -86.900009,  1.000000, 1.000000, 1.000000); // 
     SetPVarInt(playerid, "IsPlayerHaveKit", 1);    
@@ -738,7 +738,7 @@ CMD:group(playerid, params[])
     if(!strcmp(type, "accept", true))
     {
         new groupid = GetPVarInt(playerid, "ElectricInviteID");
-        if(PlayerElectricJob[playerid][ElectricWithPlayerID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda sudah bergabung dalam group orang lain sebelumnya!");
+        if(PlayerElectricJob[playerid][ElectricWithPlayerID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already joined another person’s group!");
         
         foreach(new i : Player) if (IsPlayerConnected(i)) 
         {

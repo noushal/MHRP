@@ -5,7 +5,7 @@ new tmpobjid, object_world = -1, object_int = -1;
 
 public OnFilterScriptInit()
 {
-  //basket_idlewood
+  //Basketball_idlewood
   tmpobjid = CreateDynamicObject(19869, 1951.530151, -1990.721801, 12.546875, 0.000000, 0.000000, 90.000000, -1, -1, -1, 200.00, 300.00);
   tmpobjid = CreateDynamicObject(19869, 1951.530151, -1985.552001, 12.546875, 0.000000, 0.000000, 90.000000, -1, -1, -1, 200.00, 300.00);
   tmpobjid = CreateDynamicObject(2930, 1951.550048, -1982.835205, 15.176874, 0.000000, 0.000000, 86.700019, -1, -1, -1, 200.00, 300.00);
@@ -166,7 +166,7 @@ public OnFilterScriptInit()
   tmpobjid = CreateDynamicObject(19933, 1862.627685, -1776.283813, 12.292569, 0.000022, 270.000000, -90.000076, -1, -1, -1, 200.00, 300.00);
   SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
   tmpobjid = CreateDynamicObject(19379, 1890.927124, -1807.884399, 12.522572, 0.000000, 90.000000, -9.299999, -1, -1, -1, 200.00, 300.00);
-  SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+  SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
   tmpobjid = CreateDynamicObject(1483, 1897.425415, -1788.848022, 15.042578, 0.000000, 0.000000, 90.000000, -1, -1, -1, 200.00, 300.00);
   SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
   tmpobjid = CreateDynamicObject(1483, 1875.274658, -1788.848022, 15.042578, 0.000000, 0.000000, 90.000000, -1, -1, -1, 200.00, 300.00);

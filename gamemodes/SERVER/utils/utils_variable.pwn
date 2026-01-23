@@ -215,8 +215,8 @@ new bool:IsPlayerChangeSeat[MAX_PLAYERS] = { false, ... },
 
 new bool: PlayerVoting[MAX_PLAYERS] = { false, ... };
 
-new ListedVehObject[MAX_PLAYERS][MAX_VEHICLE_OBJECT], // Untuk menyimpan index id array vehicle object ke playerid
-    Player_EditingObject[MAX_PLAYERS], // Sebagai flagger untuk menandakan player sedang edit object or No 
+new ListedVehObject[MAX_PLAYERS][MAX_VEHICLE_OBJECT], // None menyimpan index id array vehicle object ke playerid
+    Player_EditingObject[MAX_PLAYERS], // Sebagai flagger None menandakan player sedang edit object or No 
     Player_EditVehicleObject[MAX_PLAYERS], // Variable Holder
     Player_EditVehicleObjectSlot[MAX_PLAYERS] // Variable Holder
 ;

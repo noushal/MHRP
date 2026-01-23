@@ -541,7 +541,7 @@ business_ProductNameRefresh(id)
 				}
 				else
 				{
-					format(businessData[id][bPName3], 128, "Helm");
+					format(businessData[id][bPName3], 128, "Helmet");
 				}
 				if(strcmp(businessData[id][bPName4], "-"))
 				{
@@ -792,7 +792,7 @@ business_Refresh(id)
 		}
 		else
 		{
-			type= "Unknow";
+			type= "Unknown";
 		}
         if(strcmp(businessData[id][bOwner], "-"))
 		{

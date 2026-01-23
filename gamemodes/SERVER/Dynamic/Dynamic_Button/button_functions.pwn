@@ -201,7 +201,7 @@ CMD:editbutton(playerid, params[])
     {
         new fid;
         
-        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [faction] [faction id] (1.POLDA, 2.Pemerintah, 3.EMS, 4.NOTHING, 5.Bengkel, 6.Pedagang, 7.Gojek)");
+        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [faction] [faction id] (1.Regional Police, 2.Government, 3.EMS, 4.NOTHING, 5.Workshop, 6.Merchant, 7.Rider)");
         
         if(fid < 0 || fid > 7) return Error(playerid, "Invalid Faction ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Faction ID!");
 
@@ -213,7 +213,7 @@ CMD:editbutton(playerid, params[])
     {
         new fid;
         
-        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [faction] [faction id] (1.POLDA, 2.Pemerintah, 3.EMS, 4.NOTHING, 5.Bengkel, 6.Pedagang, 7.Gojek)");
+        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [faction] [faction id] (1.Regional Police, 2.Government, 3.EMS, 4.NOTHING, 5.Workshop, 6.Merchant, 7.Rider)");
         
         if(fid < 0 || fid > 7) return Error(playerid, "Invalid Faction ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Faction ID!");
 
@@ -225,7 +225,7 @@ CMD:editbutton(playerid, params[])
     {
         new fid;
         
-        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [family] [family id] (Use: -1 untuk None)");
+        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [family] [family id] (Use: -1 None)");
         
         if(fid < -1) return Error(playerid, "Invalid Family ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family ID!");
 
@@ -236,7 +236,7 @@ CMD:editbutton(playerid, params[])
     else if(!strcmp(type, "owner", true))
     {
         new otherid;
-        if(sscanf(string, "u", otherid)) return Syntax(playerid, "/editbutton [id] [owner] [name/playerid] (Use: -1 untuk none)");
+        if(sscanf(string, "u", otherid)) return Syntax(playerid, "/editbutton [id] [owner] [name/playerid] (Use: -1 None)");
         if(!IsPlayerConnected(otherid)) return Error(playerid, "That player is not connected to the server!");
 
         ButtonData[id][bOwnerID] = AccountData[otherid][pID];
@@ -339,12 +339,12 @@ public PressButon(playerid, buttonid)
     if(ButtonData[buttonid][bFactionID] > FACTION_NONE || ButtonData[buttonid][bFaction2ID] > FACTION_NONE)
     {
         if(ButtonData[buttonid][bFactionID] != AccountData[playerid][pFaction] && ButtonData[buttonid][bFaction2ID] != AccountData[playerid][pFaction])
-            return Error(playerid, "This door is for members of a specific Faction only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus anggota salah satu Faction!");
+            return Error(playerid, "This door is for members of a specific Faction only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus Member salah satu Faction!");
     }
     if(ButtonData[buttonid][bFamilyID] > -1)
     {
         if(ButtonData[buttonid][bFamilyID] != AccountData[playerid][pFamily])
-            return Error(playerid, "This door is for members of a specific Family only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus anggota salah satu Families!");
+            return Error(playerid, "This door is for members of a specific Family only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus Member salah satu Families!");
     }
     if(ButtonData[buttonid][bOwnerID] > -1)
     {

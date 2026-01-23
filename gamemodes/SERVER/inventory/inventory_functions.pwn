@@ -51,7 +51,7 @@ new const g_aInventoryItems[][e_InventoryItems] =
 	{"Live Chicken", 16776},
 	{"Packaged Chicken", 2768},
     {"Food Waste", 2840},
-    {"Kevlar", 19515},
+    {"Vest", 19515},
     {"Bottle", 19570},
     {"Petrol", 19621},
     {"Pure Oil", 3632},
@@ -75,17 +75,17 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Spicy Porridge", 19568},
     {"Apple Juice", 19564},
     {"Boombox", 2103},
-    {"Kebab A5", 2769},
-    {"Choco Matcha", 1667},
+    {"Kebab", 2769},
+    {"Choco Drink", 1667},
     {"Meatball", 19567},
     {"Orange Tea", 19563},
-    {"Pure Milk", 19570},
+    {"Raw Milk", 19570},
     {"Processed Milk", 19570},
     {"Fresh Milk", 19569},
     {"Chili", 2253},
-    {"Paddy", 804},
+    {"Rice", 804},
     {"Sugarcane", 806},
-    {"Crystal Salt", 1611},
+    {"SaltCrystal", 1611},
     {"Sugar", 1575},
     {"Rice", 2060},
     {"Chili Sauce", 11722},
@@ -106,7 +106,7 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Metal Plate", 3117},
     {"Lighter", 19998},
     {"Chili Seed", 2663},
-    {"Paddy Seed", 2663},
+    {"Rice Seed", 2663},
     {"Sugarcane Seed", 2663},
     {"Firecracker", 3790},
     {"KTA", 1581},
@@ -344,7 +344,7 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.005;
             }
-            else if(!strcmp(item, "Kevlar"))
+            else if(!strcmp(item, "Vest"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.90;
             }
@@ -436,7 +436,7 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.20;
             }
-            else if(!strcmp(item, "Kebab A5"))
+            else if(!strcmp(item, "Kebab"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
@@ -444,7 +444,7 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
-            else if(!strcmp(item, "Choco Matcha"))
+            else if(!strcmp(item, "Choco Drink"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
@@ -452,7 +452,7 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
-            else if(!strcmp(item, "Pure Milk"))
+            else if(!strcmp(item, "Raw Milk"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.02;
             }
@@ -468,11 +468,11 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
-            else if(!strcmp(item, "Paddy"))
+            else if(!strcmp(item, "Rice"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.01;
             }
-            else if(!strcmp(item, "Crystal Salt"))
+            else if(!strcmp(item, "SaltCrystal"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.006;
             }
@@ -560,7 +560,7 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.015;
             }
-            else if(!strcmp(item, "Paddy Seed"))
+            else if(!strcmp(item, "Rice Seed"))
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.015;
             }
@@ -753,7 +753,7 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.005;
     }
-    else if(!strcmp(item, "Kevlar"))
+    else if(!strcmp(item, "Vest"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.90;
     }
@@ -845,7 +845,7 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.20;
     }
-    else if(!strcmp(item, "Kebab A5"))
+    else if(!strcmp(item, "Kebab"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
@@ -853,7 +853,7 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
-    else if(!strcmp(item, "Choco Matcha"))
+    else if(!strcmp(item, "Choco Drink"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
@@ -861,7 +861,7 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
-    else if(!strcmp(item, "Pure Milk"))
+    else if(!strcmp(item, "Raw Milk"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.02;
     }
@@ -877,11 +877,11 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
-    else if(!strcmp(item, "Paddy"))
+    else if(!strcmp(item, "Rice"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.01;
     }
-    else if(!strcmp(item, "Crystal Salt"))
+    else if(!strcmp(item, "SaltCrystal"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.006;
     }
@@ -969,7 +969,7 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     {
         AccountData[playerid][pBeratItem] += quantity*0.015;
     }
-    else if(!strcmp(item, "Paddy Seed"))
+    else if(!strcmp(item, "Rice Seed"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.015;
     }
@@ -1070,7 +1070,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Kopi Kenangan"))
+        else if(!strcmp(item, "Coffee"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1174,7 +1174,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.005;
         }
-        else if(!strcmp(item, "Kevlar"))
+        else if(!strcmp(item, "Vest"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.90;
         }
@@ -1270,7 +1270,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.20;
         }
-        else if(!strcmp(item, "Kebab A5"))
+        else if(!strcmp(item, "Kebab"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1278,7 +1278,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Choco Matcha"))
+        else if(!strcmp(item, "Choco Drink"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
@@ -1286,7 +1286,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Pure Milk"))
+        else if(!strcmp(item, "Raw Milk"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.02;
         }
@@ -1302,11 +1302,11 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Paddy"))
+        else if(!strcmp(item, "Rice"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.01;
         }
-        else if(!strcmp(item, "Crystal Salt"))
+        else if(!strcmp(item, "SaltCrystal"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.006;
         }
@@ -1394,7 +1394,7 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.015;
         }
-        else if(!strcmp(item, "Paddy Seed"))
+        else if(!strcmp(item, "Rice Seed"))
         {
             AccountData[playerid][pBeratItem] += quantity*0.015;
         }
@@ -1446,7 +1446,7 @@ public OpenInventory(playerid)
         shstr[255],
         count = 0;
     
-    strcat(shstr, "Item Name\tamount\tBerat (-)\n");
+    strcat(shstr, "Item Name\tamount\tWeight (-)\n");
     for (new i = 0; i < MAX_INVENTORY; i ++) if (InventoryData[playerid][i][invExists])
     {
         strunpack(itemname, InventoryData[playerid][i][invItem]);
@@ -1459,7 +1459,7 @@ public OpenInventory(playerid)
         ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Inventory", shstr, "Select", "Cancel");
         return 1;
     }
-    ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki item apapun di inventory!");
+    ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have any items in your inventory!");
     return 1;
 }
 
@@ -1566,7 +1566,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         ShowProgressBar(playerid);
         Inventory_Close(playerid);
     }
-    else if(!strcmp(itemname, "Paddy Seed", true))
+    else if(!strcmp(itemname, "Rice Seed", true))
     {
         new wid = Weed_Nearest(playerid);
         new type = 1;
@@ -1577,9 +1577,9 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         if(wid != -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Too close to other plants!");        
         if(Weed_Count() >= MAX_WEED) return ShowTDN(playerid, NOTIFICATION_ERROR, "The field has reached the maximum plant limit! (M: 1000)");
         
-        Inventory_Remove(playerid, "Paddy Seed");
+        Inventory_Remove(playerid, "Rice Seed");
         SetTimerEx("PlantWeed", 3000, false, "dd", playerid, type);
-        SendRPMeAboveHead(playerid, "plants paddy seeds", X11_PLUM1);
+        SendRPMeAboveHead(playerid, "plants Rice seeds", X11_PLUM1);
         ApplyAnimation(playerid, "BOMBER", "BOM_Plant_Loop", 4.1, 1, 0, 0, 1, 0, 1);
         Inventory_Close(playerid);
     }
@@ -1598,7 +1598,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         
         Inventory_Remove(playerid, "Sugarcane Seed");
         SetTimerEx("PlantWeed", 3000, false, "dd", playerid, type);
-        SendRPMeAboveHead(playerid, "plants sugarcane seeds", X11_PLUM1);
+        SendRPMeAboveHead(playerid, "plants SugarcaneSeeds", X11_PLUM1);
         ApplyAnimation(playerid, "BOMBER", "BOM_Plant_Loop", 4.1, 1, 0, 0, 1, 0, 1);
         Inventory_Close(playerid);
     }
@@ -1635,7 +1635,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         Inventory_Close(playerid);
         ShowingSmartphone(playerid);
     }
-    else if(!strcmp(itemname, "Senter", true))
+    else if(!strcmp(itemname, "Flashlight", true))
     {
         if (IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be outside a vehicle!");
         
@@ -1885,20 +1885,20 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         ShowProgressBar(playerid);
         Inventory_Close(playerid);
     }
-    else if(!strcmp(itemname, "Choco Matcha", true))
+    else if(!strcmp(itemname, "Choco Drink", true))
     {
         if(AccountData[playerid][pThirst] >= 95) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't need it right now!");
         if(Inventory_Count(playerid, "Food Waste") >= 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Throw away your trash first!");
 
         AccountData[playerid][pThirst] += 20;
-        Inventory_Remove(playerid, "Choco Matcha");
+        Inventory_Remove(playerid, "Choco Drink");
         Inventory_Add(playerid, "Food Waste", 2840);
-        ShowItemBox(playerid, "Removed 1x", "Choco Matcha", 1667);
+        ShowItemBox(playerid, "Removed 1x", "Choco Drink", 1667);
         ShowItemBox(playerid, "Received 1x", "Food Waste", 2840);
 
         ApplyAnimationEx(playerid, "FOOD", "EAT_Burger", 4.1, 0, 0, 0, 0, 0, 1);
         SetPlayerAttachedObject(playerid, 9, 1667, 6, 0.038, 0.014, 0.031, 0.000, 0.000, 0.000, 1.000, 1.000, 1.000);
-        SendRPMeAboveHead(playerid, "takes choco matcha and drinks it", X11_PLUM1);
+        SendRPMeAboveHead(playerid, "takes Choco Drink and drinks it", X11_PLUM1);
 
         AccountData[playerid][ActivityTime] = 1;
         pUseItemTimer[playerid] = SetTimerEx("EatingProgress", 1000, true, "d", playerid);
@@ -1933,14 +1933,14 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         if(Inventory_Count(playerid, "Food Waste") >= 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Throw away your trash first!");
 
         AccountData[playerid][pHunger] += 20;
-        Inventory_Remove(playerid, "Kebab A5");
+        Inventory_Remove(playerid, "Kebab");
         Inventory_Add(playerid, "Food Waste", 2840);
-        ShowItemBox(playerid, "Removed 1x", "Kebab A5", 2769);
+        ShowItemBox(playerid, "Removed 1x", "Kebab", 2769);
         ShowItemBox(playerid, "Received 1x", "Food Waste", 2840);
 
         ApplyAnimationEx(playerid, "FOOD", "EAT_Burger", 4.1, 0, 0, 0, 0, 0, 1);
         SetPlayerAttachedObject(playerid, 9, 2769, 6, 0.038, 0.014, 0.031, 0.000, 0.000, 0.000, 1.000, 1.000, 1.000);
-        SendRPMeAboveHead(playerid, "takes a kebab A5 and eats it", X11_PLUM1);
+        SendRPMeAboveHead(playerid, "takes a Kebab and eats it", X11_PLUM1);
 
         AccountData[playerid][ActivityTime] = 1;
         pUseItemTimer[playerid] = SetTimerEx("EatingProgress", 1000, true, "d", playerid);
@@ -2031,28 +2031,28 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         ShowItemBox(playerid, "Removed 1x", "Uranium", 2958);
         Inventory_Close(playerid);
     }
-    else if(!strcmp(itemname, "Kevlar", true))
+    else if(!strcmp(itemname, "Vest", true))
     {
         if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are doing something, please wait!");
         new Float:AM;
         GetPlayerArmour(playerid, AM);
-        if(AM >= 95) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your Kevlar is still at 95%, you can't use it again!");
+        if(AM >= 95) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your Vest is still at 95%, you can't use it again!");
 
         pUseItemTimer[playerid] = SetTimerEx("UseKevlar", 1000, true, "i", playerid);
-        PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "USING KEVLAR");
+        PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "USING Vest");
         ShowProgressBar(playerid);
         
         AccountData[playerid][ActivityTime] = 1;
         ApplyAnimationEx(playerid, "COP_AMBIENT", "Copbrowse_loop", 4.1, 1, 0, 0, 0, 0, 1);
-        SendRPMeAboveHead(playerid, "takes Kevlar and uses it", X11_PLUM1);
-        ShowItemBox(playerid, "Removed 1x", "Kevlar", 19515);
+        SendRPMeAboveHead(playerid, "takes Vest and uses it", X11_PLUM1);
+        ShowItemBox(playerid, "Removed 1x", "Vest", 19515);
         Inventory_Close(playerid);
     }
     else if(!strcmp(itemname, "Vape", true))
 	{
-		if(AccountData[playerid][pIsSmoking]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang merokok. Selesaikanlah or Use '/stopsmoke' untuk berhenti!");
-		//if(AccountData[playerid][pEatingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang makan. Selesaikanlah or Use '/stopeating' untuk berhenti!");
-	//	if(AccountData[playerid][pDrinkingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang minum. Selesaikanlah or Use '/stopdrinking' untuk berhenti!");
+		if(AccountData[playerid][pIsSmoking]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently smoking. Please finish it or use /stopsmoke to stop!");
+		//if(AccountData[playerid][pEatingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang makan. Selesaikanlah or Use '/stopeating' None berhenti!");
+	//	if(AccountData[playerid][pDrinkingStep] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda saat ini sedang minum. Selesaikanlah or Use '/stopdrinking' None berhenti!");
 
 		if(AccountData[playerid][pVip] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 		
@@ -2090,7 +2090,7 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         if(DestroyDynamic3DTextLabel(RefillLabel[playerid]))
             RefillLabel[playerid] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
 
-        RefillLabel[playerid] = CreateDynamic3DTextLabel("Tekan "GREEN"[Y]"WHITE" Mengisi BBM", -1, 0.0, 0.0, 1.1, 5.0, INVALID_PLAYER_ID, vehid, 1);
+        RefillLabel[playerid] = CreateDynamic3DTextLabel("Press "GREEN"[Y]"WHITE" to refuel", -1, 0.0, 0.0, 1.1, 5.0, INVALID_PLAYER_ID, vehid, 1);
         AccountData[playerid][pJerigenUse] = true;
         AccountData[playerid][pTempVehID] = vehid;
 
@@ -2616,7 +2616,7 @@ public EatingProgress(playerid)
         StopLoopingAnim(playerid);
         ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, 0, 0, 0, 0, 0, 1);
 		RemovePlayerAttachedObject(playerid, 9);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat melakukannya saat ini!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot do that right now!");
         return 0;
     }
     if(AccountData[playerid][ActivityTime] >= 3)
@@ -2744,7 +2744,7 @@ public UsingToolkit(playerid, vehicleid)
 
     if(vehicleid == INVALID_VEHICLE_ID)
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Anda telalu jauh dari Vehicle!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You are too far from the vehicle!");
         KillTimer(pUseItemTimer[playerid]);
         pUseItemTimer[playerid] = -1;
         AccountData[playerid][ActivityTime] = 0;
@@ -2845,8 +2845,8 @@ public UseKevlar(playerid)
             Armour = 99.0;
         }
         SetPlayerArmourEx(playerid, Armour);
-		Inventory_Remove(playerid, "Kevlar");
-        ShowItemBox(playerid, "Removed 1x", "Kevlar", 19515);
+		Inventory_Remove(playerid, "Vest");
+        ShowItemBox(playerid, "Removed 1x", "Vest", 19515);
 	}
 	else
 	{

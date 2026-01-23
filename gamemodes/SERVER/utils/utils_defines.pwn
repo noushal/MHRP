@@ -123,7 +123,7 @@ const BAN_MASK = (-1 << (32 - (/*this is the CIDR ip detection range [def: 26]*/
 #define BODY_PART_LEFT_LEG              (8)
 #define BODY_PART_HEAD                  (9)
 
-/* Weed Stuufs */
+/* Cannabis Stuufs */
 #define MAX_WEED                        1000
 #define JOB_SLOT                    (4)
 

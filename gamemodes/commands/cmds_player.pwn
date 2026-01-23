@@ -286,7 +286,7 @@ CMD:netstats(playerid, params[])
 	return 1;
 }
  
-alias:dokterlokal("medis")
+alias:dokterlokal("medical")
 CMD:dokterlokal(playerid, params[])
 {
     if (!AccountData[playerid][pInjured])
@@ -407,7 +407,7 @@ CMD:cl(playerid, params[])
 		return 1;
 	}
 
-	// Untuk mengecek apakah operator valid
+	// None mengecek apakah operator valid
 	if(!strcmp(option, "*", true)) // perkalian
 	{
 		result = angka1 * angka2;
@@ -598,7 +598,7 @@ CMD:mprice(playerid, params[])
 	return 1;
 }
 
-CMD:cmusik(playerid, params[])
+CMD:cMusic(playerid, params[])
 {
 	if(AccountData[playerid][pVip] == 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");
 	new vehicleid = GetPlayerVehicleID(playerid);
@@ -732,17 +732,17 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/911 [message]");
 
 	if(AccountData[playerid][pHotlineTime] >= gettime()){
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline ke factions Back", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik None mengirim hotline ke factions Back", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 	foreach(new i : Player) {
 		if(AccountData[i][pFaction] == 1 && AccountData[i][pDutyPD]) {
-			SendClientMessageEx(i, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Telpon: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
+			SendClientMessageEx(i, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Call: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
 			SendClientMessageEx(i, -1, ""WHITE"-> %s", params);
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Telpon: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""GRAY"[911] "WHITE"Laporan Dari %s (%d) // Lokasi: %s // No Call: %s", GetRPName(playerid), playerid, GetLocation(x, y, z), AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada Police!");
 	return 1;
@@ -754,18 +754,18 @@ CMD:ems(playerid, params[])
 	
 	if(AccountData[playerid][pHotlineTime] >= gettime())
 	{
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions Back!", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Please wait %d seconds before sending another hotline message to factions!", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 
 	foreach(new i : Player) {
 		if(AccountData[i][pFaction] == 3 && AccountData[i][pDutyEms]) {
-			SendClientMessageEx(i, -1, ""C_DOKTER"[EMS CALL CENTER]"WHITE" Laporan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+			SendClientMessageEx(i, -1, ""C_DOKTER"[EMS CALL CENTER]"WHITE" Laporan Dari %s (%d) // No Call: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 			SendClientMessageEx(i, -1, ""WHITE"-> %s", params);
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""C_DOKTER"[EMS CALL CENTER]"WHITE" Laporan Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""C_DOKTER"[EMS CALL CENTER]"WHITE" Laporan Dari %s (%d) // No Call: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada EMS!");
 	return 1;
@@ -789,7 +789,7 @@ CMD:rst(playerid, params[])
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""C_PEDAGANG"[RESTO CALL CENTER]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""C_PEDAGANG"[RESTO CALL CENTER]"WHITE" Message Dari %s (%d) // No Call: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
 	ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully sent a message to RESTO!");
 	return 1;
@@ -824,20 +824,20 @@ CMD:mek(playerid, params[])
 
 	if(AccountData[playerid][pHotlineTime] >= gettime())
 	{
-		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Mohon menunggu %d detik untuk mengirim hotline factions Back!", AccountData[playerid][pHotlineTime] - gettime()));
+		ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Please wait %d seconds before sending another hotline message to factions!", AccountData[playerid][pHotlineTime] - gettime()));
 		return 1;
 	}
 
 	foreach(new i : Player) {
 		if(AccountData[i][pFaction] == FACTION_GOVERNMENT && AccountData[i][pDutyPemerintah]) {
-			SendClientMessageEx(i, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+			SendClientMessageEx(i, -1, ""SKYBLUE"[Government HOTLINE]"WHITE" Message Dari %s (%d) // No Call: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 			SendClientMessageEx(i, -1, ""WHITE"-> %s", params);
 		}
 	}
 	AccountData[playerid][pHotlineTime] = gettime() + 180;
-	SendClientMessageEx(playerid, -1, ""SKYBLUE"[PEMERINTAH HOTLINE]"WHITE" Message Dari %s (%d) // No Telpon: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
+	SendClientMessageEx(playerid, -1, ""SKYBLUE"[Government HOTLINE]"WHITE" Message Dari %s (%d) // No Call: %s", GetRPName(playerid), playerid, AccountData[playerid][pPhone]);
 	SendClientMessageEx(playerid, -1, ""WHITE"-> %s", params);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada Pemerintah!");
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengirim Message kepada Government!");
 	return 1;
 }*/
 
@@ -894,13 +894,13 @@ CMD:accept(playerid, params[])
 		
 	if(isnull(params))
 	{
-		Syntax(playerid, "/accept [entinity] (taxi, carry, seat)");
+		Syntax(playerid, "/accept [entity] (taxi, carry, seat)");
 		return 1;
 	}
 	
 	if(sscanf(params, "s[15]S()[125]", option, nextParams))
 	{
-		Syntax(playerid, "/accept [entinity] (taxi, carry, seat)");
+		Syntax(playerid, "/accept [entity] (taxi, carry, seat)");
 		return 1;
 	}
 	/*if(!strcmp(option, "buyveh", true))
@@ -1010,9 +1010,9 @@ CMD:accept(playerid, params[])
 	else if(!strcmp(option, "taxi", true))
 	{
 		if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
-		if(!AccountData[playerid][pDutyTrans]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on TRANS duty!");
+		if(!AccountData[playerid][pDutyTrans]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on Transportation duty!");
 		if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot accept calls while unconscious!");
-		if(!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be inside a Trans vehicle!");
+		if(!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be inside a Transportation vehicle!");
 
 		new otherid;
 		if(sscanf(nextParams, "d", otherid)) return Syntax(playerid, "/accept taxi [client id]"); 
@@ -1023,7 +1023,7 @@ CMD:accept(playerid, params[])
 		new vehicleid;
 		if((vehicleid = Vehicle_Nearest2(playerid)) != -1)
 		{
-			if(PlayerVehicle[vehicleid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is not a Trans vehicle!");
+			if(PlayerVehicle[vehicleid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is not a Transportation vehicle!");
 			if(PlayerVehicle[vehicleid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is not yours!");
 			SetPlayerRaceCheckpoint(playerid, 1, GetPVarFloat(otherid, "pX"), GetPVarFloat(otherid, "pY"), GetPVarFloat(otherid, "pZ"), 0.0, 0.0, 0.0, 4.0);
 			AccountData[otherid][pTaxiOrder] = false;
@@ -1033,7 +1033,7 @@ CMD:accept(playerid, params[])
 			Info(otherid, ""YELLOW"%s(%d)"WHITE" accepted your taxi order and is on the way.", ReturnName(playerid), playerid);
 		}
 	}
-	else return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/accept [entinity] (buyveh, taxi, carry)");
+	else return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/accept [entity] (buyveh, taxi, carry)");
 	return 1;
 }
 
@@ -1179,7 +1179,7 @@ CMD:flist(playerid, params[])
     PlayerTextDrawSetString(playerid, FlistDuty[playerid][26], string); // Name
     
     format(string, sizeof(string), "%d", AccountData[playerid][pPhone]);
-    PlayerTextDrawSetString(playerid, FlistDuty[playerid][28], string); // Nomor Telpon
+    PlayerTextDrawSetString(playerid, FlistDuty[playerid][28], string); // Nomor Call
     
     format(string, sizeof(string), "%s", GetPlayerJobName(playerid));
     PlayerTextDrawSetString(playerid, FlistDuty[playerid][30], string); // Name
@@ -1194,10 +1194,10 @@ CMD:flist(playerid, params[])
     PlayerTextDrawSetString(playerid, FlistDuty[playerid][47], string); // Mekanik
 
     format(string, sizeof(string), "%d", countpemer);
-    PlayerTextDrawSetString(playerid, FlistDuty[playerid][50], string); // Pemerintah
+    PlayerTextDrawSetString(playerid, FlistDuty[playerid][50], string); // Government
 
     format(string, sizeof(string), "%d", countpdg);
-    PlayerTextDrawSetString(playerid, FlistDuty[playerid][51], string); // Pedagang
+    PlayerTextDrawSetString(playerid, FlistDuty[playerid][51], string); // Merchant
 
     format(string, sizeof(string), "%d", counttrans);
     PlayerTextDrawSetString(playerid, FlistDuty[playerid][52], string); // Transportasi
@@ -1405,7 +1405,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 				\n/whisper\tWhisper to people nearby\
 				\n"GRAY"/saving\t"GRAY"Save all your account database to the center\
 				\n/qa\tTo answer quizzes from the city admin\
-				\n"GRAY"/medis\t"GRAY"To use a Local Doctor if there is no EMS on Duty in the city\
+				\n"GRAY"/medical\t"GRAY"To use a Local Doctor if there is no EMS on Duty in the city\
 				\n/fixme\tTo request a fix for a bug that occurred to the administrator\
 				\n"GRAY"/setrender\t"GRAY"Set the limit/distance of server objects\
 				\n/admins\tView the list of Online Administrators in the city\
@@ -1599,7 +1599,7 @@ CMD:pay(playerid, params[])
 	AddPMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], frmxt, money);
 
 	// new dc[712];
-	// format(dc, sizeof dc, "**🔥 | Pay Logs**\n\n**Sender**: %s\n**UCP Sender**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**amount Nominal**: %s\n\n**NOTE**: Jika Pemberian Money Melebihi $5000 kepada akun baru ditugaskan kalian para admin untuk bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
+	// format(dc, sizeof dc, "**🔥 | Pay Logs**\n\n**Sender**: %s\n**UCP Sender**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**amount Nominal**: %s\n\n**NOTE**: Jika Pemberian Money Melebihi $5000 kepada akun baru ditugaskan kalian para admin None bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
 	// AccountData[playerid][pName], AccountData[playerid][pUCP], AccountData[playerid][pLevel], AccountData[otherid][pName], AccountData[otherid][pUCP], AccountData[otherid][pLevel], FormatMoney(money));
 	// SendEmbedMessage("MHRP ROLEPLAY", dc, "Security RTM Money", "https://cdn.discordapp.com/attachments/1011319839366856806/1110744778250919976/20230426_210737-1_2.png", "https://cdn.discordapp.com/attachments/1124221192778285076/1124227665201725450/1.png", "1109630050174779472", 0xeeca0d);
 	return 1;

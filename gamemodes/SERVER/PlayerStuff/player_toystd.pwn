@@ -320,7 +320,7 @@ ShowTDToys(playerid)
 		PlayerTextDrawShow(playerid, P_TOYS[playerid][txd]);
 	}
 	SelectTextDraw(playerid, ARWIN);
-	Info(playerid, "Use "VERONA"'/cursor'"WHITE" jika cursor menghilang / textdraw No dapat ditekan");
+	Info(playerid, "Use "VERONA"'/cursor'"WHITE" if the cursor disappears or the textdraw cannot be clicked");
 	return 1;
 }
 

@@ -1622,7 +1622,7 @@ CMD:lockpick(playerid)
     return 1;
 }
 
-CMD:plantbom(playerid)
+CMD:plantbomb(playerid)
 {
     if(!IsPlayerInRangeOfPoint(playerid, 3.0, 1435.2909,-980.8229,983.6462)) return Error(playerid, "You are not near the vault");
     ApplyAnimation(playerid,"BOMBER","BOM_Plant",4.0,0,0,0,0,0);

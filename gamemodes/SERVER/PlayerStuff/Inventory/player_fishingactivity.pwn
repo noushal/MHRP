@@ -450,8 +450,8 @@ public FishingTime(playerid, x)
             case 22..31:
             {
                 SendClientMessage(playerid, -1, "[i] You got nothing but food waste");
-                Inventory_Add(playerid, "Sampah Makanan", 2840);
-                ShowItemBox(playerid, "Received 1x", "Sampah Makanan", 2840);
+                Inventory_Add(playerid, "Food Waste", 2840);
+                ShowItemBox(playerid, "Received 1x", "Food Waste", 2840);
             }
             case 32..50:
             {
@@ -908,8 +908,8 @@ Function:CheckContact(playerid)
 					            case 22..31:
 					            {
 					                SendClientMessage(playerid, -1, "[i] You got nothing but food waste"); //"You got nothing but food waste"
-					                Inventory_Add(playerid, "Sampah Makanan", 2840);
-					                ShowItemBox(playerid, "Received 1x", "Sampah Makanan", 2840);
+					                Inventory_Add(playerid, "Food Waste", 2840);
+					                ShowItemBox(playerid, "Received 1x", "Food Waste", 2840);
 					            }
 					            case 32..50:
 					            {

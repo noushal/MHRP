@@ -108,7 +108,7 @@ CMD:editicon(playerid, params[])
         type[24],
         string[128];
     
-    if(sscanf(params, "ds[24]S()[128]", id, type, string)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editicon [id] [entinity]~n~delete, iconid, location");
+    if(sscanf(params, "ds[24]S()[128]", id, type, string)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editicon [id] [entity]~n~delete, iconid, location");
     if(!Iter_Contains(Icon, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Map Icon ID not found!");
     if(id < 0 || id >= MAX_DYNAMIC_ICON) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Map Icon ID!");
 

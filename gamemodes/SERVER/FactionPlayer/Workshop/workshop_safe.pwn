@@ -1,0 +1,35 @@
+#include <YSI\y_hooks>
+
+new repairkit,
+    toolskit;
+
+BrankasBengkel_Save()
+{
+    new sstr[512];
+    format(sstr, sizeof(sstr), "UPDATE brankas_bengkel SET RepairKit='%d', ToolsKit='%d' WHERE id=0",
+    repairkit, toolskit);
+    return mysql_tquery(g_SQL, sstr);
+}
+
+function LoadBrankasBengkel()
+{
+    cache_get_value_name_int(0, "RepairKit", repairkit);
+    cache_get_value_name_int(0, "ToolsKit", toolskit);
+	printf("[Safe] Loaded Workshop Safe Data...");
+}
+
+CMD:setworkshopsafe(playerid, params[])
+{
+    new amount;
+    if(CheckAdmin(playerid, 6))
+        return PermissionError(playerid);
+    
+    if(sscanf(params, "d", amount))
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setworkshopsafe [amount]");
+
+    repairkit = amount;
+    toolskit = amount;
+    BrankasBengkel_Save();
+    ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Successfully set the safe amount to %d", amount));
+    return 1;
+}

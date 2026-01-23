@@ -228,7 +228,7 @@ public ProcessSusu(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Pure Milk") < 5 && Inventory_Count(playerid, "Bottle") < 1)
+    if(Inventory_Count(playerid, "Raw Milk") < 5 && Inventory_Count(playerid, "Bottle") < 1)
     {
         KillTimer(pProcessSusuTimer[playerid]);
         pProcessSusuTimer[playerid] = -1;
@@ -242,7 +242,7 @@ public ProcessSusu(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Pure Milk") < 5)
+    if(Inventory_Count(playerid, "Raw Milk") < 5)
     {
         KillTimer(pProcessSusuTimer[playerid]);
         pProcessSusuTimer[playerid] = -1;

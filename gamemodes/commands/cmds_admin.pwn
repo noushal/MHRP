@@ -838,7 +838,7 @@ Dialog:ServerPanel(playerid, response, listitem, inputtext[])
 				else Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Cancel");
 			}
             case 1: Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
-            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/crrp", "Submit", "Cancel");
+            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/mhrp", "Submit", "Cancel");
 			case 3: Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Information", "Category\tValue\nDynamic Object:\t%d\nVehicle's Count:\t%d", "Close", "", Streamer_CountItems(STREAMER_TYPE_OBJECT), GetVehiclePoolSize());
 		}
 	}
@@ -899,7 +899,7 @@ Dialog:SetWeburl(playerid, response, listitem, inputtext[])
 	if(!response) return callcmd::panel(playerid, "\1");
 
 	if(isnull(inputtext)) return Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl",
-	"Error: Cannot be empty!\nPlease enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/crrp", "Submit", "Cancel");
+	"Error: Cannot be empty!\nPlease enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/mhrp", "Submit", "Cancel");
 
 	static frmxt[225];
 	format(frmxt, sizeof(frmxt), "weburl %s", inputtext);

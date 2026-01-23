@@ -101,8 +101,8 @@ ptask Player_SprayTagging[1000](playerid)
 				if(Tags_Create(playerid) != -1) Info(playerid, "Successfully created "YELLOW"spray tag"WHITE", it will disappear after "BLUEJEGE"3 days!");
 				else Error(playerid, "Tags have reached the maximum limit!");
 
-                Inventory_Remove(playerid, "Pilox");
-                ShowItemBox(playerid, "Removed 1x", "Pilox", 365);
+                Inventory_Remove(playerid, "Spray Paint");
+                ShowItemBox(playerid, "Removed 1x", "Spray Paint", 365);
 				Tags_Reset(playerid);
 			}
 			else

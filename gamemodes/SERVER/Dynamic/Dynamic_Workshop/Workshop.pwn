@@ -437,7 +437,7 @@ CMD:lockworkshop(playerid, params[])
 				wsData[wid][wStatus] = 1;
 				Workshop_Save(wid);
 
-				ShowTDN(playerid, NOTIFICATION_INFO, "Workshop anda berhasil ~g~Dibuka!");
+				ShowTDN(playerid, NOTIFICATION_INFO, "Your workshop has been successfully ~g~Opened!");
 				PlayerPlaySound(playerid, 1145, 0.0, 0.0, 0.0);
 			}
 			else

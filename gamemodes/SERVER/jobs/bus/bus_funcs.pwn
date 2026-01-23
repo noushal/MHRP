@@ -325,7 +325,6 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
                 DestroyJobVehicle(playerid);
                 DisablePlayerRaceCheckpoint(playerid);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengembalikan bus!");
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully returned the bus!");
             }
         }
@@ -393,7 +392,6 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 
                 DestroyJobVehicle(playerid);
                 DisablePlayerRaceCheckpoint(playerid);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengembalikan bus!");
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully returned the bus!");
             }
         }
@@ -458,7 +456,6 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 
                 DestroyJobVehicle(playerid);
                 DisablePlayerRaceCheckpoint(playerid);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengembalikan bus!");
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully returned the bus!");
             }
         }
@@ -526,7 +523,6 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 
                 DestroyJobVehicle(playerid);
                 DisablePlayerRaceCheckpoint(playerid);
-                ShowTDN(playerid, NOTIFICATION_SUKSES, "Berhasil mengembalikan bus!");
                 ShowTDN(playerid, NOTIFICATION_SUKSES, "Successfully returned the bus!");
             }
         }

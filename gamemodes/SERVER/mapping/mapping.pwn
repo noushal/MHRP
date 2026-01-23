@@ -11865,16 +11865,16 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 4227, "graffiti_lan01", "cleargraf01_LA", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1103.911499, -1253.318725, 18.056259, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FF0000}GARASI SATU", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FF0000}Garage SATU", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1103.911499, -1253.288696, 18.036258, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}GARASI SATU", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Garage SATU", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1093.620605, -1253.288696, 18.016258, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}GARASI DUA", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Garage DUA", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1093.621826, -1253.318725, 18.036258, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FF0000}GARASI DUA", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FF0000}Garage DUA", 50, "Impact", 20, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(3077, 1108.787109, -1243.693969, 14.836249, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
@@ -27108,7 +27108,7 @@ LoadMap()
 	CreateDynamicObject(1319, -876.53845, -1127.42993, 98.89580,   0.00000, 0.00000, -10.00000, 600);
 	CreateDynamicObject(1319, -874.41205, -1114.23169, 98.89580,   0.00000, 0.00000, -10.00000, 600);
 
-			//base pedagang rs
+			//base Merchant rs
 	tmpobjid = CreateDynamicObject(970, 1256.964721, -1420.007080, 13.102157, 0.000000, 0.000000, 89.499969, -1, -1, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18643, "laserpointer1", "laserbeam64x64", 0x00000000);
 	tmpobjid = CreateDynamicObject(970, 1256.928588, -1424.177490, 13.102157, 0.000000, 0.000000, 89.499969, -1, -1, -1, 300.00, 300.00);
@@ -28070,7 +28070,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{464646}TAPI No DENGAN PENYIMPANGAN", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, -2620.491210, 341.445159, 5.838126, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 3853, "gay_xref", "ws_gayflag1", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}KATAKAN No UNTUK {ff0000}LGBT", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}KATAKAN No None {ff0000}LGBT", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, -2620.491210, 342.465393, 5.618127, 0.000000, 0.000000, 89.999938, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 3853, "gay_xref", "ws_gayflag1", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{464646}KITA MENGHARGAI PERBEDAAN", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
@@ -28079,7 +28079,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{464646}TAPI No DENGAN PENYIMPANGAN", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, -2620.491210, 342.465393, 5.838126, 0.000000, 0.000000, 89.999938, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 3853, "gay_xref", "ws_gayflag1", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}KATAKAN No UNTUK {ff0000}LGBT", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}KATAKAN No None {ff0000}LGBT", 130, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19759, -2620.528076, 341.442810, 5.735949, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 19480, "signsurf", "sign", 0x00000000);
 	tmpobjid = CreateDynamicObject(19759, -2620.528076, 342.473022, 5.735949, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -34179,7 +34179,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(3334, 1674.945068, -2309.578857, 13.686875, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-95-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1674.927368, -2309.665039, 15.086868, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /crrp2025 \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /mhrp2025 \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(1271, 1676.531250, -2309.718017, 12.882698, 0.000000, 0.000000, -25.500000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 1598, "beachball", "beachball", 0x00000000);
 	tmpobjid = CreateDynamicObject(1271, 1675.491455, -2309.853759, 12.882698, 0.000000, 0.000000, 2.100001, object_world, object_int, -1, 300.00, 300.00);
@@ -41742,7 +41742,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(1255, 392.901763, -2086.023193, 7.400090, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(1805, 380.492736, -2051.531494, 7.605938, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 */
-	//kanabis
+	//Cannabis
 	tmpobjid = CreateDynamicObject(18259, -550.001403, -1988.809814, 47.662963, 0.000000, 3.199999, 90.000000, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(19922, -554.487731, -1985.236694, 47.489440, 0.000000, 0.000000, 1.699999, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(19922, -549.559753, -1985.090576, 47.489440, 0.000000, 0.000000, 1.699999, object_world, object_int, -1, 300.00, 300.00);
@@ -43248,21 +43248,21 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 19480, "signsurf", "sign", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 19480, "signsurf", "sign", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 143.060623, 1391.631103, 9.645149, -0.000047, 89.999954, -134.999755, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 147.698425, 1396.268798, 9.645149, -0.000047, 270.000000, -134.999755, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 158.100128, 1385.867065, 9.645149, 0.000047, 90.000045, 44.999813, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 153.462448, 1381.229370, 9.645149, 0.000047, 270.000000, 44.999813, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 153.750564, 1446.181152, 9.645149, -0.000052, 89.999946, -134.999755, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 158.388366, 1450.818847, 9.645149, -0.000052, 270.000000, -134.999755, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 168.790069, 1440.417114, 9.645149, 0.000052, 90.000053, 44.999813, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(19479, 164.152389, 1435.779418, 9.645149, 0.000052, 270.000000, 44.999813, 300.00, 300.00);
-	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "basketballcourt1", 0x00000000);
+	SetDynamicObjectMaterial(tmpobjid, 0, 17513, "landlae2e", "Basketballballcourt1", 0x00000000);
 	tmpobjid = CreateDynamicObjectEx(1281, 171.432312, 1368.021240, 10.385938, 0.000009, 0.000025, 44.999984, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 19480, "signsurf", "sign", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 19480, "signsurf", "sign", 0x00000000);
@@ -43467,7 +43467,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObjectEx(19869, 168.993148, 1429.827758, 9.585937, 0.000010, 0.000000, 44.599967, 300.00, 300.00);
 	tmpobjid = CreateDynamicObjectEx(19869, 172.766906, 1433.550170, 9.585937, 0.000010, 0.000000, 44.599967, 300.00, 300.00);
 	tmpobjid = CreateDynamicObjectEx(19869, 174.509674, 1435.450805, 9.585937, 0.000010, -0.000000, 46.499958, 300.00, 300.00);
-    //WARUNG 1
+    //Shop 1
     tmpobjid = CreateDynamicObject(19866, 1934.796508, -2095.199951, 15.909170, 89.999992, -90.000000, -89.999992, object_world, object_int, -1, 300.00, 300.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "ws_white_wall1", 0x00000000);
     tmpobjid = CreateDynamicObject(19866, 1934.137817, -2095.109863, 15.909170, 89.999992, 179.999984, -89.999984, object_world, object_int, -1, 300.00, 300.00);
@@ -44461,7 +44461,7 @@ LoadMap()
     tmpobjid = CreateDynamicObject(19827, 1934.646606, -2074.288085, 14.449309, -0.000007, 0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
     tmpobjid = CreateDynamicObject(1226, 1936.829833, -2095.042480, 15.605770, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
     tmpobjid = CreateDynamicObject(1226, 1936.829833, -2071.212646, 15.605770, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	//Bengkel
+	//Workshop
 	tmpobjid = CreateDynamicObject(18981, 1324.948730, 722.864440, 9.330310, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14714, "vghss1int2", "HS1_2Floor1", 0x00000000);
 	tmpobjid = CreateDynamicObject(18981, 1324.948730, 747.844177, 9.330310, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -46702,7 +46702,7 @@ LoadMap()
     tmpobjid = CreateDynamicObject(11719, -1635.542968, -2253.138183, 31.287044, -178.299987, 0.000000, 0.000000, object_world, object_int, -1, 500.00, 500.00);
     tmpobjid = CreateDynamicObject(11719, -1635.252685, -2253.138183, 31.287044, -178.299987, 0.000000, 0.000000, object_world, object_int, -1, 500.00, 500.00);
     tmpobjid = CreateDynamicObject(19585, -1634.841796, -2253.289062, 31.057720, 185.300048, 0.000000, 0.000000, object_world, object_int, -1, 500.00, 500.00);
-	//WARUNG 3
+	//Shop 3
 	tmpobjid = CreateDynamicObject(19866, 424.653106, -1318.611450, 17.352474, 89.999992, -89.752708, -57.647216, object_world, object_int, -1, 500.00, 500.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10756, "airportroads_sfse", "ws_white_wall1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19866, 424.049621, -1318.890258, 17.352474, 89.999992, 180.247299, -57.647216, object_world, object_int, -1, 500.00, 500.00);
@@ -56044,7 +56044,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 552.801025, -1823.141357, 9.162511, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "LOUNGE", 130, "Arial", 50, 0, 0xFF000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 556.957580, -1812.403808, 8.572507, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "KOPI KENANGAN", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "Coffee", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 557.117736, -1812.403808, 8.902516, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "LIST MINUMAN", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 556.827514, -1812.403808, 8.402504, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -96978,7 +96978,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 3172, -18.703, 1387.609, 8.085, 0.250);
 	RemoveBuildingForPlayer(playerid, 3345, -18.703, 1387.609, 8.085, 0.250);
 
-	//Bengkel dan pasar
+	//Workshop dan pasar
 	RemoveBuildingForPlayer(playerid, 3776, 902.335, -1191.140, 25.039, 0.250);
 	RemoveBuildingForPlayer(playerid, 3777, 902.335, -1191.140, 25.039, 0.250);
 	RemoveBuildingForPlayer(playerid, 3776, 868.132, -1191.140, 25.039, 0.250);
@@ -97323,7 +97323,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 16090, 315.773, 1431.093, 5.273, 0.250);
 	RemoveBuildingForPlayer(playerid, 16091, 289.742, 1431.093, 5.273, 0.250);
 	RemoveBuildingForPlayer(playerid, 16087, 358.679, 1430.453, 11.617, 0.250);
-    //WARUNG 1
+    //Shop 1
     RemoveBuildingForPlayer(playerid, 5016, 1936.469, -2079.110, 15.726, 0.250);
     RemoveBuildingForPlayer(playerid, 5019, 1936.469, -2079.110, 15.726, 0.250);
     RemoveBuildingForPlayer(playerid, 1413, 1935.130, -2074.870, 13.726, 0.250);
@@ -97364,7 +97364,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 621, 514.953, -1817.500, -1.406, 0.250);
 	RemoveBuildingForPlayer(playerid, 625, 537.914, -1824.339, 6.390, 0.250);
 
-	//WARUNG 3
+	//Shop 3
 	RemoveBuildingForPlayer(playerid, 6355, 421.429, -1307.989, 24.265, 0.250);
 	RemoveBuildingForPlayer(playerid, 6359, 421.429, -1307.989, 24.265, 0.250);
 	RemoveBuildingForPlayer(playerid, 6363, 428.101, -1348.810, 29.257, 0.250);

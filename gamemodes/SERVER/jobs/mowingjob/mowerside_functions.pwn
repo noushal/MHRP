@@ -193,7 +193,7 @@ hook OnScriptInit()
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(2662, 2124.583251, -1178.859741, 26.545028, 0.000000, 0.000000, 270.000000, 0, 0, -1, 300.00, 300.00); 
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff}Verona Mower", 130, "Arial", 60, 0, 0x00000000, 0x00000001, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff}Lawn Mower", 130, "Arial", 60, 0, 0x00000000, 0x00000001, 1);
 }
 
 IsMowerVehicles(vehicleid)
@@ -314,7 +314,7 @@ ptask RespawnMowerVehicle[1000](playerid)
             {
                 new value = MowerCutGrass[playerid] * 2;
                 GivePlayerMoneyEx(playerid, value);
-                Info(playerid, "Tugas mowing sudah selesai, anda mendapatkan "GREEN"%s", FormatMoney(value));
+                Info(playerid, "The mowing task has been completed. You received "GREEN"%s", FormatMoney(value));
                 PlayerPlaySound(playerid, 1138, 0.0, 0.0, 0.0);
                 
                 AccountData[playerid][pMowerTime] = 1800;

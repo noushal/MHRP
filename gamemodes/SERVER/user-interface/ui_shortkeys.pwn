@@ -83,7 +83,7 @@ CreateTDShortKey(playerid)
     PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 4);
     PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 1);
 
-    PlayerTextdraws[playerid][textdraw_interaksi][8] = CreatePlayerTextDraw(playerid, 588.000, 227.000, "take Garam Kristal");
+    PlayerTextdraws[playerid][textdraw_interaksi][8] = CreatePlayerTextDraw(playerid, 588.000, 227.000, "take SaltCrystal");
     PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], 0.140, 0.999);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], 1);
     PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][8], -1);
@@ -124,7 +124,7 @@ CreateTDShortKey(playerid)
     PlayerTextDrawFont(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 4);
     PlayerTextDrawSetProportional(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 1);
 
-    PlayerTextdraws[playerid][textdraw_interaksi][3] = CreatePlayerTextDraw(playerid, 32.000, 199.000, "[Y] Akses Garasi Umum");
+    PlayerTextdraws[playerid][textdraw_interaksi][3] = CreatePlayerTextDraw(playerid, 32.000, 199.000, "[Y] Akses Garage Umum");
     PlayerTextDrawLetterSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 0.170, 1.098);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 1);
     PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 255);

@@ -47,6 +47,19 @@ hook OnVehicleStreamIn(vehicleid, forplayerid)
 	return 1;
 }
 
+hook OnVehicleStreamOut(vehicleid, forplayerid)
+{
+	if(g_streamingPlayer[vehicleid] == forplayerid)
+	{
+		g_streamingPlayer[vehicleid] = INVALID_PLAYER_ID;
+	}
+	if(g_streamedCars[forplayerid] > 0)
+	{
+		g_streamedCars[forplayerid]--;
+	}
+	return 1;
+}
+
 hook OnPlayerStateChange(playerid, newstate, oldstate)
 {
     if(AccountData[playerid][pAdmin] == 0)

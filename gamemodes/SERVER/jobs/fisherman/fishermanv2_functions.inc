@@ -150,7 +150,7 @@ function TakeFish(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Ikan") >= 100)
+    if(Inventory_Count(playerid, "Fish") >= 100)
     {
         KillTimer(pTakeFish[playerid]);
         pTakeFish[playerid] = -1;
@@ -170,7 +170,7 @@ function TakeFish(playerid)
         
         new randfish = RandomEx(1, 6);
         ShowItemBox(playerid, sprintf("ADDED %dx", randfish), "FISH", 19630);
-        Inventory_Add(playerid, "Ikan", 19630, randfish);
+        Inventory_Add(playerid, "Fish", 19630, randfish);
         GivePlayerXP(playerid, DEFAULT_XP);
     }   
     else 
@@ -235,7 +235,7 @@ function SellFish(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Ikan") < 1)
+    if(Inventory_Count(playerid, "Fish") < 1)
     {
         KillTimer(pSellFish[playerid]);
         pSellFish[playerid] = -1;
@@ -260,12 +260,12 @@ function SellFish(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
-        new total = Inventory_Count(playerid, "Ikan");
+        new total = Inventory_Count(playerid, "Fish");
         new pay = total * 8;
         
         GivePlayerMoneyEx(playerid, pay);
         ShowItemBox(playerid, sprintf("ADDED %dx", pay), "MONEY", 1212);
-        Inventory_Remove(playerid, "Ikan", total);
+        Inventory_Remove(playerid, "Fish", total);
     }
     else 
     {

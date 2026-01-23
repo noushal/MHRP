@@ -63,8 +63,8 @@ public TakePadi(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][0])) // This line seems to have a typo, should probably be DestroyDynamicObject
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][0]);
@@ -150,8 +150,8 @@ public TakePadi1(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][1]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][1]);
@@ -237,8 +237,8 @@ public TakePadi2(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][2]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][2]);
@@ -323,8 +323,8 @@ public TakePadi3(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][3]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][3]);
@@ -409,8 +409,8 @@ public TakePadi4(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][4]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][4]);
@@ -495,8 +495,8 @@ public TakePadi5(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][5]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][5]);
@@ -581,8 +581,8 @@ public TakePadi6(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][6]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][6]);
@@ -667,8 +667,8 @@ public TakePadi7(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][7]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][7]);
@@ -753,8 +753,8 @@ public TakePadi8(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][8]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][8]);
@@ -839,8 +839,8 @@ public TakePadi9(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][9]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][9]);
@@ -925,8 +925,8 @@ public TakePadi10(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][10]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][10]);
@@ -1011,8 +1011,8 @@ public TakePadi11(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][11]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][11]);
@@ -1097,8 +1097,8 @@ public TakePadi12(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][12]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][12]);
@@ -1183,8 +1183,8 @@ public TakePadi13(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][13]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][13]);
@@ -1269,8 +1269,8 @@ public TakePadi14(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][14]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][14]);
@@ -1355,8 +1355,8 @@ public TakePadi15(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][15]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][15]);
@@ -1441,8 +1441,8 @@ public TakePadi16(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][16]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][16]);
@@ -1527,8 +1527,8 @@ public TakePadi17(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][17]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][17]);
@@ -1613,8 +1613,8 @@ public TakePadi18(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][18]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][18]);
@@ -1699,8 +1699,8 @@ public TakePadi19(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][19]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][19]);
@@ -1785,8 +1785,8 @@ public TakePadi20(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][20]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][20]);
@@ -1871,8 +1871,8 @@ public TakePadi21(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][21]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][21]);
@@ -1957,8 +1957,8 @@ public TakePadi22(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][22]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][22]);
@@ -2042,8 +2042,8 @@ public TakePadi23(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][23]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][23]);
@@ -2127,8 +2127,8 @@ public TakePadi24(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Padi", 804, 4);
-        ShowItemBox(playerid, "ADDED 4x", "PADI", 804);
+        Inventory_Add(playerid, "Rice", 804, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Rice", 804);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][PadiObject][24]))
             DestroyDynamicObject(PlayerFarmVars[playerid][PadiObject][24]);
@@ -2213,8 +2213,8 @@ public TakeCabai(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][0]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][0]);
@@ -2299,8 +2299,8 @@ public TakeCabai1(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][1]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][1]);
@@ -2385,8 +2385,8 @@ public TakeCabai2(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][2]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][2]);
@@ -2471,8 +2471,8 @@ public TakeCabai3(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][3]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][3]);
@@ -2557,8 +2557,8 @@ public TakeCabai4(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][4]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][4]);
@@ -2643,8 +2643,8 @@ public TakeCabai5(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][5]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][5]);
@@ -2729,8 +2729,8 @@ public TakeCabai6(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][6]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][6]);
@@ -2815,8 +2815,8 @@ public TakeCabai7(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][7]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][7]);
@@ -2901,8 +2901,8 @@ public TakeCabai8(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][8]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][8]);
@@ -2987,8 +2987,8 @@ public TakeCabai9(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][9]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][9]);
@@ -3073,8 +3073,8 @@ public TakeCabai10(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][10]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][10]);
@@ -3159,8 +3159,8 @@ public TakeCabai11(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][11]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][11]);
@@ -3245,8 +3245,8 @@ public TakeCabai12(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][12]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][12]);
@@ -3331,8 +3331,8 @@ public TakeCabai13(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][13]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][13]);
@@ -3417,8 +3417,8 @@ public TakeCabai14(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][14]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][14]);
@@ -3503,8 +3503,8 @@ public TakeCabai15(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][15]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][15]);
@@ -3589,8 +3589,8 @@ public TakeCabai16(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][16]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][16]);
@@ -3675,8 +3675,8 @@ public TakeCabai17(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][17]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][17]);
@@ -3760,8 +3760,8 @@ public TakeCabai18(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][18]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][18]);
@@ -3845,8 +3845,8 @@ public TakeCabai19(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 5);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 5);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][19]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][19]);
@@ -3930,8 +3930,8 @@ public TakeCabai20(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 5);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 5);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][20]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][20]);
@@ -4015,8 +4015,8 @@ public TakeCabai21(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][21]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][21]);
@@ -4099,8 +4099,8 @@ public TakeCabai22(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][22]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][22]);
@@ -4183,8 +4183,8 @@ public TakeCabai23(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][23]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][23]);
@@ -4267,8 +4267,8 @@ public TakeCabai24(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Cabe", 2253, 4);
-        ShowItemBox(playerid, "ADDED 4x", "CABE", 2253);
+        Inventory_Add(playerid, "Chili", 2253, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Chili", 2253);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][CabaiObject][24]))
             DestroyDynamicObject(PlayerFarmVars[playerid][CabaiObject][24]);
@@ -4352,8 +4352,8 @@ public TakeTebu(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][0]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][0]);
@@ -4437,8 +4437,8 @@ public TakeTebu1(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][1]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][1]);
@@ -4522,8 +4522,8 @@ public TakeTebu2(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][2]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][2]);
@@ -4607,8 +4607,8 @@ public TakeTebu3(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][3]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][3]);
@@ -4692,8 +4692,8 @@ public TakeTebu4(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][4]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][4]);
@@ -4777,8 +4777,8 @@ public TakeTebu5(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][5]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][5]);
@@ -4862,8 +4862,8 @@ public TakeTebu6(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][6]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][6]);
@@ -4947,8 +4947,8 @@ public TakeTebu7(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][7]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][7]);
@@ -5032,8 +5032,8 @@ public TakeTebu8(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][8]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][8]);
@@ -5117,8 +5117,8 @@ public TakeTebu9(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][9]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][9]);
@@ -5202,8 +5202,8 @@ public TakeTebu10(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][10]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][10]);
@@ -5287,8 +5287,8 @@ public TakeTebu11(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][11]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][11]);
@@ -5372,8 +5372,8 @@ public TakeTebu12(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][12]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][12]);
@@ -5457,8 +5457,8 @@ public TakeTebu13(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][13]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][13]);
@@ -5542,8 +5542,8 @@ public TakeTebu14(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][14]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][14]);
@@ -5627,8 +5627,8 @@ public TakeTebu15(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][15]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][15]);
@@ -5712,8 +5712,8 @@ public TakeTebu16(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][16]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][16]);
@@ -5797,8 +5797,8 @@ public TakeTebu17(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][17]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][17]);
@@ -5882,8 +5882,8 @@ public TakeTebu18(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][18]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][18]);
@@ -5967,8 +5967,8 @@ public TakeTebu19(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][19]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][19]);
@@ -6052,8 +6052,8 @@ public TakeTebu20(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][20]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][20]);
@@ -6137,8 +6137,8 @@ public TakeTebu21(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][21]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][21]);
@@ -6221,8 +6221,8 @@ public TakeTebu22(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][22]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][22]);
@@ -6305,8 +6305,8 @@ public TakeTebu23(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][23]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][23]);
@@ -6389,8 +6389,8 @@ public TakeTebu24(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Tebu", 806, 4);
-        ShowItemBox(playerid, "ADDED 4x", "TEBU", 806);
+        Inventory_Add(playerid, "Sugarcane", 806, 4);
+        ShowItemBox(playerid, "ADDED 4x", "Sugarcane", 806);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][TebuObject][24]))
             DestroyDynamicObject(PlayerFarmVars[playerid][TebuObject][24]);
@@ -6476,7 +6476,7 @@ public ProcessGaram(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Garam Kristal") < 4)
+    if(Inventory_Count(playerid, "SaltCrystal") < 4)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6486,11 +6486,11 @@ public ProcessGaram(playerid)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Crystal Salt! (Min: 4)");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough SaltCrystal! (Min: 4)");
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Botol") < 1)
+    if(Inventory_Count(playerid, "Bottle") < 1)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6515,9 +6515,9 @@ public ProcessGaram(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
-        Inventory_Remove(playerid, "Garam Kristal");
-        Inventory_Remove(playerid, "Botol", 1);
-        Inventory_Add(playerid, "Garam", 1279, 1);
+        Inventory_Remove(playerid, "SaltCrystal");
+        Inventory_Remove(playerid, "Bottle", 1);
+        Inventory_Add(playerid, "Salt", 1279, 1);
         ShowItemBox(playerid, "ADDED 1x", "SALT", 1279);
     }
     else 
@@ -6596,7 +6596,7 @@ public ProcessBeras(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Padi") < 4)
+    if(Inventory_Count(playerid, "Rice") < 4)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6606,7 +6606,7 @@ public ProcessBeras(playerid)
         ClearAnimations(playerid, 1);
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
-        ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Paddy! (Min: 4)");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Rice! (Min: 4)");
         return 0;
     }
 
@@ -6635,9 +6635,9 @@ public ProcessBeras(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
-        Inventory_Remove(playerid, "Padi");
+        Inventory_Remove(playerid, "Rice");
         Inventory_Remove(playerid, "Cloth", 1);
-        Inventory_Add(playerid, "Beras", 2060, 1);
+        Inventory_Add(playerid, "Rice", 2060, 1);
         ShowItemBox(playerid, "ADDED 1x", "RICE", 2060);
     }
     else 
@@ -6716,7 +6716,7 @@ public ProcessGula(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tebu") < 4)
+    if(Inventory_Count(playerid, "Sugarcane") < 4)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6755,9 +6755,9 @@ public ProcessGula(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
-        Inventory_Remove(playerid, "Tebu");
+        Inventory_Remove(playerid, "Sugarcane");
         Inventory_Remove(playerid, "Cloth", 1);
-        Inventory_Add(playerid, "Gula", 1575, 1);
+        Inventory_Add(playerid, "Sugar", 1575, 1);
         ShowItemBox(playerid, "ADDED 1x", "SUGAR", 1575);
     }
     else 
@@ -6837,7 +6837,7 @@ public ProcessSambel(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Cabe") < 4)
+    if(Inventory_Count(playerid, "Chili") < 4)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6851,7 +6851,7 @@ public ProcessSambel(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Botol") < 1)
+    if(Inventory_Count(playerid, "Bottle") < 1)
     {
         KillTimer(pTimerOlah[playerid]);
         pTimerOlah[playerid] = -1;
@@ -6876,9 +6876,9 @@ public ProcessSambel(playerid)
         StopLoopingAnim(playerid);
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
-        Inventory_Remove(playerid, "Cabe");
-        Inventory_Remove(playerid, "Botol", 1);
-        Inventory_Add(playerid, "Sambel", 11722, 1);
+        Inventory_Remove(playerid, "Chili");
+        Inventory_Remove(playerid, "Bottle", 1);
+        Inventory_Add(playerid, "Chili Sauce", 11722, 1);
         ShowItemBox(playerid, "ADDED 1x", "CHILI SAUCE", 11722);
     }
     else 
@@ -6970,8 +6970,8 @@ public TakeSalt(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][0]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][0]);
@@ -7069,8 +7069,8 @@ public TakeSalt1(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][1]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][1]);
@@ -7167,8 +7167,8 @@ public TakeSalt2(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][2]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][2]);
@@ -7265,8 +7265,8 @@ public TakeSalt3(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][3]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][3]);
@@ -7363,8 +7363,8 @@ public TakeSalt4(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][4]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][4]);
@@ -7461,8 +7461,8 @@ public TakeSalt5(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][5]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][5]);
@@ -7559,8 +7559,8 @@ public TakeSalt6(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][6]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][6]);
@@ -7657,8 +7657,8 @@ public TakeSalt7(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][7]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][7]);
@@ -7755,8 +7755,8 @@ public TakeSalt8(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][8]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][8]);
@@ -7853,8 +7853,8 @@ public TakeSalt9(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][9]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][9]);
@@ -7951,8 +7951,8 @@ public TakeSalt10(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][10]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][10]);
@@ -8049,8 +8049,8 @@ public TakeSalt11(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][11]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][11]);
@@ -8147,8 +8147,8 @@ public TakeSalt12(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][12]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][12]);
@@ -8245,8 +8245,8 @@ public TakeSalt13(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][13]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][13]);
@@ -8343,8 +8343,8 @@ public TakeSalt14(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][14]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][14]);
@@ -8441,8 +8441,8 @@ public TakeSalt15(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][15]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][15]);
@@ -8539,8 +8539,8 @@ public TakeSalt16(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][16]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][16]);
@@ -8637,8 +8637,8 @@ public TakeSalt17(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][17]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][17]);
@@ -8735,8 +8735,8 @@ public TakeSalt18(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][18]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][18]);
@@ -8833,8 +8833,8 @@ public TakeSalt19(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][19]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][19]);
@@ -8931,8 +8931,8 @@ public TakeSalt20(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         HideShortKey(playerid);
 
-        Inventory_Add(playerid, "Garam Kristal", 1611, 5);
-        ShowItemBox(playerid, "ADDED 5x", "CRYSTAL SALT", 1611);
+        Inventory_Add(playerid, "SaltCrystal", 1611, 5);
+        ShowItemBox(playerid, "ADDED 5x", "SaltCrystal", 1611);
 
         if(IsValidDynamicObject(PlayerFarmVars[playerid][GaramObject][20]))
             DestroyDynamicObject(PlayerFarmVars[playerid][GaramObject][20]);

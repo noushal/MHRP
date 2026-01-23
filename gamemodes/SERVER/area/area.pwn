@@ -17,7 +17,7 @@ enum e_area
 	STREAMER_TAG_AREA:areaLadang,
 	STREAMER_TAG_AREA:BandaraGreenZone,
 
-	//job disnaker
+	//job LaborDepartment
 	STREAMER_TAG_AREA:JobKayu,
 	STREAMER_TAG_AREA:JobPenambang[3],
 	STREAMER_TAG_AREA:JobBus,

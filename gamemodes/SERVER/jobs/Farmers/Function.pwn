@@ -3,7 +3,7 @@
 stock GetPlantName(value)
 {
     static string[126];
-    if(value == 1) format(string, sizeof(string), "Paddy");
+    if(value == 1) format(string, sizeof(string), "Rice");
     if(value == 2) format(string, sizeof(string), "Sugarcane");
     if(value == 3) format(string, sizeof(string), "Chili");
     return string;
@@ -77,11 +77,11 @@ RefreshPlant(plantid)
         if (IsValidDynamicObject(PlantData[plantid][PlantObject])) DestroyDynamicObject(PlantData[plantid][PlantObject]);
         if (IsValidDynamicCP(PlantData[plantid][PlantCP])) DestroyDynamicCP(PlantData[plantid][PlantCP]);
 
-        if (PlantData[plantid][PlantType] == PADI)
+        if (PlantData[plantid][PlantType] == Rice)
         {
             PlantData[plantid][PlantObject] = CreateDynamicObject(804, PlantData[plantid][PlantPos][0], PlantData[plantid][PlantPos][1], PlantData[plantid][PlantPos][2] - 1.0, 0.0, 0.0, PlantData[plantid][PlantPos][3], PlantData[plantid][PlantVw], PlantData[plantid][PlantInt]);
         }
-        else if (PlantData[plantid][PlantType] == TEBU)
+        else if (PlantData[plantid][PlantType] == Sugarcane)
         {
             PlantData[plantid][PlantObject] = CreateDynamicObject(806, PlantData[plantid][PlantPos][0], PlantData[plantid][PlantPos][1], PlantData[plantid][PlantPos][2] - 1.0, 0.0, 0.0, PlantData[plantid][PlantPos][3], PlantData[plantid][PlantVw], PlantData[plantid][PlantInt]);
         }
@@ -173,17 +173,17 @@ timer HarvestPlant[3000](playerid, plantid)
     TogglePlayerControllable(playerid, 1);
     switch (PlantData[plantid][PlantType])
     {
-        case PADI:
+        case Rice:
         {
             new rand = Random(10, 15);
-            Inventory_Add(playerid, "Paddy", 804, rand);
-            ShowItemBox(playerid, sprintf("Received %dx", rand), "Paddy", 804);
+            Inventory_Add(playerid, "Rice", 804, rand);
+            ShowItemBox(playerid, sprintf("Received %dx", rand), "Rice", 804);
 
             DestroyPlant(plantid);
             AccountData[playerid][pHarvest] = -1;
             PlantData[plantid][PlantHarvest] = 0;
         }
-        case TEBU:
+        case Sugarcane:
         {
             new rand = Random(10, 15);
             Inventory_Add(playerid, "Sugarcane", 806, rand);

@@ -304,9 +304,9 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             static shstr[522];
             format(shstr, sizeof(shstr), "Name\tQuantity\tSelling Price\
             \nMeat\t%dx\t$15\
-            \n"GRAY"Antler\t"GRAY"%dx\t"GRAY"$20\
+            \n"GRAY"Horn\t"GRAY"%dx\t"GRAY"$20\
             \nSkin\t%dx\t$20",
-            Inventory_Count(playerid, "Daging"), Inventory_Count(playerid, "Tanduk"), Inventory_Count(playerid, "Kulit")); // Assuming "Daging", "Tanduk", "Kulit" are item names
+            Inventory_Count(playerid, "Raw Meat"), Inventory_Count(playerid, "Animal Horn"), Inventory_Count(playerid, "Animal Skin")); // Assuming "Raw Meat", "Animal Horn", "Animal Skin" are item names
 
             ShowPlayerDialog(playerid, DIALOG_HUNTING_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Hunting Results",
             shstr, "Sell", "Cancel");
@@ -363,31 +363,31 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: //meat
                 {
-                    if(!PlayerHasItem(playerid, "Daging")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any meat to sell!");
+                    if(!PlayerHasItem(playerid, "Raw Meat")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any meat to sell!");
                     
-                    new value = Inventory_Count(playerid, "Daging");
+                    new value = Inventory_Count(playerid, "Raw Meat");
                     GivePlayerMoneyEx(playerid, (value*15));
-                    Inventory_Remove(playerid, "Daging", value);
+                    Inventory_Remove(playerid, "Raw Meat", value);
                     ShowItemBox(playerid, sprintf("Received %s", FormatMoney((value*15))), "MONEY", 1212);
                     SendClientMessageEx(playerid, -1, "[i] You sold "YELLOW"%dx"WHITE" meat for "GREEN"%s", value, FormatMoney((value*15)));
                 }
-                case 1: // antler
+                case 1: // Horn
                 {
-                    if(!PlayerHasItem(playerid, "Tanduk")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any antlers to sell!");
+                    if(!PlayerHasItem(playerid, "Animal Horn")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any antlers to sell!");
                     
-                    new value = Inventory_Count(playerid, "Tanduk");
+                    new value = Inventory_Count(playerid, "Animal Horn");
                     GivePlayerMoneyEx(playerid, (value*20));
-                    Inventory_Remove(playerid, "Tanduk", value);
+                    Inventory_Remove(playerid, "Animal Horn", value);
                     ShowItemBox(playerid, sprintf("Received %s", FormatMoney((value*20))), "MONEY", 1212);
                     SendClientMessageEx(playerid, -1, "[i] You sold "YELLOW"%dx"WHITE" antlers for "GREEN"%s", value, FormatMoney((value*20)));
                 }
                 case 2: // Skin
                 {
-                    if(!PlayerHasItem(playerid, "Kulit")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any skins to sell!");
+                    if(!PlayerHasItem(playerid, "Animal Skin")) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any skins to sell!");
                     
-                    new value = Inventory_Count(playerid, "Kulit");
+                    new value = Inventory_Count(playerid, "Animal Skin");
                     GivePlayerMoneyEx(playerid, (value*20));
-                    Inventory_Remove(playerid, "Kulit", value);
+                    Inventory_Remove(playerid, "Animal Skin", value);
                     ShowItemBox(playerid, sprintf("Received %s", FormatMoney((value*20))), "MONEY", 1212);
                     SendClientMessageEx(playerid, -1, "[i] You sold "YELLOW"%dx"WHITE" skins for "GREEN"%s", value, FormatMoney((value*20)));
                 }
@@ -514,23 +514,23 @@ public ProcessRusa(playerid)
         {
             case 0..2:
             {
-                Inventory_Add(playerid, "Daging", 2806); // Meat
+                Inventory_Add(playerid, "Raw Meat", 2806); // Meat
                 ShowItemBox(playerid, "Received 1x", "Meat", 2806);
             }
             case 3..5:
             {
-                Inventory_Add(playerid, "Kulit", 19560); // Skin
+                Inventory_Add(playerid, "Animal Skin", 19560); // Skin
                 ShowItemBox(playerid, "Received 1x", "Skin", 19560);
             }
             case 6..8:
             {
-                Inventory_Add(playerid, "Tanduk", 6865); // Antler
-                ShowItemBox(playerid, "Received 1x", "Antler", 6865);
+                Inventory_Add(playerid, "Animal Horn", 6865); // Horn
+                ShowItemBox(playerid, "Received 1x", "Horn", 6865);
             }
             case 9..10:
             {
                 new randkulit = RandomEx(1, 5);
-                Inventory_Add(playerid, "Kulit", 19560, randkulit); // Skin
+                Inventory_Add(playerid, "Animal Skin", 19560, randkulit); // Skin
                 ShowItemBox(playerid, sprintf("Received %dx", randkulit), "Skin", 19560);
             }
         }

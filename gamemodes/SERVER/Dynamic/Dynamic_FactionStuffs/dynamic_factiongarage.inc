@@ -46,7 +46,7 @@ GetFactNameGarage(id)
         {
             format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[MHRP Police Department]");
         }
-        else if(FactionGarage[id][fgType] == 2) // pemerintah
+        else if(FactionGarage[id][fgType] == 2) // Government
         {
             format(frmtname, sizeof(frmtname), ""LIGHTSKYBLUE1"[MHRP Regional Government]");
         }
@@ -54,15 +54,15 @@ GetFactNameGarage(id)
         {
             format(frmtname, sizeof(frmtname), ""VIOLETRED1"[MHRP EMS]");
         }
-        else if(FactionGarage[id][fgType] == 4) // Trans
+        else if(FactionGarage[id][fgType] == 4) // Transportation
         {
-            format(frmtname, sizeof(frmtname), ""YELLOW"[TRANS MHRP]");
+            format(frmtname, sizeof(frmtname), ""YELLOW"[MHRP Transportation]");
         }
-        else if(FactionGarage[id][fgType] == 5) // Bengkel
+        else if(FactionGarage[id][fgType] == 5) // Workshop
         {
             format(frmtname, sizeof(frmtname), ""LIGHTGREEN"[MHRP Workshop]");
         }
-        else if(FactionGarage[id][fgType] == 6) // EMS
+        else if(FactionGarage[id][fgType] == 6) // Merchant
         {
             format(frmtname, sizeof(frmtname), ""TOMATO1"[MHRP Merchant]");
         }
@@ -79,7 +79,7 @@ GetFactGarageType(id)
         {
             format(frmtname, sizeof(frmtname), "Police");
         }
-        else if(FactionGarage[id][fgType] == 2) // pemerintah
+        else if(FactionGarage[id][fgType] == 2) // Government
         {
             format(frmtname, sizeof(frmtname), "Government");
         }
@@ -87,15 +87,15 @@ GetFactGarageType(id)
         {
             format(frmtname, sizeof(frmtname), "EMS");
         }
-        else if(FactionGarage[id][fgType] == 4) // Trans
+        else if(FactionGarage[id][fgType] == 4) // Transportation
         {
-            format(frmtname, sizeof(frmtname), "TRANS");
+            format(frmtname, sizeof(frmtname), "Transportation");
         }
-        else if(FactionGarage[id][fgType] == 5) // Bengkel
+        else if(FactionGarage[id][fgType] == 5) // Workshop
         {
             format(frmtname, sizeof(frmtname), "Workshop");
         }
-        else if(FactionGarage[id][fgType] == 6) // EMS
+        else if(FactionGarage[id][fgType] == 6) // Merchant
         {
             format(frmtname, sizeof(frmtname), "Merchant");
         }
@@ -170,8 +170,8 @@ CMD:addfgarage(playerid, params[])
     if(id == -1) return Error(playerid, "Cannot add any more Dynamic Faction Garages!");
     
     new type, frmxt[258];
-    if(sscanf(params, "ds[258]", type, frmxt)) return Syntax(playerid, "/addfgarage [factionId] [name] (1.Police 2.Government 3.EMS 4.Trans 5.Workshop 6.Trader)");
-    if(type < 1 || type > 6) return Error(playerid, "ID Fraksi No valid!");
+    if(sscanf(params, "ds[258]", type, frmxt)) return Syntax(playerid, "/addfgarage [factionId] [name] (1.Police 2.Government 3.EMS 4.Transportation 5.Workshop 6.Merchant)");
+    if(type < 1 || type > 6) return Error(playerid, "Invalid faction ID!");
 
     GetPlayerPos(playerid, FactionGarage[id][fgaragePos][0], FactionGarage[id][fgaragePos][1], FactionGarage[id][fgaragePos][2]);
     FactionGarage[id][fgType] = type;
@@ -271,7 +271,7 @@ CMD:editfgarage(playerid, params[])
     else if(!strcmp(option, "faction", true))
     {
         new type;
-        if(sscanf(nextParams, "d", type)) return Syntax(playerid, "/editfgarage [id] faction [new faction] (1.Police 2.Government 3.EMS 4.Trans 5.Workshop 6.Trader)");
+        if(sscanf(nextParams, "d", type)) return Syntax(playerid, "/editfgarage [id] faction [new faction] (1.Police 2.Government 3.EMS 4.Transportation 5.Workshop 6.Merchant)");
 
         FactionGarage[id][fgType] = type;
         FactGarage_Rebuild(id);
@@ -384,12 +384,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             \nSanchez EMS\
                             \n"GRAY"Corpse Transport Vehicle", "Select", "Cancel");
                         }
-                        case 4: //Trans
+                        case 4: //Transportation
                         {
                             ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE4, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
                             "Taxi\
                             \n"GRAY"Cabbie\
-                            \nPremier Trans", "Select", "Cancel");
+                            \nPremier Transportation", "Select", "Cancel");
                         }
                         case 5: // Workshop
                         {

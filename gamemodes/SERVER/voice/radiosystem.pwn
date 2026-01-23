@@ -59,7 +59,7 @@ VoiceSistemLoadTextdraw(playerid)
     PlayerTextDrawFont(playerid, NXRP_RadioTD[playerid][4], 4);
     PlayerTextDrawSetProportional(playerid, NXRP_RadioTD[playerid][4], 1);
 
-    NXRP_RadioTD[playerid][5] = CreatePlayerTextDraw(playerid, 443.000, 366.000, "Nexoduslkie");
+    NXRP_RadioTD[playerid][5] = CreatePlayerTextDraw(playerid, 443.000, 366.000, "MHRPlkie");
     PlayerTextDrawLetterSize(playerid, NXRP_RadioTD[playerid][5], 0.170, 1.299);
     PlayerTextDrawAlignment(playerid, NXRP_RadioTD[playerid][5], 2);
     PlayerTextDrawColor(playerid, NXRP_RadioTD[playerid][5], -1);

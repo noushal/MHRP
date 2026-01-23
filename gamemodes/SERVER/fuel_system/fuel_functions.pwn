@@ -190,7 +190,7 @@ hook OnPlayerConnect(playerid)
         if(DestroyDynamic3DTextLabel(pomLabel[playerid][i]))
             pomLabel[playerid][i] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
 
-        pomLabel[playerid][i] = CreateDynamic3DTextLabel("", -1, RefillArea[i][0], RefillArea[i][1], RefillArea[i][2], 1.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, 0, 0, playerid, 1.0, -1, 0);
+        pomLabel[playerid][i] = CreateDynamic3DTextLabel("", -1, RefillArea[i][0], RefillArea[i][1], RefillArea[i][2], 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, 0, 0, playerid, 1.0, -1, 0);
     }
     return 1;
 }
@@ -307,7 +307,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     if(newkeys & KEY_YES && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
     {
-        if(AccountData[playerid][pJerry CanUse])
+        if(AccountData[playerid][pJerryCanUse])
         {
             new carid = GetNearestVehicleToPlayer(playerid, 3.5, false);
             if(carid != INVALID_VEHICLE_ID)
@@ -322,7 +322,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     SendRPMeAboveHead(playerid, "fills the vehicle's fuel tank", X11_PLUM1);
            
                     DurringRefill[playerid] = true;
-                    pTimerRefill[playerid] = SetTimerEx("VehicleRefillJerry Can", 550, true, "dd", playerid, carid);
+                    pTimerRefill[playerid] = SetTimerEx("VehicleRefillJerryCan", 550, true, "dd", playerid, carid);
                 }
                 else 
                 {
@@ -330,7 +330,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     pTimerRefill[playerid] = -1;
                     DurringRefill[playerid] = false;
                     RefillPrice[playerid] = 0;
-                    AccountData[playerid][pJerry CanUse] = false;
+                    AccountData[playerid][pJerryCanUse] = false;
 
                     if(DestroyDynamic3DTextLabel(RefillLabel[playerid]))
                         RefillLabel[playerid] = STREAMER_TAG_3D_TEXT_LABEL: INVALID_STREAMER_ID;
@@ -346,8 +346,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     return 1;
 }
-forward VehicleRefillJerry Can(playerid, vehicleid);
-public VehicleRefillJerry Can(playerid, vehicleid) 
+forward VehicleRefillJerryCan(playerid, vehicleid);
+public VehicleRefillJerryCan(playerid, vehicleid) 
 {
     if(vehicleid == -1) return 0;
     
@@ -358,7 +358,7 @@ public VehicleRefillJerry Can(playerid, vehicleid)
         KillTimer(pTimerRefill[playerid]);
         pTimerRefill[playerid] = -1;
         DurringRefill[playerid] = false;
-        AccountData[playerid][pJerry CanUse] = false;
+        AccountData[playerid][pJerryCanUse] = false;
 
         ClearAnimations(playerid, 1);
         RemovePlayerAttachedObject(playerid, 9);
@@ -372,7 +372,7 @@ public VehicleRefillJerry Can(playerid, vehicleid)
     if(vehicleid == AccountData[playerid][pTempVehID])
     {
         FuelCount ++;
-        UpdateDynamic3DTextLabelText(RefillLabel[playerid], -1, sprintf("%d%", FuelCount));
+        UpdateDynamic3DTextLabelText(RefillLabel[playerid], -1, sprintf("%d", FuelCount));
         
         PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
         VehicleCore[AccountData[playerid][pTempVehID]][vCoreFuel] += 1;
@@ -382,7 +382,7 @@ public VehicleRefillJerry Can(playerid, vehicleid)
             DurringRefill[playerid] = false;
             KillTimer(pTimerRefill[playerid]);
             pTimerRefill[playerid] = -1;
-            AccountData[playerid][pJerry CanUse] = false;
+            AccountData[playerid][pJerryCanUse] = false;
 
             ClearAnimations(playerid, 1);
             RemovePlayerAttachedObject(playerid, 9);
@@ -421,7 +421,7 @@ public VehicleRefill(playerid, vehicleid)
     {
         FuelCount ++;
         RefillPrice[playerid] += 10;
-        UpdateDynamic3DTextLabelText(RefillLabel[playerid], -1, sprintf("%d%", FuelCount));
+        UpdateDynamic3DTextLabelText(RefillLabel[playerid], -1, sprintf("%d", FuelCount));
         for(new i = 0; i < sizeof(RefillArea); i ++) {
             UpdateDynamic3DTextLabelText(pomLabel[playerid][i], -1, sprintf("Press "GREEN"Y"WHITE" to cancel refueling\n"WHITE"Price: "DARKGREEN"$%d", RefillPrice[playerid]));
         }

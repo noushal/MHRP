@@ -491,7 +491,7 @@ public CheckPlayerUCP(playerid, rcc)
 			if(AccountData[playerid][pPassword] < 1)
 			{
 				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-				\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
+				\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
 				ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, "UCP - Verification", frmxtdialog, "Input", "Exit");
 			}
 			else if(AccountData[playerid][pPassword] > 10)
@@ -504,7 +504,7 @@ public CheckPlayerUCP(playerid, rcc)
 				}
 				SelectTextDraw(playerid, COLOR_LOGS);
 				//format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-			//	\n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter your password correctly to log in):", AccountData[playerid][pUCP]);
+			//	\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter your password correctly to log in):", AccountData[playerid][pUCP]);
 			//	ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 			}
 		}
@@ -514,7 +514,7 @@ public CheckPlayerUCP(playerid, rcc)
 		new shstr[596];
 		format(shstr, sizeof(shstr), ""WHITE"From: Mallu Hub Roleplay Bot\nTo: Prospective Actor (roleplayer) in our Mallu Hub Roleplay, "RED"%s\
 		\n\n"WHITE"Please first get a Mallu Hub Roleplay ticket on Discord before you can enter Mallu Hub Roleplay.\
-		\nDiscord Link: "YELLOW"discord.gg/MHRPrp", AccountData[playerid][pUCP]);
+		\nDiscord Link: "YELLOW"discord.gg/mhrp", AccountData[playerid][pUCP]);
 		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Checking Ticket", shstr, "Exit", "");
 		KickEx(playerid);
 	}
@@ -566,13 +566,13 @@ public CheckBanUCP(playerid)
 			if(banTime_Int == 0)
 			{
 				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/MHRPrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason);
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason);
 				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 			else
 			{
 				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/MHRPrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason, RemainingTimelapse(banTime_Int));
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason, RemainingTimelapse(banTime_Int));
 				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
   		}
@@ -804,7 +804,7 @@ Function: LoadPlayerData(playerid)
 			
 			forex(i, 42) PlayerTextDrawShow(playerid, MHRPSpawn[playerid][i]);
 			SelectTextDraw(playerid, -1);
-			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
 			"Titik Spawn\tDetail\tLokasi\
 			\nBandara International\tAnda akan spawn di bandara\tLos Santos\
 			\nPelabuhan Merak\tAnda akan spawn di pelabuhan\tOcean Docs\
@@ -840,7 +840,7 @@ Function: LoadPlayerData(playerid)
 			ResetVariableSpawn(playerid);
 			forex(i, 42) PlayerTextDrawShow(playerid, MHRPSpawn[playerid][i]);
 			SelectTextDraw(playerid, -1);
-			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Lokasi Spawn",
+			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
 			"Titik Spawn\tDetail\tLokasi\
 			\nBandara International\tAnda akan spawn di bandara\tLos Santos\
 			\nPelabuhan Merak\tAnda akan spawn di pelabuhan\tOcean Docs\
@@ -946,7 +946,7 @@ public InsertPlayerName(playerid, const name[])
 	if(rows > 0)
 	{
 		ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Character Creation",
-		""RED"Error:"WHITE" That name is already in use by someone else!\n"WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Before playing, you must create your character first\nEnter a character name using only an Indonesian name format!\nExample: Rey_Simanjuntak, Sujiwo_Atmaja, etc", "Input", "Cancel");
+		""RED"Error:"WHITE" That name is already in use by someone else!\n"WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Before playing, you must create your character first\nEnter a character name using only this format!\nExample: Agent_Ken, See_Ikka, etc", "Input", "Cancel");
 	}
 	else
 	{
@@ -1230,7 +1230,7 @@ public OnOBanQueryData(adminid, UCPToBan[], banReason[], banTime)
 {
 	if(!cache_num_rows())
 	{
-		ShowTDN(adminid, NOTIFICATION_ERROR, sprintf("Akun %s No ditemukan", UCPToBan));
+		ShowTDN(adminid, NOTIFICATION_ERROR, sprintf("Account %s not found", UCPToBan));
 	}
 	else 
 	{
@@ -1239,12 +1239,12 @@ public OnOBanQueryData(adminid, UCPToBan[], banReason[], banTime)
 		if(banTime != 0)
 		{
 			datez = gettime() + (banTime * 86400);
-			SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" telah membanned (offline) Akun: %s selama %d hari", AccountData[adminid][pAdminname], UCPToBan, banTime);
+			SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has banned (offline) the account: %s for %d days", AccountData[adminid][pAdminname], UCPToBan, banTime);
 			SendClientMessageToAllEx(-1, "~> %s", banReason);
 		}
 		else 
 		{
-			SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" telah membanned (offline) "RED"Permanent"ARWIN1" Akun: %s", AccountData[adminid][pAdminname], UCPToBan);
+			SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has permanently banned (offline) the account: %s.", AccountData[adminid][pAdminname], UCPToBan);
 			SendClientMessageToAllEx(-1, "~> %s", banReason);
 		}
 		new twsmk[512];
@@ -1373,7 +1373,7 @@ public CheckUCP(playerid, nameucp[])
 	{
 		datez = 0;
  		line = "";
- 		format(line, sizeof(line), "List Karakter Yang Dimiliki:\n\n", nameucp);
+ 		format(line, sizeof(line), "List of owned characters:\n\n", nameucp);
  		for(new i = 0; i != count; i++)
 		{
 			// Get the name  ache and append it to the dialog content
@@ -1715,13 +1715,13 @@ Blacklist_Check(playerid, const type[], target[])
 			if(!time)
 			{
 				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/MHRPrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason);
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason);
 				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 			else
 			{
 				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/MHRPrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason, RemainingTimelapse(time));
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason, RemainingTimelapse(time));
 				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 		}

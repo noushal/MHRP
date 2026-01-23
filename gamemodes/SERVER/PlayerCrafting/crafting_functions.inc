@@ -28,8 +28,8 @@ hook OnPlayerDisconnect(playerid, reason)
     return 1;
 }
 
-forward Kevlar(playerid);
-public Kevlar(playerid)
+forward Vest(playerid);
+public Vest(playerid)
 {
     if(!IsPlayerConnected(playerid))
     {
@@ -93,7 +93,7 @@ public Kevlar(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Besi") < 100)
+    if(Inventory_Count(playerid, "Iron") < 100)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Iron, need 100!");
         KillTimer(pTimerCrafting[playerid]);
@@ -107,7 +107,7 @@ public Kevlar(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 100)
+    if(Inventory_Count(playerid, "Packed Wood") < 100)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Packed Wood, need 100!");
         KillTimer(pTimerCrafting[playerid]);
@@ -121,7 +121,7 @@ public Kevlar(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Pakaian") < 100)
+    if(Inventory_Count(playerid, "Cloth") < 100)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough Clothes, need 100!");
         KillTimer(pTimerCrafting[playerid]);
@@ -147,11 +147,11 @@ public Kevlar(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 50);
-        Inventory_Remove(playerid, "Besi", 100);
-        Inventory_Remove(playerid, "Kayu Kemas", 100);
-        Inventory_Remove(playerid, "Pakaian", 100);
-        Inventory_Add(playerid, "Kevlar", 19515, 1);
-        ShowItemBox(playerid, "Received 1x", "Kevlar", 19515);
+        Inventory_Remove(playerid, "Iron", 100);
+        Inventory_Remove(playerid, "Packed Wood", 100);
+        Inventory_Remove(playerid, "Cloth", 100);
+        Inventory_Add(playerid, "Vest", 19515, 1);
+        ShowItemBox(playerid, "Received 1x", "Vest", 19515);
     }
     else 
     {
@@ -230,7 +230,7 @@ public Colt(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tembaga") < 120)
+    if(Inventory_Count(playerid, "Copper") < 120)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 120!");
         KillTimer(pTimerCrafting[playerid]);
@@ -244,7 +244,7 @@ public Colt(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 25)
+    if(Inventory_Count(playerid, "Steel") < 25)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 25!");
         KillTimer(pTimerCrafting[playerid]);
@@ -258,7 +258,7 @@ public Colt(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 8)
+    if(Inventory_Count(playerid, "Packed Wood") < 8)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 8!");
         KillTimer(pTimerCrafting[playerid]);
@@ -284,9 +284,9 @@ public Colt(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 80);
-        Inventory_Remove(playerid, "Tembaga", 120);
-        Inventory_Remove(playerid, "Baja", 25);
-        Inventory_Remove(playerid, "Kayu Kemas", 8);
+        Inventory_Remove(playerid, "Copper", 120);
+        Inventory_Remove(playerid, "Steel", 25);
+        Inventory_Remove(playerid, "Packed Wood", 8);
 
         GivePlayerWeaponEx(playerid, 22, 150);
 		ShowItemBox(playerid, "Received 1x", "Colt-45", 346);
@@ -368,7 +368,7 @@ public DesertE(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 60)
+    if(Inventory_Count(playerid, "Steel") < 60)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 60!");
         KillTimer(pTimerCrafting[playerid]);
@@ -382,7 +382,7 @@ public DesertE(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kaca") < 10)
+    if(Inventory_Count(playerid, "Glass") < 10)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 10!");
         KillTimer(pTimerCrafting[playerid]);
@@ -396,7 +396,7 @@ public DesertE(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 20)
+    if(Inventory_Count(playerid, "Packed Wood") < 20)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 20!");
         KillTimer(pTimerCrafting[playerid]);
@@ -422,9 +422,9 @@ public DesertE(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
         
         Inventory_Remove(playerid, "Material", 250);
-        Inventory_Remove(playerid, "Baja", 60);
-        Inventory_Remove(playerid, "Kaca", 10);
-        Inventory_Remove(playerid, "Kayu Kemas", 20);
+        Inventory_Remove(playerid, "Steel", 60);
+        Inventory_Remove(playerid, "Glass", 10);
+        Inventory_Remove(playerid, "Packed Wood", 20);
 
         GivePlayerWeaponEx(playerid, 24, 150);
 		ShowItemBox(playerid, "Received 1x", "Desert Eagle", 378);
@@ -506,7 +506,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Besi") < 350)
+    if(Inventory_Count(playerid, "Iron") < 350)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 350!");
         KillTimer(pTimerCrafting[playerid]);
@@ -520,7 +520,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tembaga") < 250)
+    if(Inventory_Count(playerid, "Copper") < 250)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 250!");
         KillTimer(pTimerCrafting[playerid]);
@@ -534,7 +534,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Berlian") < 8)
+    if(Inventory_Count(playerid, "Diamond") < 8)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 8!");
         KillTimer(pTimerCrafting[playerid]);
@@ -548,7 +548,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 75)
+    if(Inventory_Count(playerid, "Steel") < 75)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
         KillTimer(pTimerCrafting[playerid]);
@@ -576,7 +576,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kaca") < 30)
+    if(Inventory_Count(playerid, "Glass") < 30)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 30!");
         KillTimer(pTimerCrafting[playerid]);
@@ -590,7 +590,7 @@ public Shotgun(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 100)
+    if(Inventory_Count(playerid, "Packed Wood") < 100)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 100!");
         KillTimer(pTimerCrafting[playerid]);
@@ -616,13 +616,13 @@ public Shotgun(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 400);
-        Inventory_Remove(playerid, "Besi", 350);
-        Inventory_Remove(playerid, "Tembaga", 250);
-        Inventory_Remove(playerid, "Berlian", 8);
-        Inventory_Remove(playerid, "Baja", 75);
+        Inventory_Remove(playerid, "Iron", 350);
+        Inventory_Remove(playerid, "Copper", 250);
+        Inventory_Remove(playerid, "Diamond", 8);
+        Inventory_Remove(playerid, "Steel", 75);
         Inventory_Remove(playerid, "Alumunium", 150);
-        Inventory_Remove(playerid, "Kaca", 30);
-        Inventory_Remove(playerid, "Kayu Kemas", 100);
+        Inventory_Remove(playerid, "Glass", 30);
+        Inventory_Remove(playerid, "Packed Wood", 100);
 
         GivePlayerWeaponEx(playerid, 25, 200);
 		ShowItemBox(playerid, "Received 1x", "SHOTGUN", 349);
@@ -704,7 +704,7 @@ public Mp5(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 160)
+    if(Inventory_Count(playerid, "Packed Wood") < 160)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 160!");
         KillTimer(pTimerCrafting[playerid]);
@@ -718,7 +718,7 @@ public Mp5(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 70)
+    if(Inventory_Count(playerid, "Steel") < 70)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 70!");
         KillTimer(pTimerCrafting[playerid]);
@@ -758,8 +758,8 @@ public Mp5(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 250);
-        Inventory_Remove(playerid, "Kayu Kemas", 160);
-        Inventory_Remove(playerid, "Baja", 70);
+        Inventory_Remove(playerid, "Packed Wood", 160);
+        Inventory_Remove(playerid, "Steel", 70);
         Inventory_Remove(playerid, "Alumunium", 75);
 
         GivePlayerWeaponEx(playerid, 29, 250);
@@ -842,7 +842,7 @@ public Ak47(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Kayu Kemas") < 200)
+    if(Inventory_Count(playerid, "Packed Wood") < 200)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 200!");
         KillTimer(pTimerCrafting[playerid]);
@@ -856,7 +856,7 @@ public Ak47(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 150)
+    if(Inventory_Count(playerid, "Steel") < 150)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 150!");
         KillTimer(pTimerCrafting[playerid]);
@@ -882,8 +882,8 @@ public Ak47(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 350);
-        Inventory_Remove(playerid, "Kayu Kemas", 200);
-        Inventory_Remove(playerid, "Baja", 150);
+        Inventory_Remove(playerid, "Packed Wood", 200);
+        Inventory_Remove(playerid, "Steel", 150);
 
         GivePlayerWeaponEx(playerid, 30, 250);
 		ShowItemBox(playerid, "Received 1x", "AK-47", 355);
@@ -965,7 +965,7 @@ public Tec9(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Besi") < 100)
+    if(Inventory_Count(playerid, "Iron") < 100)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 100!");
         KillTimer(pTimerCrafting[playerid]);
@@ -979,7 +979,7 @@ public Tec9(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Baja") < 75)
+    if(Inventory_Count(playerid, "Steel") < 75)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
         KillTimer(pTimerCrafting[playerid]);
@@ -1007,7 +1007,7 @@ public Tec9(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Tembaga") < 500)
+    if(Inventory_Count(playerid, "Copper") < 500)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 500!");
         KillTimer(pTimerCrafting[playerid]);
@@ -1022,7 +1022,7 @@ public Tec9(playerid)
     }
 
 
-    if(Inventory_Count(playerid, "Emas") < 30)
+    if(Inventory_Count(playerid, "Gold") < 30)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough gold, you need 30!");
         KillTimer(pTimerCrafting[playerid]);
@@ -1036,7 +1036,7 @@ public Tec9(playerid)
         return 0;
     }
 
-    if(Inventory_Count(playerid, "Berlian") < 10)
+    if(Inventory_Count(playerid, "Diamond") < 10)
     {
         ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 10!");
         KillTimer(pTimerCrafting[playerid]);
@@ -1062,12 +1062,12 @@ public Tec9(playerid)
         SetPlayerSpecialAction(playerid, SPECIAL_ACTION_NONE);
 
         Inventory_Remove(playerid, "Material", 450);
-        Inventory_Remove(playerid, "Besi", 100);
-        Inventory_Remove(playerid, "Baja", 75);
+        Inventory_Remove(playerid, "Iron", 100);
+        Inventory_Remove(playerid, "Steel", 75);
         Inventory_Remove(playerid, "Alumunium", 60);
-        Inventory_Remove(playerid, "Tembaga", 500);
-        Inventory_Remove(playerid, "Emas", 30);
-        Inventory_Remove(playerid, "Berlian", 10);
+        Inventory_Remove(playerid, "Copper", 500);
+        Inventory_Remove(playerid, "Gold", 30);
+        Inventory_Remove(playerid, "Diamond", 10);
 
         GivePlayerWeaponEx(playerid, 32, 200);
 		ShowItemBox(playerid, "Received 1x", "TEC-9", 372);
@@ -1096,7 +1096,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
 
             ShowPlayerDialog(playerid, DIALOG_CRAFTING, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Crafting", 
-            "Kevlar\
+            "Vest\
             \n"GRAY"Colt 45\
             \nDesert Eagle\
             \n"GRAY"Shotgun\
@@ -1123,7 +1123,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
     "Error: Cannot be a number!\nPlease enter the keyword/password to craft the weapon:", "Input", "Cancel");
     
     new jskc[600];
-    if(!strcmp(inputtext, "mafiapentolayam", true))
+    if(!strcmp(inputtext, "secretnpcstuff", true))
     {
         switch(AccountData[playerid][pTempValue])
         {
@@ -1138,9 +1138,9 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Aluminum: "ORANGE"%d/150\
                 \n"WHITE"Glass: "ORANGE"%d/30\
                 \n"WHITE"Packed Wood: "ORANGE"%d/100\
-                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"),
-                Inventory_Count(playerid, "Tembaga"), Inventory_Count(playerid, "Berlian"), Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Kaca"), 
-                Inventory_Count(playerid, "Kayu Kemas"));
+                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"),
+                Inventory_Count(playerid, "Copper"), Inventory_Count(playerid, "Diamond"), Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Glass"), 
+                Inventory_Count(playerid, "Packed Wood"));
                 ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 4: // MP5
@@ -1150,8 +1150,8 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Packed Wood: "ORANGE"%d/160\
                 \n"WHITE"Steel: "ORANGE"%d/70\
                 \n"WHITE"Aluminum: "ORANGE"%d/75\
-                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Kayu Kemas"), 
-                Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"));
+                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Packed Wood"), 
+                Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"));
                 ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 5: // AK
@@ -1160,8 +1160,8 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n\nMaterials: "ORANGE"%d/350\
                 \n"WHITE"Packed Wood: "ORANGE"%d/200\
                 \n"WHITE"Steel: "ORANGE"%d/150\
-                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Kayu Kemas"), 
-                Inventory_Count(playerid, "Baja"));
+                \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Packed Wood"), 
+                Inventory_Count(playerid, "Steel"));
                 ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 6: // TEC
@@ -1175,8 +1175,8 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Gold: "ORANGE"%d/30\n\
                 \n"WHITE"Diamond: "ORANGE"%d/10\
                 \n\n"YELLOW"( Are you sure you want to craft this item? )",
-                Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"), Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Tembaga"),
-                Inventory_Count(playerid, "Emas"), Inventory_Count(playerid, "Berlian"));
+                Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"), Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Copper"),
+                Inventory_Count(playerid, "Gold"), Inventory_Count(playerid, "Diamond"));
                 ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
         }
@@ -1204,15 +1204,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             static jskc[1056];
             switch(listitem)
             {
-                case 0: // Kevlar
+                case 0: // Vest
                 {
-                    format(jskc, sizeof(jskc), ""WHITE"You are about to craft "RED"Kevlar"WHITE" with the following materials:\
+                    format(jskc, sizeof(jskc), ""WHITE"You are about to craft "RED"Vest"WHITE" with the following materials:\
                     \n\nMaterials: "ORANGE"%d/50\
                     \n"WHITE"Iron: "ORANGE"%d/100\
                     \n"WHITE"Packed Wood: "ORANGE"%d/100\
                     \n"WHITE"Clothes: "ORANGE"%d/100\
-                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Besi"),
-                    Inventory_Count(playerid, "Kayu Kemas"), Inventory_Count(playerid, "Pakaian"));
+                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"),
+                    Inventory_Count(playerid, "Packed Wood"), Inventory_Count(playerid, "Cloth"));
                     ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 1: // Colt
@@ -1222,8 +1222,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Copper: "ORANGE"%d/120\
                     \n"WHITE"Steel: "ORANGE"%d/25\
                     \n"WHITE"Packed Wood: "ORANGE"%d/8\
-                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Tembaga"),
-                    Inventory_Count(playerid, "Baja"), Inventory_Count(playerid, "Kayu Kemas"));
+                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Copper"),
+                    Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Packed Wood"));
                     ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 2: // Desert Eagle
@@ -1233,8 +1233,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Steel: "ORANGE"%d/60\
                     \n"WHITE"Glass: "ORANGE"%d/10\
                     \n"WHITE"Packed Wood: "ORANGE"%d/20\
-                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Baja"),
-                    Inventory_Count(playerid, "Kaca"), Inventory_Count(playerid, "Kayu Kemas"));
+                    \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Steel"),
+                    Inventory_Count(playerid, "Glass"), Inventory_Count(playerid, "Packed Wood"));
                     ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 3: // Shotgun
@@ -1265,15 +1265,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection");
             switch(AccountData[playerid][pTempValue])
             {
-                case 0: //kevlar
+                case 0: //Vest
 				{
 					if(Inventory_Count(playerid, "Material") < 50) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 50!");
-					if(Inventory_Count(playerid, "Besi") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 100!");
-					if(Inventory_Count(playerid, "Kayu Kemas") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 100!");
-                    if(Inventory_Count(playerid, "Pakaian") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough clothes, you need 100!");
+					if(Inventory_Count(playerid, "Iron") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 100!");
+					if(Inventory_Count(playerid, "Packed Wood") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 100!");
+                    if(Inventory_Count(playerid, "Cloth") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough clothes, you need 100!");
 
                     AccountData[playerid][ActivityTime] = 1;
-                    pTimerCrafting[playerid] = SetTimerEx("Kevlar", 1000, true, "d", playerid);
+                    pTimerCrafting[playerid] = SetTimerEx("Vest", 1000, true, "d", playerid);
                     PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "CRAFTING");
                     ShowProgressBar(playerid);
                     ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
@@ -1281,9 +1281,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 1: // Colt-45
 				{
                     if(Inventory_Count(playerid, "Material") < 80) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 80!");
-                    if(Inventory_Count(playerid, "Tembaga") < 120) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 120!");
-                    if(Inventory_Count(playerid, "Baja") < 25) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 25!");
-                    if(Inventory_Count(playerid, "Kayu Kemas") < 8) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 8!");
+                    if(Inventory_Count(playerid, "Copper") < 120) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 120!");
+                    if(Inventory_Count(playerid, "Steel") < 25) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 25!");
+                    if(Inventory_Count(playerid, "Packed Wood") < 8) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 8!");
 
                     AccountData[playerid][ActivityTime] = 1;
 					pTimerCrafting[playerid] = SetTimerEx("Colt", 1000, true, "d", playerid);
@@ -1294,9 +1294,9 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 2: // Desert Eagle
 				{
                     if(Inventory_Count(playerid, "Material") < 250) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 250!");
-                    if(Inventory_Count(playerid, "Baja") < 60) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 60!");
-                    if(Inventory_Count(playerid, "Kaca") < 10) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 10!");
-                    if(Inventory_Count(playerid, "Kayu Kemas") < 20) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 20!");
+                    if(Inventory_Count(playerid, "Steel") < 60) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 60!");
+                    if(Inventory_Count(playerid, "Glass") < 10) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 10!");
+                    if(Inventory_Count(playerid, "Packed Wood") < 20) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 20!");
 
                     AccountData[playerid][ActivityTime] = 1;
 					pTimerCrafting[playerid] = SetTimerEx("DesertE", 1000, true, "d", playerid);
@@ -1307,13 +1307,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 3: // Shotgun
 				{
                     if(Inventory_Count(playerid, "Material") < 400) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 400!");
-                    if(Inventory_Count(playerid, "Besi") < 350) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 350!");
-                    if(Inventory_Count(playerid, "Tembaga") < 250) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 250!");
-                    if(Inventory_Count(playerid, "Berlian") < 8) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 8!");
-                    if(Inventory_Count(playerid, "Baja") < 75) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
+                    if(Inventory_Count(playerid, "Iron") < 350) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 350!");
+                    if(Inventory_Count(playerid, "Copper") < 250) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 250!");
+                    if(Inventory_Count(playerid, "Diamond") < 8) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 8!");
+                    if(Inventory_Count(playerid, "Steel") < 75) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
                     if(Inventory_Count(playerid, "Alumunium") < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough aluminum, you need 150!");
-                    if(Inventory_Count(playerid, "Kaca") < 30) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 30!");
-                    if(Inventory_Count(playerid, "Kayu Kemas") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 100!");
+                    if(Inventory_Count(playerid, "Glass") < 30) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough glass, you need 30!");
+                    if(Inventory_Count(playerid, "Packed Wood") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 100!");
 
                     AccountData[playerid][ActivityTime] = 1;
 					pTimerCrafting[playerid] = SetTimerEx("Shotgun", 1000, true, "d", playerid);
@@ -1324,8 +1324,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 4: // Mp 5
 				{
                     if(Inventory_Count(playerid, "Material") < 250) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 250!");
-                    if(Inventory_Count(playerid, "Kayu Kemas") < 160) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 160!");
-                    if(Inventory_Count(playerid, "Baja") < 70) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 70!");
+                    if(Inventory_Count(playerid, "Packed Wood") < 160) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 160!");
+                    if(Inventory_Count(playerid, "Steel") < 70) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 70!");
                     if(Inventory_Count(playerid, "Alumunium") < 75) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough aluminum, you need 75!");
 
                     AccountData[playerid][ActivityTime] = 1;
@@ -1337,8 +1337,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 5: // Ak-47
 				{
                     if(Inventory_Count(playerid, "Material") < 350) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 350!");
-                    if(Inventory_Count(playerid, "Kayu Kemas") < 200) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 200!");
-                    if(Inventory_Count(playerid, "Baja") < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 150!");
+                    if(Inventory_Count(playerid, "Packed Wood") < 200) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough packed wood, you need 200!");
+                    if(Inventory_Count(playerid, "Steel") < 150) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 150!");
 
                     AccountData[playerid][ActivityTime] = 1;
 					pTimerCrafting[playerid] = SetTimerEx("Ak47", 1000, true, "d", playerid);
@@ -1349,12 +1349,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				case 6: // TEC-9
 				{
                     if(Inventory_Count(playerid, "Material") < 450) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough materials, you need 450!");
-                    if(Inventory_Count(playerid, "Besi") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 100!");
-                    if(Inventory_Count(playerid, "Baja") < 75) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
+                    if(Inventory_Count(playerid, "Iron") < 100) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough iron, you need 100!");
+                    if(Inventory_Count(playerid, "Steel") < 75) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough steel, you need 75!");
                     if(Inventory_Count(playerid, "Alumunium") < 60) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough aluminum, you need 60!");
-                    if(Inventory_Count(playerid, "Tembaga") < 500) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 500!");
-                    if(Inventory_Count(playerid, "Emas") < 30) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough gold, you need 30!");
-                    if(Inventory_Count(playerid, "Berlian") < 10) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 10!");
+                    if(Inventory_Count(playerid, "Copper") < 500) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough copper, you need 500!");
+                    if(Inventory_Count(playerid, "Gold") < 30) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough gold, you need 30!");
+                    if(Inventory_Count(playerid, "Diamond") < 10) return ShowTDN(playerid, NOTIFICATION_ERROR, "Not enough diamonds, you need 10!");
 
                     AccountData[playerid][ActivityTime] = 1;
 					pTimerCrafting[playerid] = SetTimerEx("Tec9", 1000, true, "d", playerid);

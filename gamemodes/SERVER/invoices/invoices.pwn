@@ -173,7 +173,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     mysql_tquery(g_SQL, icsr);
 
                 }
-                else if(factid == 2) // Pemerintah Faction ID
+                else if(factid == 2) // Government Faction ID
                 {
                     new rasberry[200], sha[200], icsr[200];
                     foreach(new i : Player)
@@ -225,7 +225,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `stuffs` SET `emsmoneyvault`=%d WHERE `ID`=0", EMSMoneyVault);
                     mysql_tquery(g_SQL, icsr);
                 }
-                else if(factid == 5) // Bengkel Faction ID
+                else if(factid == 5) // Workshop Faction ID
                 {
                     new rasberry[200], sha[200], icsr[200];
                     foreach(new i : Player)
@@ -251,7 +251,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `stuffs` SET `bengkelmoneyvault`=%d WHERE `ID`=0", BengkelMoneyVault);
                     mysql_tquery(g_SQL, icsr);
                 }
-                else if(factid == 6) // Pedagang Faction ID
+                else if(factid == 6) // Merchant Faction ID
                 {
                     new rasberry[200], sha[200], icsr[200];
                     foreach(new i : Player)

@@ -214,7 +214,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                     new accecorisModel[4], accecorisBone[4], Float:accecorisX[4], Float:accecorisY[4], Float:accecorisZ[4], Float:accecorisRX[4], Float:accecorisRY[4], Float:accecorisRZ[4], Float:accecorisSX[4], Float:accecorisSY[4], Float:accecorisSZ[4];
                     
-                    // Mengambil data aksesoris
+                    // Mengambil data Accessories
                     cache_get_value_name_int(listitem, "acc0_model", accecorisModel[0]);
                     cache_get_value_name_int(listitem, "acc0_bone", accecorisBone[0]);
                     cache_get_value_name_float(listitem, "acc0_posX", accecorisX[0]);
@@ -263,7 +263,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     cache_get_value_name_float(listitem, "acc3_posSY", accecorisSY[3]);
                     cache_get_value_name_float(listitem, "acc3_posSZ", accecorisSZ[3]);
 
-                    // Terapkan aksesoris ke karakter pemain
+                    // Terapkan Accessories ke karakter pemain
                     if(accecorisModel[0] != 0.0)
                     {
                         SetPlayerAttachedObject(playerid,

@@ -119,7 +119,7 @@ Dialog:RelationInformation(playerid, response, listitem, inputtext[])
             {
                 new gift_time = SelectedGift[playerid];
                 if(gettime() < gift_time)
-			        return SendErrorTD(playerid, "Kamu perlu menunggu 1x24 Hour untuk mengirim hadiah lain!");
+			        return SendErrorTD(playerid, "You need to wait 1×24 hours before sending another gift!");
 
                 new targetid = IsPlayerNearPartner(playerid);
   
@@ -148,7 +148,7 @@ Dialog:RelationInformation(playerid, response, listitem, inputtext[])
                     }
                     SendCustomMessage(playerid, "Relation", "You sent a "RED"gift "WHITE"to your "YELLOW"partner while they're not in the city!");
                     SetPlayerLove(playerid, AccountData[playerid][pLove]+10);
-                    //Ngeupdate partnergift time nya untuk keduanya
+                    //Ngeupdate partnergift time nya None keduanya
                     new gift_date = gettime() + 86400;
                     mysql_tquery(g_SQL, sprintf("UPDATE `users` SET `PartnerGift` = '%d' WHERE pID = %d;", gift_date, AccountData[playerid][pID]));
                     //Ngeupdate partnertgift timenya ketika offline
@@ -298,7 +298,7 @@ Dialog:RelationMenu(playerid, response, listitem, inputtext[])
 
                 SendClientMessageEx(playerid, COLOR_WHITE, "You have invited "RED"%s"WHITE" to date you!", nametarget);
 
-                //Untuk nyimpen playerid si player di dalam InviteTarget si target.
+                //None nyimpen playerid si player di dalam InviteTarget si target.
                 InviteTarget[userid] = playerid;
 
                 Dialog_Show(userid, RelationInvite, DIALOG_STYLE_MSGBOX, ""LIGHTBLUE""SERVER_NAME""WHITE" - Relationship Invitation", ""RED"%s "WHITE"has invited you to date them.", "Accept", "Decline", name);

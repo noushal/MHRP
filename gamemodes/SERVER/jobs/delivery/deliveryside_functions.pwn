@@ -311,10 +311,10 @@ ptask RespawnDeliveryVehicle[1000](playerid)
             if(DeliveryRespawnCounter[playerid] == 0)
             {
                 CancelDelivery(playerid, DeliveryVehicleID[playerid]);
-                SendCustomMessage(playerid, "ERROR", "Anda telah gagal menjalankan misi sebagai delivery!");
+                SendCustomMessage(playerid, "ERROR", "You have failed to complete the delivery mission!");
             }
             PlayerPlaySound(playerid, 1056, 0.0, 0.0, 0.0);
-            GameTextForPlayer(playerid, sprintf("~y~Back ke Vehicle~n~~r~%d detik", DeliveryRespawnCounter[playerid]), 1000, 6);
+            GameTextForPlayer(playerid, sprintf("~y~Return to the vehicle in~n~~r~%d seconds", DeliveryRespawnCounter[playerid]), 1000, 6);
         }
     }
     return 1;

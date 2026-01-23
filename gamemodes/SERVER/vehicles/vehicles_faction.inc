@@ -122,7 +122,7 @@ public OnFactionVehicleRespawn(i)
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][2], 0, "{FFFF00}<", 120, "Arial", 60, 0, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][2], PlayerFactionVeh[i][pVehFactPhysic], -1.110, 0.889, -0.089, 0.000, 0.000, 180.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3], 0, "{FFFF00}POLDA VERONA", 130, "Arial", 18, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3], 0, "{FFFF00}Regional Police VERONA", 130, "Arial", 18, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3], PlayerFactionVeh[i][pVehFactPhysic], -1.110, -0.019, -0.289, 0.000, 0.000, 180.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4] = CreateDynamicObject(19620,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4], PlayerFactionVeh[i][pVehFactPhysic], 0.000, -0.360, 0.850, 0.000, 0.000, 0.000);
@@ -142,7 +142,7 @@ public OnFactionVehicleRespawn(i)
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][9], 0, "{FFFF00}<", 120, "Arial", 60, 0, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][9], PlayerFactionVeh[i][pVehFactPhysic], 1.119, 0.889, -0.089, 0.000, 0.000, 180.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10], 0, "{FFFF00}POLDA VERONA", 130, "Arial", 18, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10], 0, "{FFFF00}Regional Police VERONA", 130, "Arial", 18, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10], PlayerFactionVeh[i][pVehFactPhysic], 1.109, -0.019, -0.289, 0.000, 0.000, 0.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11] = CreateDynamicObject(19482,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11], 0, "{FFFF00}911", 130, "Arial", 50, 1, 0, 0, 1);
@@ -206,7 +206,7 @@ public OnFactionVehicleRespawn(i)
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][7], 0, "{FFFFFF})", 130, "Wingdings", 150, 0, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][7], PlayerFactionVeh[i][pVehFactPhysic], 0.350, -1.736, 0.568, -53.200, -90.100, 2.600);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][8] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][8], 0, "{FFFFFF}Trans App", 130, "Arial", 50, 0, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][8], 0, "{FFFFFF}Transportation App", 130, "Arial", 50, 0, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][8], PlayerFactionVeh[i][pVehFactPhysic], -0.290, -1.700, 0.605, -52.399, 0.000, 0.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][9] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][9], 0, "{FFFFFF}Download On PlayStore", 130, "Arial", 30, 0, 0, 0, 1);
@@ -230,7 +230,7 @@ public OnFactionVehicleRespawn(i)
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3], 0, "{FFFFFF}/", 130, "Arial", 160, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][3], PlayerFactionVeh[i][pVehFactPhysic], -1.220, 1.171, 0.220, 0.000, 0.000, -90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4], 0, "{FFFFFF}BENGKEL", 130, "Arial", 80, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4], 0, "{FFFFFF}Workshop", 130, "Arial", 80, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][4], PlayerFactionVeh[i][pVehFactPhysic], -1.220, 0.520, 0.220, 0.000, 0.000, -90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][5] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][5], 0, "{FFFFFF}d", 130, "Webdings", 80, 1, 0, 0, 1);
@@ -251,7 +251,7 @@ public OnFactionVehicleRespawn(i)
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10], 0, "{FFFFFF}/", 130, "Arial", 160, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][10], PlayerFactionVeh[i][pVehFactPhysic], 1.211, 1.091, 0.220, 0.000, 0.000, 90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11], 0, "{FFFFFF}BENGKEL", 130, "Arial", 80, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11], 0, "{FFFFFF}Workshop", 130, "Arial", 80, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][11], PlayerFactionVeh[i][pVehFactPhysic], 1.211, 0.450, 0.220, 0.000, 0.000, 90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][12] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][12], 0, "{FFFFFF}d", 130, "Webdings", 80, 1, 0, 0, 1); // Assuming 'd' is a symbol in Webdings
@@ -266,10 +266,10 @@ public OnFactionVehicleRespawn(i)
 		if(GetVehicleModel(PlayerFactionVeh[i][pVehFactPhysic]) == 468) // Sanchez PD 
 		{
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][0] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][0], 0, "{FFB5C5}BENGKEL", 130, "Arial", 25, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][0], 0, "{FFB5C5}Workshop", 130, "Arial", 25, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][0], PlayerFactionVeh[i][pVehFactPhysic], -0.120, 0.190, 0.318, 0.000, 45.799, -90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][1] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
-			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][1], 0, "{FFB5C5}BENGKEL", 130, "Arial", 25, 1, 0, 0, 1);
+			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][1], 0, "{FFB5C5}Workshop", 130, "Arial", 25, 1, 0, 0, 1);
 			AttachDynamicObjectToVehicle(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][1], PlayerFactionVeh[i][pVehFactPhysic], 0.118, 0.153, 0.285, 0.000, -43.799, 90.000);
 			FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][2] = CreateDynamicObject(2662,0.0,0.0,-1000.0,0.0,0.0,0.0,0,0,-1,300.0,300.0);
 			SetDynamicObjectMaterialText(FactionVehObject[PlayerFactionVeh[i][pVehFactPhysic]][2], 0, "{FFB5C5}>>", 120, "Arial", 30, 1, 0, 0, 1);

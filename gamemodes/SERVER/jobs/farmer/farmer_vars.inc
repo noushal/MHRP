@@ -142,7 +142,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
             if(areaid == PlayerFarmVars[playerid][PetaniBeras])
             {
                 SetPlayerCheckpoint(playerid, -41.5297, 102.4031, 3.0809, 2.5);
-                ShowKey(playerid, "Paddy Tractor", "Y");
+                ShowKey(playerid, "Rice Tractor", "Y");
             }
         }
 
@@ -189,7 +189,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
         {
             if(areaid == PlayerFarmVars[playerid][PadiArea][i])
             {
-                ShowKey(playerid, "Take Paddy", "Y");
+                ShowKey(playerid, "Take Rice", "Y");
             }
         }
 
@@ -215,7 +215,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
         {
             if(areaid == PlayerFarmVars[playerid][GaramArea][g])
             {
-                ShowKey(playerid, "Take Crystal Salt", "Y");
+                ShowKey(playerid, "Take SaltCrystal", "Y");
             }
         }
     }
@@ -284,9 +284,9 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             new str[512], sstr[200];
             format(str, sizeof str, "Item\tRequirement\n");
             strcat(sstr, ""WHITE"Chili Sauce\t"WHITE"Chili: 4 | Bottle: 1\n");
-            strcat(sstr, ""WHITE"Rice\t"WHITE"Paddy: 4 | Cloth: 1\n");
+            strcat(sstr, ""WHITE"Rice\t"WHITE"Rice: 4 | Cloth: 1\n");
             strcat(sstr, ""WHITE"Sugar\t"WHITE"Sugarcane: 4 | Cloth: 1\n");
-            strcat(sstr, ""WHITE"Salt\t"WHITE"Crystal Salt: 4 | Bottle: 1\n");
+            strcat(sstr, ""WHITE"Salt\t"WHITE"SaltCrystal: 4 | Bottle: 1\n");
             strcat(str, sstr, sizeof sstr);
             ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Process Plants", str, "Select", "Cancel");   
         }
@@ -313,7 +313,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(PlayerFarmVars[playerid][DurringTebu]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot use this if you are on another plant duty!");
             if(PlayerFarmVars[playerid][DurringCabai]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot use this if you are on another plant duty!");
-            if(PlayerFarmVars[playerid][DurringBeras]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already taken the Paddy tractor!");
+            if(PlayerFarmVars[playerid][DurringBeras]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already taken the Rice tractor!");
             PlayerFarmVars[playerid][TraktorBeras] = CreateVehicle(531, -41.5297, 102.4031, 3.0809, 60.9345, 13, 13, 60000, 0);
 
             SwitchVehicleEngine(PlayerFarmVars[playerid][TraktorBeras], true);
@@ -449,10 +449,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][1]))
@@ -463,10 +463,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi1", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][2]))
@@ -477,10 +477,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi2", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][3]))
@@ -491,10 +491,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi3", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][4]))
@@ -505,10 +505,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi4", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][5]))
@@ -519,10 +519,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi5", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][6]))
@@ -533,10 +533,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi6", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][7]))
@@ -547,10 +547,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi7", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][8]))
@@ -561,10 +561,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi8", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][9]))
@@ -575,10 +575,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi9", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][10]))
@@ -589,10 +589,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi10", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][11]))
@@ -603,10 +603,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi11", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][12]))
@@ -617,10 +617,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi12", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][13]))
@@ -631,10 +631,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi13", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][14]))
@@ -645,10 +645,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi14", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][15]))
@@ -659,10 +659,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi15", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][16]))
@@ -673,10 +673,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi16", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][17]))
@@ -687,10 +687,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi17", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][18]))
@@ -701,10 +701,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi18", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][19]))
@@ -715,10 +715,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi19", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][20]))
@@ -729,10 +729,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi20", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][21]))
@@ -743,10 +743,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi21", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][22]))
@@ -757,10 +757,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi22", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][23]))
@@ -771,10 +771,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi23", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PadiArea][24]))
@@ -785,10 +785,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeBerasTimer[playerid] = SetTimerEx("TakePadi24", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING PADDY");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING Rice");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
-            callcmd::me(playerid, "Takes Paddy Plant");
+            callcmd::me(playerid, "Takes Rice Plant");
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][TebuArea][0]))
@@ -1449,7 +1449,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1462,7 +1462,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt1", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1475,7 +1475,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt2", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1488,7 +1488,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt3", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1501,7 +1501,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt4", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1514,7 +1514,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt5", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1527,7 +1527,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt6", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1540,7 +1540,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt7", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1553,7 +1553,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt8", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1566,7 +1566,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt9", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1579,7 +1579,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt10", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1592,7 +1592,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt11", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1605,7 +1605,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt12", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1618,7 +1618,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt13", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1631,7 +1631,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt14", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1644,7 +1644,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt15", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1657,7 +1657,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt16", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1670,7 +1670,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt17", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1683,7 +1683,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt18", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1696,7 +1696,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt19", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -1709,7 +1709,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             HideShortKey(playerid);
             AccountData[playerid][ActivityTime] = 1;
             pTakeSaltTimer[playerid] = SetTimerEx("TakeSalt20", 1000, true, "d", playerid);
-            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING CRYSTAL SALT");
+            PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "TAKING SaltCrystal");
             ShowProgressBar(playerid);
             ApplyAnimation(playerid, "BOMBER", "BOM_Plant", 4.1, 1, 0, 0, 0, 0, 1);
         }
@@ -2151,7 +2151,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("ProcessBeras", 1000, true, "d", playerid);
-                    PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "PROCESSING PADDY");
+                    PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "PROCESSING Rice");
                     ShowProgressBar(playerid);
                     ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
                 }
@@ -2167,7 +2167,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     AccountData[playerid][ActivityTime] = 1;
                     pTimerOlah[playerid] = SetTimerEx("ProcessGaram", 1000, true, "d", playerid);
-                    PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "PROCESSING CRYSTAL SALT");
+                    PlayerTextDrawSetString(playerid, Nama_Progressbar[playerid], "PROCESSING SaltCrystal");
                     ShowProgressBar(playerid);
                     ApplyAnimation(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
                 }
@@ -2184,15 +2184,15 @@ CMD:buyplant(playerid, params[])
         if(sscanf(params, "ds[32]", total, name))
             return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/buyplant [amount] [plant name]");
 
-        if(strcmp(name, "Gula", true) == 0)
+        if(strcmp(name, "Sugar", true) == 0)
         {
             new price = 3;
             new pay = total * price;
             if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Out of stock!");
             if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
             
-            Inventory_Add(playerid, "Gula", 1575, total);
-            ShowItemBox(playerid, sprintf("ADDED %dx", total), "GULA", 1575);
+            Inventory_Add(playerid, "Sugar", 1575, total);
+            ShowItemBox(playerid, sprintf("ADDED %dx", total), "Sugar", 1575);
             Stock -= total;
             Lumbung_Save();
             GivePlayerMoneyEx(playerid, -pay);
@@ -2200,18 +2200,18 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Beras", true) == 0)
+        else if(strcmp(name, "Rice", true) == 0)
         {
             new price = 3;
             new pay = total * price;
             if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Out of stock!");
             if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
             
-            Inventory_Add(playerid, "Beras", 2060, total);
-            ShowItemBox(playerid, sprintf("ADDED %dx", total), "BERAS", 2060);
+            Inventory_Add(playerid, "Rice", 2060, total);
+            ShowItemBox(playerid, sprintf("ADDED %dx", total), "Rice", 2060);
             Stock -= total;
             Lumbung_Save();
             GivePlayerMoneyEx(playerid, -pay);
@@ -2222,15 +2222,15 @@ CMD:buyplant(playerid, params[])
             format(sstr, sizeof sstr, ""YELLOW"[Farmer's Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all plants.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/sauce\n"WHITE"Rice "VERONA_GREEN"$18/rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Buying Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Sauce\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Sambal", true) == 0)
+        else if(strcmp(name, "ChiliSauce", true) == 0)
         {
             new price = 3;
             new pay = total * price;
             if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Out of stock!");
             if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have enough money!");
             
-            Inventory_Add(playerid, "Sambal", 11722, total);
-            ShowItemBox(playerid, sprintf("ADDED %dx", total), "SAMBAL", 11722);
+            Inventory_Add(playerid, "ChiliSauce", 11722, total);
+            ShowItemBox(playerid, sprintf("ADDED %dx", total), "ChiliSauce", 11722);
             Stock -= total;
             Lumbung_Save();
             GivePlayerMoneyEx(playerid, -pay);
@@ -2238,18 +2238,18 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Garam", true) == 0)
+        else if(strcmp(name, "Salt", true) == 0)
         {
             new price = 3;
             new pay = total * price;
-            if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Stok habis!");
+            if(Stock < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Stock habis!");
             if(GetPlayerMoney(playerid) < total) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money Anda No cukup!");
             
-            Inventory_Add(playerid, "Garam", 1279, total);
-            ShowItemBox(playerid, sprintf("ADDED %dx", total), "GARAM", 1279);
+            Inventory_Add(playerid, "Salt", 1279, total);
+            ShowItemBox(playerid, sprintf("ADDED %dx", total), "Salt", 1279);
             Stock -= total;
             Lumbung_Save();
             GivePlayerMoneyEx(playerid, -pay);
@@ -2257,7 +2257,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }
@@ -2278,7 +2278,7 @@ CMD:setlumbung(playerid, params[])
     static
         sstr[10000];
 
-    format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+    format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
     UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
     return 1;
 }
@@ -2292,74 +2292,74 @@ CMD:sellplant(playerid, params[])
     if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PetaniStore]))
     {
         if(sscanf(params, "s[32]", name))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellplant [Name tanaman]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/sellplant [Plant Name]");
 
-        if(strcmp(name, "Gula", true) == 0)
+        if(strcmp(name, "Sugar", true) == 0)
         {
-            if(Inventory_Count(playerid, "Gula") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki gula!");
-            new total = Inventory_Count(playerid, "Gula");
+            if(Inventory_Count(playerid, "Sugar") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have any sugar!");
+            new total = Inventory_Count(playerid, "Sugar");
             new pay = total * 18;
 
-            Inventory_Remove(playerid, "Gula", total);
-            format(str, sizeof str, ""GREEN"[!] "WHITE"Anda berhasil menjual "YELLOW"%dx "WHITE"gula seharga "VERONA_GREEN"%s", total, FormatMoney(pay));
+            Inventory_Remove(playerid, "Sugar", total);
+            format(str, sizeof str, ""GREEN"[!] "WHITE"You have successfully sold "YELLOW"%dx "WHITE"Sugar for "VERONA_GREEN"%s", total, FormatMoney(pay));
             GivePlayerMoneyEx(playerid, pay);
             SendClientMessageEx(playerid, COLOR_WHITE, str);
             ShowItemBox(playerid, sprintf("ADDED %dx", pay), "MONEY", 1212);
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy]:\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Beras", true) == 0)
+        else if(strcmp(name, "Rice", true) == 0)
         {
-            if(Inventory_Count(playerid, "Beras") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any rice!");
-            new total = Inventory_Count(playerid, "Beras");
+            if(Inventory_Count(playerid, "Rice") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any rice!");
+            new total = Inventory_Count(playerid, "Rice");
             new pay = total * 18;
 
-            Inventory_Remove(playerid, "Beras", total);
-            format(str, sizeof str, ""GREEN"[!] "WHITE"Anda berhasil menjual "YELLOW"%dx "WHITE"beras seharga "VERONA_GREEN"%s", total, FormatMoney(pay));
+            Inventory_Remove(playerid, "Rice", total);
+            format(str, sizeof str, ""GREEN"[!] "WHITE"You have successfully sold "YELLOW"%dx "WHITE"Rice for "VERONA_GREEN"%s", total, FormatMoney(pay));
             GivePlayerMoneyEx(playerid, pay);
             SendClientMessageEx(playerid, -1, str);
             ShowItemBox(playerid, sprintf("ADDED %dx", pay), "MONEY", 1212);
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Garam", true) == 0)
+        else if(strcmp(name, "Salt", true) == 0)
         {
-            if(Inventory_Count(playerid, "Garam") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Salt!");
-            new total = Inventory_Count(playerid, "Garam");
+            if(Inventory_Count(playerid, "Salt") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Salt!");
+            new total = Inventory_Count(playerid, "Salt");
             new pay = total * 18;
 
-            Inventory_Remove(playerid, "Garam", total);
-            format(str, sizeof str, ""GREEN"[!] "WHITE"Anda berhasil menjual "YELLOW"%dx "WHITE"Garam seharga "VERONA_GREEN"%s", total, FormatMoney(pay));
+            Inventory_Remove(playerid, "Salt", total);
+            format(str, sizeof str, ""GREEN"[!] "WHITE"You have successfully sold "YELLOW"%dx "WHITE"Salt for "VERONA_GREEN"%s", total, FormatMoney(pay));
             GivePlayerMoneyEx(playerid, pay);
             SendClientMessageEx(playerid, -1, str);
             ShowItemBox(playerid, sprintf("ADDED %dx", pay), "MONEY", 1212);
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
-        else if(strcmp(name, "Sambal", true) == 0)
+        else if(strcmp(name, "ChiliSauce", true) == 0)
         {
-            if(Inventory_Count(playerid, "Sambal") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Chili Sauce!");
-            new total = Inventory_Count(playerid, "Sambal");
+            if(Inventory_Count(playerid, "ChiliSauce") < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have any Chili Sauce!");
+            new total = Inventory_Count(playerid, "ChiliSauce");
             new pay = total * 18;
 
-            Inventory_Remove(playerid, "Sambal", total);
-            format(str, sizeof str, ""GREEN"[!] "WHITE"Anda berhasil menjual "YELLOW"%dx "WHITE"Saus Cabai seharga "VERONA_GREEN"%s", total, FormatMoney(pay));
+            Inventory_Remove(playerid, "ChiliSauce", total);
+            format(str, sizeof str, ""GREEN"[!] "WHITE"You have successfully sold "YELLOW"%dx "WHITE"Chili Sauce for "VERONA_GREEN"%s", total, FormatMoney(pay));
             GivePlayerMoneyEx(playerid, pay);
             SendClientMessageEx(playerid, -1, str);
             ShowItemBox(playerid, sprintf("ADDED %dx", pay), "MONEY", 1212);
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Lumbung Petani]\n\n"YELLOW"`/sellplant`"WHITE" -> Jual semua tanaman.\n"YELLOW"[Harga Jual]:\n"WHITE"Saus Cabai "VERONA_GREEN"$18/saus\n"WHITE"Beras "VERONA_GREEN"$18/beras\n"WHITE"Gula "VERONA_GREEN"$18/Gula\n"WHITE"Garam "VERONA_GREEN"$18/Garam\n\n"YELLOW"`/buyplant` "WHITE"-> Buy tanaman.\n"YELLOW"[Harga Buy];\n"WHITE"Saus Cabai "VERONA_GREEN"$3/Saus\n"WHITE"Beras "VERONA_GREEN"$3/Beras\n"WHITE"Gula "VERONA_GREEN"$3/Gula\n"WHITE"Garam "VERONA_GREEN"$3/Garam\n\n"YELLOW"[Stok]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }

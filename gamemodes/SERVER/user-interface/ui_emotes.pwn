@@ -63,12 +63,12 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
 	{"Crossarms 3", "GRAVEYARD", "mrnM_loop", 4.1, true, false, false, false, 0},
 	{"Crossarms 4", "DEALER", "DEALER_IDLE", 4.1, false, true, true, true, 0},
 
-    {"Cium 1", "KISSING", "Grlfrd_Kiss_01", 4.1, false, false, false, false, 0},
-	{"Cium 2", "KISSING", "Grlfrd_Kiss_02", 4.1, false, false, false, false, 0},
-	{"Cium 3", "KISSING", "Grlfrd_Kiss_03", 4.1, false, false, false, false, 0},
-	{"Cium 4", "KISSING", "Playa_Kiss_01", 4.1, false, false, false, false, 0},
-	{"Cium 5", "KISSING", "Playa_Kiss_02", 4.1, false, false, false, false, 0},
-	{"Cium 6", "KISSING", "Playa_Kiss_03", 4.1, false, false, false, false, 0},
+    {"kiss 1", "KISSING", "Grlfrd_Kiss_01", 4.1, false, false, false, false, 0},
+	{"kiss 2", "KISSING", "Grlfrd_Kiss_02", 4.1, false, false, false, false, 0},
+	{"kiss 3", "KISSING", "Grlfrd_Kiss_03", 4.1, false, false, false, false, 0},
+	{"kiss 4", "KISSING", "Playa_Kiss_01", 4.1, false, false, false, false, 0},
+	{"kiss 5", "KISSING", "Playa_Kiss_02", 4.1, false, false, false, false, 0},
+	{"kiss 6", "KISSING", "Playa_Kiss_03", 4.1, false, false, false, false, 0},
 
     {"Bom", "BOMBER", "BOM_Plant", 4.1, false, false, false, false, 0},
 
@@ -86,21 +86,21 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
 	{"Deal 5", "DEALER", "DEALER_IDLE_02", 4.1, true, false, false, false, 0},
 	{"Deal 6", "DEALER", "DEALER_IDLE_03", 4.1, true, false, false, false, 0},
 
-    {"Duduk 1", "CRIB", "PED_Console_Loop", 4.1, true, false, false, false, 0},
-	{"Duduk 2", "INT_HOUSE", "LOU_In", 4.1, false, false, false, true, 1},
-	{"Duduk 3", "MISC", "SEAT_LR", 4.1, true, false, false, false, 0},
-	{"Duduk 4", "MISC", "Seat_talk_01", 4.1, true, false, false, false, 0},
-	{"Duduk 5", "MISC", "Seat_talk_02", 4.1, true, false, false, false, 0},
-	{"Duduk 6", "ped", "SEAT_down", 4.1, false, false, false, true, 1},
+    {"sit 1", "CRIB", "PED_Console_Loop", 4.1, true, false, false, false, 0},
+	{"sit 2", "INT_HOUSE", "LOU_In", 4.1, false, false, false, true, 1},
+	{"sit 3", "MISC", "SEAT_LR", 4.1, true, false, false, false, 0},
+	{"sit 4", "MISC", "Seat_talk_01", 4.1, true, false, false, false, 0},
+	{"sit 5", "MISC", "Seat_talk_02", 4.1, true, false, false, false, 0},
+	{"sit 6", "ped", "SEAT_down", 4.1, false, false, false, true, 1},
 
-    {"Mabuk", "PED", "WALK_drunk", 4.1, true, true, true, true, 1},
+    {"drunk", "PED", "WALK_drunk", 4.1, true, true, true, true, 1},
     {"Makan Burger", "FOOD", "EAT_Burger", 4.1, false, false, false, false, 0},
 	{"Makan Ayam", "FOOD", "EAT_Chicken", 4.1, false, false, false, false, 0},
 	{"Makan Pizza", "FOOD", "EAT_Pizza", 4.1, false, false, false, false, 0},
 
     {"Menangis", "GRAVEYARD", "mrnF_loop", 4.1, true, false, false, false, 0},
-    {"Lelah 1", "PED", "IDLE_tired", 4.1, true, false, false, false, 0},
-    {"Lelah 2", "FAT", "IDLE_tired", 4.1, true, false, false, false, 0},
+    {"tired 1", "PED", "IDLE_tired", 4.1, true, false, false, false, 0},
+    {"tired 2", "FAT", "IDLE_tired", 4.1, true, false, false, false, 0},
 
     {"Melambai 1", "PED", "endchat_03", 4.1, false, false, false, false, 0},
 	{"Melambai 2", "KISSING", "gfwave2", 4.1, false, false, false, false, 0},
@@ -140,11 +140,11 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
 	{"Mengobrol 5", "GANGS", "prtial_gngtlkG", 4.1, false, false, false, false, 0},
 	{"Mengobrol 6", "GANGS", "prtial_gngtlkH", 4.1, false, false, false, false, 0},
 
-    {"Medis", "MEDIC", "CPR", 4.1, false, false, false, false, 0},
+    {"medical", "MEDIC", "CPR", 4.1, false, false, false, false, 0},
     {"Ketakutan", "PED", "cower", 4.1, false, false, false, true, 0},
     {"Jari Tengah", "PED", "fucku", 4.1, false, false, false, false, 0},
 
-    {"Muntah", "FOOD", "EAT_Vomit_P", 4.1, false, false, false, false, 0},
+    {"vomit", "FOOD", "EAT_Vomit_P", 4.1, false, false, false, false, 0},
     {"Salut", "GHANDS", "gsign5LH", 4.1, false, false, false, false, 0},
 
     {"Olahraga 1", "benchpress", "gym_bp_celebrate", 4.1, false, false, false, false, 0},
@@ -160,7 +160,7 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
     {"Point 3", "ON_LOOKERS", "point_loop", 4.1, true, false, false, false, 0},
 	{"Point 4", "ON_LOOKERS", "Pointup_loop", 4.1, true, false, false, false, 0},
 
-    {"Kacamata", "goggles", "goggles_put_on", 4.1, false, false, false, false, 0},
+    {"Glasses", "goggles", "goggles_put_on", 4.1, false, false, false, false, 0},
     {"Semprot", "GRAFFITI", "spraycan_fire", 4.1, true, false, false, false, 0},
     {"Melemparkan", "GRENADE", "WEAPON_throw", 4.1, false, false, false, false, 0},
 
@@ -177,7 +177,7 @@ new Anim::g_AnimDetails[][Anim::e_AnimStuff] =
 	{"Tidur 2", "CRACK", "crckidle4", 4.1, false, false, false, true, 0},
     {"Tamparan", "BASEBALL", "Bat_M", 4.1, false, false, false, false, 0},
 
-    {"Lompat", "DODGE", "Crush_Jump", 4.1, false, true, true, false, 0},
+    {"jump", "DODGE", "Crush_Jump", 4.1, false, true, true, false, 0},
 
     {"Seks Oral 1", "BLOWJOBZ", "BJ_COUCH_LOOP_W", 4.1, true, false, false, false, 0},
 	{"Seks Oral 2", "BLOWJOBZ", "BJ_COUCH_LOOP_P", 4.1, true, false, false, false, 0},

@@ -419,8 +419,8 @@ CMD:customint(playerid, params[])
 
     new hid, Float:x, Float:y, Float:z, Float:a, int;
     if(sscanf(params, "dffffd", hid, x, y, z, a, int)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/customint [house id] [int x] [int y] [int z] [int a], interior");
-    if(hid < 0 || hid >= MAX_RUMAH) return ShowTDN(playerid, NOTIFICATION_ERROR, "ID House No valid!");
-    if(!Iter_Contains(House, hid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "ID House No ada!");
+    if(hid < 0 || hid >= MAX_RUMAH) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid House ID!");
+    if(!Iter_Contains(House, hid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid House ID!");
 
     HouseData[hid][hsIntPos][0] = x;
     HouseData[hid][hsIntPos][1] = y;
@@ -456,8 +456,7 @@ CMD:addhouse(playerid, params[])
 
     HouseRefresh(houseid);
     House_Typee(houseid);
-    Iter_Add(House, houseid);
-    mysql_format(g_SQL, query, sizeof(query), "INSERT INTO house SET ID='%d', HS_Owner='%s', HS_OwnerID='%d', HS_Claimed='%d', HS_Type='%d', HS_ExtPosX='%f', HS_ExtPosY='%f', HS_ExtPosZ='%f', HS_ExtPosA='%f'", houseid, HouseData[houseid][hsOwner], HouseData[houseid][hsOwnerID], HouseData[houseid][hsClaimed], HouseData[houseid][hsType], HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2], HouseData[houseid][hsExtPos][3]);
+    format(query, sizeof(query), "INSERT INTO house SET ID='%d', HS_Owner='%s', HS_OwnerID='%d', HS_Claimed='%d', HS_Type='%d', HS_ExtPosX='%f', HS_ExtPosY='%f', HS_ExtPosZ='%f', HS_ExtPosA='%f'", houseid, HouseData[houseid][hsOwner], HouseData[houseid][hsOwnerID], HouseData[houseid][hsClaimed], HouseData[houseid][hsType], HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2], HouseData[houseid][hsExtPos][3]);
 	mysql_tquery(g_SQL, query, "OnHouseCreated", "ii", playerid, houseid);    
 	return 1;
 }
@@ -476,13 +475,13 @@ CMD:edithouse(playerid, params[])
     
     if(sscanf(params, "ds[24]S()[128]", did, type, string)) 
     {
-        Syntax(playerid, "/edithouse [id] [entinity]");
+        Syntax(playerid, "/edithouse [id] [entity]");
         Syntax(playerid, "~> (owner, location, delete, safe, type, garage, garagespawn, garageremove, helipad, helipadspawn, helipadremove)");
         return 1;
         //ShowTDN(playerid, NOTIFICATION_SYNTAX, "/edithouse [id] [entity]~n~location, delete, type, garage, garagepos, garagespawn, garageremove");
     }
-    if(did < 0 || did >= MAX_RUMAH) return ShowTDN(playerid, NOTIFICATION_ERROR, "ID House No valid!");
-    if(!Iter_Contains(House, did)) return ShowTDN(playerid, NOTIFICATION_ERROR, "ID Rumah No ada!");
+    if(did < 0 || did >= MAX_RUMAH) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid House ID!");
+    if(!Iter_Contains(House, did)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid House ID!");
 
     if(!strcmp(type, "garage", true))
     {
@@ -554,7 +553,7 @@ CMD:edithouse(playerid, params[])
     {
         new value;
         if(sscanf(string, "d", value)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/edithouse [id] [type] [type 1 - 4]");
-        if(value < 1 || value > 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "ID Type No valid!");
+        if(value < 1 || value > 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Type ID!");
 
         HouseData[did][hsType] = value;
         HouseRefresh(did);
@@ -753,7 +752,7 @@ CMD:gotointhouse(playerid, params[])
         return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotointhouse [house id]");
     
     if((id < 0 || id >= MAX_RUMAH))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "ID House No valid!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid House ID!");
 
     if(!Iter_Contains(House, id))
         return ShowTDN(playerid, NOTIFICATION_ERROR, "House ID not found!");
@@ -1378,7 +1377,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(AccountData[playerid][pInHouse] == -1)
             {
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No sedang didalam rumah!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not inside the house!");
             }
 
             new id = House_Inside(playerid);
@@ -1426,15 +1425,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     "Store Item\n"GRAY"Take Item", "Select", "Cancel");
                     AccountData[playerid][menuShowed] = true;
                 }
-                case 8:// Putar Musik
+                case 8:// Putar Music
                 {
-                    Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music",
+                    Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music",
                     "House Music - Brighten your life as bright as the morning sun\
                     \nWe recommend you upload the mp3 file to Discord first.\
                     \n"RED"NOTE: This feature does not directly support YouTube links!\
                     \n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):", "Input", "Cancel");
                 }
-                case 9: // Pemegang Kunci
+                case 9: // Key Holder
                 {
                     if(!House_IsOwner(playerid, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not the owner of this house!");
                     new query[255];
@@ -1582,7 +1581,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             new id = ReturnAnyVehicleHoused(playerid, listitem, AccountData[playerid][pPark]);
             if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven't selected a vehicle to take out!");
 
-            // if(!IsPlayerInRangeOfPoint(playerid, 2.0, HouseData[AccountData[playerid][pPark]][housegaragePos][0], HouseData[AccountData[playerid][pPark]][housegaragePos][1], HouseData[AccountData[playerid][pPark]][housegaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No didekat Garasi Rumah!");
+            // if(!IsPlayerInRangeOfPoint(playerid, 2.0, HouseData[AccountData[playerid][pPark]][housegaragePos][0], HouseData[AccountData[playerid][pPark]][housegaragePos][1], HouseData[AccountData[playerid][pPark]][housegaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No didekat Garage Rumah!");
             if(!IsPlayerInDynamicArea(playerid, HouseData[AccountData[playerid][pPark]][housegarageArea])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near the House Garage!");
             if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle is not yours!");
             PlayerVehicle[id][pVehParked] = -1;
@@ -1732,15 +1731,15 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     new shstr[596];
                     format(shstr, sizeof(shstr), "House ID: "YELLOW"%d\
-                    \n"GRAY"Alamat Rumah: "YELLOW"%s\
+                    \n"GRAY"House Address: "YELLOW"%s\
                     \n\
-                    \nUndang Teman\
+                    \nInvite Friend\
                     \n"GRAY"Wardrobe\
-                    \nMembMoney Clothing\
+                    \nDiscard Clothes\
                     \n"GRAY"Weapon Chest\
-                    \nBrankas\
-                    \n"GRAY"Musik\
-                    \nPemegang Kunci", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
+                    \nSafe\
+                    \n"GRAY"Music\
+                    \nKey Holder", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
                     ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
@@ -1748,14 +1747,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     new shstr[596];
                     format(shstr, sizeof(shstr), "House ID: "YELLOW"%d\
-                    \n"GRAY"Alamat Rumah: "YELLOW"%s\
+                    \n"GRAY"House Address: "YELLOW"%s\
                     \n\
-                    \nUndang Teman\
+                    \nInvite Friend\
                     \n"GRAY"Wardrobe\
-                    \nMembMoney Clothing\
+                    \nDiscard Clothes\
                     \n"GRAY"Weapon Chest\
-                    \nBrankas\
-                    \n"GRAY"Musik", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
+                    \nSafe\
+                    \n"GRAY"Music", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
                     ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
@@ -1790,7 +1789,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     return 1;
 }
 
-Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
+Dialog:DialogHouseMusic(playerid, response, listitem, inputtext[])
 {
     if(!response) 
     {
@@ -1832,7 +1831,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\nError: Cannot be empty!\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 
@@ -1840,7 +1839,7 @@ Dialog:DialogHouseMusik(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\n\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusik, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 
@@ -2100,7 +2099,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Kopi Kenangan"))
+    else if(!strcmp(item, "Coffee"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2112,7 +2111,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Kanabis"))
+    else if(!strcmp(item, "Cannabis"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2152,11 +2151,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.06;
     }
-    else if(!strcmp(item, "Wood Potongan"))
+    else if(!strcmp(item, "Wood Pieces"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Wood Kemas"))
+    else if(!strcmp(item, "Processed Wood"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.08;
     }
@@ -2188,11 +2187,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Chicken"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Processed Chicken"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.10;
     }
@@ -2200,11 +2199,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.05;
     }
-    else if(!strcmp(item, "Sampah Makanan"))
+    else if(!strcmp(item, "Food Waste"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.005;
     }
-    else if(!strcmp(item, "Kevlar"))
+    else if(!strcmp(item, "Vest"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.90;
     }
@@ -2276,7 +2275,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2284,7 +2283,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2292,7 +2291,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.20;
     }
-    else if(!strcmp(item, "Kebab A5"))
+    else if(!strcmp(item, "Kebab"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2300,15 +2299,15 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Choco Matcha"))
+    else if(!strcmp(item, "Choco Drink"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Raw Milk"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.02;
     }
@@ -2316,7 +2315,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2324,11 +2323,11 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Paddy"))
+    else if(!strcmp(item, "Rice"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Salt Kristal"))
+    else if(!strcmp(item, "SaltCrystal"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.006;
     }
@@ -2352,19 +2351,19 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Raw Meat"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Animal Horn"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Animal Skin"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.01;
     }
@@ -2372,7 +2371,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.05;
     }
@@ -2380,7 +2379,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.015;
     }
@@ -2412,19 +2411,19 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Paddy"))
+    else if(!strcmp(item, "Rice Seeds"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Sugarcane"))
+    else if(!strcmp(item, "SugarcaneSeeds"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Chili"))
+    else if(!strcmp(item, "Chili Seeds"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Paint"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.005;
     }
@@ -2436,7 +2435,7 @@ AddCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         HouseData[houseid][houseMaxCapacity] += quantity*0.006;
     }
@@ -2450,7 +2449,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Kopi Kenangan"))
+    else if(!strcmp(item, "Coffee"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2462,7 +2461,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Kanabis"))
+    else if(!strcmp(item, "Cannabis"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2502,11 +2501,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.06;
     }
-    else if(!strcmp(item, "Wood Potongan"))
+    else if(!strcmp(item, "Wood Pieces"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Wood Kemas"))
+    else if(!strcmp(item, "Processed Wood"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.08;
     }
@@ -2538,11 +2537,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Ayam Hidup"))
+    else if(!strcmp(item, "Chicken"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.15;
     }
-    else if(!strcmp(item, "Ayam Potong"))
+    else if(!strcmp(item, "Processed Chicken"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.10;
     }
@@ -2550,11 +2549,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.05;
     }
-    else if(!strcmp(item, "Sampah Makanan"))
+    else if(!strcmp(item, "Food Waste"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.005;
     }
-    else if(!strcmp(item, "Kevlar"))
+    else if(!strcmp(item, "Vest"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.90;
     }
@@ -2626,7 +2625,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bubur Pedas"))
+    else if(!strcmp(item, "Spicy Porridge"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2634,7 +2633,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Jus Apel"))
+    else if(!strcmp(item, "Apple Juice"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2642,7 +2641,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.20;
     }
-    else if(!strcmp(item, "Kebab A5"))
+    else if(!strcmp(item, "Kebab"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2650,15 +2649,15 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Choco Matcha"))
+    else if(!strcmp(item, "Choco Drink"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Teh Jeruk"))
+    else if(!strcmp(item, "Orange Tea"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Murni"))
+    else if(!strcmp(item, "Raw Milk"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.02;
     }
@@ -2666,7 +2665,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Susu Fresh"))
+    else if(!strcmp(item, "Fresh Milk"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2674,11 +2673,11 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Paddy"))
+    else if(!strcmp(item, "Rice"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Salt Kristal"))
+    else if(!strcmp(item, "SaltCrystal"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.006;
     }
@@ -2702,19 +2701,19 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Daging"))
+    else if(!strcmp(item, "Raw Meat"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.02;
     }
-    else if(!strcmp(item, "Tanduk"))
+    else if(!strcmp(item, "Animal Horn"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.03;
     }
-    else if(!strcmp(item, "Kulit"))
+    else if(!strcmp(item, "Animal Skin"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
-    else if(!strcmp(item, "Bulu"))
+    else if(!strcmp(item, "Feather"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.01;
     }
@@ -2722,7 +2721,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.04;
     }
-    else if(!strcmp(item, "Baja"))
+    else if(!strcmp(item, "Steel"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.05;
     }
@@ -2730,7 +2729,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.025;
     }
-    else if(!strcmp(item, "Kaca"))
+    else if(!strcmp(item, "Glass"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.015;
     }
@@ -2762,19 +2761,19 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Bibit Paddy"))
+    else if(!strcmp(item, "Rice Seeds"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Sugarcane"))
+    else if(!strcmp(item, "SugarcaneSeeds"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Bibit Chili"))
+    else if(!strcmp(item, "Chili Seeds"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.015;
     }
-    else if(!strcmp(item, "Pilox"))
+    else if(!strcmp(item, "Spray Paint"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.005;
     }
@@ -2786,7 +2785,7 @@ ReduceCapacityHouse(houseid, const item[], quantity)
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.010;
     }
-    else if(!strcmp(item, "Senter"))
+    else if(!strcmp(item, "Flashlight"))
     {
         HouseData[houseid][houseMaxCapacity] -= quantity*0.006;
     }

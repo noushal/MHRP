@@ -231,7 +231,7 @@ enum __serverInfo
     cooldownlojas1
 }
 new GM[__serverInfo];
-//telpon
+//Call
 new zahPhonelCall[MAX_PLAYERS][10],
 	azahPhonelCall[MAX_PLAYERS][10],
 	rrechnungPhoneCall[MAX_PLAYERS],
@@ -811,7 +811,8 @@ enum E_PLAYERS
     pJobVehicle,
     bool:newCitizen,
     newCitizenTimer,
-    bool:pProgress
+    bool:pProgress,
+    bool:pJerryCanUse
 };
 new AccountData[MAX_PLAYERS][E_PLAYERS];
 #define COLOR_SYNTAX        0x1DF0BB85
@@ -1040,7 +1041,7 @@ enum
     DIALOG_EMSVAULT_WITHDRAW,
     DIALOG_EMSVAULT_IN,
     DIALOG_EMSVAULT_OUT,
-    // ------------------ PEMERINTAH
+    // ------------------ Government
     DIALOG_PEMERINTAH_LOCKER,
     DIALOG_PEMERINTAH_LOCKERMALE,
     DIALOG_PEMERINTAH_LOCKERFEMALE,
@@ -1163,7 +1164,7 @@ enum
 
     DIALOG_SPORTSTORE,
 
-    /* Trans Dialog */
+    /* Transportation Dialog */
     DIALOG_TRANSORDER,
     DIALOG_TRANS_LOCKER,
     DIALOG_TRANS_DESK,
@@ -1221,7 +1222,7 @@ enum
     DIALOG_EDIT_CONTACTNAME,
     DIALOG_EDIT_CONTACTNUMBER,
 
-    /* Dialog Garasi Umum */
+    /* Dialog Garage Umum */
     DIALOG_GARKOT_OUT,
 
     /* Dialog Gudang */
@@ -1251,7 +1252,7 @@ enum
     DIALOG_FACTION_GARAGE5,
     DIALOG_FACTION_GARAGE6,
 
-    /* Dialog warung */
+    /* Dialog Shop */
     DIALOG_WARUNG,
     DIALOG_WARUNG_ELEKTRONIK,
     DIALOG_BUY_NASIUDUK,
@@ -1636,27 +1637,27 @@ new Strcmd[1028];
 #include "SERVER/Dynamic/Dynamic_SpeedCam/cmd.pwn"
 #include "SERVER/Dynamic/Dynamic_Button/button_functions.pwn"
 #include "SERVER/Dynamic/Dynamic_Actor/ui_dynactor.pwn"
-#include "SERVER/Dynamic/Dynamic_Warung/warung_functions.pwn"
-#include "SERVER/Dynamic/Dynamic_Pasar/dyn_pasar.pwn"
+#include "SERVER/Dynamic/Dynamic_Shop/shop_functions.pwn"
+#include "SERVER/Dynamic/Dynamic_Market/dyn_market.pwn"
 #include "SERVER/Dynamic/Dynamic_Robbery/robbery_functions.pwn"
 #include "SERVER/area/area.pwn"
 #include "SERVER/Dynamic/Dynamic_Hunting/hunting_functions.pwn"
-#include "SERVER/Dynamic/Dynamic_Ladang/ui_dynkanabis.pwn"
-#include "SERVER/Dynamic/Dynamic_Ladang/kanabis_olah.pwn"
+#include "SERVER/Dynamic/Dynamic_Farm/ui_dyncannabis.pwn"
+#include "SERVER/Dynamic/Dynamic_Farm/cannabis_processing.pwn"
 #include "SERVER/Dynamic/Dynamic_Object/object_funcs.pwn"
 #include "SERVER/Dynamic/Dynamic_Workshop/Workshop.pwn"
 
 
-#include "SERVER/Dynamic/Dynamic_GarasiKota/Header.pwn"
-#include "SERVER/Dynamic/Dynamic_GarasiKota/Function.pwn"
-#include "SERVER/Dynamic/Dynamic_GarasiKota/Commands.pwn"
+#include "SERVER/Dynamic/Dynamic_PublicGarage/Header.pwn"
+#include "SERVER/Dynamic/Dynamic_PublicGarage/Function.pwn"
+#include "SERVER/Dynamic/Dynamic_PublicGarage/Commands.pwn"
 
 
 #include "SERVER/Dynamic/Dynamic_Atm/ui_atm.pwn"
 #include "SERVER/Dynamic/Dynamic_Garbage/dynamic_garbage.pwn"
 #include "SERVER/Dynamic/Dynamic_Door/dynamic_doors.pwn"
 #include "SERVER/Dynamic/Dynamic_Gate/dynamic_gatev2.pwn"
-#include "SERVER/Dynamic/Dynamic_Gudang/gudang_functions.pwn"
+#include "SERVER/Dynamic/Dynamic_Warehouse/warehouse_functions.pwn"
 #include "SERVER/Dynamic/Dynamic_Label/label_functions.pwn"
 
 // Map Icon
@@ -1694,7 +1695,7 @@ new Strcmd[1028];
 #include "SERVER/user-interface/ui_playerinfo.pwn"
 #include "SERVER/user-interface/ui_koran.pwn"
 #include "SERVER/user-interface/ui_locker.pwn"
-#include "SERVER/Dynamic/Dynamic_Rusun/rusun_functions.pwn"
+#include "SERVER/Dynamic/Dynamic_Apartment/apartment_functions.pwn"
 #include "SERVER/Dynamic/Dynamic_House/dyn_house.pwn"
 
 #include "SERVER/PlayerStuff/PlayerAFK.pwn"
@@ -1704,8 +1705,8 @@ new Strcmd[1028];
 #include "SERVER/PlayerStuff/gamexo.pwn"
 #include "SERVER/PlayerStuff/gameslotpoker.pwn"
 /*PhoneSystem*/
-#include "SERVER/FractionPlayer/FAMILIES/families_functions.pwn"
-// #include "SERVER/FractionPlayer/FAMILIES/families_garage.inc"
+#include "SERVER/FactionPlayer/FAMILIES/families_functions.pwn"
+// #include "SERVER/FactionPlayer/FAMILIES/families_garage.inc"
 
 #include "SERVER/jobs/miner/minerv2_functions.pwn"
 #include "SERVER/jobs/lumberjack/lumber_functions.pwn"
@@ -1739,30 +1740,30 @@ new Strcmd[1028];
 #include "SERVER/weapons/weapons_functions.pwn"
 
 #include "SERVER/Dynamic/Dynamic_Rental/dyn_rental.pwn"
-#include "SERVER/Dynamic/Dynamic_Koran/Dynamic_Koran.pwn"
+#include "SERVER/Dynamic/Dynamic_Newspaper/Dynamic_Newspaper.pwn"
 
-#include "SERVER/FractionPlayer/stuff_goodside.pwn"
+#include "SERVER/FactionPlayer/stuff_goodside.pwn"
 
 #include "SERVER/toko-olahraga/business_olahraga.pwn"
 
 /* Factions */
-#include "SERVER/FractionPlayer/FactionMenu.pwn"
-#include "SERVER/FractionPlayer/Pemerintah/pemerintah_functions.pwn"
-#include "SERVER/FractionPlayer/Bengkel/bengkel_brankas.pwn"
-#include "SERVER/FractionPlayer/Bengkel/bengkel_functions.pwn"
-#include "SERVER/FractionPlayer/Pedagang/lounges_brankas.pwn"
-#include "SERVER/FractionPlayer/Pedagang/lounges_vars.pwn"
-#include "SERVER/FractionPlayer/Pedagang/lounges_functions.pwn"
-#include "SERVER/FractionPlayer/EMS/ems_brankas.pwn"
-#include "SERVER/FractionPlayer/EMS/ems.pwn"
-// #include "SERVER/FractionPlayer/EMS/medic_funcs.pwn"
-#include "SERVER/FractionPlayer/Police/sapd_functions.pwn"
-// #include "SERVER/FractionPlayer/Police/sapd_taser.pwn"
-// #include "SERVER/FractionPlayer/Police/sapd_spike.pwn"
-#include "SERVER/FractionPlayer/trans/trans_functions.pwn"
-#include "SERVER/FractionPlayer/trans/trans_stuffs.pwn"
-// #include "SERVER/FractionPlayer/Gojek/cmds_gojek.pwn"
-// #include "SERVER/FractionPlayer/Gojek/gojek_functions.pwn"
+#include "SERVER/FactionPlayer/FactionMenu.pwn"
+#include "SERVER/FactionPlayer/Government/government_functions.pwn"
+#include "SERVER/FactionPlayer/Workshop/workshop_safe.pwn"
+#include "SERVER/FactionPlayer/Workshop/workshop_functions.pwn"
+#include "SERVER/FactionPlayer/Merchant/lounges_safe.pwn"
+#include "SERVER/FactionPlayer/Merchant/lounges_vars.pwn"
+#include "SERVER/FactionPlayer/Merchant/lounges_functions.pwn"
+#include "SERVER/FactionPlayer/EMS/ems_safe.pwn"
+#include "SERVER/FactionPlayer/EMS/ems.pwn"
+// #include "SERVER/FactionPlayer/EMS/medic_funcs.pwn"
+#include "SERVER/FactionPlayer/Police/sapd_functions.pwn"
+// #include "SERVER/FactionPlayer/Police/sapd_taser.pwn"
+// #include "SERVER/FactionPlayer/Police/sapd_spike.pwn"
+#include "SERVER/FactionPlayer/Transportation/trans_functions.pwn"
+#include "SERVER/FactionPlayer/Transportation/trans_stuffs.pwn"
+// #include "SERVER/FactionPlayer/Rider/cmds_rider.pwn"
+// #include "SERVER/FactionPlayer/Rider/rider_functions.pwn"
 
 #include "SERVER/reports/systems_ask.pwn"
 #include "SERVER/reports/systems_reports.pwn"
@@ -1780,7 +1781,7 @@ new Strcmd[1028];
 #include "SERVER/toll/toll_functions.pwn"
 
 // #include "SERVER/PlayerSpawn/spawn_functions.inc" Dimatikan sementara
-#include "SERVER/jobs/Disnaker/disnaker_functions.pwn"
+#include "SERVER/jobs/LaborDepartment/labor_department_functions.pwn"
 #include "SERVER/jobs/porter/porter.pwn"
 
 // #include "commands\boxing_funcs.inc"
@@ -1796,7 +1797,7 @@ new Strcmd[1028];
 #include "SERVER/PlayerStuff/player_toystd.pwn"
 #include "SERVER/mapping/mapping.pwn"
 #include "SERVER/mapping/mapping_server.pwn"
-#include "SERVER\rampokwarung\callbacks.pwn"
+#include "SERVER\StoreRobbery\callbacks.pwn"
 
 #include "SERVER/PlayerStuff/notes.pwn"
 #include "SERVER/PlayerStuff/Racing.pwn"
@@ -1890,7 +1891,7 @@ public OnGameModeInit()
         CreateDynamic3DTextLabel("[Y] "WHITE"Place Items", COLOR_LOGS, PorterDropCoord[x][0], PorterDropCoord[x][1], PorterDropCoord[x][2], 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, 0, 0, -1, 10.0, -1, 0);
     }
 
-    Create3DTextLabel("Crashing The Door\nUse {FFFF00}'/plantbom' {FFFFFF}to plant a bomb",COLOR_WHITE, 1435.2909,-980.8229,983.6462, 20, 0, 1);
+    Create3DTextLabel("Crashing The Door\nUse {FFFF00}'/plantbomb' {FFFFFF}to plant a bomb",COLOR_WHITE, 1435.2909,-980.8229,983.6462, 20, 0, 1);
     LimitPlayerMarkerRadius(15.0);
     		//Carwash Fix by Ary
 	entrancegate = CreateDynamicObject(17951,1911.21130371,-1780.68151855,14.15972233,0.00000000,0.00000000,90.00000000);
@@ -1910,7 +1911,7 @@ public OnGameModeInit()
     SetGameModeText(sprintf("%s", TEXT_GAMEMODE));
     SendRconCommand(sprintf("weburl %s", TEXT_WEBURL));
     SendRconCommand(sprintf("language %s", TEXT_LANGUAGE));
-    // SendRconCommand("hostname Mallu Hub Roleplay | SA-MP Indonesia");
+    // SendRconCommand("hostname Mallu Hub Roleplay | SA-MP India");
     SendRconCommand("mapname San Andreas");
     BlockGarages(.text = "Close");
 //    SetTimer("CheckGhostVehicle", 3000, true); // Cek setiap 3 detik
@@ -1928,7 +1929,7 @@ public OnGameModeInit()
     mysql_tquery(g_SQL, "SELECT * FROM `bike_rentals`", "Rental_Load");
     mysql_tquery(g_SQL, "SELECT * FROM `public_garage`", "LoadPublicGarage");
     mysql_tquery(g_SQL, "SELECT * FROM `gudang`", "LoadGudang");
-    mysql_tquery(g_SQL, "SELECT * FROM `warung`", "LoadWarung");
+    mysql_tquery(g_SQL, "SELECT * FROM `Shop`", "LoadWarung");
     mysql_tquery(g_SQL, "SELECT * FROM `pasar`", "LoadPasar");
     mysql_tquery(g_SQL, "SELECT * FROM `robbery`", "LoadDynamicRobbery");
     mysql_tquery(g_SQL, "SELECT * FROM `atms`", "LoadATM");
@@ -1937,7 +1938,7 @@ public OnGameModeInit()
     mysql_tquery(g_SQL, "SELECT * FROM `ladang`", "LoadKanabis");
     mysql_tquery(g_SQL, "SELECT * FROM `icons`", "Icons_Load", "");
     mysql_tquery(g_SQL, "SELECT * FROM `label_fivem`", "LoadLabel");
-    mysql_tquery(g_SQL, "SELECT * FROM `dynamic_rusun`", "Rusun_Load");
+    mysql_tquery(g_SQL, "SELECT * FROM `Dynamic_Apartment`", "Rusun_Load");
     mysql_tquery(g_SQL, "SELECT * FROM `hunting`", "LoadDeer");
     mysql_tquery(g_SQL, "SELECT * FROM `weeds`", "Weed_Load");
     mysql_tquery(g_SQL, "SELECT * FROM `voucher`", "LoadVoucher");
@@ -1963,13 +1964,13 @@ public OnGameModeInit()
 //   	format(strings, sizeof(strings), "[Y]{ffffff}> To use static bicycle.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 659.7963, -1863.7405, 5.4609, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> None Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 659.8690,-1869.7894,5.5537, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> None Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 654.5159,-1869.6046,5.5537, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-//	format(strings, sizeof(strings), "[Y]{ffffff}> Untuk Yoga or meregangkan tubuh.");
+//	format(strings, sizeof(strings), "[Y]{ffffff}> None Yoga or meregangkan tubuh.");
 //	CreateDynamic3DTextLabel(strings, COLOR_LBLUE, 664.3617,-1865.5663,5.4609, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
     for (new i = 0; i < sizeof(BarrierInfo); i ++)
@@ -2033,7 +2034,7 @@ public OnGameModeInit()
     OldAyamKemasPrice = AyamKemasPrice;
     OldSusuOlahPrice = SusuOlahPrice;
     OldPakaianPrice = PakaianPrice;
-    OldWoodKemasPrice = WoodKemasPrice;
+    OldKayuKemasPrice = KayuKemasPrice;
     OldGasPrice = GasPrice;
 
     SetTimer("WeatherRotator", 1800000, true);
@@ -2832,7 +2833,7 @@ public OnPlayerSpawn(playerid)
                 SendClientMessageEx(playerid, COLOR_RED, "(Server) Blowing into the microphone is strictly prohibited!.");
                 if(!AccountData[playerid][pStarterpack])
                 {
-                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/crrp2025' {FFFF00}to claim it!.");
+                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/mhrp2025' {FFFF00}to claim it!.");
                 }
 
 	            if(AccountData[playerid][pLevel] == 1)
@@ -3310,7 +3311,7 @@ Dialog:DeathRespawnConf(playerid, response, listitem, inputtext[])
 
 public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 {
-    /* Senter */
+    /* Flashlight */
     if (PRESSED(KEY_CTRL_BACK) && AccountData[playerid][pFlashShown] && !IsPlayerInAnyVehicle(playerid))
     {
         switch (AccountData[playerid][pFlashOn])
@@ -3745,7 +3746,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             // 				{
             // 					if(AccountData[playerid][pMoney] < 100 && !IsVehicleFaction(GetPlayerVehicleID(playerid)))
             // 					{
-            // 						ShowTDN(playerid, NOTIFICATION_INFO, "Anda membutuhkan "YELLOW"$100"WHITE" untuk membayar Toll");
+            // 						ShowTDN(playerid, NOTIFICATION_INFO, "Anda membutuhkan "YELLOW"$100"WHITE" None membayar Toll");
             // 					}
             // 					else if(IsVehicleFaction(GetPlayerVehicleID(playerid)))
             // 					{
@@ -4681,12 +4682,12 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
 
     switch (listitem)
     {
-        case 1: // lihat ktp
+        case 1: // View ID Card
         {
             if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an ID card!");
             ShowKTPTD(playerid);
         }
-        case 2: // Tunjukan KTP
+        case 2: // Show ID card
         {
             if (!AccountData[playerid][Ktp]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an ID card!");
             foreach(new i : Player) if (IsPlayerConnected(i)) if (i != playerid)
@@ -4697,7 +4698,7 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                     }
                 }
         }
-        case 3: // Lihat SIM
+        case 3: // Show driving license
         {
             DisplayLicensi(playerid, playerid);
         }
@@ -4711,13 +4712,13 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                     }
                 }
         }
-        case 5: // Lihat SKWB
+        case 5: // View Resident Certificate
         {
             if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an SKWB!");
 
             DisplaySKWB(playerid, playerid);
         }
-        case 6: // tunjukan SKWB
+        case 6: // Show Resident Certificate
         {
             if (!AccountData[playerid][pSKWB]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an SKWB!");
 
@@ -4730,7 +4731,7 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                 }
         }
 
-        case 8: //lihat bpjs
+        case 8: //View health insurance
         {
             if (!AccountData[playerid][pBPJS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have health insurance, or it has expired!");
             DisplayBPJS(playerid, playerid);
@@ -4746,7 +4747,7 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                 }
             }
         }
-        case 10: //lihat Police Clearance Certificate
+        case 10: //View Police Clearance Certificate
         {
             if (!AccountData[playerid][pSKCK]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have an police clearance certificate, or it has expired!");
             DisplaySKCK(playerid, playerid);
@@ -4762,7 +4763,7 @@ Dialog:DOKUMENT_MENU(playerid, response, listitem, inputtext[])
                     }
                 }
         }
-        case 12: //lihat Credit Hour
+        case 12: //View Credit Hour
         {
             if (!AccountData[playerid][pSKS]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have a Credit Hours, or it has expired!");
             DisplaySKS(playerid, playerid);
@@ -5180,7 +5181,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
         }*/
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
     }
-	if(clickedid == ClothesSelect[33])//prev pakaian male
+	if(clickedid == ClothesSelect[33])//prev Cloth male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5200,7 +5201,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][0], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[34])//next pakaian male
+	if(clickedid == ClothesSelect[34])//next Cloth male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5220,7 +5221,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][0], minstys);
 		}
 	}
-	if(clickedid == ClothesSelect[35])//prev pakaian female
+	if(clickedid == ClothesSelect[35])//prev Cloth female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -5240,7 +5241,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][11], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[36])//next pakaian female
+	if(clickedid == ClothesSelect[36])//next Cloth female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -5340,7 +5341,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][13], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[41])//prev kacamata male
+	if(clickedid == ClothesSelect[41])//prev Glasses male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5360,7 +5361,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][14], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[42])//next kacamata male
+	if(clickedid == ClothesSelect[42])//next Glasses male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5380,7 +5381,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][14], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[43])//prev kacamata female
+	if(clickedid == ClothesSelect[43])//prev Glasses female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -5400,7 +5401,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][15], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[44])//next kacamata female
+	if(clickedid == ClothesSelect[44])//next Glasses female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -5420,7 +5421,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][15], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[45])//prev aksesoris male
+	if(clickedid == ClothesSelect[45])//prev Accessories male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5440,7 +5441,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][16], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[46])//next aksesoris male
+	if(clickedid == ClothesSelect[46])//next Accessories male
 	{
 	    if(AccountData[playerid][pGender] == 1)
 		{
@@ -5460,7 +5461,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][16], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[47])//prev aksesoris female
+	if(clickedid == ClothesSelect[47])//prev Accessories female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -5480,7 +5481,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
 	    	PlayerTextDrawSetString(playerid, ClothesPlayerSelect[playerid][17], minstys);
     	}
 	}
-	if(clickedid == ClothesSelect[48])//next aksesoris female
+	if(clickedid == ClothesSelect[48])//next Accessories female
 	{
 	    if(AccountData[playerid][pGender] == 2)
 		{
@@ -6811,7 +6812,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         if(AccountData[playerid][ActivityTime] == 1) return Error(playerid, "You are still in activity progress");
 		new numbs = strval(EnteredPhoneNumb[playerid]);
         new ytta;
-        ytta = GetPVarInt(playerid, "Koderampok");
+        ytta = GetPVarInt(playerid, "RobberyCode");
 
         if(strlen(EnteredPhoneNumb[playerid]) < 1) return 1;
         if(numbs == ytta)
@@ -6822,7 +6823,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                 PlayerTextDrawShow(playerid, PERAMPOKANTD[playerid][1]);
                 PlayerTextDrawShow(playerid, PERAMPOKANTD[playerid][2]);
                 timerperampokan[playerid] = 300;
-                DeletePVar(playerid, "Koderampok");
+                DeletePVar(playerid, "RobberyCode");
                 TogglePlayerControllable(playerid, 0);
                 forex(i, 28)
                 {
@@ -7046,7 +7047,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         if(AccountData[playerid][pBetulOrigin] == 0) return Error(playerid, "Anda belum memasukkan negara anda");
 
 	    AccountData[playerid][pSkin] = (AccountData[playerid][pGender]) ? (193) : (59);
-		ShowTDN(playerid, NOTIFICATION_SUKSES, "Pembuatan karakter berhasil!");
+		ShowTDN(playerid, NOTIFICATION_SUKSES, "Character Creation berhasil!");
 		SetPlayerCameraPos(playerid, 534.065, -2102.218, 98.480);
 		SetPlayerCameraLookAt(playerid, 531.651, -2098.260, 96.606);
 		SetSpawnInfo(playerid, NO_TEAM, AccountData[playerid][pSkin], 1694.7468, -2332.3428, 13.5469, 0.0377, 0, 0, 0, 0, 0, 0);
@@ -7102,7 +7103,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	}
 	if(playertextid == RegisterTD[playerid][28])//Weight badan
 	{
-	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Laki-Laki\n"GRAY"Perempuan", "Select", "");
+	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Male\n"GRAY"Female", "Select", "");
 	}*/
     if(playertextid == LoginTD[playerid][2])//quit
 	{
@@ -7126,7 +7127,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	{
 	    new frmxtdialog[128];
         format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is registered!\nUCP Name: "LIGHTGREEN"%s\
-        \n"WHITE"Version: "MHRP"CRRP 2025\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
+        \n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
         ShowPlayerDialog(playerid, DIALOG_LOGIN2, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 	}
     if(playertextid == EmoteMenu[playerid][4])
@@ -7474,7 +7475,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == EpropList3[playerid][9])//udah
 	{
   		ApplyAnimationEx(playerid, "CRACK", "Bbalbat_Idle_01", 4.0, 1, 0, 0, 0, 0, 1);
-  		SetPlayerAttachedObject(playerid, 9, 19307, 5,  0.067000, 0.046999, 0.021000,  -4.299974, 169.900070, 163.699966,  1.000000, 1.000000, 1.000000); // Bendera2
+  		SetPlayerAttachedObject(playerid, 9, 19307, 5,  0.067000, 0.046999, 0.021000,  -4.299974, 169.900070, 163.699966,  1.000000, 1.000000, 1.000000); // Flag2
     }
     if(playertextid == EpropList3[playerid][10])//udah
 	{
@@ -7964,12 +7965,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneMenuApk[playerid][73])
     {
-        Toggle_PhoneTD(playerid, true, "garasi");
+        Toggle_PhoneTD(playerid, true, "Garage");
     }
 
     if(playertextid == HandphoneMenuApk[playerid][29])
     {
-        Toggle_PhoneTD(playerid, true, "kontak");
+        Toggle_PhoneTD(playerid, true, "Contact");
     }
     if(playertextid == HandphoneTelponAngka[playerid][28])//1
     {
@@ -8185,7 +8186,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneMenuApk[playerid][24])
     {
-        Toggle_PhoneTD(playerid, true, "trans");
+        Toggle_PhoneTD(playerid, true, "Transportation");
     }
     if(playertextid == HandphoneMenuApk[playerid][25])
     {
@@ -8194,9 +8195,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneTrans[playerid][33])
     {
         if(AccountData[playerid][phoneAirplaneMode]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Smartphone is in Airplane Mode!");
-        if(AccountData[playerid][pTaxiPlayer] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently a passenger in Trans!");
+        if(AccountData[playerid][pTaxiPlayer] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently a passenger in Transportation!");
         ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transport",
-        "Hi, you want to order Trans, where are you going today?", "Input", "Cancel");
+        "Hi, you want to order Transportation, where are you going today?", "Input", "Cancel");
     }
     // bank
     if(playertextid == HandphoneMenuApk[playerid][20])
@@ -8247,8 +8248,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1480.7584, -1738.7942, 13.5469), GetPlayerDistanceFromPoint(playerid, 1480.7584, -1738.7942, 13.5469), //BalaiKota
         GetLocation(1808.0857, -1772.9553, 13.5990), GetPlayerDistanceFromPoint(playerid, 1808.0857, -1772.9553, 13.5990), //Kanpol
         GetLocation(1309.9310,-1380.4731,13.6265), GetPlayerDistanceFromPoint(playerid, 1309.9310,-1380.4731,13.6265), //EMS
-        GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Bengkel
-        GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Pedagang
+        GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Workshop
+        GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Merchant
         GetLocation(-2536.2944, -281.2034, 37.4442), GetPlayerDistanceFromPoint(playerid, -2536.2944, -281.2034, 37.4442), //Wedding
         GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //pasar
         GetLocation(1052.7136, -937.0538, 42.7113), GetPlayerDistanceFromPoint(playerid, 1052.7136, -937.0538, 42.7113), //Dealer
@@ -8362,7 +8363,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(-1693.3431,-88.9088,3.5654), GetPlayerDistanceFromPoint(playerid, -1693.3431,-88.9088,3.5654));
         ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
     }
-    if(playertextid == HandphoneGps[playerid][33])//lokasi Warung
+    if(playertextid == HandphoneGps[playerid][33])//lokasi Shop
     {
         new id = WarungNearby(playerid);
         if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "There is no nearby shop near your location!");
@@ -8426,7 +8427,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     || playertextid == HandphoneMbanking[playerid][13] || playertextid == HandphoneMenuGame[playerid][13] ||  playertextid ==  HandphoneTelponAngka[playerid][13] || playertextid == HandphoneMenuVehicle[playerid][13] \
      ||  playertextid == HandphoneWhatsapp[playerid][13] || playertextid == HandphoneKontak[playerid][13] || playertextid == HandphoneAds[playerid][13] || playertextid == HandphoneTwitter[playerid][13])
     {
-        Toggle_PhoneTD(playerid, true, "aplikasi");
+        Toggle_PhoneTD(playerid, true, "App");
     }
     if(playertextid == HandphoneMenuApk[playerid][13])
     {
@@ -8440,7 +8441,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == HandphoneMenuApk[playerid][26])//telepon
     {
-        Toggle_PhoneTD(playerid, true, "telpon");
+        Toggle_PhoneTD(playerid, true, "Call");
         //ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Telepon", "Mohon masukan nomor telepon yang ingin anda hubungi:", "Telfon", "Cancel");
     }
     if(playertextid == HandphoneMenuApk[playerid][27])//whatsapp
@@ -8466,11 +8467,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             \nLokasi Hobi\
             \n"GRAY"Lokasi Pertokoan\
             \nATM Terdekat\
-            \n"GRAY"Garasi Umum Terdekat\
+            \n"GRAY"Garage Umum Terdekat\
             \nTong Sampah Terdekat\
-            \n"GRAY"Warung Terdekat\
+            \n"GRAY"Shop Terdekat\
             \nPom Bensin Terdekat\
-            \n"GRAY"Bengkel Modshop\
+            \n"GRAY"Workshop Modshop\
             \nRumah Saya\
             \n"RED"(Disable Checkpoint)\
             \n"RED"(Disable Shareloc)", "Select", "Cancel");*/
@@ -8502,7 +8503,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
 		ShowPlayerInvoice(playerid);
     }
-	//kontak
+	//Contact
     new page = PlayerContactPage[playerid];
     new start_index2 = page * 7;
 	new end_index = start_index2 + 7;
@@ -8667,7 +8668,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == HandphoneLockScreen[playerid][13])
     {
-        Toggle_PhoneTD(playerid, true, "aplikasi");
+        Toggle_PhoneTD(playerid, true, "App");
     }
 
     if(playertextid == HandphoneSetting[playerid][27])
@@ -9288,13 +9289,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	ShowPanel(playerid, false);
     	return ShowingSmartphone(playerid);
     }
-    if(playertextid == IdentPanel[playerid])// Identitas
+    if(playertextid == IdentPanel[playerid])// Identity
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
-    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Identitas",
-    	"Lihat KTP\
-    	\n"GRAY"Tunjukan KTP\
+    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Identity",
+    	"View ID Card\
+    	\n"GRAY"Show ID card\
     	\nLihat SIM\
     	\n"GRAY"Tunjukan SIM\
     	\nTunjukan SKWB", "Select", "Cancel");
@@ -9333,15 +9334,15 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
     	ShowPlayerDialog(playerid, DIALOG_PLAYER_DOKUMENT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Dokumen Pribadi",
-    	"Lihat BPJS\
-    	\n"GRAY"Perlihatkan BPJS\
+    	"View health insurance\
+    	\n"GRAY"Show health insurance\
     	\nLihat Police Clearance Certificate\
-    	\n"GRAY"Perlihatkan Police Clearance Certificate\
+    	\n"GRAY"Show Police Clearance Certificate\
     	\nLihat Credit Hour\
-    	\n"GRAY"Perlihatkan Credit Hour", "Select", "Cancel");
+    	\n"GRAY"Show Credit Hour", "Select", "Cancel");
     	return CancelSelectTextDraw(playerid);
     }
-    if(playertextid == FashionPanel[playerid])// Pakaian
+    if(playertextid == FashionPanel[playerid])// Cloth
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
@@ -9356,7 +9357,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	if(AccountData[playerid][ActivityTime] != 0)
     	{
     		CancelSelectTextDraw(playerid);
-    		return ShowTDN(playerid, NOTIFICATION_WARNING, "Anda sedang melakukan sesuatu, tunggu sampai progress selesai!");
+    		return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something. Please wait until the progress is complete!");
     	}
 
     	Inventory_Show(playerid);
@@ -9430,7 +9431,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         CancelSelectTextDraw(playerid);
     }
     /* Clothes Sistem */
-    /*if (playertextid == P_MENUCLOTHES[playerid][6]) // Pakaian
+    /*if (playertextid == P_MENUCLOTHES[playerid][6]) // Cloth
     {
         static Float:x, Float:y, Float:z;
         GetPlayerPos(playerid, x, y, z);
@@ -9454,7 +9455,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         format(minsty, sizeof minsty, "%02d/%d", CSelect[playerid] + 1, ((AccountData[playerid][pGender] == 1) ? sizeof(ClothesSkinMale) : sizeof(ClothesSkinFemale)));
         PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][15], minsty);
 
-        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "PAKAIAN");
+        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "Cloth");
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         SelectTextDraw(playerid, 0x72D172FF);
     }
@@ -9488,7 +9489,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         SelectTextDraw(playerid, 0x72D172FF);
     }
-    if (playertextid == P_MENUCLOTHES[playerid][8]) // Kacamata Toys
+    if (playertextid == P_MENUCLOTHES[playerid][8]) // Glasses Toys
     {
         static Float:x, Float:y, Float:z;
         GetPlayerPos(playerid, x, y, z);
@@ -9514,11 +9515,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         format(minsty, sizeof minsty, "%02d/%d", SelectAcc[playerid] + 1, sizeof(GlassesToys));
         PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][15], minsty);
 
-        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "KACAMATA");
+        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "Glasses");
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         SelectTextDraw(playerid, COLOR_GREY);
     }
-    if (playertextid == P_MENUCLOTHES[playerid][9]) // Aksesoris
+    if (playertextid == P_MENUCLOTHES[playerid][9]) // Accessories
     {
         static Float:x, Float:y, Float:z;
         GetPlayerPos(playerid, x, y, z);
@@ -9544,7 +9545,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         format(minsty, sizeof minsty, "%02d/%d", SelectAcc[playerid] + 1, sizeof(AksesorisToys));
         PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][15], minsty);
 
-        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "AKSESORIS");
+        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "Accessories");
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         SelectTextDraw(playerid, 0x72D172FF);
     }
@@ -9574,7 +9575,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         format(minsty, sizeof minsty, "%02d/%d", SelectAcc[playerid] + 1, sizeof(BackpackToys));
         PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][15], minsty);
 
-        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "Bag/KOPER");
+        PlayerTextDrawSetString(playerid, P_CLOTHESSELECT[playerid][8], "Bag/Suitcase");
         PlayerPlaySound(playerid, 1053, 0, 0, 0);
         SelectTextDraw(playerid, 0x72D172FF);
     }
@@ -10036,7 +10037,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
 	                    if(PickupItem(playerid, id))
 	                    {
-	                        SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
+	                        SendRPMeAboveHead(playerid, "Picking something up from the ground", X11_PLUM1);
 	                        ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
 	                    }
 	                    else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
@@ -10055,12 +10056,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	                    {
 	                        if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned])
 	                        {
-	                            return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+	                            return Error(playerid, "You cannot drop an item right now.");
 	                        }
 
 	                        if (giveAmount > bnk || giveAmount < 1)
 	                        {
-	                            return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+	                            return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
 	                        }
 	                        new trash_nearest = TrashNearest(playerid);
 							if(trash_nearest != -1)
@@ -10283,7 +10284,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                     
                     if(PickupItem(playerid, id))
                     {
-                        SendRPMeAboveHead(playerid, "Mengutip sesuatu dari tanah", X11_PLUM1);
+                        SendRPMeAboveHead(playerid, "Picking something up from the ground", X11_PLUM1);
                         ApplyAnimation(playerid, "CARRY", "liftup", 3.1, 0, 0, 0, 0, 0, 1);
                     }
                     else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
@@ -10303,12 +10304,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
                         if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned])
                         {
-                            return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+                            return Error(playerid, "You cannot drop an item right now.");
                         }
 
                         if (giveAmount > bnk || giveAmount < 1)
                         {
-                            return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+                            return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
                         }
                         new trash_nearest = TrashNearest(playerid);
 						if(trash_nearest != -1)
@@ -10346,12 +10347,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
                 if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned])
                 {
-                    return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+                    return Error(playerid, "You cannot drop an item right now.");
                 }
 
                 if (giveAmount > bnk || giveAmount < 1)
                 {
-                    return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+                    return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
                 }
                 new trash_nearest = TrashNearest(playerid);
 				if(trash_nearest != -1)
@@ -10382,12 +10383,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     //     if (IsPlayerInAnyVehicle(playerid) || !AccountData[playerid][pSpawned]) 
     //     {
-    //         return Error(playerid, "Kamu No dapat menjatuhkan item sekarang.");
+    //         return Error(playerid, "You cannot drop an item right now.");
     //     }
 
     //     if (giveAmount > bnk || giveAmount < 1) 
     //     {
-    //         return ShowTDN(playerid, NOTIFICATION_ERROR, "amount item yang anda masukan No cukup sesuai item anda.");
+    //         return ShowTDN(playerid, NOTIFICATION_ERROR, "The amount of items you entered does not match your items.");
     //     }
 
     //     DropPlayerItem(playerid, itemid, giveAmount);
@@ -10532,8 +10533,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][pMoney] < 1000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 1000);
-		Inventory_Add(playerid, "Senter", 18641);
-		ShowItemBox(playerid, "Received 1x", "Senter", 18641);
+		Inventory_Add(playerid, "Flashlight", 18641);
+		ShowItemBox(playerid, "Received 1x", "Flashlight", 18641);
 		Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][17])
@@ -10571,8 +10572,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have enough money!");
         TakePlayerMoneyEx(playerid, 10000);
-		Inventory_Add(playerid, "Pilox", 365);
-  		ShowItemBox(playerid, "Received 1x", "Pilox", 365);
+		Inventory_Add(playerid, "Spray Paint", 365);
+  		ShowItemBox(playerid, "Received 1x", "Spray Paint", 365);
   		Inventory_Update(playerid);
     }
     if (playertextid == WarungBiasaTD[playerid][22])
@@ -11011,9 +11012,9 @@ Dialog:ListEmotes(playerid, response, listitem, inputext[])
 	SendPlayerOffer(playerid, to_player, OFFER_TYPE_DICE, money);
 
 	SCMF(playerid, 0x6BB3FFAA, "Anda menyarankan %s Playing dadu denganmu. Tawaran: $%i", GetPlayerNameEx(to_player), money);
-	SCMF(to_player, 0x6BB3FFAA, "%s mengundang Anda untuk Playing dadu. Tawaran: $%i", GetPlayerNameEx(playerid), money);
+	SCMF(to_player, 0x6BB3FFAA, "%s mengundang Anda None Playing dadu. Tawaran: $%i", GetPlayerNameEx(playerid), money);
 
-    return SCM(to_player, -1, "Untuk menyetujui, (/accept) or untuk penolakan(/cancel)");
+    return SCM(to_player, -1, "None menyetujui, (/accept) or None penolakan(/cancel)");
 }
 */
 forward CheckGhostVehicle();
@@ -11278,7 +11279,7 @@ Dialog:A_ACTION_LIST(playerid, response, listitem, inputtext[])
 	}
 	return 1;
 }
-stock tHBEDITZY(playerid, bool:opsi){
+stock tHBEDITZY(playerid, bool:Option){
 	new Float:health;
 	new Float:armour;
 	GetPlayerHealth(playerid, health);
@@ -11288,7 +11289,7 @@ stock tHBEDITZY(playerid, bool:opsi){
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][4], 14.500000, armour * (-18.000000/100));
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][7], 14.500000, AccountData[playerid][pHunger] * (-18.000000/100));
 	PlayerTextDrawTextSize(playerid, HBEDITZY[playerid][10], 14.500000, AccountData[playerid][pThirst] * (-18.000000/100));
-	if(opsi){
+	if(Option){
 		for(new i; i < 43; i++){
 			PlayerTextDrawShow(playerid, HBEDITZY[playerid][i]);
 		}

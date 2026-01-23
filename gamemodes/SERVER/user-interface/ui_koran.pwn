@@ -321,20 +321,20 @@ new MpriceVars[e_mprice];
 
 hook OnGameModeInit()
 {
-    MpriceVars[hargagemalloy] = 3; // tembaga
-    MpriceVars[hargafish] = 2; // besi
-    MpriceVars[hargagoldigot] = 4; //     emas
-    MpriceVars[hargasilverblock] = 100;// berlian
+    MpriceVars[hargagemalloy] = 3; // Copper
+    MpriceVars[hargafish] = 2; // Iron
+    MpriceVars[hargagoldigot] = 4; //     Gold
+    MpriceVars[hargasilverblock] = 100;// Diamond
     MpriceVars[hargatchicken] = 5;// material
     MpriceVars[hargaboard] = 21; //   kayu
     MpriceVars[hargaclothes] = 13;//ayam
     MpriceVars[hargaexilir] = 13;//susu
     MpriceVars[hargaoil] = 5;   // gas
 
-    MpriceVars[lastfish] = 15;//besi
-    MpriceVars[lastgoldigot] = 21;//emas
-    MpriceVars[lastsilverblock] = 205;     // berlian
-    MpriceVars[lastgemalloy] = 13;   //tembaga
+    MpriceVars[lastfish] = 15;//Iron
+    MpriceVars[lastgoldigot] = 21;//Gold
+    MpriceVars[lastsilverblock] = 205;     // Diamond
+    MpriceVars[lastgemalloy] = 13;   //Copper
     MpriceVars[lasttchicken] = 17; //material
     MpriceVars[lastboard] = 33;     ///kayu
     MpriceVars[lastclothes] = 23; //ayam

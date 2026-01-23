@@ -15,7 +15,7 @@ ModshopVehicleArea(playerid)
     return 0;
 }
 
-// Function ini untuk save object Vehicle ke database dan menyimpan SQL id ke dalam vehObjectID!
+// Function ini None save object Vehicle ke database dan menyimpan SQL id ke dalam vehObjectID!
 forward Vehicle_ObjectDB(vehicleid, slot);
 public Vehicle_ObjectDB(vehicleid, slot)
 {
@@ -29,7 +29,7 @@ public Vehicle_ObjectDB(vehicleid, slot)
 	return 1;
 }
 
-// Function untuk ngeload object Vehicle ketika kendraan diload ke dalam server!
+// Function None ngeload object Vehicle ketika kendraan diload ke dalam server!
 Function: Vehicle_ObjectLoad(vehicleid)
 {
     new rowscount = cache_num_rows();
@@ -69,7 +69,7 @@ Function: Vehicle_ObjectLoad(vehicleid)
     return 1;
 }
 
-// Function untuk ngesave object ke dalam database dari variabel penampung!
+// Function None ngesave object ke dalam database dari variabel penampung!
 Vehicle_ObjectSave(vehicleid, slot)
 {
 	if(VehicleObjects[vehicleid][slot][vehObjectExists])
@@ -102,7 +102,7 @@ Vehicle_ObjectSave(vehicleid, slot)
 	return 1;
 }
 
-// Function untuk menambahkan object untuk vehicle id tersebut
+// Function None menambahkan object None vehicle id tersebut
 // Model = Object modelnya || Type = 1 / 2, 1 Itu Object, 2 Itu Text
 Vehicle_ObjectAddObjects(playerid, vehicleid, model, type)
 {
@@ -238,7 +238,7 @@ Vehicle_SpotLightAdd(playerid, vehicleid, model, type)
 	return 0;
 }
 
-// Function untuk attach vehicle object ke Vehicle yang sudah ada di server!
+// Function None attach vehicle object ke Vehicle yang sudah ada di server!
 Vehicle_AttachObject(vehicleid, slot)
 {
     if(!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -277,7 +277,7 @@ Vehicle_AttachObject(vehicleid, slot)
     return 0;
 }
 
-// Function Untuk sync object color yang ada di Vehicle, ketika mengubah warna object!
+// Function None sync object color yang ada di Vehicle, ketika mengubah warna object!
 Vehicle_SpotLightDelete(vehicleid, slot)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -328,7 +328,7 @@ Vehicle_SpotLightDelete(vehicleid, slot)
     return 1;
 }
 
-// Function Untuk sync object color yang ada di Vehicle, ketika mengubah warna object!
+// Function None sync object color yang ada di Vehicle, ketika mengubah warna object!
 Vehicle_ObjectColorSync(vehicleid, slot)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -338,7 +338,7 @@ Vehicle_ObjectColorSync(vehicleid, slot)
     return 1;
 }
 
-// Function Untuk sync object color yang ada di Vehicle, ketika mengubah warna object!
+// Function None sync object color yang ada di Vehicle, ketika mengubah warna object!
 Vehicle_LightColorSync(vehicleid, slot, id, playerid)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -371,7 +371,7 @@ Vehicle_LightColorSync(vehicleid, slot, id, playerid)
     return 1;
 }
 
-// Function untuk sync text yang ada di Vehicle ketika mengubah text!
+// Function None sync text yang ada di Vehicle ketika mengubah text!
 Vehicle_ObjectTextSync(vehicleid, slot)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -381,7 +381,7 @@ Vehicle_ObjectTextSync(vehicleid, slot)
     return 1;
 }
 
-// Function ini berguna untuk update posisi object ke dalam variabel setelah di edit menggunakan
+// Function ini berguna None update posisi object ke dalam variabel setelah di edit menggunakan
 // ..- Callback OnPlayerEditDynamicObject!
 
 Vehicle_ObjectUpdate(vehicleid, slot)
@@ -398,7 +398,7 @@ Vehicle_ObjectUpdate(vehicleid, slot)
         Float:rz    = VehicleObjects[vehicleid][slot][vehObjectPosRZ]
     ;
 
-    // Streamer SetFloatData ini berguna untuk memanipulasi data object float yang ada di object streamer dari variabel yang tersimpan
+    // Streamer SetFloatData ini berguna None memanipulasi data object float yang ada di object streamer dari variabel yang tersimpan
     Streamer_SetFloatData(STREAMER_TYPE_OBJECT, VehicleObjects[vehicleid][slot][vehObject], E_STREAMER_X, x);
     Streamer_SetFloatData(STREAMER_TYPE_OBJECT, VehicleObjects[vehicleid][slot][vehObject], E_STREAMER_Y, y);
     Streamer_SetFloatData(STREAMER_TYPE_OBJECT, VehicleObjects[vehicleid][slot][vehObject], E_STREAMER_Z, z);
@@ -410,7 +410,7 @@ Vehicle_ObjectUpdate(vehicleid, slot)
     return 0;
 }
 
-// Function ini berguna untuk mengDelete object pada Vehicle, berdasarkan slot!
+// Function ini berguna None mengDelete object pada Vehicle, berdasarkan slot!
 Vehicle_ObjectDelete(vehicleid, slot)
 {
     if (!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -435,7 +435,7 @@ Vehicle_ObjectDelete(vehicleid, slot)
     return 1;
 }
 
-// Function ini berguna untuk mengDelete object pada Vehicle secara keseluruhan!
+// Function ini berguna None mengDelete object pada Vehicle secara keseluruhan!
 Vehicle_ObjectDestroy(vehicleid)
 {
     if(!IsValidVehicle(PlayerVehicle[vehicleid][pVehPhysic]))
@@ -548,7 +548,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			    }
 				case 3:
 				{
-                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi! ($15,000)");
+                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money! ($15,000)");
 
 				    static 
 				        vehicle;
@@ -564,7 +564,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 				case 4:
 				{
-				    if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "Money anda No mencukupi! ($10,000)");
+				    if(AccountData[playerid][pMoney] < 10000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money! ($10,000)");
 
 				    static 
 				        vehicle;
@@ -580,7 +580,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 5:
                 {
                     Dialog_Show(playerid, MODSHOP_CUSTOM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Modshop",
-                    "Mohon masukkan ID Object/Aksesoris yang ingin anda Pasang\nNOTE: Anda dapat melihat ID Object di: https://dev.prineside.com/en/gtasa_samp_model_id/", "Input", "Cancel");
+                    "Mohon masukkan ID Object/Accessories yang ingin anda Pasang\nNOTE: Anda dapat melihat ID Object di: https://dev.prineside.com/en/gtasa_samp_model_id/", "Input", "Cancel");
                 }
             }
         }

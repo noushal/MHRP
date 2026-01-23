@@ -255,7 +255,7 @@ CMD:event(playerid, params[])
 
 		GetPlayerPos(playerid, EventData[eventSpawnX][0], EventData[eventSpawnY][0], EventData[eventSpawnZ][0]);
 		GetPlayerFacingAngle(playerid, EventData[eventSpawnA][0]);
-		Info(playerid, "Kamu telah menentukan spawn untuk "RED"team A");
+		Info(playerid, "Kamu telah menentukan spawn None "RED"team A");
 	}
 	else if(!strcmp(option, "tdmspawn2")) {
 		if(CheckAdmin(playerid, 4))
@@ -266,7 +266,7 @@ CMD:event(playerid, params[])
 
 		GetPlayerPos(playerid, EventData[eventSpawnX][1], EventData[eventSpawnY][1], EventData[eventSpawnZ][1]);
 		GetPlayerFacingAngle(playerid, EventData[eventSpawnA][1]);
-		Info(playerid, "Kamu telah menentukan spawn untuk {0049FF}team B");
+		Info(playerid, "Kamu telah menentukan spawn None {0049FF}team B");
 	}*/
 	else if(!strcmp(option, "dmspawn")) {
 		if(CheckAdmin(playerid, 4))

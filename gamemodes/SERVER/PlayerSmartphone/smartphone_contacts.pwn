@@ -475,7 +475,7 @@ public OnContactEditName(playerid, contactIndex, const newname[])
 	static oldname[125];
 	format(oldname, sizeof(oldname), ContactData[playerid][contactIndex][contactName]);
 	strcpy(ContactData[playerid][contactIndex][contactName], newname);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit Name kontak %s to %s", oldname, newname));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You edited the contact name from %s to %s", oldname, newname));
 	
 	mysql_tquery(g_SQL, sprintf("UPDATE `contacts` SET `contactName`='%s' WHERE `contactID`=%d", newname, ContactData[playerid][contactIndex][contactID]));
 	return 1;
@@ -487,7 +487,7 @@ public OnContactEditNumber(playerid, contactIndex, const newnumber[])
 	static oldnum[125];
 	format(oldnum, sizeof(oldnum), ContactData[playerid][contactIndex][contactNumber]);
 	strcpy(ContactData[playerid][contactIndex][contactNumber], newnumber);
-	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Anda mengedit nomor kontak %s to %s", ContactData[playerid][contactIndex][contactName], newnumber));
+	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You edited the contact number from %s to %s", ContactData[playerid][contactIndex][contactName], newnumber));
 	
 	mysql_tquery(g_SQL, sprintf("UPDATE `contacts` SET `contactNumber`='%s' WHERE `contactID`=%d", newnumber, ContactData[playerid][contactIndex][contactID]));
 	return 1;

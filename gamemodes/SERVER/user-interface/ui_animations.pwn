@@ -271,7 +271,7 @@ public OnPlayerApplyEprop(playerid, prop[])
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
 		SetPlayerAttachedObject(playerid, 9, 2912, 1, 0.181, 0.253, -0.067, -82.3, 1.0, 6.0, 0.51, 0.575, 0.483);
 	}
-	else if(strcmp(prop,"bunga",true) == 0)
+	else if(strcmp(prop,"Flower",true) == 0)
 	{
 		ApplyAnimation(playerid, "KISSING", "gift_give", 5.33, 0, 0, 0, 0, 0, 1);
 		SetPlayerAttachedObject(playerid, 9, 325, 6, _, _, _, _, _, _, 1.0, 1.0, 1.0);
@@ -301,13 +301,13 @@ public OnPlayerApplyEprop(playerid, prop[])
 		ApplyAnimation(playerid, "ped", "Jetpack_Idle", 4.1, 0, 0, 0, 1, 0, 1);
 		SetPlayerAttachedObject(playerid, 9, 19610, 5, 0.034, 0.05, 0.0, -101.8, 0.0, 0.0, 1.0, 1.0, 1.0);
 	}
-	else if(strcmp(prop,"bendera",true) == 0)
+	else if(strcmp(prop,"Flag",true) == 0)
 	{
 		SetPlayerAttachedObject(playerid, 9, 11245, 5, 0.211, 0.032, 0.007, 175.8, -68.6, -3.3, 0.304, 0.257, 0.25);
 	}
-	else if(strcmp(prop,"bendera2",true) == 0)
+	else if(strcmp(prop,"Flag2",true) == 0)
 	{
-		SetPlayerAttachedObject(playerid, 9, 19307, 5,  0.067000, 0.046999, 0.021000,  -4.299974, 169.900070, 163.699966,  1.000000, 1.000000, 1.000000); // Bendera2
+		SetPlayerAttachedObject(playerid, 9, 19307, 5,  0.067000, 0.046999, 0.021000,  -4.299974, 169.900070, 163.699966,  1.000000, 1.000000, 1.000000); // Flag2
 	}
 	else if(strcmp(prop,"bumper",true) == 0)
 	{
@@ -328,19 +328,19 @@ public OnPlayerApplyEprop(playerid, prop[])
 		ApplyAnimation(playerid, "CAMERA", "camstnd_idleloop", 4.0, 0, 1, 0, 1, 1, 1);
 		SetPlayerAttachedObject(playerid, 9, 642, 1, 0.589, 0.256, -0.111, 0.0, 82.9, 0.0, 0.376, 0.379, 0.246);
 	}
-	else if(strcmp(prop,"kamera",true) == 0)
+	else if(strcmp(prop,"Camera",true) == 0)
 	{
-		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  13.599999, -16.299995, 56.399993,  1.000000, 1.000000, 1.000000); // kamera
+		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  13.599999, -16.299995, 56.399993,  1.000000, 1.000000, 1.000000); // Camera
 		ApplyAnimation(playerid, "CAMERA", "camstnd_idleloop", 2.0, 0, 0, 0, 1, 1, 1);
 	}
-	else if(strcmp(prop,"kamera2",true) == 0)
+	else if(strcmp(prop,"Camera2",true) == 0)
 	{
-		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  13.599999, -16.299995, 56.399993,  1.000000, 1.000000, 1.000000); // kamera2
+		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  13.599999, -16.299995, 56.399993,  1.000000, 1.000000, 1.000000); // Camera2
 		ApplyAnimationEx(playerid, "CAMERA", "piccrch_out", 4.1, 0, 0, 0, 1, 1, 1);
 	}
-	else if(strcmp(prop,"kamera3",true) == 0)
+	else if(strcmp(prop,"Camera3",true) == 0)
 	{
-		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  6.099998, -0.400000, 92.599983,  1.000000, 1.000000, 1.000000); // kamera3
+		SetPlayerAttachedObject(playerid, 9, 19623, 6,  0.126000, 0.057000, 0.000000,  6.099998, -0.400000, 92.599983,  1.000000, 1.000000, 1.000000); // Camera3
 		ApplyAnimationEx(playerid, "CAMERA", "picstnd_in", 4.1, 0, 1, 1, 1, 1, 1);
 	}
 	else if(strcmp(prop,"tv",true) == 0)
@@ -348,17 +348,17 @@ public OnPlayerApplyEprop(playerid, prop[])
 		SetPlayerAttachedObject(playerid, 9, 2322, 1, 0.298, 0.405, 0.0, 0.0, 92.2, 178.9, 1.0, 1.0, 1.0);
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION_CARRY);
 	}
-	else if(strcmp(prop,"kursi",true) == 0)
+	else if(strcmp(prop,"Chair",true) == 0)
 	{
 		SetPlayerAttachedObject(playerid, 9, 1369, 1, -0.097, 0.0, 0.0, 174.9, 93.2, 2.2, 1.0, 1.0, 1.0);
 		ApplyAnimationEx(playerid, "ped", "SEAT_down", 2.0, 0, 0, 0, 1, 0);
 	}
-	else if(strcmp(prop,"kursi2",true) == 0)
+	else if(strcmp(prop,"Chair2",true) == 0)
 	{
 		SetPlayerAttachedObject(playerid, 9, 2121, 1, -0.214, 0.0, 0.0, 0.0, 91.0, 177.1, 1.0, 1.0, 1.0);
 		ApplyAnimationEx(playerid, "ped", "SEAT_down", 2.0, 0, 0, 0, 1, 0);
 	}
-	else if(strcmp(prop,"besbol",true) == 0)
+	else if(strcmp(prop,"Baseball",true) == 0)
 	{
 		SetPlayerAttachedObject(playerid, 9, 336, 6, 0.0, 0.0, -0.014, 0.0, 87.8, -176.8, 1.0, 1.0, 1.0);
 		ApplyAnimationEx(playerid, "DEALER", "DEALER_IDLE_02", 4.1, 1, 0, 0, 0, 0, 1);
@@ -368,7 +368,7 @@ public OnPlayerApplyEprop(playerid, prop[])
 		SetPlayerAttachedObject(playerid, 9, 19878, 6, 0.388, 0.0, -0.307, 84.8, 0.0, -44.6, 1.0, 1.0, 1.0);
 		ApplyAnimationEx(playerid, "DEALER", "DEALER_IDLE_02", 4.1, 1, 0, 0, 0, 0, 1);
 	}
-	else if(strcmp(prop,"basket",true) == 0)
+	else if(strcmp(prop,"Basketball",true) == 0)
 	{
 		SetPlayerAttachedObject(playerid, 9, 2114, 6,  0.233000, 0.000000, 0.004000,  0.000000, 0.000000, 0.000000,  1.000000, 1.000000, 1.000000);
 		ApplyAnimationEx(playerid, "BSKTBALL", "BBALL_idleloop", 4.1, 1, 0, 0, 0, 0, 1);
@@ -379,7 +379,7 @@ public OnPlayerApplyEprop(playerid, prop[])
 
 function OnPlayerApplyAnimation(playerid, aname[])
 {
-	if(strcmp(aname,"liptang",true) == 0)
+	if(strcmp(aname,"lighter",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "COP_AMBIENT", "Coplook_loop", 4.0, 1, 0, 0, 0, 0, 1); // Arms crossed
 
@@ -399,140 +399,140 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "WUZI", "Wuzi_stand_loop", 2.0, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"liptang2",true) == 0)
+	else if(strcmp(aname,"lighter2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GRAVEYARD", "prst_loopa", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"liptang3",true) == 0)
+	else if(strcmp(aname,"lighter3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GRAVEYARD", "mrnM_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"liptang4",true) == 0)
+	else if(strcmp(aname,"lighter4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DEALER", "DEALER_IDLE", 4.1, 0, 1, 1, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"rokok",true) == 0)
+	else if(strcmp(aname,"cigarette",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "SMOKING", "M_smk_drag", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"rokok2",true) == 0)
+	else if(strcmp(aname,"cigarette2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "SMOKING", "M_smklean_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"rokok3",true) == 0)
+	else if(strcmp(aname,"cigarette3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "SMOKING", "M_smklean_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"medis",true) == 0)
+	else if(strcmp(aname,"medical",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "MEDIC", "CPR", 4.1, 1, 0, 0, 0, 0, 1);
 	}
-	else if(strcmp(aname,"medis2",true) == 0)
+	else if(strcmp(aname,"medical2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BOMBER", "BOM_Plant_Loop", 4.1, 1, 0, 0, 0, 0, 1);
 	}
-	else if(strcmp(aname,"cium",true) == 0)
+	else if(strcmp(aname,"kiss",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Grlfrd_Kiss_01", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"cium2",true) == 0)
+	else if(strcmp(aname,"kiss2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Grlfrd_Kiss_02", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"cium3",true) == 0)
+	else if(strcmp(aname,"kiss3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Grlfrd_Kiss_03", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"cium4",true) == 0)
+	else if(strcmp(aname,"kiss4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Playa_Kiss_01", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"cium5",true) == 0 )
+	else if(strcmp(aname,"kiss5",true) == 0 )
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Playa_Kiss_01", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"cium6",true) == 0)
+	else if(strcmp(aname,"kiss6",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "Playa_Kiss_03", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget",true) == 0)
+	else if(strcmp(aname,"dance",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "dance_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget2",true) == 0)
+	else if(strcmp(aname,"dance2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "DAN_Left_A", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget3",true) == 0)
+	else if(strcmp(aname,"dance3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "DAN_Right_A", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget4",true) == 0)
+	else if(strcmp(aname,"dance4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "DAN_Loop_A", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget5",true) == 0)
+	else if(strcmp(aname,"dance5",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "DAN_Up_A", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget6",true) == 0)
+	else if(strcmp(aname,"dance6",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "DAN_Down_A", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget7",true) == 0)
+	else if(strcmp(aname,"dance7",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "dnce_M_a", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget8",true) == 0)
+	else if(strcmp(aname,"dance8",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "dnce_M_e", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget9",true) == 0)
+	else if(strcmp(aname,"dance9",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "dnce_M_b", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"joget10",true) == 0)
+	else if(strcmp(aname,"dance10",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DANCING", "dnce_M_c", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"onani",true) == 0)
+	else if(strcmp(aname,"masturbate",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PAULNMAC", "wank_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname, "onani2", true) == 0)
+	else if(strcmp(aname, "masturbate2", true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PAULNMAC", "wank_in", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname, "onani3", true) == 0)
+	else if(strcmp(aname, "masturbate3", true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PAULNMAC", "wank_out", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"angtang",true) == 0)
+	else if(strcmp(aname,"handsup",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ROB_BANK", "SHP_HandsUp_Scr", 4.1, 0, 0, 0, 1, 0, 1);
 	}
@@ -561,7 +561,7 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "BASEBALL", "Bat_IDLE", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"tampar",true) == 0)
+	else if(strcmp(aname,"slap",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BASEBALL", "Bat_M", 4.1, 0, 0, 0, 0, 0, 1);
 
@@ -606,32 +606,32 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "BAR", "dnk_stndF_loop", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"geledah",true) == 0)
+	else if(strcmp(aname,"search",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"santai",true) == 0)
+	else if(strcmp(aname,"relax",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BEACH", "bather", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"santai2",true) == 0)
+	else if(strcmp(aname,"relax2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BEACH", "Lay_Bac_Loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"santai3",true) == 0)
+	else if(strcmp(aname,"relax3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BEACH", "ParkSit_M_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"santai4",true) == 0)
+	else if(strcmp(aname,"relax4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BEACH", "ParkSit_W_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"santai5",true) == 0)
+	else if(strcmp(aname,"relax5",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "BEACH", "SitnWait_loop_W", 4.1, 1, 0, 0, 0, 0, 1);
 
@@ -679,72 +679,72 @@ function OnPlayerApplyAnimation(playerid, aname[])
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign2LH", 4.1, 1, 1, 1, 1, 1, 1);
 	}
-	else if(strcmp(aname,"bicara",true) == 0)
+	else if(strcmp(aname,"talk",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign1", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"bicara2",true) == 0)
+	else if(strcmp(aname,"talk2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign2", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"bicara3",true) == 0)
+	else if(strcmp(aname,"talk3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign2LH", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"bicara4",true) == 0)
+	else if(strcmp(aname,"talk4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign3", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"bicara5",true) == 0)
+	else if(strcmp(aname,"talk5",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign3LH", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"bicara6",true) == 0)
+	else if(strcmp(aname,"talk6",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GHANDS", "gsign4", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"angkat",true) == 0)
+	else if(strcmp(aname,"lift",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CARRY", "liftup", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"angkat2",true) == 0)
+	else if(strcmp(aname,"lift2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CARRY", "liftup05", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"angkat3",true) == 0)
+	else if(strcmp(aname,"lift3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CARRY", "liftup105", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"angkat4",true) == 0)
+	else if(strcmp(aname,"lift4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CARRY", "putdwn", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"kesakitan",true) == 0)
+	else if(strcmp(aname,"hurt",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CRACK", "crckidle1", 4.1, 0, 0, 0, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"turu",true) == 0)
+	else if(strcmp(aname,"sleep",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CRACK", "crckdeth4", 4.1, 0, 0, 0, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"turu2",true) == 0)
+	else if(strcmp(aname,"sleep2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CRACK", "crckidle4", 4.1, 0, 0, 0, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"lompat",true) == 0)
+	else if(strcmp(aname,"jump",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "DODGE", "Crush_Jump", 4.1, 0, 1, 1, 0, 0, 1);
 
@@ -754,57 +754,57 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "FOOD", "EAT_Vomit_P", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak",true) == 0)
+	else if(strcmp(aname,"cheer",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "shout_01", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak2",true) == 0)
+	else if(strcmp(aname,"cheer2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "shout_02", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak3",true) == 0)
+	else if(strcmp(aname,"cheer3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "shout_in", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak4",true) == 0)
+	else if(strcmp(aname,"cheer4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "RIOT", "RIOT_ANGRY_B", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak5",true) == 0)
+	else if(strcmp(aname,"cheer5",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "RIOT", "RIOT_CHANT", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak6",true) == 0)
+	else if(strcmp(aname,"cheer6",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "RIOT", "RIOT_shout", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak7",true) == 0)
+	else if(strcmp(aname,"cheer7",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "STRIP", "PUN_HOLLER", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"sorak8",true) == 0)
+	else if(strcmp(aname,"cheer8",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "OTB", "wtchrace_win", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"lambai",true) == 0)
+	else if(strcmp(aname,"wave",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "endchat_03", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"lambai2",true) == 0)
+	else if(strcmp(aname,"wave2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KISSING", "gfwave2", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"lambai3",true) == 0)
+	else if(strcmp(aname,"wave3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "wave_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
@@ -849,17 +849,17 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "INT_OFFICE", "OFF_Sit_Watch", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"tusuk",true) == 0)
+	else if(strcmp(aname,"stab",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KNIFE", "KILL_Knife_Player", 4.1, 0, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"tusuk2",true) == 0)
+	else if(strcmp(aname,"stab2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KNIFE", "knife_3", 4.1, 0, 1, 1, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"tertusuk",true) == 0)
+	else if(strcmp(aname,"stabbed",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "KNIFE", "KILL_Knife_Ped_Damage", 4.1, 0, 0, 0, 0, 0, 1);
 
@@ -879,22 +879,22 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "SCRATCHING", "scdrulp", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"nodong",true) == 0)
+	else if(strcmp(aname,"aim",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "ARRESTgun", 4.1, 0, 0, 0, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"nodong2",true) == 0)
+	else if(strcmp(aname,"aim2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "SHOP", "ROB_Loop_Threat", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"nodong3",true) == 0)
+	else if(strcmp(aname,"aim3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "point_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"nodong4",true) == 0)
+	else if(strcmp(aname,"aim4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ON_LOOKERS", "Pointup_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
@@ -904,62 +904,62 @@ function OnPlayerApplyAnimation(playerid, aname[])
 		ApplyAnimationEx(playerid, "PARK", "Tai_Chi_Loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"nunduk",true) == 0)
+	else if(strcmp(aname,"bow",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "cower", 4.1, 0, 0, 0, 1, 0, 1);
 
 	}
-	else if(strcmp(aname,"mabuk",true) == 0)
+	else if(strcmp(aname,"drunk",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "WALK_drunk", 4.1, 1, 1, 1, 1, 1, 1);
 
 	}
-	else if(strcmp(aname,"nangis",true) == 0)
+	else if(strcmp(aname,"cry",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "GRAVEYARD", "mrnF_loop", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"lelah",true) == 0)
+	else if(strcmp(aname,"tired",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "IDLE_tired", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"lelah2",true) == 0)
+	else if(strcmp(aname,"tired2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "FAT", "IDLE_tired", 4.1, 1, 0, 0, 0, 0, 1);
 
 	}
-	else if(strcmp(aname,"duduk",true) == 0)
+	else if(strcmp(aname,"sit",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "CRIB", "PED_Console_Loop", 4.1, 1, 0, 0, 0, 0);
 
 	}
-	else if(strcmp(aname,"duduk2",true) == 0)
+	else if(strcmp(aname,"sit2",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "INT_HOUSE", "LOU_In", 4.1, 0, 0, 0, 1, 0);
 
 	}
-	else if(strcmp(aname,"duduk3",true) == 0)
+	else if(strcmp(aname,"sit3",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "MISC", "SEAT_LR", 4.1, 1, 0, 0, 0, 0);
 
 	}
-	else if(strcmp(aname,"duduk4",true) == 0)
+	else if(strcmp(aname,"sit4",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "MISC", "Seat_talk_01", 4.1, 1, 0, 0, 0, 0);
 
 	}
-	else if(strcmp(aname,"duduk5",true) == 0)
+	else if(strcmp(aname,"sit5",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "MISC", "Seat_talk_02", 4.1, 1, 0, 0, 0, 0);
 
 	}
-	else if(strcmp(aname,"duduk6",true) == 0)
+	else if(strcmp(aname,"sit6",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "ped", "SEAT_down", 4.1, 0, 0, 0, 1, 0);
 
 	}
-	else if(strcmp(aname,"jarteng",true) == 0)
+	else if(strcmp(aname,"middlefinger",true) == 0)
 	{
 		ApplyAnimationEx(playerid, "PED", "fucku", 4.1, 0, 0, 0, 0, 0);
 
@@ -1038,21 +1038,21 @@ function OnPlayerApplyAnimation(playerid, aname[])
 	{
 		ApplyAnimationEx(playerid, "PED", "WOMAN_walkshop", 4.1, 1, 1, 1, 1, 1, 1);
 	}
-	else if(strcmp(aname,"kencing",true) == 0)
+	else if(strcmp(aname,"pee",true) == 0)
 	{
 		SetPlayerSpecialAction(playerid, 68); // Urinating animation
 
 		SendClientMessageEx(playerid, -1, "Press `{00ff00}F{ffffff}` to stop urinating");
 	}
-	else if(strcmp(aname,"pusing",true) == 0)
+	else if(strcmp(aname,"dizzy",true) == 0)
 	{
 		ApplyAnimationEx(playerid,"MISC","plyr_shkhead",4.1, 1, 1, 1, 1, 1, 1);
 	}
-	else if(strcmp(aname,"nunjuk",true) == 0)
+	else if(strcmp(aname,"point",true) == 0)
 	{
 		ApplyAnimationEx(playerid,"MISC","Hiker_Pose_L",4.1,1,1,1,1,1,1);
 	}
-	else if(strcmp(aname,"gatal",true) == 0)
+	else if(strcmp(aname,"itchy",true) == 0)
 	{
 		ApplyAnimationEx(playerid,"MISC","Scratchballs_01",4.1,1,1,1,1,1,1);
 	}

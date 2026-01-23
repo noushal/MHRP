@@ -220,7 +220,7 @@ CMD:editrent(playerid, params[])
         RentalData[rentid][RentalTimer] = time*60;
         RentalRefresh(rentid);
         RentalSave(rentid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Mengubah Durasi Rental ID: %d to %d Minutes", rentid, time);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" changed the rental duration for ID: %d to %d minutes", rentid, time);
     }
     else if(!strcmp(type, "delete", true))
     {
@@ -294,7 +294,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 case 1:
                 {
-                    if(count >= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot use Rental if there are more than 2 Trans on Duty!");
+                    if(count >= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot use Rental if there are more than 2 Transportation on Duty!");
                     
                     new title[100];
                     format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Rental %02d", rentid);

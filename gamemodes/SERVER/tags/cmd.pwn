@@ -10,7 +10,7 @@ CMD:tag(playerid, params[])
 		if(AccountData[playerid][pLevel] < 5)
 			return Error(playerid, "You must be level 5 to use this command!");
         
-        if(!PlayerHasItem(playerid, "Pilox"))
+        if(!PlayerHasItem(playerid, "Spray Paint"))
             return Error(playerid, "You don't have a spray can to create graffiti!");
 
 		if(GetPlayerVirtualWorld(playerid) > 0 || GetPlayerInterior(playerid) > 0)
