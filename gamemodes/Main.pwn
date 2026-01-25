@@ -1922,7 +1922,7 @@ public OnGameModeInit()
 //    SetTimer("CheckGhostVehicle", 3000, true); // Cek setiap 3 detik
     /* Load From Database */
     mysql_tquery(g_SQL, "SELECT * FROM `ems_safe`", "LoadBrankasEms");
-    mysql_tquery(g_SQL, "SELECT * FROM `workshop_safe`", "LoadBrankasBengkel");
+    mysql_tquery(g_SQL, "SELECT * FROM `workshop_storage`", "LoadBrankasBengkel");
     mysql_tquery(g_SQL, "SELECT * FROM `lounges_safe`", "LoadBrankasLounges");
     mysql_tquery(g_SQL, "SELECT * FROM `buttons`", "LoadButtons");
     mysql_tquery(g_SQL, "SELECT * FROM `doors`", "LoadDoors");

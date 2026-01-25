@@ -24884,10 +24884,10 @@ CREATE TABLE `emergencylog` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ems_safe`
+-- Table structure for table `ems_storage`
 --
 
-CREATE TABLE `ems_safe` (
+CREATE TABLE `ems_storage` (
   `PID` int(11) DEFAULT 0,
   `ID` int(11) NOT NULL,
   `Item` varchar(64) NOT NULL DEFAULT '-',
@@ -27419,7 +27419,7 @@ ALTER TABLE `bike_rentals`
   ADD PRIMARY KEY (`RentID`);
 
 --
--- Indexes for table `workshop_safe`
+-- Indexes for table `workshop_storage`
 --
 ALTER TABLE `workshop_safe`
   ADD PRIMARY KEY (`id`);
@@ -27491,9 +27491,9 @@ ALTER TABLE `Dynamic_Apartment`
   ADD PRIMARY KEY (`rID`);
 
 --
--- Indexes for table `ems_safe`
+-- Indexes for table `ems_storage`
 --
-ALTER TABLE `ems_safe`
+ALTER TABLE `ems_storage`
   ADD PRIMARY KEY (`ID`);
 
 --
