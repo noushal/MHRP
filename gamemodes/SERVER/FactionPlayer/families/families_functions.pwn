@@ -1354,7 +1354,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                     new list[4036], amounts, itemname[64], icsr[125];
                     format(list, sizeof(list), "Item Name\tAmount\tWeight (0.000/-)\n");
-                    mysql_format(g_SQL, icsr, sizeof(icsr), "SELECT * FROM `badside_brankas` WHERE `ID`=%d", AccountData[playerid][pFamily]);
+                    mysql_format(g_SQL, icsr, sizeof(icsr), "SELECT * FROM `illegal_safe` WHERE `ID`=%d", AccountData[playerid][pFamily]);
                     mysql_query(g_SQL, icsr);
                     if(cache_num_rows() > 0)
                     {
@@ -1459,17 +1459,17 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             ShowItemBox(playerid, sprintf("Removed %dx", quantity), FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel]);
 
             new invstr[1028];
-            mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `badside_brankas` WHERE `ID`=%d AND `fItemName`='%s'", AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp]);
+            mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `illegal_safe` WHERE `ID`=%d AND `fItemName`='%s'", AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp]);
             mysql_query(g_SQL, shstr);
             new rows = cache_num_rows();
             if(rows > 0)
             {
-                mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `badside_brankas` SET `fItemQuantity` = `fItemQuantity` + %d WHERE `ID`=%d AND `fItemName`='%s'", quantity, AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp]);
+                mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `illegal_safe` SET `fItemQuantity` = `fItemQuantity` + %d WHERE `ID`=%d AND `fItemName`='%s'", quantity, AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp]);
                 mysql_tquery(g_SQL, invstr, "OnBadsideDeposit", "i", playerid);
             }
             else 
             {
-                mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `badside_brankas` SET `ID`=%d, `fItemName`='%s', `fItemModel`=%d, `fItemQuantity`=%d", AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
+                mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `illegal_safe` SET `ID`=%d, `fItemName`='%s', `fItemModel`=%d, `fItemQuantity`=%d", AccountData[playerid][pFamily], FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
                 mysql_tquery(g_SQL, invstr, "OnBadsideDeposit", "i", playerid);
             }
             AccountData[playerid][menuShowed] = false;
@@ -1495,7 +1495,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             }
 
             new tss[188];
-            mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `badside_brankas` WHERE `ID`=%d", AccountData[playerid][pFamily]);
+            mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `illegal_safe` WHERE `ID`=%d", AccountData[playerid][pFamily]);
             mysql_query(g_SQL, tss);
             if(cache_num_rows() > 0)
             {
@@ -1564,12 +1564,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             FactionBrankas[playerid][factionBrankasQuant] -= quantity;
             if(FactionBrankas[playerid][factionBrankasQuant] > 0)
             {
-                mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `badside_brankas` SET `fItemQuantity`=%d WHERE `fItemID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
+                mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `illegal_safe` SET `fItemQuantity`=%d WHERE `fItemID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
                 mysql_tquery(g_SQL, jts);
             }
             else 
             {
-                mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `badside_brankas` WHERE `fItemID`=%d", FactionBrankas[playerid][factionBrankasID]);
+                mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `illegal_safe` WHERE `fItemID`=%d", FactionBrankas[playerid][factionBrankasID]);
                 mysql_tquery(g_SQL, jts);
             }
             Inventory_Add(playerid, FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);

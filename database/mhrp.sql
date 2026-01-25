@@ -771,10 +771,10 @@ INSERT INTO `atms` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `in
 -- --------------------------------------------------------
 
 --
--- Table structure for table `badside_brankas`
+-- Table structure for table `illegal_safe`
 --
 
-CREATE TABLE `badside_brankas` (
+CREATE TABLE `illegal_safe` (
   `ID` int(11) DEFAULT -1,
   `fItemID` int(11) NOT NULL,
   `fItemName` varchar(32) DEFAULT NULL,
@@ -785,10 +785,10 @@ CREATE TABLE `badside_brankas` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `workshop_safe`
+-- Table structure for table `workshop_storage`
 --
 
-CREATE TABLE `workshop_safe` (
+CREATE TABLE `workshop_storage` (
   `PID` int(11) DEFAULT 0,
   `ID` int(11) NOT NULL,
   `Item` varchar(64) NOT NULL DEFAULT '-',
@@ -797,10 +797,10 @@ CREATE TABLE `workshop_safe` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `workshop_safe`
+-- Dumping data for table `workshop_storage`
 --
 
-INSERT INTO `workshop_safe` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
+INSERT INTO `workshop_storage` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 (0, 4, 'Tools Kit', 19918, 622),
 (0, 5, 'Repair Kit', 19921, 652),
 (0, 6, 'Hiu', 1608, 150);
@@ -27401,9 +27401,9 @@ ALTER TABLE `atms`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `badside_brankas`
+-- Indexes for table `illegal_safe`
 --
-ALTER TABLE `badside_brankas`
+ALTER TABLE `illegal_safe`
   ADD PRIMARY KEY (`fItemID`);
 
 --
@@ -27778,9 +27778,9 @@ ALTER TABLE `actors`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `badside_brankas`
+-- AUTO_INCREMENT for table `illegal_safe`
 --
-ALTER TABLE `badside_brankas`
+ALTER TABLE `illegal_safe`
   MODIFY `fItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --

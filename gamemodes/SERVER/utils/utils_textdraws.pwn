@@ -4249,7 +4249,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][2] = CreatePlayerTextDraw(playerid, 271.000, 309.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][2], 50.000, 14.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][2], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][2], 0xF44336FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][2], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][2], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][2], 255);
@@ -4280,7 +4280,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][5] = CreatePlayerTextDraw(playerid, 339.000, 309.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][5], 50.000, 14.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][5], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][5], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][5], 0x4CAF50FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][5], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][5], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][5], 255);
@@ -4461,7 +4461,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][23] = CreatePlayerTextDraw(playerid, 272.000, 202.000, "LD_SPAC:white"); // Already in English
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][23], 106.000, 14.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][23], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][23], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][23], 0x7C4DFFFF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][23], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][23], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][23], 255);
