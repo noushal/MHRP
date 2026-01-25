@@ -7,7 +7,7 @@ new
 BrankasEms_Save()
 {
     new sstr[1056];
-    format(sstr, sizeof sstr, "UPDATE brankas_ems SET moneysamd='%d',medkit='%d',bandage='%d' WHERE id=0",
+    format(sstr, sizeof sstr, "UPDATE ems_safe SET moneysamd='%d',medkit='%d',bandage='%d' WHERE id=0",
     MoneySamd, Medkit, Bandage);
     return mysql_tquery(g_SQL, sstr);
 }

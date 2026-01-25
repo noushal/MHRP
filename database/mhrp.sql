@@ -922,10 +922,10 @@ INSERT INTO `blacklist_players` (`PID`, `PoliceIssuer`, `PoliceIssuerRank`, `Pol
 -- --------------------------------------------------------
 
 --
--- Table structure for table `brankas_bengkel`
+-- Table structure for table `workshop_safe`
 --
 
-CREATE TABLE `brankas_bengkel` (
+CREATE TABLE `workshop_safe` (
   `id` int(11) NOT NULL DEFAULT 0,
   `RepairKit` int(11) DEFAULT 0,
   `ToolsKit` int(11) DEFAULT 0
@@ -934,10 +934,10 @@ CREATE TABLE `brankas_bengkel` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `brankas_ems`
+-- Table structure for table `ems_safe`
 --
 
-CREATE TABLE `brankas_ems` (
+CREATE TABLE `ems_safe` (
   `id` int(11) NOT NULL DEFAULT 0,
   `moneysamd` int(11) DEFAULT 0,
   `medkit` int(11) DEFAULT 0,
@@ -946,10 +946,10 @@ CREATE TABLE `brankas_ems` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `brankas_ems`
+-- Dumping data for table `ems_safe`
 --
 
-INSERT INTO `brankas_ems` (`id`, `moneysamd`, `medkit`, `pillstress`, `bandage`) VALUES
+INSERT INTO `ems_safe` (`id`, `moneysamd`, `medkit`, `pillstress`, `bandage`) VALUES
 (0, 1000, 3558, 2836, 1745);
 
 -- --------------------------------------------------------
@@ -973,10 +973,10 @@ INSERT INTO `rider_safe` (`id`, `moneygojek`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `brankas_lounges`
+-- Table structure for table `lounges_safe`
 --
 
-CREATE TABLE `brankas_lounges` (
+CREATE TABLE `lounges_safe` (
   `id` int(11) NOT NULL DEFAULT 0,
   `ChiliSauce` bigint(20) DEFAULT 0,
   `Rice` bigint(20) DEFAULT 0,
@@ -998,28 +998,28 @@ CREATE TABLE `brankas_lounges` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `brankas_lounges`
+-- Dumping data for table `lounges_safe`
 --
 
-INSERT INTO `brankas_lounges` (`id`, `ChiliSauce`, `Rice`, `Sugar`, `Salt`, `Fish`, `ChickenFillet`, `ProcessedMilk`, `MineralWater`, `FriedRice`, `Meatball`, `PecelRice`, `SpicyPorridge`, `FreshMilk`, `IcedTea`, `Coffee`, `ChocoDrink`, `moneypedagang`) VALUES
+INSERT INTO `lounges_safe` (`id`, `ChiliSauce`, `Rice`, `Sugar`, `Salt`, `Fish`, `ChickenFillet`, `ProcessedMilk`, `MineralWater`, `FriedRice`, `Meatball`, `PecelRice`, `SpicyPorridge`, `FreshMilk`, `IcedTea`, `Coffee`, `ChocoDrink`, `moneypedagang`) VALUES
 (0, 7660, 10257, 10499, 14197, 31153, 34065, 18000, 10330, 4980, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 200000);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `brankas_police`
+-- Table structure for table `police_safe`
 --
 
-CREATE TABLE `brankas_police` (
+CREATE TABLE `police_safe` (
   `id` int(11) DEFAULT 0,
   `sapdmoney` int(11) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `brankas_police`
+-- Dumping data for table `police_safe`
 --
 
-INSERT INTO `brankas_police` (`id`, `sapdmoney`) VALUES
+INSERT INTO `police_safe` (`id`, `sapdmoney`) VALUES
 (0, 151205),
 (0, 151205);
 
@@ -27419,15 +27419,15 @@ ALTER TABLE `bike_rentals`
   ADD PRIMARY KEY (`RentID`);
 
 --
--- Indexes for table `brankas_bengkel`
+-- Indexes for table `workshop_safe`
 --
-ALTER TABLE `brankas_bengkel`
+ALTER TABLE `workshop_safe`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `brankas_ems`
+-- Indexes for table `ems_safe`
 --
-ALTER TABLE `brankas_ems`
+ALTER TABLE `ems_safe`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -27437,9 +27437,9 @@ ALTER TABLE `rider_safe`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `brankas_lounges`
+-- Indexes for table `lounges_safe`
 --
-ALTER TABLE `brankas_lounges`
+ALTER TABLE `lounges_safe`
   ADD PRIMARY KEY (`id`);
 
 --

@@ -21,7 +21,7 @@ BrankasLounge_Save()
 {
     new str[2024];
     
-    format(str, sizeof str, "UPDATE brankas_lounges SET ChiliSauce='%d', Rice='%d', Sugar='%d', Salt='%d', Fish='%d', ChickenFillet='%d', ProcessedMilk='%d', MineralWater='%d', FriedRice='%d', Meatball='%d', PecelRice='%d', SpicyPorridge='%d', FreshMilk='%d', IcedTea='%d', Coffee='%d', ChocoDrink='%d' WHERE id=0", 
+    format(str, sizeof str, "UPDATE lounges_safe SET ChiliSauce='%d', Rice='%d', Sugar='%d', Salt='%d', Fish='%d', ChickenFillet='%d', ProcessedMilk='%d', MineralWater='%d', FriedRice='%d', Meatball='%d', PecelRice='%d', SpicyPorridge='%d', FreshMilk='%d', IcedTea='%d', Coffee='%d', ChocoDrink='%d' WHERE id=0", 
     ChiliSauce, Rice, Sugar, Salt, Fish, ChickenFillet, ProcessedMilk, MineralWater, FriedRice, Meatball, PecelRice, SpicyPorridge, FreshMilk, IcedTea, Coffee, ChocoDrink);
     return mysql_tquery(g_SQL, str);
 }

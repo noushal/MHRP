@@ -165,7 +165,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 format(sstr, sizeof sstr, "Item\tStock\tPrice\n");
                 format(sstr, sizeof sstr, "%sBandage\t%d\t$25\n", sstr, Bandage);
                 format(sstr, sizeof sstr, "%sMedkit\t%d\t$75\n", sstr, Medkit);
-                Dialog_Show(playerid, Brankas_Ems, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", sstr, "Select", "Cancel");
+                Dialog_Show(playerid, ems_safe, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", sstr, "Select", "Cancel");
             }
         }
     }
@@ -274,7 +274,7 @@ hook OnPlayerLeaveDynArea(playerid, STREAMER_TAG_AREA:areaid)
     return 1;
 }
 
-Dialog:Brankas_Ems(playerid, response, listitem, inputtext[])
+Dialog:ems_safe(playerid, response, listitem, inputtext[])
 {
     if(response)
     {

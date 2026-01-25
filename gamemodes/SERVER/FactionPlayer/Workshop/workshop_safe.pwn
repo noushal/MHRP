@@ -6,7 +6,7 @@ new repairkit,
 BrankasBengkel_Save()
 {
     new sstr[512];
-    format(sstr, sizeof(sstr), "UPDATE brankas_bengkel SET RepairKit='%d', ToolsKit='%d' WHERE id=0",
+    format(sstr, sizeof(sstr), "UPDATE workshop_safe SET RepairKit='%d', ToolsKit='%d' WHERE id=0",
     repairkit, toolskit);
     return mysql_tquery(g_SQL, sstr);
 }

@@ -7,7 +7,7 @@ BrankasPolice_Save()
 {
     new str[2024];
     
-    format(str, sizeof str, "UPDATE brankas_police SET sapdmoney='%d' WHERE id=0", 
+    format(str, sizeof str, "UPDATE police_safe SET sapdmoney='%d' WHERE id=0", 
     SapdMoney);
     return mysql_tquery(g_SQL, str);
 }
