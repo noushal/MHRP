@@ -98,7 +98,7 @@ INSERT INTO `adminlogs` (`Name`, `UCP`, `Rank`, `Activity`, `Time`) VALUES
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /edithouse [delete] pada House ID: 0.', '2025-07-14 00:22:01'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /addhouse dengan type rumah  id 0.', '2025-07-14 00:22:05'),
 ('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan cmd /edithouse [delete] pada House ID: 0.', '2025-07-14 00:23:45'),
-('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan CMD /addgarage dengan ID: 1 - Garkot Pasar', '2025-07-14 00:40:30'),
+('Angga_Ali', 'Anggara', '{FF0000}Founder', 'Menggunakan CMD /addgarage dengan ID: 1 - Garkot market', '2025-07-14 00:40:30'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan CMD /addgarage dengan ID: 2 - Garkot Balkot', '2025-07-14 00:48:53'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan CMD /addgarage dengan ID: 3 - Garkot Rumah Sakit', '2025-07-14 00:50:05'),
 ('Frank_Cortez', 'DIEX', '{FF0000}Founder', 'Menggunakan CMD /addgarage dengan ID: 4 - Garkot Kanpol', '2025-07-14 00:52:36'),
@@ -1471,7 +1471,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (22396, 'Baron_Satria', 'PEPERANGAN ANTAR KELOMPOK,MEMPUNYAI SENJATA API.BERADA DI ZONA ILEGAL', '2024-02-24 22:42:41'),
 (22171, 'Jessica_Hartanto', 'PEPERANGAN ANTAR KELOMPOK', '2024-02-24 22:45:32'),
 (12638, 'Al_Barendra', 'MEPUNYAI SENJATA LARAS PENDEK ( DE )', '2024-02-24 22:52:42'),
-(10134, 'Ipaayy_Sanjaya', 'berada di ladang Cannabis dan terbukti membawa Cannabis', '2024-02-24 23:06:57'),
+(10134, 'Ipaayy_Sanjaya', 'berada di farm Cannabis dan terbukti membawa Cannabis', '2024-02-24 23:06:57'),
 (18786, 'Al_Barendra', 'PENJUALAN SENJATA KELAS MENENGAH', '2024-02-25 00:07:06'),
 (5746, 'Al_Barendra', 'PEMBEGALAN ', '2024-02-25 01:08:06'),
 (18310, 'Hadi_Adhiwangsa', '2.1 2.6 3.8 3.9 4.1 4.4 4.6 4.7 4.9 5.0 25/02/2024', '2024-02-25 06:12:42'),
@@ -1942,7 +1942,7 @@ INSERT INTO `criminallogs` (`OwnerID`, `Sender`, `History`, `Time`) VALUES
 (27060, 'Joshua_Atmadja', 'MEMBAWA BARANG ILEGAL (Cannabis)', '2024-04-06 10:26:59'),
 (28101, 'Fakhri_Sutarman', 'mengganggu ketertiban umun dan provok dan pencemaran nama baik', '2024-04-06 11:26:54'),
 (173, 'Nathan_Darmanto', 'MEMBAWAH SENJATA DE DAN No MEMPUNYAI LISENZI SENJATA KEPOLISIAN YANG RESMI', '2024-04-06 16:29:56'),
-(25179, 'Nanang_Pattinson', 'berada di ladang Cannabis', '2024-04-06 22:08:30'),
+(25179, 'Nanang_Pattinson', 'berada di farm Cannabis', '2024-04-06 22:08:30'),
 (19616, 'Zidan_Rafly', 'berada di zona RED dan membawa Cannabis', '2024-04-06 22:42:52'),
 (23345, 'Ardy_Diansyah', 'PASAL 2.9 & 3.0 & UUPK P7', '2024-04-06 23:21:45'),
 (27035, 'Sugeng_Darmono', 'BERADA DI ZONO ILEGAL.BERADA DI TKP', '2024-04-07 14:45:21'),
@@ -24542,7 +24542,7 @@ INSERT INTO `discordlog` (`Admin`, `Action`, `Tujuan`) VALUES
 ('BOT UCP', 'sofwan48#0 Mendaftar ke Aeterna Roleplay', 'Sofwan'),
 ('BOT UCP', 'empis22#0 Mendaftar ke Aeterna Roleplay', 'Pranoto'),
 ('BOT UCP', 'rio_anjaymabar221_37605#0 Mendaftar ke Aeterna Roleplay', 'JarotSlebew'),
-('BOT UCP', 'bio_chaziel#0 Mendaftar ke Aeterna Roleplay', 'gudanggaram'),
+('BOT UCP', 'bio_chaziel#0 Mendaftar ke Aeterna Roleplay', 'warehousegaram'),
 ('BOT UCP', 'andimasykuri30gmail.com#0 Mendaftar ke Aeterna Roleplay', 'Dmis'),
 ('BOT UCP', 'kevin_ryzen#0 Mendaftar ke Aeterna Roleplay', 'SiEmy'),
 ('BOT UCP', 'kaleboys#0 Mendaftar ke Aeterna Roleplay', 'Kalee'),
@@ -25107,18 +25107,18 @@ CREATE TABLE `gate` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `gudang`
+-- Table structure for table `warehouse`
 --
 
-CREATE TABLE `gudang` (
-  `GudangID` int(11) NOT NULL,
-  `GudangName` varchar(64) DEFAULT '-',
-  `GudangPrice` int(11) DEFAULT 0,
-  `GudangX` float DEFAULT 0,
-  `GudangY` float DEFAULT 0,
-  `GudangZ` float DEFAULT 0,
-  `GudangInterior` int(11) DEFAULT NULL,
-  `GudangWorld` int(11) DEFAULT NULL
+CREATE TABLE `warehouse` (
+  `warehouseID` int(11) NOT NULL,
+  `warehouseName` varchar(64) DEFAULT '-',
+  `warehousePrice` int(11) DEFAULT 0,
+  `warehouseX` float DEFAULT 0,
+  `warehouseY` float DEFAULT 0,
+  `warehouseZ` float DEFAULT 0,
+  `warehouseInterior` int(11) DEFAULT NULL,
+  `warehouseWorld` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
@@ -25187,10 +25187,10 @@ INSERT INTO `house` (`ID`, `HS_Owner`, `HS_OwnerID`, `HS_Type`, `HS_Claimed`, `H
 -- --------------------------------------------------------
 
 --
--- Table structure for table `house_garkot`
+-- Table structure for table `house_garage`
 --
 
-CREATE TABLE `house_garkot` (
+CREATE TABLE `house_garage` (
   `id` int(11) NOT NULL DEFAULT 0,
   `GHouseID` int(11) NOT NULL DEFAULT -1,
   `posx` float NOT NULL DEFAULT 0,
@@ -25529,10 +25529,10 @@ INSERT INTO `invoices` (`invoiceID`, `Name`, `Sender`, `Faction`, `Cost`, `Owner
 -- --------------------------------------------------------
 
 --
--- Table structure for table `koran`
+-- Table structure for table `newspaper`
 --
 
-CREATE TABLE `koran` (
+CREATE TABLE `newspaper` (
   `id` int(11) NOT NULL DEFAULT 0,
   `posx` float DEFAULT 0,
   `posy` float DEFAULT 0,
@@ -25545,10 +25545,10 @@ CREATE TABLE `koran` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `koran`
+-- Dumping data for table `newspaper`
 --
 
-INSERT INTO `koran` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `interior`, `world`) VALUES
+INSERT INTO `newspaper` (`id`, `posx`, `posy`, `posz`, `posrx`, `posry`, `posrz`, `interior`, `world`) VALUES
 (0, 763.901, -1568.25, 13.1471, 0, -0.899999, -91.1, 0, 0);
 
 -- --------------------------------------------------------
@@ -25587,10 +25587,10 @@ INSERT INTO `label_fivem` (`LabelID`, `LabelText`, `LabelX`, `LabelY`, `LabelZ`,
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ladang`
+-- Table structure for table `farm`
 --
 
-CREATE TABLE `ladang` (
+CREATE TABLE `farm` (
   `id` int(11) NOT NULL,
   `kanabisX` float DEFAULT NULL,
   `kanabisY` float DEFAULT NULL,
@@ -25604,10 +25604,10 @@ CREATE TABLE `ladang` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `ladang`
+-- Dumping data for table `farm`
 --
 
-INSERT INTO `ladang` (`id`, `kanabisX`, `kanabisY`, `kanabisZ`, `kanabisRX`, `kanabisRY`, `kanabisRZ`, `interior`, `world`, `kanabisTimer`) VALUES
+INSERT INTO `farm` (`id`, `kanabisX`, `kanabisY`, `kanabisZ`, `kanabisRX`, `kanabisRY`, `kanabisRZ`, `interior`, `world`, `kanabisTimer`) VALUES
 (4, 2177.15, -575.052, 125.257, 12.5, 0, 0, 0, 0, 0),
 (5, 2186.14, -578.861, 124.123, 0, 0, 0, 0, 0, 0),
 (6, 2188.55, -571.977, 123.265, 0, 0, 0, 0, 0, 0),
@@ -25665,19 +25665,19 @@ CREATE TABLE `logpay` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `lumbung`
+-- Table structure for table `barn`
 --
 
-CREATE TABLE `lumbung` (
+CREATE TABLE `barn` (
   `id` int(11) NOT NULL DEFAULT 0,
   `stock` int(11) NOT NULL DEFAULT 100
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `lumbung`
+-- Dumping data for table `barn`
 --
 
-INSERT INTO `lumbung` (`id`, `stock`) VALUES
+INSERT INTO `barn` (`id`, `stock`) VALUES
 (0, 1046);
 
 -- --------------------------------------------------------
@@ -25740,10 +25740,10 @@ CREATE TABLE `online_players` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pasar`
+-- Table structure for table `market`
 --
 
-CREATE TABLE `pasar` (
+CREATE TABLE `market` (
   `id` int(11) NOT NULL,
   `posx` float DEFAULT 0,
   `posy` float DEFAULT 0,
@@ -25754,10 +25754,10 @@ CREATE TABLE `pasar` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `pasar`
+-- Dumping data for table `market`
 --
 
-INSERT INTO `pasar` (`id`, `posx`, `posy`, `posz`, `type`, `interior`, `world`) VALUES
+INSERT INTO `market` (`id`, `posx`, `posy`, `posz`, `type`, `interior`, `world`) VALUES
 (0, 2725.45, -2443.59, 13.6734, 2, 0, 0),
 (1, 2725.33, -2453.58, 13.6724, 3, 0, 0),
 (2, 2721.53, -2454.11, 17.1401, 8, 0, 0),
@@ -26075,9 +26075,9 @@ CREATE TABLE `player_characters` (
   `Char_RightFoot` int(11) DEFAULT 0,
   `Char_DCTime` bigint(20) DEFAULT 0,
   `Char_BackpackWeight` float(20,3) DEFAULT 0.000,
-  `Char_HasGudangID` int(11) DEFAULT -1,
+  `Char_HaswarehouseID` int(11) DEFAULT -1,
   `Char_HasRusunID` int(11) DEFAULT -1,
-  `Char_GudangRentTime` bigint(20) UNSIGNED DEFAULT 0,
+  `Char_warehouseRentTime` bigint(20) UNSIGNED DEFAULT 0,
   `Char_MaskID` int(11) DEFAULT 0,
   `Char_OnDuty` tinyint(3) UNSIGNED DEFAULT 0,
   `Char_DutyPD` tinyint(3) UNSIGNED DEFAULT 0,
@@ -26107,7 +26107,7 @@ CREATE TABLE `player_characters` (
   `Char_Kompensasi` int(11) DEFAULT 0,
   `Char_AdminHide` int(11) DEFAULT 0,
   `Char_RusunStorage` float DEFAULT 0,
-  `Char_GudangStorage` float DEFAULT 0,
+  `Char_warehouseStorage` float DEFAULT 0,
   `Char_OwnedHouse` int(11) DEFAULT -1,
   `Char_FriendHouse` int(11) DEFAULT -1,
   `Char_TogAutoEngine` int(11) DEFAULT 0,
@@ -26142,7 +26142,7 @@ CREATE TABLE `player_characters` (
 -- Dumping data for table `player_characters`
 --
 
-INSERT INTO `player_characters` (`pID`, `Char_RegisterDate`, `Char_LastLogin`, `Char_Name`, `Char_AdminName`, `Char_AdminRankName`, `Char_AdminPoint`, `Char_IP`, `Char_OnlineTimer`, `Char_TheStars`, `Char_TheStarsTime`, `Char_Admin`, `Char_AdminToggle`, `Char_Spy`, `Char_Level`, `Char_LevelUp`, `Char_Vip`, `Char_VipTime`, `Char_VipName`, `Char_SP`, `Char_Money`, `Char_RedMoney`, `Char_BankMoney`, `Char_Gopay`, `Char_BankRek`, `Char_BankPin`, `Char_PhoneNum`, `Char_PhoneOff`, `Char_PhoneBattery`, `Char_Hours`, `Char_Minutes`, `Char_Seconds`, `Char_Payday`, `Char_Skin`, `Char_Gender`, `Char_Age`, `Char_Origin`, `Char_BodyHeight`, `Char_BodyWeight`, `Char_InDoor`, `Char_InHouse`, `Char_InRusun`, `Char_InBiz`, `Char_InFamily`, `Char_PosX`, `Char_PosY`, `Char_PosZ`, `Char_PosA`, `Char_IntID`, `Char_WID`, `Char_Health`, `Char_Armour`, `Char_Hunger`, `Char_Thirst`, `Char_Stress`, `Char_KnockDown`, `Char_KnockTime`, `Char_Faction`, `Char_FactionRank`, `Char_Family`, `Char_FamilyRank`, `Char_Jail`, `Char_JailTime`, `Char_JailReason`, `Char_JailBy`, `Char_Arrest`, `Char_ArrestTime`, `Char_Uniform`, `Char_UsingUniform`, `Char_AskTime`, `Char_Warn`, `Char_Job`, `Char_JobExitTime`, `Char_MowerTime`, `Char_Helmet`, `Char_TogPM`, `Char_TogGlobal`, `Char_Render`, `Char_RenderValue`, `Char_XmasGift`, `Char_SKWB`, `Char_SKWBTime`, `Char_CallRingtone`, `Char_NotifStyle`, `Char_AirplaneMode`, `Char_HUDMode`, `Char_HudColor`, `Char_UrineTime`, `Char_Online`, `Char_VotePilkada`, `Char_Boombox`, `Char_Streamer`, `Gun1`, `Gun2`, `Gun3`, `Gun4`, `Gun5`, `Gun6`, `Gun7`, `Gun8`, `Gun9`, `Gun10`, `Gun11`, `Gun12`, `Gun13`, `Ammo1`, `Ammo2`, `Ammo3`, `Ammo4`, `Ammo5`, `Ammo6`, `Ammo7`, `Ammo8`, `Ammo9`, `Ammo10`, `Ammo11`, `Ammo12`, `Ammo13`, `Char_Head`, `Char_Stomach`, `Char_LeftArm`, `Char_RightArm`, `Char_LeftFoot`, `Char_RightFoot`, `Char_DCTime`, `Char_BackpackWeight`, `Char_HasGudangID`, `Char_HasRusunID`, `Char_GudangRentTime`, `Char_MaskID`, `Char_OnDuty`, `Char_DutyPD`, `Char_DutyPemerintah`, `Char_DutyEms`, `Char_DutyTrans`, `Char_DutyPedagang`, `Char_DutyBengkel`, `Char_SimA`, `Char_SimATime`, `Char_SimB`, `Char_SimBTime`, `Char_SimC`, `Char_SimCTime`, `Char_WeaponLic`, `Char_WeaponLicTime`, `Char_HuntingLic`, `Char_HuntingLicTime`, `Char_Earphone`, `Char_Radio`, `Char_Ktp`, `Char_KtpTime`, `Char_DownloadWhatsapp`, `Char_DownloadGojek`, `Char_DownloadSpotify`, `Char_DownloadTwitter`, `Char_Kompensasi`, `Char_AdminHide`, `Char_RusunStorage`, `Char_GudangStorage`, `Char_OwnedHouse`, `Char_FriendHouse`, `Char_TogAutoEngine`, `Char_SKS`, `Char_SKSTime`, `Char_SKSNameDoc`, `Char_SKSRankDoc`, `Char_SKSReason`, `Char_SKCK`, `Char_SKCKTime`, `Char_SKCKNamePol`, `Char_SKCKRankPol`, `Char_SKCKReason`, `Char_BPJS`, `Char_BPJSTime`, `Char_BPJSLevel`, `Char_Twitter`, `Char_TwitterName`, `Char_TwitterPassword`, `Char_DelayTrashmaster`, `Char_SweeperDelay`, `Char_DeliveryDelay`, `Char_ForkliftDelay`, `Char_BusDelay`, `Char_UCP`, `Char_Citizen`, `Char_CitizenTimer`, `Char_ClaimSP`) VALUES
+INSERT INTO `player_characters` (`pID`, `Char_RegisterDate`, `Char_LastLogin`, `Char_Name`, `Char_AdminName`, `Char_AdminRankName`, `Char_AdminPoint`, `Char_IP`, `Char_OnlineTimer`, `Char_TheStars`, `Char_TheStarsTime`, `Char_Admin`, `Char_AdminToggle`, `Char_Spy`, `Char_Level`, `Char_LevelUp`, `Char_Vip`, `Char_VipTime`, `Char_VipName`, `Char_SP`, `Char_Money`, `Char_RedMoney`, `Char_BankMoney`, `Char_Gopay`, `Char_BankRek`, `Char_BankPin`, `Char_PhoneNum`, `Char_PhoneOff`, `Char_PhoneBattery`, `Char_Hours`, `Char_Minutes`, `Char_Seconds`, `Char_Payday`, `Char_Skin`, `Char_Gender`, `Char_Age`, `Char_Origin`, `Char_BodyHeight`, `Char_BodyWeight`, `Char_InDoor`, `Char_InHouse`, `Char_InRusun`, `Char_InBiz`, `Char_InFamily`, `Char_PosX`, `Char_PosY`, `Char_PosZ`, `Char_PosA`, `Char_IntID`, `Char_WID`, `Char_Health`, `Char_Armour`, `Char_Hunger`, `Char_Thirst`, `Char_Stress`, `Char_KnockDown`, `Char_KnockTime`, `Char_Faction`, `Char_FactionRank`, `Char_Family`, `Char_FamilyRank`, `Char_Jail`, `Char_JailTime`, `Char_JailReason`, `Char_JailBy`, `Char_Arrest`, `Char_ArrestTime`, `Char_Uniform`, `Char_UsingUniform`, `Char_AskTime`, `Char_Warn`, `Char_Job`, `Char_JobExitTime`, `Char_MowerTime`, `Char_Helmet`, `Char_TogPM`, `Char_TogGlobal`, `Char_Render`, `Char_RenderValue`, `Char_XmasGift`, `Char_SKWB`, `Char_SKWBTime`, `Char_CallRingtone`, `Char_NotifStyle`, `Char_AirplaneMode`, `Char_HUDMode`, `Char_HudColor`, `Char_UrineTime`, `Char_Online`, `Char_VotePilkada`, `Char_Boombox`, `Char_Streamer`, `Gun1`, `Gun2`, `Gun3`, `Gun4`, `Gun5`, `Gun6`, `Gun7`, `Gun8`, `Gun9`, `Gun10`, `Gun11`, `Gun12`, `Gun13`, `Ammo1`, `Ammo2`, `Ammo3`, `Ammo4`, `Ammo5`, `Ammo6`, `Ammo7`, `Ammo8`, `Ammo9`, `Ammo10`, `Ammo11`, `Ammo12`, `Ammo13`, `Char_Head`, `Char_Stomach`, `Char_LeftArm`, `Char_RightArm`, `Char_LeftFoot`, `Char_RightFoot`, `Char_DCTime`, `Char_BackpackWeight`, `Char_HaswarehouseID`, `Char_HasRusunID`, `Char_warehouseRentTime`, `Char_MaskID`, `Char_OnDuty`, `Char_DutyPD`, `Char_DutyPemerintah`, `Char_DutyEms`, `Char_DutyTrans`, `Char_DutyPedagang`, `Char_DutyBengkel`, `Char_SimA`, `Char_SimATime`, `Char_SimB`, `Char_SimBTime`, `Char_SimC`, `Char_SimCTime`, `Char_WeaponLic`, `Char_WeaponLicTime`, `Char_HuntingLic`, `Char_HuntingLicTime`, `Char_Earphone`, `Char_Radio`, `Char_Ktp`, `Char_KtpTime`, `Char_DownloadWhatsapp`, `Char_DownloadGojek`, `Char_DownloadSpotify`, `Char_DownloadTwitter`, `Char_Kompensasi`, `Char_AdminHide`, `Char_RusunStorage`, `Char_warehouseStorage`, `Char_OwnedHouse`, `Char_FriendHouse`, `Char_TogAutoEngine`, `Char_SKS`, `Char_SKSTime`, `Char_SKSNameDoc`, `Char_SKSRankDoc`, `Char_SKSReason`, `Char_SKCK`, `Char_SKCKTime`, `Char_SKCKNamePol`, `Char_SKCKRankPol`, `Char_SKCKReason`, `Char_BPJS`, `Char_BPJSTime`, `Char_BPJSLevel`, `Char_Twitter`, `Char_TwitterName`, `Char_TwitterPassword`, `Char_DelayTrashmaster`, `Char_SweeperDelay`, `Char_DeliveryDelay`, `Char_ForkliftDelay`, `Char_BusDelay`, `Char_UCP`, `Char_Citizen`, `Char_CitizenTimer`, `Char_ClaimSP`) VALUES
 (997, '2025-06-26 23:15:41', '2025-06-26 23:20:04', 'Ujang_Sudirman', 'ElangMacho', 'NULL', 0, '255.255.255.255', 8, 0, 0, 0, 1, 0, 1, 1, 0, 0, '', 0, 6000, 0, 2000, 0, 488456, 0, '081228629937', 1, 100, 0, 0, 0, 0, 121, 1, '28/10/2000', 'Indonesia', 180, 80, -1, -1, -1, -1, -1, 1649.78, -2287.46, -0.871545, 240.306, 0, 0, 100, 0, 100, 100, 1, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1751609741, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 100, 0, 0.000, -1, -1, 0, 98969, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'ElangMacho', 1, 3397, 0),
 (996, '2025-06-26 23:06:12', '2025-06-27 15:37:51', 'Udin_Markudin', 'ElangMacho', 'NULL', 0, '255.255.255.255', 1320, 0, 0, 10, 1, 0, 1, 141, 0, 0, '', 1, 6420, 0, 2250, 0, 553082, 0, '081281899395', 1, 100, 0, 0, 0, 0, 121, 1, '28/10/2000', 'Indonesia', 180, 80, -1, -1, -1, -1, -1, 646.5, 918.543, -41.0312, 137.443, 0, 0, 100, 0, 95, 88, 47, 0, 0, 0, 0, -1, 0, 0, 0, '', '', 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 1, 2, 1000, 0, 1, 1751609172, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100, 100, 0, 0, 1.970, -1, -1, 0, 38004, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'ElangMacho', 0, -1606, 0),
 (998, '2025-07-10 14:05:36', '2025-08-23 21:30:00', 'Angga_Ali', 'Anggara', 'Management', 0, '255.255.255.255', 249, 0, 0, 7, 1, 0, 11, 404, 3, 0, '', 1, 555722, 500, 22850, 0, 125743, 0, '081215605818', 1, 100, 0, 0, 0, 0, 2, 1, '11/03/1999', 'Indonesia', 173, 57, -1, -1, -1, -1, -1, 1506.54, -1716.59, 14.3469, 218.002, 0, 0, 58, 0, 75, 56, 0, 0, 0, 1, 8, -1, 0, 0, 0, 'None', 'Server', 0, 0, 16, 0, 0, 0, 5, 0, 0, 0, 1, 1, 2, 1000, 0, 0, 0, '', 1, 0, 1, -92245249, 0, 0, 0, 0, NULL, 0, 5, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1750, 916, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -80, 80, 77, 64, 100, 100, 1755963000, 49.995, -1, -1, 0, 41827, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 1, 0, 0, 'N/A', 'N/A', 'N/A', 0, 0, 'N/A', 'N/A', '', 0, 0, 'N/A', 0, '', '', 0, 0, 0, 0, 0, 'Anggara', 0, -83469, 0),
@@ -26225,10 +26225,10 @@ CREATE TABLE `player_factionvehicle` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `player_gudang`
+-- Table structure for table `player_inventory`
 --
 
-CREATE TABLE `player_gudang` (
+CREATE TABLE `player_inventory` (
   `ID` int(11) DEFAULT 0,
   `itemID` int(11) NOT NULL,
   `itemName` varchar(32) DEFAULT NULL,
@@ -26253,10 +26253,10 @@ CREATE TABLE `player_housestorage` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `player_rusunstorage`
+-- Table structure for table `player_flatstorage`
 --
 
-CREATE TABLE `player_rusunstorage` (
+CREATE TABLE `player_flatstorage` (
   `ID` int(11) DEFAULT 0,
   `rsItemID` int(11) NOT NULL,
   `rsItemName` varchar(32) DEFAULT NULL,
@@ -26395,10 +26395,10 @@ INSERT INTO `player_vehicles` (`id`, `PVeh_OwnerID`, `PVeh_ModelID`, `PVeh_Color
 -- --------------------------------------------------------
 
 --
--- Table structure for table `polisi_brankas`
+-- Table structure for table `police_locker`
 --
 
-CREATE TABLE `polisi_brankas` (
+CREATE TABLE `police_locker` (
   `PID` int(11) DEFAULT 0,
   `ID` int(11) NOT NULL,
   `Item` varchar(64) NOT NULL DEFAULT '-',
@@ -26454,7 +26454,7 @@ CREATE TABLE `public_garage` (
 
 INSERT INTO `public_garage` (`pgID`, `pgName`, `pgPosX`, `pgPosY`, `pgPosZ`, `pgSpawnX`, `pgSpawnY`, `pgSpawnZ`, `pgSpawnA`, `pgInterior`, `pgWorld`) VALUES
 (0, 'Garkot Karnaval', 363.089, -2026.15, 7.83594, 372.891, -2023.13, 7.67188, 358.397, 0, 0),
-(1, 'Garkot Pasar', 2724.88, -2465.22, 13.6643, 2712.44, -2466.24, 13.6643, 87.5965, 0, 0),
+(1, 'Garkot market', 2724.88, -2465.22, 13.6643, 2712.44, -2466.24, 13.6643, 87.5965, 0, 0),
 (2, 'Garkot Balkot', 1475.65, -1726.44, 13.5469, 1472.04, -1728.13, 13.3828, 85.295, 0, 0),
 (3, 'Garkot Rumah Sakit', 1327.08, -1379.02, 13.6864, 1327.67, -1392.88, 13.3765, 90.6129, 0, 0),
 (4, 'Garkot Kanpol', 1797.42, -1750.76, 13.5469, 1786.07, -1750.56, 13.5489, 0.749649, 0, 0),
@@ -26827,10 +26827,10 @@ CREATE TABLE `transferlogs` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `trans_brankas`
+-- Table structure for table `trans_safe`
 --
 
-CREATE TABLE `trans_brankas` (
+CREATE TABLE `trans_safe` (
   `PID` int(11) DEFAULT 0,
   `ID` int(11) NOT NULL,
   `Item` varchar(64) NOT NULL DEFAULT '-',
@@ -26839,10 +26839,10 @@ CREATE TABLE `trans_brankas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `trans_brankas`
+-- Dumping data for table `trans_safe`
 --
 
-INSERT INTO `trans_brankas` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
+INSERT INTO `trans_safe` (`PID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 (0, 1065, 'Iron', 19809, 2000),
 (0, 1069, 'Copper', 11748, 2000),
 (0, 1077, 'Coffee', 19835, 300),
@@ -27073,10 +27073,10 @@ INSERT INTO `uranium` (`ID`, `UraniumX`, `UraniumY`, `UraniumZ`, `UraniumRX`, `U
 -- --------------------------------------------------------
 
 --
--- Table structure for table `vehicle_bagasi`
+-- Table structure for table `vehicle_storage`
 --
 
-CREATE TABLE `vehicle_bagasi` (
+CREATE TABLE `vehicle_storage` (
   `vID` int(11) DEFAULT 0,
   `ID` int(11) NOT NULL,
   `Item` varchar(64) NOT NULL DEFAULT '-',
@@ -27085,10 +27085,10 @@ CREATE TABLE `vehicle_bagasi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Dumping data for table `vehicle_bagasi`
+-- Dumping data for table `vehicle_storage`
 --
 
-INSERT INTO `vehicle_bagasi` (`vID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
+INSERT INTO `vehicle_storage` (`vID`, `ID`, `Item`, `Model`, `Quantity`) VALUES
 (4, 1, 'Smartphone', 18870, 1),
 (38, 2, 'Food Waste', 2840, 12),
 (38, 6, 'Nasi Goreng', 2355, 20),
@@ -27521,10 +27521,10 @@ ALTER TABLE `gate`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indexes for table `gudang`
+-- Indexes for table `warehouse`
 --
-ALTER TABLE `gudang`
-  ADD PRIMARY KEY (`GudangID`);
+ALTER TABLE `warehouse`
+  ADD PRIMARY KEY (`warehouseID`);
 
 --
 -- Indexes for table `house`
@@ -27533,9 +27533,9 @@ ALTER TABLE `house`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indexes for table `house_garkot`
+-- Indexes for table `house_garage`
 --
-ALTER TABLE `house_garkot`
+ALTER TABLE `house_garage`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -27575,9 +27575,9 @@ ALTER TABLE `label_fivem`
   ADD PRIMARY KEY (`LabelID`);
 
 --
--- Indexes for table `ladang`
+-- Indexes for table `farm`
 --
-ALTER TABLE `ladang`
+ALTER TABLE `farm`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -27587,9 +27587,9 @@ ALTER TABLE `loglogin`
   ADD PRIMARY KEY (`no`);
 
 --
--- Indexes for table `lumbung`
+-- Indexes for table `barn`
 --
-ALTER TABLE `lumbung`
+ALTER TABLE `barn`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -27611,9 +27611,9 @@ ALTER TABLE `online_players`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `pasar`
+-- Indexes for table `market`
 --
-ALTER TABLE `pasar`
+ALTER TABLE `market`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -27647,9 +27647,9 @@ ALTER TABLE `player_factionvehicle`
   ADD PRIMARY KEY (`vID`);
 
 --
--- Indexes for table `player_gudang`
+-- Indexes for table `player_inventory`
 --
-ALTER TABLE `player_gudang`
+ALTER TABLE `player_inventory`
   ADD PRIMARY KEY (`itemID`);
 
 --
@@ -27659,9 +27659,9 @@ ALTER TABLE `player_housestorage`
   ADD PRIMARY KEY (`hsItemID`);
 
 --
--- Indexes for table `player_rusunstorage`
+-- Indexes for table `player_flatstorage`
 --
-ALTER TABLE `player_rusunstorage`
+ALTER TABLE `player_flatstorage`
   ADD PRIMARY KEY (`rsItemID`);
 
 --
@@ -27671,9 +27671,9 @@ ALTER TABLE `player_vehicles`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `polisi_brankas`
+-- Indexes for table `police_locker`
 --
-ALTER TABLE `polisi_brankas`
+ALTER TABLE `police_locker`
   ADD PRIMARY KEY (`ID`);
 
 --
@@ -27713,9 +27713,9 @@ ALTER TABLE `toys`
   ADD PRIMARY KEY (`Id`);
 
 --
--- Indexes for table `trans_brankas`
+-- Indexes for table `trans_safe`
 --
-ALTER TABLE `trans_brankas`
+ALTER TABLE `trans_safe`
   ADD PRIMARY KEY (`ID`);
 
 --
@@ -27731,9 +27731,9 @@ ALTER TABLE `uranium`
   ADD PRIMARY KEY (`ID`);
 
 --
--- Indexes for table `vehicle_bagasi`
+-- Indexes for table `vehicle_storage`
 --
-ALTER TABLE `vehicle_bagasi`
+ALTER TABLE `vehicle_storage`
   ADD PRIMARY KEY (`ID`);
 
 --
@@ -27880,9 +27880,9 @@ ALTER TABLE `player_factionvehicle`
   MODIFY `vID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `player_gudang`
+-- AUTO_INCREMENT for table `player_inventory`
 --
-ALTER TABLE `player_gudang`
+ALTER TABLE `player_inventory`
   MODIFY `itemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
@@ -27892,9 +27892,9 @@ ALTER TABLE `player_housestorage`
   MODIFY `hsItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `player_rusunstorage`
+-- AUTO_INCREMENT for table `player_flatstorage`
 --
-ALTER TABLE `player_rusunstorage`
+ALTER TABLE `player_flatstorage`
   MODIFY `rsItemID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
@@ -27904,9 +27904,9 @@ ALTER TABLE `player_vehicles`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
--- AUTO_INCREMENT for table `polisi_brankas`
+-- AUTO_INCREMENT for table `police_locker`
 --
-ALTER TABLE `polisi_brankas`
+ALTER TABLE `police_locker`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
@@ -27934,15 +27934,15 @@ ALTER TABLE `toys`
   MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `trans_brankas`
+-- AUTO_INCREMENT for table `trans_safe`
 --
-ALTER TABLE `trans_brankas`
+ALTER TABLE `trans_safe`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1086;
 
 --
--- AUTO_INCREMENT for table `vehicle_bagasi`
+-- AUTO_INCREMENT for table `vehicle_storage`
 --
-ALTER TABLE `vehicle_bagasi`
+ALTER TABLE `vehicle_storage`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --

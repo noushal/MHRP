@@ -882,7 +882,7 @@ Vehicle_ShowBagasi(playerid, vehid)
 	VehicleBagasi[playerid][vehiclebagasiQuant] = 0;
 
 	new fhsrs[128], jljs[1218], Cache:execute;
-	mysql_format(g_SQL, fhsrs, sizeof(fhsrs), "SELECT * FROM `vehicle_bagasi` WHERE `vID`=%d", PlayerVehicle[vehid][pVehID]);
+	mysql_format(g_SQL, fhsrs, sizeof(fhsrs), "SELECT * FROM `vehicle_storage` WHERE `vID`=%d", PlayerVehicle[vehid][pVehID]);
 	execute = mysql_query(g_SQL, fhsrs, true);
 
 	new rows = cache_num_rows(),
@@ -1007,7 +1007,7 @@ stock Vehicle_Delete(vid)
 	}
 
 	new vstr[188];
-	mysql_format(g_SQL, vstr, sizeof(vstr), "DELETE FROM vehicle_bagasi WHERE vID = '%d'", PlayerVehicle[vid][pVehID]);
+	mysql_format(g_SQL, vstr, sizeof(vstr), "DELETE FROM vehicle_storage WHERE vID = '%d'", PlayerVehicle[vid][pVehID]);
 	mysql_tquery(g_SQL, vstr);
 
 	PlayerVehicle[vid][pVehExists] = false;

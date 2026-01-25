@@ -2031,7 +2031,7 @@ Dialog:FamiliesGeledah(playerid, response, listitem, inputtext[])
     if(response)
     {
         new targetid = AccountData[playerid][pTarget];
-        AccountData[playerid][pListItemGudang] = ListedFamItem[playerid][listitem];
+        AccountData[playerid][pListItemwarehouse] = ListedFamItem[playerid][listitem];
 
         new 
             name[48],
@@ -2059,7 +2059,7 @@ Dialog:FamiliesTakeBarang(playerid, response, listitem, inputtext[])
             itemid = -1,
             string[32];
         
-        itemid = AccountData[playerid][pListItemGudang];
+        itemid = AccountData[playerid][pListItemwarehouse];
         new model = InventoryData[targetid][itemid][invModel];
         strunpack(string, InventoryData[targetid][itemid][invItem]);
 

@@ -6,7 +6,7 @@ Lumbung_Save()
 {
     new str[2024];
 
-    format(str, sizeof str, "UPDATE lumbung SET stock='%d' WHERE id=0",
+    format(str, sizeof str, "UPDATE barn SET stock='%d' WHERE id=0",
     Stock);
     return mysql_tquery(g_SQL, str);
 }

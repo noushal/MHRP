@@ -738,7 +738,7 @@ UpdatePlayerData(playerid)
 	// mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RightFoot` = '%d', ", cQuery, AccountData[playerid][pRFoot]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_BackpackWeight` = '%.3f', ", cQuery, AccountData[playerid][pBeratItem]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_RusunStorage` = '%f', ", cQuery, AccountData[playerid][pRusunCapacity]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_GudangStorage` = '%f', ", cQuery, AccountData[playerid][pGudangCapacity]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_warehouseStorage` = '%f', ", cQuery, AccountData[playerid][pwarehouseCapacity]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HasRusunID` = '%d', ", cQuery, AccountData[playerid][pOwnedRusun]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_SimA` = '%d', ", cQuery, AccountData[playerid][pSimA]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_SimB` = '%d', ", cQuery, AccountData[playerid][pSimB]);
@@ -754,8 +754,8 @@ UpdatePlayerData(playerid)
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Radio` = '%d', ", cQuery, AccountData[playerid][pRadio]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_KnockTime` = '%d', ", cQuery, AccountData[playerid][pInjuredTime]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_Ktp` = '%d', ", cQuery, AccountData[playerid][Ktp]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HasGudangID` = '%d', ", cQuery, AccountData[playerid][pHasGudangID]);
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_GudangRentTime` = '%d', ", cQuery, AccountData[playerid][pGudangRentTime]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HaswarehouseID` = '%d', ", cQuery, AccountData[playerid][pHaswarehouseID]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_warehouseRentTime` = '%d', ", cQuery, AccountData[playerid][pwarehouseRentTime]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_DownloadWhatsapp` = '%d', ", cQuery, AccountData[playerid][DownloadWhatsapp]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_DownloadGojek` = '%d', ", cQuery, AccountData[playerid][DownloadGojek]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_DownloadSpotify` = '%d', ", cQuery, AccountData[playerid][DownloadSpotify]);
@@ -4060,10 +4060,10 @@ ResetVariables(playerid)
     HouseBrankas[playerid][housebrankasModel] = 0;
     HouseBrankas[playerid][housebrankasQuant] = 0;
 
-	GudangBrankas[playerid][gudangBrankasID] = 0;
-    GudangBrankas[playerid][gudangBrankasTemp] = EOS;
-    GudangBrankas[playerid][gudangBrankasModel] = 0;
-    GudangBrankas[playerid][gudangBrankasQuant] = 0;
+	warehouseBrankas[playerid][warehouseBrankasID] = 0;
+    warehouseBrankas[playerid][warehouseBrankasTemp] = EOS;
+    warehouseBrankas[playerid][warehouseBrankasModel] = 0;
+    warehouseBrankas[playerid][warehouseBrankasQuant] = 0;
 	/* End */
 	AccountData[playerid][menuShowed] = false;
 
@@ -4144,7 +4144,7 @@ ResetVariables(playerid)
 	AccountData[playerid][pTempVehID] = INVALID_VEHICLE_ID;
 	AccountData[playerid][ActivityTime] = 0;
 	AccountData[playerid][pListItem] = -1;
-	AccountData[playerid][pListItemGudang] = -1;
+	AccountData[playerid][pListItemwarehouse] = -1;
 	AccountData[playerid][pSpeedLimit] = 0; // The user is expected to input a number, which is not translatable.
 	AccountData[playerid][pTempValue] = -1; // The user is expected to input a number, which is not translatable.
 	AccountData[playerid][pRespawnVehJob] = -1;

@@ -23,7 +23,7 @@ enum e_kanabis
 	kanabisTimer,
 }
 new LadangData[MAX_KANABIS][e_kanabis],
-	Iterator:Ladang<MAX_KANABIS>;
+	Iterator:farm<MAX_KANABIS>;
 
 forward LoadKanabis();
 public LoadKanabis()
@@ -47,7 +47,7 @@ public LoadKanabis()
 			LadangData[id][kanabisExists] = true;
 			
 			Kanabis_Refresh(id);
-			Iter_Add(Ladang, id);
+			Iter_Add(farm, id);
 		}
 		printf("[Dynamic Cannabis]: Total loaded Cannabis %d", rows);
 	}
@@ -55,7 +55,7 @@ public LoadKanabis()
 
 KanabisNearest(playerid)
 {
-	foreach(new i : Ladang) if (IsPlayerInRangeOfPoint(playerid, 2.0, LadangData[i][kanabisX], LadangData[i][kanabisY], LadangData[i][kanabisZ]))
+	foreach(new i : farm) if (IsPlayerInRangeOfPoint(playerid, 2.0, LadangData[i][kanabisX], LadangData[i][kanabisY], LadangData[i][kanabisZ]))
 	{
 		return i;
 	}
@@ -78,7 +78,7 @@ stock Kanabis_Refresh(id)
 Ladang_Save(id)
 {
 	new cQuery[512];
-	format(cQuery, sizeof(cQuery), "UPDATE ladang SET kanabisX='%f', kanabisY='%f', kanabisZ='%f', kanabisRX='%f', kanabisRY='%f', kanabisRZ='%f', interior=%d, world=%d, kanabisTimer='%d' WHERE id=%d",
+	format(cQuery, sizeof(cQuery), "UPDATE farm SET kanabisX='%f', kanabisY='%f', kanabisZ='%f', kanabisRX='%f', kanabisRY='%f', kanabisRZ='%f', interior=%d, world=%d, kanabisTimer='%d' WHERE id=%d",
 	LadangData[id][kanabisX],
 	LadangData[id][kanabisY],
 	LadangData[id][kanabisZ],
@@ -95,7 +95,7 @@ Ladang_Save(id)
 
 Ladang_BeingEdited(id)
 {
-	if(!Iter_Contains(Ladang, id)) return 0;
+	if(!Iter_Contains(farm, id)) return 0;
 	foreach(new i : Player) if(AccountData[i][EditingLADANGID] == id) return 1;
 	return 0;
 }
@@ -105,7 +105,7 @@ CMD:addcannabis(playerid, params[])
 	if (AccountData[playerid][pAdmin] < 6)
 		return PermissionError(playerid);
 
-	new id = Iter_Free(Ladang), query[512];
+	new id = Iter_Free(farm), query[512];
 	if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot add more Cannabis");
 	new Float:x, Float:y, Float:z;
 	GetPlayerPos(playerid, x, y, z);
@@ -121,9 +121,9 @@ CMD:addcannabis(playerid, params[])
 
 	LadangData[id][kanabisObjID] = CreateDynamicObject(19473, LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ], LadangData[id][kanabisRX], LadangData[id][kanabisRY], LadangData[id][kanabisRZ], LadangData[id][kanabisWorld], LadangData[id][kanabisInt], -1, 50.0, 50.0);
 	LadangData[id][kanabisArea] = CreateDynamicSphere(LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ], 2.0, LadangData[id][kanabisWorld], LadangData[id][kanabisInt], -1);
-	Iter_Add(Ladang, id);
+	Iter_Add(farm, id);
 
-	mysql_format(g_SQL, query, sizeof(query), "INSERT INTO ladang SET id=%d, kanabisX='%f', kanabisY='%f', kanabisZ='%f', kanabisRX='%f', kanabisRY='%f', kanabisRZ='%f', interior=%d, world=%d", id, LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ], LadangData[id][kanabisRX], LadangData[id][kanabisRY], LadangData[id][kanabisRZ], GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+	mysql_format(g_SQL, query, sizeof(query), "INSERT INTO farm SET id=%d, kanabisX='%f', kanabisY='%f', kanabisZ='%f', kanabisRX='%f', kanabisRY='%f', kanabisRZ='%f', interior=%d, world=%d", id, LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ], LadangData[id][kanabisRX], LadangData[id][kanabisRY], LadangData[id][kanabisRZ], GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 	mysql_tquery(g_SQL, query, "OnLadangCreated", "ii", playerid, id);
 	return 1;
 }
@@ -144,7 +144,7 @@ CMD:editcannabis(playerid, params[])
 
 	new id;
 	if(sscanf(params, "i", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editcannabis [id]");
-	if(!Iter_Contains(Ladang, id)) return Error(playerid, "Invalid ID.");
+	if(!Iter_Contains(farm, id)) return Error(playerid, "Invalid ID.");
 	if(!IsPlayerInRangeOfPoint(playerid, 30.0, LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You're not near the cannabis plant you want to edit.");
 	AccountData[playerid][EditingLADANGID] = id;
 	EditDynamicObject(playerid, LadangData[id][kanabisObjID]);
@@ -157,7 +157,7 @@ CMD:removecannabis(playerid, params[])
 		
 	new id, query[512];
 	if(sscanf(params, "i", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/removecannabis [id]");
-	if(!Iter_Contains(Ladang, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Cannabis ID!");
+	if(!Iter_Contains(farm, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Cannabis ID!");
 	
 	if(Ladang_BeingEdited(id)) return Error(playerid, "Can't remove specified Cannabis because it's being edited.");
 	DestroyDynamicObject(LadangData[id][kanabisObjID]);
@@ -170,9 +170,9 @@ CMD:removecannabis(playerid, params[])
 	LadangData[id][kanabisX] = LadangData[id][kanabisY] = LadangData[id][kanabisZ] = LadangData[id][kanabisRX] = LadangData[id][kanabisRY] = LadangData[id][kanabisRZ] = 0.0;
 	LadangData[id][kanabisInt] = LadangData[id][kanabisWorld] = 0;
 	LadangData[id][kanabisObjID] = -1;
-	Iter_Remove(Ladang, id);
+	Iter_Remove(farm, id);
 	
-	mysql_format(g_SQL, query, sizeof(query), "DELETE FROM ladang WHERE id=%d", id);
+	mysql_format(g_SQL, query, sizeof(query), "DELETE FROM farm WHERE id=%d", id);
 	mysql_tquery(g_SQL, query);
 	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted Cannabis ID: %d.", GetRPName(playerid), id);
 	return 1;
@@ -186,7 +186,7 @@ CMD:gotocannabis(playerid, params[])
 		
 	if(sscanf(params, "d", id))
 		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotocannabis [ID]");
-	if(!Iter_Contains(Ladang, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannabis ID not found.");
+	if(!Iter_Contains(farm, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannabis ID not found.");
 	
 	SetPlayerPosition(playerid, LadangData[id][kanabisX], LadangData[id][kanabisY], LadangData[id][kanabisZ], 2.0);
     SetPlayerInterior(playerid, LadangData[id][kanabisInt]);
@@ -203,7 +203,7 @@ CMD:gotocannabis(playerid, params[])
 
 hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
 {
-	foreach(new i : Ladang)
+	foreach(new i : farm)
 	{
 		if(areaid == LadangData[i][kanabisArea])
 		{
@@ -218,7 +218,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
 
 hook OnPlayerLeaveDynArea(playerid, STREAMER_TAG_AREA:areaid)
 {
-	foreach(new i : Ladang)
+	foreach(new i : farm)
 	{
 		if(areaid == LadangData[i][kanabisArea])
 		{
@@ -373,7 +373,7 @@ public TakingKanabis(playerid, x)
 
 task KanabisUpdate[1000]()
 {
-	foreach(new i : Ladang)
+	foreach(new i : farm)
 	{
 		if(LadangData[i][kanabisTimer] != 0)
 		{

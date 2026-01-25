@@ -749,7 +749,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     new str[128], amounts, itemname[64];
                     format(str, sizeof(str), "Item Name\tamount\tWeight (-/-)\n");
-                    mysql_query(g_SQL, "SELECT * FROM `trans_brankas` WHERE `PID`=0");
+                    mysql_query(g_SQL, "SELECT * FROM `trans_safe` WHERE `PID`=0");
                     if(cache_num_rows() > 0)
                     {
                         for(new x; x < cache_num_rows(); ++x)
@@ -840,17 +840,17 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             ShowItemBox(playerid, sprintf("Removed %dx", quantity), FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel]);
 
             new invstr[1028];
-            mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `trans_brankas` WHERE `PID`=0 AND `Item` = '%s'", FactionBrankas[playerid][factionBrankasTemp]);
+            mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `trans_safe` WHERE `PID`=0 AND `Item` = '%s'", FactionBrankas[playerid][factionBrankasTemp]);
             mysql_query(g_SQL, shstr);
             new rows = cache_num_rows();
             if(rows > 0)
             {
-                mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `trans_brankas` SET `Quantity` = `Quantity` + %d WHERE `PID` = 0 AND `Item`='%s'", quantity, FactionBrankas[playerid][factionBrankasTemp]);
+                mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `trans_safe` SET `Quantity` = `Quantity` + %d WHERE `PID` = 0 AND `Item`='%s'", quantity, FactionBrankas[playerid][factionBrankasTemp]);
                 mysql_tquery(g_SQL, invstr, "OnTransDeposit", "i", playerid);
             }
             else 
             {
-                mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `trans_brankas` SET `PID`=0, `Item`='%s', `Model`=%d, `Quantity`=%d", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
+                mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `trans_safe` SET `PID`=0, `Item`='%s', `Model`=%d, `Quantity`=%d", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
                 mysql_tquery(g_SQL, invstr, "OnTransDeposit", "i", playerid);
             }
             AccountData[playerid][menuShowed] = false;
@@ -870,7 +870,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             }
 
             new shstr[1218];
-            mysql_query(g_SQL, "SELECT * FROM `trans_brankas` WHERE `PID`=0");
+            mysql_query(g_SQL, "SELECT * FROM `trans_safe` WHERE `PID`=0");
             if(cache_num_rows() > 0)
             {
                 cache_get_value_name_int(listitem, "ID", FactionBrankas[playerid][factionBrankasID]);
@@ -931,12 +931,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             FactionBrankas[playerid][factionBrankasQuant] -= quantity;
             if(FactionBrankas[playerid][factionBrankasQuant] > 0)
             {
-                mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `trans_brankas` SET `Quantity`=%d WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
+                mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `trans_safe` SET `Quantity`=%d WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
                 mysql_tquery(g_SQL, jts);
             }
             else 
             {
-                mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `trans_brankas` WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasID]);
+                mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `trans_safe` WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasID]);
                 mysql_tquery(g_SQL, jts);
             }
             Inventory_Add(playerid, FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);

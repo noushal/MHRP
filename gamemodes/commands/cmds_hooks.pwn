@@ -198,17 +198,17 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         
         AddCapacityVehicle(vehid, VehicleBagasi[playerid][vehiclebagasiTemp], quantity);
         new invstr[1028], Cache:execute;
-        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `vehicle_bagasi` WHERE `vID`=%d AND `Item`='%s'", PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp]);
+        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `vehicle_storage` WHERE `vID`=%d AND `Item`='%s'", PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp]);
         execute = mysql_query(g_SQL, shstr, true);
         new rows = cache_num_rows();
         if(rows > 0)
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `vehicle_bagasi` SET `Quantity` = `Quantity` + %d WHERE `vID` = %d AND `Item` = '%s'", quantity, PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp]);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `vehicle_storage` SET `Quantity` = `Quantity` + %d WHERE `vID` = %d AND `Item` = '%s'", quantity, PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp]);
             mysql_tquery(g_SQL, invstr, "OnBagasiDeposit", "i", playerid);
         }
         else 
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `vehicle_bagasi` SET `vID`=%d, `Item`='%s', `Model`=%d, `Quantity`=%d", PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp], VehicleBagasi[playerid][vehiclebagasiModel], quantity);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `vehicle_storage` SET `vID`=%d, `Item`='%s', `Model`=%d, `Quantity`=%d", PlayerVehicle[vehid][pVehID], VehicleBagasi[playerid][vehiclebagasiTemp], VehicleBagasi[playerid][vehiclebagasiModel], quantity);
             mysql_tquery(g_SQL, invstr, "OnBagasiDeposit", "i", playerid);
         }
         
@@ -240,7 +240,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
 
         new tss[100];
-        mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `vehicle_bagasi` WHERE `vID`=%d", PlayerVehicle[vehid][pVehID]);
+        mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `vehicle_storage` WHERE `vID`=%d", PlayerVehicle[vehid][pVehID]);
         mysql_query(g_SQL, tss);
         if(cache_num_rows() > 0)
         {
@@ -348,12 +348,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         VehicleBagasi[playerid][vehiclebagasiQuant] -= quantity;
         if(VehicleBagasi[playerid][vehiclebagasiQuant] > 0)
         {
-            mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `vehicle_bagasi` SET `Quantity`=%d WHERE `ID`=%d", VehicleBagasi[playerid][vehiclebagasiQuant], VehicleBagasi[playerid][vehiclebagasiID]);
+            mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `vehicle_storage` SET `Quantity`=%d WHERE `ID`=%d", VehicleBagasi[playerid][vehiclebagasiQuant], VehicleBagasi[playerid][vehiclebagasiID]);
             mysql_tquery(g_SQL, jts);
         }
         else 
         {
-            mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `vehicle_bagasi` WHERE `ID`=%d", VehicleBagasi[playerid][vehiclebagasiID]);
+            mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `vehicle_storage` WHERE `ID`=%d", VehicleBagasi[playerid][vehiclebagasiID]);
             mysql_tquery(g_SQL, jts);
         }
         SwitchVehicleBoot(PlayerVehicle[vehid][pVehPhysic], false);

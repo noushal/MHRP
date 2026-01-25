@@ -55,7 +55,7 @@ function Loadkoran()
 koran_Save(id)
 {
 	new cQuery[512];
-	format(cQuery, sizeof(cQuery), "UPDATE koran SET posx='%f', posy='%f', posz='%f', posrx='%f', posry='%f', posrz='%f', interior='%d', world='%d' WHERE id='%d'",
+	format(cQuery, sizeof(cQuery), "UPDATE newspaper SET posx='%f', posy='%f', posz='%f', posrx='%f', posry='%f', posrz='%f', interior='%d', world='%d' WHERE id='%d'",
 	Newkoran[id][koranX],
 	Newkoran[id][koranY],
 	Newkoran[id][koranZ],
@@ -103,7 +103,7 @@ CMD:addnewspaper(playerid, params[])
     Newkoran[id][koranExists] = true;
 	Iter_Add(KoranZ, id);
 
-	mysql_format(g_SQL, query, sizeof(query), "INSERT INTO koran SET id='%d', posx='%f', posy='%f', posz='%f', posrx='%f', posry='%f', posrz='%f', interior='%d', world='%d'", id, Newkoran[id][koranX], Newkoran[id][koranY], Newkoran[id][koranZ], Newkoran[id][koranRX], Newkoran[id][koranRY], Newkoran[id][koranRZ], GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+	mysql_format(g_SQL, query, sizeof(query), "INSERT INTO newspaper SET id='%d', posx='%f', posy='%f', posz='%f', posrx='%f', posry='%f', posrz='%f', interior='%d', world='%d'", id, Newkoran[id][koranX], Newkoran[id][koranY], Newkoran[id][koranZ], Newkoran[id][koranRX], Newkoran[id][koranRY], Newkoran[id][koranRZ], GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
 	mysql_tquery(g_SQL, query, "OnkoranCreated", "ii", playerid, id);
 	return 1;
 }
@@ -151,7 +151,7 @@ CMD:removenewspaper(playerid, params[])
 	Newkoran[id][koranLabel] = Text3D: -1;
 	Iter_Remove(KoranZ, id);
 
-	mysql_format(g_SQL, query, sizeof(query), "DELETE FROM koran WHERE id=%d", id);
+	mysql_format(g_SQL, query, sizeof(query), "DELETE FROM newspaper WHERE id=%d", id);
 	mysql_tquery(g_SQL, query);
 	Info(playerid, "Deleted newspaper ID %d.", id);
 	new str[150];

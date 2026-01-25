@@ -134,7 +134,7 @@ Dialog:SapdGeledah(playerid, response, listitem, inputtext[])
     if(response)
     {
         new targetid = AccountData[playerid][pTarget];
-        AccountData[playerid][pListItemGudang] = ListedSapdItem[playerid][listitem];
+        AccountData[playerid][pListItemwarehouse] = ListedSapdItem[playerid][listitem];
 
         new 
             name[48],
@@ -162,7 +162,7 @@ Dialog:SapdTakeBarang(playerid, response, listitem, inputtext[])
             itemid = -1,
             string[32];
         
-        itemid = AccountData[playerid][pListItemGudang];
+        itemid = AccountData[playerid][pListItemwarehouse];
         new model = InventoryData[targetid][itemid][invModel];
         strunpack(string, InventoryData[targetid][itemid][invItem]);
 
@@ -1242,7 +1242,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new str[4036], amounts, itemname[64];
                 format(str, sizeof(str), "Item Name\tamount\tWeight (-/-)\n");
-                mysql_query(g_SQL, "SELECT * FROM `polisi_brankas` WHERE `PID`=0");
+                mysql_query(g_SQL, "SELECT * FROM `police_locker` WHERE `PID`=0");
                 if(cache_num_rows() > 0)
                 {
                     for(new x; x < cache_num_rows(); ++x)
@@ -1334,7 +1334,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         ShowItemBox(playerid, sprintf("Removed %dx", quantity), FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel]);
 
         new invstr[1028];
-        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `polisi_brankas` WHERE `PID`=0 AND `Item` = '%s'", FactionBrankas[playerid][factionBrankasTemp]);
+        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `police_locker` WHERE `PID`=0 AND `Item` = '%s'", FactionBrankas[playerid][factionBrankasTemp]);
         mysql_query(g_SQL, shstr);
 
         static frmtx[178];
@@ -1344,12 +1344,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         new rows = cache_num_rows();
         if(rows > 0)
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `polisi_brankas` SET `Quantity` = `Quantity` + %d WHERE `PID`=0 AND `Item`='%s'", quantity, FactionBrankas[playerid][factionBrankasTemp]);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `police_locker` SET `Quantity` = `Quantity` + %d WHERE `PID`=0 AND `Item`='%s'", quantity, FactionBrankas[playerid][factionBrankasTemp]);
             mysql_tquery(g_SQL, invstr, "OnPolisiDeposit", "i", playerid);
         }
         else 
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `polisi_brankas` SET `PID`=0, `Item`='%s', `Model`=%d, `Quantity`=%d", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `police_locker` SET `PID`=0, `Item`='%s', `Model`=%d, `Quantity`=%d", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);
             mysql_tquery(g_SQL, invstr, "OnBengkelDeposit", "i", playerid);
         }
         AccountData[playerid][menuShowed] = false;
@@ -1369,7 +1369,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
 
         new shstr[1218];
-        mysql_query(g_SQL, "SELECT * FROM `polisi_brankas` WHERE `PID`=0");
+        mysql_query(g_SQL, "SELECT * FROM `police_locker` WHERE `PID`=0");
         if(cache_num_rows() > 0)
         {
             cache_get_value_name_int(listitem, "ID", FactionBrankas[playerid][factionBrankasID]);
@@ -1431,12 +1431,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         FactionBrankas[playerid][factionBrankasQuant] -= quantity;
         if(FactionBrankas[playerid][factionBrankasQuant] > 0)
         {
-            mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `polisi_brankas` SET `Quantity`=%d WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
+            mysql_format(g_SQL, jts, sizeof(jts), "UPDATE `police_locker` SET `Quantity`=%d WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasQuant], FactionBrankas[playerid][factionBrankasID]);
             mysql_tquery(g_SQL, jts);
         }
         else 
         {
-            mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `polisi_brankas` WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasID]);
+            mysql_format(g_SQL, jts, sizeof(jts), "DELETE FROM `police_locker` WHERE `ID`=%d", FactionBrankas[playerid][factionBrankasID]);
             mysql_tquery(g_SQL, jts);
         }
         Inventory_Add(playerid, FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel], quantity);

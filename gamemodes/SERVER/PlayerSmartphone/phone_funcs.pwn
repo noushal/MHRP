@@ -11098,12 +11098,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Workshop
                     GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Merchant
                     GetLocation(-2536.2944, -281.2034, 37.4442), GetPlayerDistanceFromPoint(playerid, -2536.2944, -281.2034, 37.4442), //Wedding
-                    GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //pasar
+                    GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //market
                     GetLocation(1052.7136, -937.0538, 42.7113), GetPlayerDistanceFromPoint(playerid, 371.4002,-1338.3128,14.3725), //Dealer
                     GetLocation(370.1793, -2035.8577, 7.6719), GetPlayerDistanceFromPoint(playerid, 370.1793, -2035.8577, 7.6719), //carnaval
-                    GetLocation(-65.5184,-1120.9523,1.0781), GetPlayerDistanceFromPoint(playerid, -65.5184,-1120.9523,1.0781), //Gudang 1
-                    GetLocation(-135.2708, 1116.9998, 20.1966), GetPlayerDistanceFromPoint(playerid, -135.2708, 1116.9998, 20.1966), //Gudang 2
-                    GetLocation(1865.5657, -1792.6924, 13.5469), GetPlayerDistanceFromPoint(playerid, 1865.5657, -1792.6924, 13.5469), //Gudang 3
+                    GetLocation(-65.5184,-1120.9523,1.0781), GetPlayerDistanceFromPoint(playerid, -65.5184,-1120.9523,1.0781), //warehouse 1
+                    GetLocation(-135.2708, 1116.9998, 20.1966), GetPlayerDistanceFromPoint(playerid, -135.2708, 1116.9998, 20.1966), //warehouse 2
+                    GetLocation(1865.5657, -1792.6924, 13.5469), GetPlayerDistanceFromPoint(playerid, 1865.5657, -1792.6924, 13.5469), //warehouse 3
                     GetLocation(1386.1796, 292.9582, 19.5469), GetPlayerDistanceFromPoint(playerid, 1386.1796, 292.9582, 19.5469), //TokoOlahraga
                     GetLocation(944.1133, -1708.3372, 13.5546), GetPlayerDistanceFromPoint(playerid, 944.1133, -1708.3372, 13.5546), //MOtel
                     GetLocation(1838.2612, -1398.4840, 13.5625), GetPlayerDistanceFromPoint(playerid, 1838.2612, -1398.4840, 13.5625), //AsuransiLS

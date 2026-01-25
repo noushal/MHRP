@@ -2163,7 +2163,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			}
 			case 7: //Cannabis
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Ladang",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic farm",
 				"Command\tDescription\n\
 				/addcannabis\tCreate a Dynamic Cannabis Field\n\
 				"GRAY"/editcannabis [id]\t"GRAY"Edit the position of a Dynamic Cannabis Field\n\
@@ -2196,7 +2196,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				/gotodeer [id]\tTeleport to a Dynamic Deer\n\
 				"GRAY"/removedeer [id]\t"GRAY"Remove a Dynamic Deer", "Close", "");
 			}
-			case 11: //Gudang
+			case 11: //warehouse
 			{
 				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Warehouse",
 				"Command\tDescription\n\

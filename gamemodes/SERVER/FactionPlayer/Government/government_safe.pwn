@@ -200,17 +200,17 @@ Dialog:PemerintahBrankasItem(playerid, response, listitem, inputtext[])
     if(response)
     {
         new facid = AccountData[playerid][pFaction];
-        AccountData[playerid][pListItemGudang] = ListPemerintahItem[playerid][listitem];
+        AccountData[playerid][pListItemwarehouse] = ListPemerintahItem[playerid][listitem];
 
         new 
             name[48],
             str[128];
 
-        strunpack(name, PemerintahStorage[facid][AccountData[playerid][pListItemGudang]][ItemName]);
+        strunpack(name, PemerintahStorage[facid][AccountData[playerid][pListItemwarehouse]][ItemName]);
 
-        if(PemerintahStorage[facid][AccountData[playerid][pListItemGudang]][ItemExists])
+        if(PemerintahStorage[facid][AccountData[playerid][pListItemwarehouse]][ItemExists])
         {
-            format(str, sizeof(str), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take:", name, PemerintahStorage[facid][AccountData[playerid][pListItemGudang]][ItemQuantity]);
+            format(str, sizeof(str), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take:", name, PemerintahStorage[facid][AccountData[playerid][pListItemwarehouse]][ItemQuantity]);
             Dialog_Show(playerid, PemerintahWithdraw, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Submit", "Back");
         }
     }
@@ -226,7 +226,7 @@ Dialog:PemerintahWithdraw(playerid, response, listitem, inputtext[])
             itemid = -1,
             string[32];
         
-        itemid = AccountData[playerid][pListItemGudang];
+        itemid = AccountData[playerid][pListItemwarehouse];
         new model = PemerintahStorage[facid][itemid][ItemModel];
         strunpack(string, PemerintahStorage[facid][itemid][ItemName]);
 

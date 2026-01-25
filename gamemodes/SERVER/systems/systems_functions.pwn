@@ -675,7 +675,7 @@ Function: LoadPlayerData(playerid)
 	// cache_get_value_name_int(0, "Char_RightFoot", AccountData[playerid][pRFoot]);
 	cache_get_value_name_float(0, "Char_BackpackWeight", AccountData[playerid][pBeratItem]);
 	cache_get_value_name_float(0, "Char_RusunStorage", AccountData[playerid][pRusunCapacity]);
-	cache_get_value_name_float(0, "Char_GudangStorage", AccountData[playerid][pGudangCapacity]);
+	cache_get_value_name_float(0, "Char_warehouseStorage", AccountData[playerid][pwarehouseCapacity]);
 	cache_get_value_name_int(0, "Char_DCTime", AccountData[playerid][LastSpawn]);
 	cache_get_value_name_int(0, "Char_HasRusunID", AccountData[playerid][pOwnedRusun]);
 	cache_get_value_name_int(0, "Char_SimA", AccountData[playerid][pSimA]);
@@ -692,8 +692,8 @@ Function: LoadPlayerData(playerid)
 	cache_get_value_name_int(0, "Char_Radio", AccountData[playerid][pRadio]);
 	cache_get_value_name_int(0, "Char_KnockTime", AccountData[playerid][pInjuredTime]);
 	cache_get_value_name_int(0, "Char_Ktp", AccountData[playerid][Ktp]);
-	cache_get_value_name_int(0, "Char_HasGudangID", AccountData[playerid][pHasGudangID]);
-	cache_get_value_name_int(0, "Char_GudangRentTime", AccountData[playerid][pGudangRentTime]);
+	cache_get_value_name_int(0, "Char_HaswarehouseID", AccountData[playerid][pHaswarehouseID]);
+	cache_get_value_name_int(0, "Char_warehouseRentTime", AccountData[playerid][pwarehouseRentTime]);
 	cache_get_value_name_int(0, "Char_DownloadWhatsapp", AccountData[playerid][DownloadWhatsapp]);
 	cache_get_value_name_int(0, "Char_DownloadGojek", AccountData[playerid][DownloadGojek]);
 	cache_get_value_name_int(0, "Char_DownloadSpotify", AccountData[playerid][DownloadSpotify]);
@@ -1028,10 +1028,10 @@ public OnPlayerRegister(playerid)
 	AccountData[playerid][pFriendHouseID] = -1;
 	AccountData[playerid][pOwnedHouse] = -1;
 	AccountData[playerid][pOwnedRusun] = -1;
-	AccountData[playerid][pHasGudangID] = -1;
+	AccountData[playerid][pHaswarehouseID] = -1;
 	AccountData[playerid][pClaimStarterpack] = 0;
 	AccountData[playerid][LastSpawn] = 0;
-	AccountData[playerid][pGudangCapacity] = 0.0;
+	AccountData[playerid][pwarehouseCapacity] = 0.0;
 	AccountData[playerid][pRusunCapacity] = 0.0;
 	AccountData[playerid][pMaskID] = random(90000) + 10000;
 	AccountData[playerid][pSKWB] = 1;

@@ -141,7 +141,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:33:24] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [13:33:24] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
 [13:33:24] [Dynamic Shop]: amount total Shop yang dimuat 33.
-[13:33:24] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[13:33:24] [Dynamic market]: amount total market yang dimuat 10
 [13:33:24] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [13:33:24] [Dynamic ATM]: amount total ATM yang dimuat 1
 [13:33:24] [Dynamic Trash]: amount total Trash yang dimuat 72
@@ -150,10 +150,10 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:33:24] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [13:33:24] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [13:33:24] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[13:33:24] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
+[13:33:24] [farm Farmer]: amount Tanaman farm Farmer yang dimuat 37
 [13:33:24] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [13:33:24] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
-[13:33:24] [koran]: 1 Loaded.
+[13:33:24] [newspaper]: 1 Loaded.
 [13:33:24] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [13:34:45] [connection] 127.0.0.1:63835 requests connection cookie.
 [13:34:45] [connection] incoming connection: 127.0.0.1:63835 id: 0
@@ -338,7 +338,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:13:39] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [09:13:39] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
 [09:13:39] [Dynamic Shop]: amount total Shop yang dimuat 33.
-[09:13:39] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[09:13:39] [Dynamic market]: amount total market yang dimuat 10
 [09:13:39] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [09:13:39] [Dynamic ATM]: amount total ATM yang dimuat 1
 [09:13:40] [Dynamic Trash]: amount total Trash yang dimuat 72
@@ -347,10 +347,10 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:13:40] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [09:13:40] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [09:13:40] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[09:13:40] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
+[09:13:40] [farm Farmer]: amount Tanaman farm Farmer yang dimuat 37
 [09:13:40] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [09:13:40] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
-[09:13:40] [koran]: 1 Loaded.
+[09:13:40] [newspaper]: 1 Loaded.
 [09:13:40] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [09:21:14] [connection] 127.0.0.1:57854 requests connection cookie.
 [09:21:14] [connection] incoming connection: 127.0.0.1:57854 id: 0
@@ -2108,7 +2108,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:55] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [00:29:55] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
 [00:29:55] [Dynamic Shop]: amount total Shop yang dimuat 33.
-[00:29:55] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[00:29:55] [Dynamic market]: amount total market yang dimuat 10
 [00:29:55] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [00:29:55] [Dynamic ATM]: amount total ATM yang dimuat 1
 [00:29:55] [Dynamic Trash]: amount total Trash yang dimuat 72
@@ -2117,10 +2117,10 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:55] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [00:29:55] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [00:29:55] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[00:29:55] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
+[00:29:55] [farm Farmer]: amount Tanaman farm Farmer yang dimuat 37
 [00:29:55] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [00:29:55] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
-[00:29:55] [koran]: 1 Loaded.
+[00:29:55] [newspaper]: 1 Loaded.
 [00:29:55] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [00:31:18] [connection] 127.0.0.1:58096 requests connection cookie.
 [00:31:19] [connection] 127.0.0.1:58096 requests connection cookie.
@@ -2402,7 +2402,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:16:47] [Dynamic Actor] Loaded 10 Dynamic Actor from database
 [20:16:47] [Dynamic Public Garage]: amount total Public Garage yang dimuat 6
 [20:16:47] [Dynamic Shop]: amount total Shop yang dimuat 33.
-[20:16:47] [Dynamic PASAR]: amount total Pasar yang dimuat 10
+[20:16:47] [Dynamic market]: amount total market yang dimuat 10
 [20:16:47] [Dynamic Robbery]: amount total dynamic robbery yang dimuat 21
 [20:16:47] [Dynamic ATM]: amount total ATM yang dimuat 1
 [20:16:47] [Dynamic Trash]: amount total Trash yang dimuat 72
@@ -2411,10 +2411,10 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:16:47] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [20:16:47] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [20:16:47] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[20:16:47] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
+[20:16:47] [farm Farmer]: amount Tanaman farm Farmer yang dimuat 37
 [20:16:47] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [20:16:47] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
-[20:16:47] [koran]: 1 Loaded.
+[20:16:47] [newspaper]: 1 Loaded.
 [20:16:47] [Dynamic Uranium]: amount total Uranium yang dimuat 31
 [20:18:29] [connection] 127.0.0.1:65054 requests connection cookie.
 [20:18:30] [connection] 127.0.0.1:65054 requests connection cookie.

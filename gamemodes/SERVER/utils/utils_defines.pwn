@@ -29,7 +29,7 @@
 #define InfoBatal(%0)                   ShowTDN(%0, NOTIFICATION_INFO, "You canceled the selection!")
 #define GetTotalWeightStatus(%0)        AccountData[%0][pBeratItem]
 #define GetTotalWeightFloat(%0)        AccountData[%0][pBeratItem]
-#define GetTotalWeightGudang(%0)        AccountData[%0][pGudangCapacity]
+#define GetTotalWeightwarehouse(%0)        AccountData[%0][pwarehouseCapacity]
 
 #define Info(%1,%2) SendClientMessageEx(%1, X11_YELLOW, "(Info): "WHITE""%2)
 #define Success(%1,%2) SendClientMessageEx(%1, X11_LIGHTGREEN, "(Success): "WHITE""%2)

@@ -37421,7 +37421,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18689, 1047.670654, -295.843078, 71.607505, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(3573, 1057.183105, -332.235870, 75.552185, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 
-	//pasar
+	//market
 	tmpobjid = CreateDynamicObject(19926, 2726.097167, -2452.623535, 12.761034, 0.000000, 0.000044, -0.700276, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "orange", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-70-percent", 0x00000000);
@@ -96978,7 +96978,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 3172, -18.703, 1387.609, 8.085, 0.250);
 	RemoveBuildingForPlayer(playerid, 3345, -18.703, 1387.609, 8.085, 0.250);
 
-	//Workshop dan pasar
+	//Workshop dan market
 	RemoveBuildingForPlayer(playerid, 3776, 902.335, -1191.140, 25.039, 0.250);
 	RemoveBuildingForPlayer(playerid, 3777, 902.335, -1191.140, 25.039, 0.250);
 	RemoveBuildingForPlayer(playerid, 3776, 868.132, -1191.140, 25.039, 0.250);
@@ -97014,7 +97014,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 3404, 1045.560, -300.601, 72.984, 0.250);
 	RemoveBuildingForPlayer(playerid, 3402, 1019.380, -300.242, 72.984, 0.250);
 	RemoveBuildingForPlayer(playerid, 3404, 1019.380, -300.242, 72.984, 0.250);
-	//pasar
+	//market
 	RemoveBuildingForPlayer(playerid, 3627, 2169.120, -2276.590, 15.906, 0.250);
 	RemoveBuildingForPlayer(playerid, 3686, 2169.120, -2276.590, 15.906, 0.250);
 	RemoveBuildingForPlayer(playerid, 3577, 2170.080, -2257.658, 16.038, 0.250);

@@ -95,9 +95,9 @@ public ResetHartaOffline(playerid, name[])
 		cache_get_value_index_int(0, 0, dbid);
 
 		mysql_tquery(g_SQL, sprintf("DELETE FROM `inventory` WHERE `ID`=%d", dbid));
-		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_gudang` WHERE `ID`=%d", dbid));
+		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_inventory` WHERE `ID`=%d", dbid));
 		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_housestorage` WHERE `ID`=%d", dbid));
-		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_rusunstorage` WHERE `ID`=%d", dbid));
+		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_flatstorage` WHERE `ID`=%d", dbid));
 		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_vehicles` WHERE `PVeh_OwnerID`=%d", dbid));
 		mysql_tquery(g_SQL, sprintf("UPDATE `player_characters` SET `Char_Money`=0, `Char_BankMoney`=0, `Char_RedMoney`=0 WHERE `pID`=%d", dbid));
 
@@ -139,9 +139,9 @@ Dialog:ResetHarta_Conf(playerid, response, listitem, inputtext[])
 		Inventory_Clear(otherid);
 		TakePlayerMoneyEx(otherid, AccountData[otherid][pMoney]);
 		AccountData[otherid][pBankMoney] -= AccountData[otherid][pBankMoney];
-		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_gudang` WHERE `ID`=%d", AccountData[otherid][pID]));
+		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_inventory` WHERE `ID`=%d", AccountData[otherid][pID]));
 		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_housestorage` WHERE `ID`=%d", AccountData[otherid][pID]));
-		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_rusunstorage` WHERE `ID`=%d", AccountData[otherid][pID]));
+		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_flatstorage` WHERE `ID`=%d", AccountData[otherid][pID]));
 		mysql_tquery(g_SQL, sprintf("DELETE FROM `player_vehicles` WHERE `PVeh_OwnerID`=%d", AccountData[otherid][pID]));
 
 		SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has reset all player assets belonging to "YELLOW"%s(%d).", AccountData[playerid][pAdminname], ReturnName(otherid), otherid);
@@ -367,9 +367,9 @@ Dialog:DeleteCharList(playerid, response, listitem, inputtext[])
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_vehicles` WHERE `PVeh_OwnerID`=%d", playerID));
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `inventory` WHERE `ID`=%d", playerID));
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `contacts` WHERE `ID`=%d", playerID));
-			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_gudang` WHERE `ID`=%d", playerID));
+			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_inventory` WHERE `ID`=%d", playerID));
 			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_housestorage` WHERE `ID`=%d", playerID));
-			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_rusunstorage` WHERE `ID`=%d", playerID));
+			mysql_tquery(g_SQL, sprintf("DELETE FROM `player_flatstorage` WHERE `ID`=%d", playerID));
 
 			DeletePVar(playerid, "DCharUCP");
 		}

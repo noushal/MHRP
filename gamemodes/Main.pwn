@@ -573,10 +573,10 @@ enum E_PLAYERS
 	pBetulPw,
     pGiveAmount,
     pListItem,
-    pListItemGudang,
+    pListItemwarehouse,
     pBagasiTake,
     pVehListItem,
-    pStorageGudang,
+    pStoragewarehouse,
     pGiveInv,
     pAmountInv,
     pPmin,
@@ -616,11 +616,11 @@ enum E_PLAYERS
     Float:
     pRusunCapacity,
     Float:
-    pGudangCapacity,
+    pwarehouseCapacity,
     pJerigenUse,
     bool:pActionActive,
-    pHasGudangID,
-    pGudangRentTime,
+    pHaswarehouseID,
+    pwarehouseRentTime,
     pOwnedRusun,
     Ktp,
     LastSpawn,
@@ -929,13 +929,13 @@ enum
     DIALOG_HUNTING_SELL,
     DIALOG_BAGASISTORAGE,
 
-    DIALOG_GUDANG,
-    DIALOG_GUDANGSTOP,
-    DIALOG_GUDANGOPTION,
-    DIALOG_GUDANGOWNED,
-    DIALOG_GUDANGITEM,
-    DIALOG_GUDANGDEPOSIT,
-    DIALOG_GUDANGWITHDRAW,
+    DIALOG_warehouse,
+    DIALOG_warehouseSTOP,
+    DIALOG_warehouseOPTION,
+    DIALOG_warehouseOWNED,
+    DIALOG_warehouseITEM,
+    DIALOG_warehouseDEPOSIT,
+    DIALOG_warehouseWITHDRAW,
 
     LokasiGps,
     LokasiUmum,
@@ -1225,14 +1225,14 @@ enum
     /* Dialog Garage Umum */
     DIALOG_GARKOT_OUT,
 
-    /* Dialog Gudang */
-    DIALOG_GUDANG_BUY,
-    DIALOG_GUDANG_OPTION,
-    DIALOG_GUDANGVAULT,
-    DIALOG_GUDANGVAULT_DEPOSIT,
-    DIALOG_GUDANGVAULT_WITHDRAW,
-    DIALOG_GUDANGVAULT_IN,
-    DIALOG_GUDANGVAULT_OUT,
+    /* Dialog warehouse */
+    DIALOG_warehouse_BUY,
+    DIALOG_warehouse_OPTION,
+    DIALOG_warehouseVAULT,
+    DIALOG_warehouseVAULT_DEPOSIT,
+    DIALOG_warehouseVAULT_WITHDRAW,
+    DIALOG_warehouseVAULT_IN,
+    DIALOG_warehouseVAULT_OUT,
 
     /* Score Board Admin Menu */
     DIALOG_CLICKPLAYER,
@@ -1933,14 +1933,14 @@ public OnGameModeInit()
     mysql_tquery(g_SQL, "SELECT * FROM `actors`", "Actor_Load");
     mysql_tquery(g_SQL, "SELECT * FROM `bike_rentals`", "Rental_Load");
     mysql_tquery(g_SQL, "SELECT * FROM `public_garage`", "LoadPublicGarage");
-    mysql_tquery(g_SQL, "SELECT * FROM `gudang`", "LoadGudang");
+    mysql_tquery(g_SQL, "SELECT * FROM `warehouse`", "Loadwarehouse");
     mysql_tquery(g_SQL, "SELECT * FROM `Shop`", "LoadWarung");
-    mysql_tquery(g_SQL, "SELECT * FROM `pasar`", "LoadPasar");
+    mysql_tquery(g_SQL, "SELECT * FROM `market`", "LoadPasar");
     mysql_tquery(g_SQL, "SELECT * FROM `robbery`", "LoadDynamicRobbery");
     mysql_tquery(g_SQL, "SELECT * FROM `atms`", "LoadATM");
     mysql_tquery(g_SQL, "SELECT * FROM `trash`", "LoadTrash");
     mysql_tquery(g_SQL, "SELECT * FROM `stuffs`", "LoadBrankasGoodside");
-    mysql_tquery(g_SQL, "SELECT * FROM `ladang`", "LoadKanabis");
+    mysql_tquery(g_SQL, "SELECT * FROM `farm`", "LoadKanabis");
     mysql_tquery(g_SQL, "SELECT * FROM `icons`", "Icons_Load", "");
     mysql_tquery(g_SQL, "SELECT * FROM `label_fivem`", "LoadLabel");
     mysql_tquery(g_SQL, "SELECT * FROM `Dynamic_Apartment`", "Rusun_Load");
@@ -1950,7 +1950,7 @@ public OnGameModeInit()
     mysql_tquery(g_SQL, "SELECT * FROM `objects`", "LoadDynamicObject");
     mysql_tquery(g_SQL, "SELECT * FROM `slotmachine`", "LoadSlotMachine");
     mysql_tquery(g_SQL, "SELECT * FROM `objecttext`", "ObjectText_Load");
-    mysql_tquery(g_SQL, "SELECT * FROM `koran`", "Loadkoran");
+    mysql_tquery(g_SQL, "SELECT * FROM `newspaper`", "Loadkoran");
     mysql_tquery(g_SQL, "SELECT * FROM `uranium`", "Load_Uranium");
     mysql_tquery(g_SQL, "SELECT * FROM `tags` ORDER BY `tagId` ASC LIMIT "#MAX_DYNAMIC_TAGS";", "Tags_Load");
     
@@ -3133,7 +3133,7 @@ public OnPlayerEditDynamicObject(playerid, STREAMER_TAG_OBJECT: objectid, respon
             AccountData[playerid][EditingDeerID] = -1;
         }
     }
-    else if (AccountData[playerid][EditingLADANGID] != -1 && Iter_Contains(Ladang, AccountData[playerid][EditingLADANGID]))
+    else if (AccountData[playerid][EditingLADANGID] != -1 && Iter_Contains(farm, AccountData[playerid][EditingLADANGID]))
     {
         if (response == EDIT_RESPONSE_FINAL)
         {
@@ -8256,12 +8256,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1339.3677, 725.6096, 10.8203), GetPlayerDistanceFromPoint(playerid, 1339.3677, 725.6096, 10.8203), //Workshop
         GetLocation(543.9780, -1794.9819, 6.0188), GetPlayerDistanceFromPoint(playerid, 543.9780, -1794.9819, 6.0188), //Merchant
         GetLocation(-2536.2944, -281.2034, 37.4442), GetPlayerDistanceFromPoint(playerid, -2536.2944, -281.2034, 37.4442), //Wedding
-        GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //pasar
+        GetLocation(2698.7671, -2451.8760, 13.6643), GetPlayerDistanceFromPoint(playerid, 2698.7671, -2451.8760, 13.6643), //market
         GetLocation(1052.7136, -937.0538, 42.7113), GetPlayerDistanceFromPoint(playerid, 1052.7136, -937.0538, 42.7113), //Dealer
         GetLocation(370.1793, -2035.8577, 7.6719), GetPlayerDistanceFromPoint(playerid, 370.1793, -2035.8577, 7.6719), //carnaval
-        GetLocation(-65.5184,-1120.9523,1.0781), GetPlayerDistanceFromPoint(playerid, -65.5184,-1120.9523,1.0781), //Gudang 1
-        GetLocation(-135.2708, 1116.9998, 20.1966), GetPlayerDistanceFromPoint(playerid, -135.2708, 1116.9998, 20.1966), //Gudang 2
-        GetLocation(1865.5657, -1792.6924, 13.5469), GetPlayerDistanceFromPoint(playerid, 1865.5657, -1792.6924, 13.5469), //Gudang 3
+        GetLocation(-65.5184,-1120.9523,1.0781), GetPlayerDistanceFromPoint(playerid, -65.5184,-1120.9523,1.0781), //warehouse 1
+        GetLocation(-135.2708, 1116.9998, 20.1966), GetPlayerDistanceFromPoint(playerid, -135.2708, 1116.9998, 20.1966), //warehouse 2
+        GetLocation(1865.5657, -1792.6924, 13.5469), GetPlayerDistanceFromPoint(playerid, 1865.5657, -1792.6924, 13.5469), //warehouse 3
         GetLocation(1386.1796, 292.9582, 19.5469), GetPlayerDistanceFromPoint(playerid, 1386.1796, 292.9582, 19.5469), //TokoOlahraga
         GetLocation(944.1133, -1708.3372, 13.5546), GetPlayerDistanceFromPoint(playerid, 944.1133, -1708.3372, 13.5546), //MOtel
         GetLocation(1838.2612, -1398.4840, 13.5625), GetPlayerDistanceFromPoint(playerid, 1838.2612, -1398.4840, 13.5625), //AsuransiLS

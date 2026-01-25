@@ -697,7 +697,7 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
         AccountData[playerid][pInHouse] = -1;
         AccountData[playerid][pInBiz] = -1;
         AccountData[playerid][pInRusun] = -1;
-        //AccountData[playerid][pInGudang] = -1;
+        //AccountData[playerid][pInwarehouse] = -1;
 
         Streamer_Update(playerid, -1);
 

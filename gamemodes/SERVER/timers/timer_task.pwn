@@ -141,12 +141,12 @@ ptask PlayerDelay[1000](playerid)
 	if(!AccountData[playerid][pSpawned] && !AccountData[playerid][IsLoggedIn])
 		return 0;
 	
-	if(AccountData[playerid][pHasGudangID] > -1)
+	if(AccountData[playerid][pHaswarehouseID] > -1)
 	{
-		if(AccountData[playerid][pGudangRentTime] != 0 && AccountData[playerid][pGudangRentTime] <= gettime())
+		if(AccountData[playerid][pwarehouseRentTime] != 0 && AccountData[playerid][pwarehouseRentTime] <= gettime())
 		{
-			AccountData[playerid][pHasGudangID] = -1;
-			AccountData[playerid][pGudangRentTime] = 0; // The user is expected to input a time, which is not translatable.
+			AccountData[playerid][pHaswarehouseID] = -1;
+			AccountData[playerid][pwarehouseRentTime] = 0; // The user is expected to input a time, which is not translatable.
 			Info(playerid, "Your warehouse rental period of 30 days has expired. NOTE: Your items are still stored safely.");
 		}
 	}

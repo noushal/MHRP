@@ -11,7 +11,7 @@ enum e_pasar
     STREAMER_TAG_AREA:pasarArea,
 }
 new PasarData[MAX_PASAR][e_pasar],
-    Iterator:PASAR<MAX_PASAR>;
+    Iterator:market<MAX_PASAR>;
 
 forward LoadPasar();
 public LoadPasar()
@@ -29,7 +29,7 @@ public LoadPasar()
 			PasarData[id][pasarInt] = cache_get_field_int(i, "interior");
 			PasarData[id][pasarWorld] = cache_get_field_int(i, "world");
             
-            Iter_Add(PASAR, id);
+            Iter_Add(market, id);
             Pasar_Refresh(id);
         }
         printf("[Dynamic Market]: Total loaded Markets %d", rows);
@@ -84,7 +84,7 @@ Pasar_Refresh(id)
 Pasar_Save(id)
 {
     new cQuery[1056];
-    format(cQuery, sizeof(cQuery), "UPDATE pasar SET posx='%f', posy='%f', posz='%f', type='%d', interior='%d', world='%d' WHERE id='%d'",
+    format(cQuery, sizeof(cQuery), "UPDATE market SET posx='%f', posy='%f', posz='%f', type='%d', interior='%d', world='%d' WHERE id='%d'",
     PasarData[id][pasarPos][0],
     PasarData[id][pasarPos][1],
     PasarData[id][pasarPos][2],
@@ -101,7 +101,7 @@ CMD:createmarket(playerid, params[])
     if(CheckAdmin(playerid, 6))
         return PermissionError(playerid);
     
-    new id = Iter_Free(PASAR), query[512];
+    new id = Iter_Free(market), query[512];
     new type;
 
     if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot add more markets!");
@@ -157,10 +157,10 @@ CMD:createmarket(playerid, params[])
     {
         PasarData[id][pasarLabel] = CreateDynamic3DTextLabel(sprintf("Unknown", id), -1, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2] + 0.3, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
     }
-    Iter_Add(PASAR, id);
+    Iter_Add(market, id);
 
     SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has created Dynamic Market ID: %d.", GetAdminName(playerid), id);
-    mysql_format(g_SQL, query, sizeof(query), "INSERT INTO pasar SET id=%d, posx='%f', posy='%f', posz='%f', type='%d', interior=%d, world=%d", id, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2], PasarData[id][pasarType], PasarData[id][pasarInt], PasarData[id][pasarWorld]);
+    mysql_format(g_SQL, query, sizeof(query), "INSERT INTO market SET id=%d, posx='%f', posy='%f', posz='%f', type='%d', interior=%d, world=%d", id, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2], PasarData[id][pasarType], PasarData[id][pasarInt], PasarData[id][pasarWorld]);
 	mysql_tquery(g_SQL, query, "OnPasarCreated", "ii", playerid, id);
 	return 1;
 }
@@ -179,13 +179,13 @@ CMD:removemarket(playerid, params[])
     
     new id;
     if(sscanf(params, "d", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/removemarket [id]");
-    if(!Iter_Contains(PASAR, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Market ID not found");
+    if(!Iter_Contains(market, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Market ID not found");
 
     DestroyDynamic3DTextLabel(PasarData[id][pasarLabel]);
-    Iter_Remove(PASAR, id);
+    Iter_Remove(market, id);
 
     SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Deleted Dynamic Market ID: %d.", GetAdminName(playerid), id);
-    mysql_tquery(g_SQL, sprintf("DELETE FROM pasar WHERE id='%d'", id));
+    mysql_tquery(g_SQL, sprintf("DELETE FROM market WHERE id='%d'", id));
     return 1;
 }
 
@@ -196,7 +196,7 @@ CMD:gotomarket(playerid, params[])
         return PermissionError(playerid);
     
     if(sscanf(params, "d", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotomarket [id]");
-    if(!Iter_Contains(PASAR, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That Market ID does not exist!");
+    if(!Iter_Contains(market, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That Market ID does not exist!");
 
     SetPlayerPos(playerid, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2]);
     SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" Teleported to Dynamic Market ID: %d", GetAdminName(playerid), id);
@@ -213,7 +213,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     if(newkeys & KEY_YES && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
     {
         if(!IsPlayerConnected(playerid)) return false;
-        foreach(new id : PASAR)
+        foreach(new id : market)
         {
             if(IsPlayerInRangeOfPoint(playerid, 2.0, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2]))
             {

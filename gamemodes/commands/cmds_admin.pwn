@@ -936,9 +936,9 @@ CMD:near(playerid, params[])
 			return Warning(playerid, "Dynamic Rental nearest to you, ID %d", i);
 	}
 
-	for(new i = 0; i < MAX_DYNAMIC_GUDANG; i ++)
+	for(new i = 0; i < MAX_DYNAMIC_warehouse; i ++)
 	{
-		if(IsPlayerInRangeOfPoint(playerid, 1.8, GudangData[i][gudangPOS][0], GudangData[i][gudangPOS][1], GudangData[i][gudangPOS][2]))
+		if(IsPlayerInRangeOfPoint(playerid, 1.8, warehouseData[i][warehousePOS][0], warehouseData[i][warehousePOS][1], warehouseData[i][warehousePOS][2]))
 			return Warning(playerid, "Dynamic Warehouse nearest to you, ID %d", i);
 	}
 

@@ -547,7 +547,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 new str[2108], amounts, itemname[64], icsr[225];
                 format(str, sizeof(str), "Item Name\tAmount\tWeight (%.3f/80kg)\n", AccountData[playerid][pRusunCapacity]);
-                mysql_format(g_SQL, icsr, sizeof(icsr), "SELECT * FROM `player_rusunstorage` WHERE `ID`=%d", AccountData[playerid][pID]);
+                mysql_format(g_SQL, icsr, sizeof(icsr), "SELECT * FROM `player_flatstorage` WHERE `ID`=%d", AccountData[playerid][pID]);
                 mysql_query(g_SQL, icsr);
                 if(cache_num_rows() > 0)
                 {
@@ -678,16 +678,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         AddCapacityRusun(playerid, RusunBrankas[playerid][rusunbrankasTemp], quantity);
 
         new invstr[1218];
-        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `player_rusunstorage` WHERE `ID`=%d AND `rsItemName`='%s'", AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp]);
+        mysql_format(g_SQL, shstr, sizeof(shstr), "SELECT * FROM `player_flatstorage` WHERE `ID`=%d AND `rsItemName`='%s'", AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp]);
         mysql_query(g_SQL, shstr);
         if(cache_num_rows() > 0)
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `player_rusunstorage` SET `rsItemQuantity` = `rsItemQuantity` + %d WHERE `ID`=%d AND `rsItemName`='%s'", quantity, AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp]);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "UPDATE `player_flatstorage` SET `rsItemQuantity` = `rsItemQuantity` + %d WHERE `ID`=%d AND `rsItemName`='%s'", quantity, AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp]);
             mysql_tquery(g_SQL, invstr, "OnRusunDeposit", "d", playerid);
         }
         else
         {
-            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `player_rusunstorage` SET `ID`=%d, `rsItemName`='%s', `rsItemModel`=%d, `rsItemQuantity`=%d", AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasModel], quantity);
+            mysql_format(g_SQL, invstr, sizeof(invstr), "INSERT INTO `player_flatstorage` SET `ID`=%d, `rsItemName`='%s', `rsItemModel`=%d, `rsItemQuantity`=%d", AccountData[playerid][pID], RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasModel], quantity);
             mysql_tquery(g_SQL, invstr, "OnRusunDeposit", "d", playerid);
         }
     }
@@ -710,7 +710,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
 
         new tss[1218];
-        mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `player_rusunstorage` WHERE `ID`=%d", AccountData[playerid][pID]);
+        mysql_format(g_SQL, tss, sizeof(tss), "SELECT * FROM `player_flatstorage` WHERE `ID`=%d", AccountData[playerid][pID]);
         mysql_query(g_SQL, tss);
         if(cache_num_rows() > 0)
         {
@@ -772,12 +772,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         RusunBrankas[playerid][rusunbrankasQuant] -= quantity;
         if(RusunBrankas[playerid][rusunbrankasQuant] > 0)
         {
-            mysql_format(g_SQL, tss, sizeof(tss), "UPDATE `player_rusunstorage` SET `rsItemQuantity`=%d WHERE `rsItemID`=%d", RusunBrankas[playerid][rusunbrankasQuant], RusunBrankas[playerid][rusunbrankasID]);
+            mysql_format(g_SQL, tss, sizeof(tss), "UPDATE `player_flatstorage` SET `rsItemQuantity`=%d WHERE `rsItemID`=%d", RusunBrankas[playerid][rusunbrankasQuant], RusunBrankas[playerid][rusunbrankasID]);
             mysql_tquery(g_SQL, tss);
         } 
         else 
         {
-            mysql_format(g_SQL, tss, sizeof(tss), "DELETE FROM `player_rusunstorage` WHERE `rsItemID`=%d", RusunBrankas[playerid][rusunbrankasID]);
+            mysql_format(g_SQL, tss, sizeof(tss), "DELETE FROM `player_flatstorage` WHERE `rsItemID`=%d", RusunBrankas[playerid][rusunbrankasID]);
             mysql_tquery(g_SQL, tss);
         }
         Inventory_Add(playerid, RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasModel], quantity);

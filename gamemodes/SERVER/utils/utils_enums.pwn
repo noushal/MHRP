@@ -7,14 +7,14 @@ enum e_factionbrankas
 };
 new FactionBrankas[MAX_PLAYERS][e_factionbrankas];
 
-enum e_gudangbrankas
+enum e_warehousebrankas
 {
-    gudangBrankasID,
-    gudangBrankasTemp[32],
-    gudangBrankasModel,
-    gudangBrankasQuant
+    warehouseBrankasID,
+    warehouseBrankasTemp[32],
+    warehouseBrankasModel,
+    warehouseBrankasQuant
 };
-new GudangBrankas[MAX_PLAYERS][e_gudangbrankas];
+new warehouseBrankas[MAX_PLAYERS][e_warehousebrankas];
 
 enum e_rusunbrankas
 {
