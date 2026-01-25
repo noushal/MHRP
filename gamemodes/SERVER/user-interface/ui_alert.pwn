@@ -6,7 +6,7 @@ hook OnPlayerConnect(playerid) {
 	ALERTTD[playerid][0] = CreatePlayerTextDraw(playerid, -11.000, -61.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, ALERTTD[playerid][0], 710.000, 610.000);
 	PlayerTextDrawAlignment(playerid, ALERTTD[playerid][0], 1);
-	PlayerTextDrawColor(playerid, ALERTTD[playerid][0], 16423679);
+	PlayerTextDrawColor(playerid, ALERTTD[playerid][0], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ALERTTD[playerid][0], 0);
 	PlayerTextDrawSetOutline(playerid, ALERTTD[playerid][0], 0);
 	PlayerTextDrawBackgroundColor(playerid, ALERTTD[playerid][0], 255);
@@ -26,7 +26,7 @@ hook OnPlayerConnect(playerid) {
 	ALERTTD[playerid][2] = CreatePlayerTextDraw(playerid, 212.000, 151.000, "LD_BUM:blkdot");
 	PlayerTextDrawTextSize(playerid, ALERTTD[playerid][2], 216.000, 131.000);
 	PlayerTextDrawAlignment(playerid, ALERTTD[playerid][2], 1);
-	PlayerTextDrawColor(playerid, ALERTTD[playerid][2], 16423679);
+	PlayerTextDrawColor(playerid, ALERTTD[playerid][2], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ALERTTD[playerid][2], 0);
 	PlayerTextDrawSetOutline(playerid, ALERTTD[playerid][2], 0);
 	PlayerTextDrawBackgroundColor(playerid, ALERTTD[playerid][2], 255);

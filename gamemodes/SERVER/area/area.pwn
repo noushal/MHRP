@@ -19,7 +19,7 @@ enum e_area
 
 	//job LaborDepartment
 	STREAMER_TAG_AREA:JobKayu,
-	STREAMER_TAG_AREA:JobPenambang[3],
+	STREAMER_TAG_AREA:JobMiner[3],
 	STREAMER_TAG_AREA:JobBus,
 	STREAMER_TAG_AREA:JobAyam[2],
 	STREAMER_TAG_AREA:JobPenjahit,
@@ -33,7 +33,7 @@ new AreaData[e_area];
 enum E_HUNTING
 {
 	STREAMER_TAG_AREA:Hunting,
-	STREAMER_TAG_AREA:Penjahit,
+	STREAMER_TAG_AREA:Tailor,
 	STREAMER_TAG_3D_TEXT_LABEL:HuntingStore
 };
 new HuntingArea[E_HUNTING];
@@ -64,7 +64,7 @@ stock LoadHuntingZone()
 {
 	HuntingArea[Hunting] = CreateDynamicRectangle(-690, -2482.4002075195312, -352, -2141.4002075195312);
 	HuntingArea[HuntingStore] = CreateDynamic3DTextLabel(""GREEN"[Y] "WHITE"Sell Hunting Results", -1, -1692.5179, -88.5486, 3.5670+0.3, 5.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
-	HuntingArea[Penjahit] = CreateDynamicRectangle(1734.80029296875, -1811.2001953125, 1813.80029296875, -1738.2001953125);
+	HuntingArea[Tailor] = CreateDynamicRectangle(1734.80029296875, -1811.2001953125, 1813.80029296875, -1738.2001953125);
 }
 
 stock LoadGangZone()
@@ -80,9 +80,9 @@ stock LoadArea()
 	AreaData[areaHospital] = CreateDynamicRectangle(1985.7877807617188, -1456.550048828125, 2100.7877807617188, -1349.550048828125);
 	AreaData[areaBandara] = CreateDynamicRectangle(1555.9999389648438, -2390.4999084472656, 1826.9999389648438, -2183.4999084472656);
 	AreaData[JobKayu] = CreateDynamicRectangle( -501.4124755859375, -121.074951171875, -415.4124755859375, -27.074951171875);
-	AreaData[JobPenambang][0] = CreateDynamicRectangle(615.75, 806.324951171875, 702.75, 867.324951171875);	
-	AreaData[JobPenambang][1] = CreateDynamicRectangle(2138.7877807617188, -2285.83740234375, 2244.7877807617188, -2201.83740234375);
-	AreaData[JobPenambang][2] = CreateDynamicRectangle( -441.5250244140625, 1137.4874267578125, -356.5250244140625, 1209.4874267578125);
+	AreaData[JobMiner][0] = CreateDynamicRectangle(615.75, 806.324951171875, 702.75, 867.324951171875);	
+	AreaData[JobMiner][1] = CreateDynamicRectangle(2138.7877807617188, -2285.83740234375, 2244.7877807617188, -2201.83740234375);
+	AreaData[JobMiner][2] = CreateDynamicRectangle( -441.5250244140625, 1137.4874267578125, -356.5250244140625, 1209.4874267578125);
 	AreaData[JobBus] = CreateDynamicRectangle(15.112548828125, -282.112548828125, 172.112548828125, -214.112548828125);
 	AreaData[JobAyam][0] = CreateDynamicRectangle(1516.275146484375, -11.949951171875, 1594.275146484375, 59.050048828125);
 	AreaData[JobAyam][1] = CreateDynamicRectangle(1887.275146484375, 122.050048828125, 1961.275146484375, 184.050048828125);
@@ -110,7 +110,7 @@ stock LoadWarungArea()
 stock IsSafeZone(STREAMER_TAG_AREA:areaid)
 {
 	if(areaid == AreaData[areaBandara] || areaid == AreaData[areaKanpol] || areaid == AreaData[areaHospital] || areaid == AreaData[areaWalkot] || areaid == AreaData[areabengkel] 
-		|| areaid == AreaData[JobKargo] || areaid == AreaData[JobPenambang][0] || areaid == AreaData[JobPenambang][1] || areaid == AreaData[JobPenambang][2] || areaid == AreaData[JobBus]
+		|| areaid == AreaData[JobKargo] || areaid == AreaData[JobMiner][0] || areaid == AreaData[JobMiner][1] || areaid == AreaData[JobMiner][2] || areaid == AreaData[JobBus]
 		|| areaid == AreaData[JobAyam][0] || areaid == AreaData[JobAyam][1] || areaid == AreaData[JobPenjahit] || areaid == AreaData[JobTukangSusu] || areaid == AreaData[JobPetani] 
 		|| areaid == AreaData[JobKargo] || areaid == AreaData[JobRecycle][0] || areaid == AreaData[JobRecycle][1])
 		return 1;

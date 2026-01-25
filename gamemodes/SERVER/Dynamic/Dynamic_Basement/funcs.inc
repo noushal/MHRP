@@ -23,10 +23,10 @@ public Underground_Load()
             UndergroundData[i][underEnter][1] = cache_get_field_float(i, "enterY");
             UndergroundData[i][underEnter][2] = cache_get_field_float(i, "enterZ");
             
-            UndergroundData[i][underExitSpawn][0] = cache_get_field_float(i, "enterX");
-            UndergroundData[i][underExitSpawn][1] = cache_get_field_float(i, "enterY");
-            UndergroundData[i][underExitSpawn][2] = cache_get_field_float(i, "enterZ");
-            UndergroundData[i][underExitSpawn][3] = cache_get_field_float(i, "enterRZ");
+            UndergroundData[i][underExitSpawn][0] = cache_get_field_float(i, "exitX");
+            UndergroundData[i][underExitSpawn][1] = cache_get_field_float(i, "exitY");
+            UndergroundData[i][underExitSpawn][2] = cache_get_field_float(i, "exitZ");
+            UndergroundData[i][underExitSpawn][3] = cache_get_field_float(i, "exitRZ");
 
             Underground_Sync(i);
         }
@@ -47,12 +47,19 @@ Underground_Create(playerid)
 {
     static
         index;
-    
+
     if((index = Iter_Free(Underground)) != cellmin)
     {
         Iter_Add(Underground, index);
 
         GetPlayerPos(playerid, UndergroundData[index][underEnter][0], UndergroundData[index][underEnter][1], UndergroundData[index][underEnter][2]);
+
+        // Set default exit spawn to same position as entry (can be changed later with /basement Exit)
+        UndergroundData[index][underExitSpawn][0] = UndergroundData[index][underEnter][0];
+        UndergroundData[index][underExitSpawn][1] = UndergroundData[index][underEnter][1];
+        UndergroundData[index][underExitSpawn][2] = UndergroundData[index][underEnter][2];
+        GetPlayerFacingAngle(playerid, UndergroundData[index][underExitSpawn][3]);
+
         mysql_tquery(g_SQL, "INSERT INTO `underground` (`enterX`) VALUES ('0');", "UndergroundCreated", "d", index);
         return index;
     }

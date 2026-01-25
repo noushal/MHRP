@@ -16,11 +16,11 @@ Dialog:DISNAKER_MENU(playerid, response, listitem, inputtext[])
         {
             case 0: // Get Job
             {
-                /*new string[666], countpenambang, countpenebang, countbus, countayam, countpenjahit, countminyak, countnelayan, countpemerah, countpetani, countkargo, countrecycler,countmixers;
+                /*new string[666], countMiner, countpenebang, countbus, countayam, countpenjahit, countminyak, countnelayan, countpemerah, countpetani, countkargo, countrecycler,countmixers;
                 foreach(new i : Player) 
                 {
                     if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_MINER) {
-                        countpenambang++;
+                        countMiner++;
                     }
                     if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_LUMBERJACK) {
                         countpenebang++;
@@ -57,19 +57,19 @@ Dialog:DISNAKER_MENU(playerid, response, listitem, inputtext[])
                     }
                 }
                 format(string, sizeof(string), "Job\tPeWork\
-                \nPenambang\t"YELLOW"%d Orang\
+                \nMiner\t"YELLOW"%d Orang\
                 \n"GRAY"Tukang Kayu\t"YELLOW"%d Orang\
                 \nSupir Bus\t"YELLOW"%d Orang\
-                \n"GRAY"Tukang Ayam\t"YELLOW"%d Orang\
+                \n"GRAY"Chicken seller\t"YELLOW"%d Orang\
                 \nTukang Jahit\t"YELLOW"%d Orang\
-                \n"GRAY"Tukang Minyak\t"YELLOW"%d Orang\
+                \n"GRAY"Tukang Oil\t"YELLOW"%d Orang\
                 \nNelayan\t"YELLOW"%d Orang\
                 \n"GRAY"Pemerah Susu\t"YELLOW"%d Orang\
                 \nPetani\t"YELLOW"%d Orang\
-                \n"GRAY"Kargo\t"YELLOW"%d Orang\
+                \n"GRAY"Cargo\t"YELLOW"%d Orang\
                 \nRecycler/Pendaur Ulang\t"YELLOW"%d Orang\
                 \nDriver Mixer\t"YELLOW"%d Orang",
-                countpenambang, 
+                countMiner, 
                 countpenebang, 
                 countbus, 
                 countayam, 
@@ -138,10 +138,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 		if(IsPlayerInRangeOfPoint(playerid, 2.0, 1376.6630, 1576.5830, 17.0003))
 		{	
-			new string[666], countpenambang, countpenebang, countbus, countayam, countpenjahit, countminyak, countnelayan, countpemerah, countpetani, countkargo, countrecycler;
+			new string[666], countMiner, countpenebang, countbus, countayam, countpenjahit, countminyak, countnelayan, countpemerah, countpetani, countkargo, countrecycler;
             foreach(new i : Player) {
                 if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_MINER) {
-                    countpenambang++;
+                    countMiner++;
                 }
                 if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_LUMBERJACK) {
                     countpenebang++;
@@ -175,18 +175,18 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
             }
             format(string, sizeof(string), "Job\tPeWork\
-            \nPenambang\t"YELLOW"%d Orang\
+            \nMiner\t"YELLOW"%d Orang\
             \n"GRAY"Tukang Kayu\t"YELLOW"%d Orang\
             \nSupir Bus\t"YELLOW"%d Orang\
-            \n"GRAY"Tukang Ayam\t"YELLOW"%d Orang\
+            \n"GRAY"Chicken seller\t"YELLOW"%d Orang\
             \nTukang Jahit\t"YELLOW"%d Orang\
-            \n"GRAY"Tukang Minyak\t"YELLOW"%d Orang\
+            \n"GRAY"Tukang Oil\t"YELLOW"%d Orang\
             \nNelayan\t"YELLOW"%d Orang\
             \n"GRAY"Pemerah Susu\t"YELLOW"%d Orang\
             \nPetani\t"YELLOW"%d Orang\
-            \n"GRAY"Kargo\t"YELLOW"%d Orang\
+            \n"GRAY"Cargo\t"YELLOW"%d Orang\
             \nRecycler/Pendaur Ulang\t"YELLOW"%d Orang", 
-            countpenambang, 
+            countMiner, 
             countpenebang, 
             countbus, 
             countayam, 
@@ -215,7 +215,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_MINER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Penambang!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Miner!");
                     MinerJobStuffs(playerid);
                 }
                 case 1:// // This is a comment, not user-facing text.
@@ -237,7 +237,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_BUTCHER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Ayam!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Chicken seller!");
                     LoadVarsButcher(playerid);
                 }
                 case 4:// // This is a comment, not user-facing text.
@@ -251,14 +251,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_OILMAN;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Minyak!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Tukang Oil!");
                     LoadVarsOilman(playerid);
                 }
                 case 6:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_FISHERMAN;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Nelayan!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Fisherman!");
                     LoadVarsFisherman(playerid);
                 }
                 case 7:// // This is a comment, not user-facing text.
@@ -272,14 +272,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_FARMER;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Petani!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Farmer!");
                     LoadVarsFarmer(playerid);
                 }
                 case 9:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_KARGO;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan Kargo!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan Cargo!");
                     LoadVarsKargo(playerid);
                 }
                 case 10:// // This is a comment, not user-facing text.
@@ -293,13 +293,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_DRIVER_MIXERS;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Driver Mixer!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil mengambil peWorkan to seorang Concrete Mixer Driver!");
                 }
                 case 12:// // This is a comment, not user-facing text.
                 {
                     UnloadVarsPlayerJob(playerid);
                     AccountData[playerid][pJob] = JOB_NONE;
-                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil to seorang Pengangguran!");
+                    ShowTDN(playerid, NOTIFICATION_SUKSES, "Anda berhasil to seorang Unemployed!");
                 }
                 case 13:// // This is a comment, not user-facing text.
                 {

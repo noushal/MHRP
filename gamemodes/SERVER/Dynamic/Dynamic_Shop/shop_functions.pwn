@@ -1020,7 +1020,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][23] = CreatePlayerTextDraw(playerid, 358.000, 117.000, "_");
 	PlayerTextDrawTextSize(playerid, WarungBiasaTD[playerid][23], 18.000, 28.000);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][23], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][23], 16423468);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][23], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][23], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][23], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][23], 0);
@@ -1046,7 +1046,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][25] = CreatePlayerTextDraw(playerid, 365.000, 129.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, WarungBiasaTD[playerid][25], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][25], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][25], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][25], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][25], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][25], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][25], 255);
@@ -1056,7 +1056,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][26] = CreatePlayerTextDraw(playerid, 364.000, 133.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, WarungBiasaTD[playerid][26], 6.000, 4.000);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][26], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][26], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][26], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][26], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][26], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][26], 255);
@@ -1066,7 +1066,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][27] = CreatePlayerTextDraw(playerid, 374.000, 129.000, "Player");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][27], 0.140, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][27], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][27], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][27], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][27], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][27], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][27], 150);
@@ -1196,7 +1196,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][40] = CreatePlayerTextDraw(playerid, 389.000, 149.000, "$250");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][40], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][40], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][40], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][40], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][40], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][40], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][40], 150);
@@ -1206,7 +1206,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][41] = CreatePlayerTextDraw(playerid, 425.000, 149.000, "$200");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][41], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][41], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][41], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][41], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][41], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][41], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][41], 150);
@@ -1216,7 +1216,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][42] = CreatePlayerTextDraw(playerid, 460.000, 149.000, "$150");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][42], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][42], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][42], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][42], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][42], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][42], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][42], 150);
@@ -1226,7 +1226,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][43] = CreatePlayerTextDraw(playerid, 496.000, 149.000, "$150");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][43], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][43], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][43], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][43], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][43], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][43], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][43], 150);
@@ -1236,7 +1236,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][44] = CreatePlayerTextDraw(playerid, 389.000, 192.000, "$1000");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][44], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][44], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][44], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][44], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][44], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][44], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][44], 150);
@@ -1246,7 +1246,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][45] = CreatePlayerTextDraw(playerid, 425.000, 192.000, "$80");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][45], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][45], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][45], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][45], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][45], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][45], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][45], 150);
@@ -1256,7 +1256,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][46] = CreatePlayerTextDraw(playerid, 461.000, 192.000, "$18");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][46], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][46], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][46], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][46], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][46], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][46], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][46], 150);
@@ -1266,7 +1266,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][47] = CreatePlayerTextDraw(playerid, 497.000, 192.000, "$650");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][47], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][47], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][47], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][47], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][47], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][47], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][47], 150);
@@ -1276,7 +1276,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][48] = CreatePlayerTextDraw(playerid, 388.000, 237.000, "$500");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][48], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][48], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][48], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][48], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][48], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][48], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][48], 150);
@@ -1286,7 +1286,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][49] = CreatePlayerTextDraw(playerid, 424.000, 236.000, "$1000");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][49], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][49], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][49], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][49], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][49], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][49], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][49], 150);
@@ -1296,7 +1296,7 @@ CreateTokoMartTextdraw(playerid)
 	WarungBiasaTD[playerid][50] = CreatePlayerTextDraw(playerid, 461.000, 236.000, "$150");
 	PlayerTextDrawLetterSize(playerid, WarungBiasaTD[playerid][50], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, WarungBiasaTD[playerid][50], 1);
-	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][50], 16423679);
+	PlayerTextDrawColor(playerid, WarungBiasaTD[playerid][50], 2214625791);
 	PlayerTextDrawSetShadow(playerid, WarungBiasaTD[playerid][50], 0);
 	PlayerTextDrawSetOutline(playerid, WarungBiasaTD[playerid][50], 0);
 	PlayerTextDrawBackgroundColor(playerid, WarungBiasaTD[playerid][50], 150);
@@ -1415,7 +1415,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][9] = CreatePlayerTextDraw(playerid, 358.000, 117.000, "_");
 	PlayerTextDrawTextSize(playerid, ElektronikTD[playerid][9], 18.000, 28.000);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][9], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][9], 16423468);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][9], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][9], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][9], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][9], 0);
@@ -1441,7 +1441,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][11] = CreatePlayerTextDraw(playerid, 365.000, 129.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, ElektronikTD[playerid][11], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][11], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][11], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][11], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][11], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][11], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][11], 255);
@@ -1451,7 +1451,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][12] = CreatePlayerTextDraw(playerid, 364.000, 133.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, ElektronikTD[playerid][12], 6.000, 4.000);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][12], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][12], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][12], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][12], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][12], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][12], 255);
@@ -1461,7 +1461,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][13] = CreatePlayerTextDraw(playerid, 374.000, 129.000, "Player");
 	PlayerTextDrawLetterSize(playerid, ElektronikTD[playerid][13], 0.140, 0.699);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][13], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][13], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][13], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][13], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][13], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][13], 150);
@@ -1521,7 +1521,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][19] = CreatePlayerTextDraw(playerid, 389.000, 149.000, "$1800");
 	PlayerTextDrawLetterSize(playerid, ElektronikTD[playerid][19], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][19], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][19], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][19], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][19], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][19], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][19], 150);
@@ -1531,7 +1531,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][20] = CreatePlayerTextDraw(playerid, 425.000, 149.000, "$500");
 	PlayerTextDrawLetterSize(playerid, ElektronikTD[playerid][20], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][20], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][20], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][20], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][20], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][20], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][20], 150);
@@ -1541,7 +1541,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][21] = CreatePlayerTextDraw(playerid, 460.000, 149.000, "$950");
 	PlayerTextDrawLetterSize(playerid, ElektronikTD[playerid][21], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][21], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][21], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][21], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][21], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][21], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][21], 150);
@@ -1551,7 +1551,7 @@ CreateElektronikTextdraw(playerid)
 	ElektronikTD[playerid][22] = CreatePlayerTextDraw(playerid, 497.000, 149.000, "$300");
 	PlayerTextDrawLetterSize(playerid, ElektronikTD[playerid][22], 0.090, 0.699);
 	PlayerTextDrawAlignment(playerid, ElektronikTD[playerid][22], 1);
-	PlayerTextDrawColor(playerid, ElektronikTD[playerid][22], 16423679);
+	PlayerTextDrawColor(playerid, ElektronikTD[playerid][22], 2214625791);
 	PlayerTextDrawSetShadow(playerid, ElektronikTD[playerid][22], 0);
 	PlayerTextDrawSetOutline(playerid, ElektronikTD[playerid][22], 0);
 	PlayerTextDrawBackgroundColor(playerid, ElektronikTD[playerid][22], 150);

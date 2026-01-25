@@ -2099,7 +2099,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Rents",
 				"Command\tDescription\n\
-				/addrent\tAdd Dynamic Rents\n\
+				/addrental\tAdd Dynamic Rents\n\
 				"GRAY"/editrent [id] [location]\t"GRAY"Change the position of Dynamic Rents\n\
 				/editrent [id] [delete]\tDelete Dynamic Rents\n\
 				"GRAY"/editrent [id] [spawnpos]\t"GRAY"Set the spawn position for Rent vehicles", "Close", "");
@@ -2156,7 +2156,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic ATM",
 				"Command\tDescription\n\
-				/createatm\tCreate a Dynamic ATM\n\
+				/addatm\tCreate a Dynamic ATM\n\
 				"GRAY"/editatm [id]\t"GRAY"Edit the position of a Dynamic ATM\n\
 				/gotoatm [id]\tTeleport to a Dynamic ATM\n\
 				"GRAY"/removeatm [id]\t"GRAY"Remove a Dynamic ATM", "Close", "");
@@ -2174,10 +2174,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Robbery",
 				"Command\tDescription\n\
-				/createrobber\tCreate a Dynamic Store Robbery\n\
+				/addrobbery\tCreate a Dynamic Store Robbery\n\
 				"GRAY"/editrobbery [id]\t"GRAY"Edit the position of a Dynamic Store Robbery\n\
 				/gotorobbery [id]\tTeleport to a Dynamic Store Robbery\n\
-				"GRAY"/removerobbery [id]\t"GRAY"Remove a Dynamic Store Robbery", "Close", "");
+				"GRAY"/editrobbery [id] [delete]\t"GRAY"Remove a Dynamic Store Robbery", "Close", "");
 			}
 			case 9: //Shop
 			{

@@ -1661,7 +1661,7 @@ LoadMap()
     tmpobjid = CreateDynamicObject(19569, 314.503692, 1148.841064, 8.395936, 0.000000, 0.000007, 0.000000, -1, -1, -1, 300.00, 300.00);
     tmpobjid = CreateDynamicObject(19569, 314.503692, 1149.181396, 8.395936, 0.000000, 0.000007, 0.000000, -1, -1, -1, 300.00, 300.00);
     tmpobjid = CreateDynamicObject(19569, 314.693756, 1149.041259, 8.395936, 0.000000, 0.000007, 0.000000, -1, -1, -1, 300.00, 300.00);
-	// Toll Arah Penambang2
+	// Toll Arah Miner2
 	tmpobjid = CreateDynamicObject(973, -179.985122, 322.092254, 11.768125, 0.000000, 0.000000, -104.700065, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "cof_wood2", 0x00000000);
 	tmpobjid = CreateDynamicObject(973, -177.607437, 331.155334, 11.768125, 0.000000, 0.000000, -104.700065, 0, 0, -1, 300.0, 300.00);
@@ -1678,7 +1678,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(1238, -171.616088, 353.757720, 11.368130, 0.000000, 0.000000, -14.700000, 0, 0, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(967, -177.635147, 357.066619, 11.268128, 0.000000, 0.000000, 255.599975, 0, 0, -1, 300.0, 300.00);
 
-	// Toll Arah Penambang
+	// Toll Arah Miner
 	tmpobjid = CreateDynamicObject(18762, 532.308654, 455.756011, 15.629688, 0.000000, 0.000000, 36.099987, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(18762, 504.969390, 494.842742, 15.629688, 0.000000, 0.000000, 36.099987, 0, 0, -1, 300.0, 300.00);
@@ -32278,7 +32278,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(3524, 1387.471923, 1556.480957, 9.898437, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(3524, 1387.471923, 1559.850952, 9.898437, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	
-	// Petani New
+	// Farmer New
 	tmpobjid = CreateDynamicObject(1491, -1098.629394, -1624.805908, 73.857215, 0.000000, 0.000007, 0.000000, object_world, object_int, -1, 200.00, 200.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18368, "cs_mountaintop", "des_woodrails", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18368, "cs_mountaintop", "des_woodrails", 0x00000000);
@@ -38093,7 +38093,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(939, -1982.561401, -2421.599121, 32.035083, 0.000000, 0.000000, 47.099960, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(939, -1974.687866, -2428.933593, 32.035083, 0.000000, 0.000000, 47.099960, object_world, object_int, -1, 300.00, 300.00);
 
-    //PENJAHIT
+    //Tailor
 	tmpobjid = CreateDynamicObject(19464, 1776.126953, -1574.586059, 21.171508, 0.000029, 0.000044, 89.999877, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 3601, "hillhousex4_5", "inwindow1", 0x00000000);
     tmpobjid = CreateDynamicObject(19354, 1771.768676, -1574.789794, 24.841484, -0.000029, 180.099990, -89.999740, object_world, object_int, -1, 500.00, 500.00);
@@ -57671,7 +57671,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(353, -3885.010742, -2345.601562, 13.968767, 90.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(353, -3885.010742, -2346.542480, 13.968767, 90.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 
-    //minyak olah mixxing
+    //Oil olah mixxing
     tmpobjid = CreateDynamicObject(18981, 645.578247, 1250.758422, 10.572313, 180.000000, 90.000000, -60.300029, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14714, "vghss1int2", "HS1_2Floor1", 0x00000000);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -97215,7 +97215,7 @@ LoadRemoveBuilding(playerid)
     //tol flint
     RemoveBuildingForPlayer(playerid, 17002, 52.890, -1532.030, 7.742, 0.250);
 
-	//penjahit
+	//Tailor
     RemoveBuildingForPlayer(playerid, 3998, 1734.300, -1560.709, 18.882, 0.250);
     RemoveBuildingForPlayer(playerid, 4081, 1734.300, -1560.709, 18.882, 0.250);
     RemoveBuildingForPlayer(playerid, 3999, 1785.976, -1564.859, 25.250, 0.250);

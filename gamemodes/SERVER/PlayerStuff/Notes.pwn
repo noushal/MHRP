@@ -1103,7 +1103,7 @@ hook OnPlayerConnect(playerid) {
     notesbook[playerid][Note::p_td][45] = CreatePlayerTextDraw(playerid, 446.000, 267.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, notesbook[playerid][Note::p_td][45], 6.000, 24.000);
     PlayerTextDrawAlignment(playerid, notesbook[playerid][Note::p_td][45], 1);
-    PlayerTextDrawColor(playerid, notesbook[playerid][Note::p_td][45], 16423679);
+    PlayerTextDrawColor(playerid, notesbook[playerid][Note::p_td][45], 2214625791);
     PlayerTextDrawSetShadow(playerid, notesbook[playerid][Note::p_td][45], 0);
     PlayerTextDrawSetOutline(playerid, notesbook[playerid][Note::p_td][45], 0);
     PlayerTextDrawBackgroundColor(playerid, notesbook[playerid][Note::p_td][45], 255);
@@ -1113,7 +1113,7 @@ hook OnPlayerConnect(playerid) {
     notesbook[playerid][Note::p_td][46] = CreatePlayerTextDraw(playerid, 446.000, 294.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, notesbook[playerid][Note::p_td][46], 6.000, 24.000);
     PlayerTextDrawAlignment(playerid, notesbook[playerid][Note::p_td][46], 1);
-    PlayerTextDrawColor(playerid, notesbook[playerid][Note::p_td][46], 2147418367);
+    PlayerTextDrawColor(playerid, notesbook[playerid][Note::p_td][46], 2214625791);
     PlayerTextDrawSetShadow(playerid, notesbook[playerid][Note::p_td][46], 0);
     PlayerTextDrawSetOutline(playerid, notesbook[playerid][Note::p_td][46], 0);
     PlayerTextDrawBackgroundColor(playerid, notesbook[playerid][Note::p_td][46], 255);

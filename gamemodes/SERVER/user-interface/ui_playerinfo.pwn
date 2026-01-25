@@ -37,7 +37,7 @@ stock CreateTdInfo()
 	PLAYERINFOTD[0] = TextDrawCreate(523.000, 82.000, "LD_DUAL:white");
 	TextDrawTextSize(PLAYERINFOTD[0], 49.000, 17.000);
 	TextDrawAlignment(PLAYERINFOTD[0], 1);
-	TextDrawColor(PLAYERINFOTD[0], 16423468);
+	TextDrawColor(PLAYERINFOTD[0], 2214625791);
 	TextDrawSetShadow(PLAYERINFOTD[0], 0);
 	TextDrawSetOutline(PLAYERINFOTD[0], 0);
 	TextDrawBackgroundColor(PLAYERINFOTD[0], 255);
@@ -47,7 +47,7 @@ stock CreateTdInfo()
 	PLAYERINFOTD[1] = TextDrawCreate(576.000, 82.000, "LD_DUAL:white");
 	TextDrawTextSize(PLAYERINFOTD[1], 62.000, 17.000);
 	TextDrawAlignment(PLAYERINFOTD[1], 1);
-	TextDrawColor(PLAYERINFOTD[1], 16423468);
+	TextDrawColor(PLAYERINFOTD[1], 2214625791);
 	TextDrawSetShadow(PLAYERINFOTD[1], 0);
 	TextDrawSetOutline(PLAYERINFOTD[1], 0);
 	TextDrawBackgroundColor(PLAYERINFOTD[1], 255);
@@ -57,7 +57,7 @@ stock CreateTdInfo()
 	PLAYERINFOTD[2] = TextDrawCreate(536.000, 101.000, "LD_DUAL:white");
 	TextDrawTextSize(PLAYERINFOTD[2], 32.000, 17.000);
 	TextDrawAlignment(PLAYERINFOTD[2], 1);
-	TextDrawColor(PLAYERINFOTD[2], 16423468);
+	TextDrawColor(PLAYERINFOTD[2], 2214625791);
 	TextDrawSetShadow(PLAYERINFOTD[2], 0);
 	TextDrawSetOutline(PLAYERINFOTD[2], 0);
 	TextDrawBackgroundColor(PLAYERINFOTD[2], 255);
@@ -67,7 +67,7 @@ stock CreateTdInfo()
 	PLAYERINFOTD[3] = TextDrawCreate(572.000, 101.000, "LD_DUAL:white");
 	TextDrawTextSize(PLAYERINFOTD[3], 61.000, 17.000);
 	TextDrawAlignment(PLAYERINFOTD[3], 1);
-	TextDrawColor(PLAYERINFOTD[3], 16423468);
+	TextDrawColor(PLAYERINFOTD[3], 2214625791);
 	TextDrawSetShadow(PLAYERINFOTD[3], 0);
 	TextDrawSetOutline(PLAYERINFOTD[3], 0);
 	TextDrawBackgroundColor(PLAYERINFOTD[3], 255);
@@ -147,7 +147,7 @@ stock CreateTdInfo()
 	PLAYERINFOTD[11] = TextDrawCreate(575.000, 106.000, "LD_DUAL:white");
 	TextDrawTextSize(PLAYERINFOTD[11], 16.000, 1.000);
 	TextDrawAlignment(PLAYERINFOTD[11], 1);
-	TextDrawColor(PLAYERINFOTD[11], 16423468);
+	TextDrawColor(PLAYERINFOTD[11], 2214625791);
 	TextDrawSetShadow(PLAYERINFOTD[11], 0);
 	TextDrawSetOutline(PLAYERINFOTD[11], 0);
 	TextDrawBackgroundColor(PLAYERINFOTD[11], 255);

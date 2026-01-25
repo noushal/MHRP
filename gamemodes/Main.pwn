@@ -1259,7 +1259,7 @@ enum
     DIALOG_BUY_AIRMINERAL,
     DIALOG_BUY_UMPAN,
 
-    /* Petani Dialog */
+    /* Farmer Dialog */
     DIALOG_BUY_SEEDS,
     DIALOG_BIBIT_PADI,
     DIALOG_BIBIT_TEBU,
@@ -1646,6 +1646,11 @@ new Strcmd[1028];
 #include "SERVER/Dynamic/Dynamic_Farm/cannabis_processing.pwn"
 #include "SERVER/Dynamic/Dynamic_Object/object_funcs.pwn"
 #include "SERVER/Dynamic/Dynamic_Workshop/Workshop.pwn"
+
+#include "SERVER/Dynamic/Dynamic_Basement/core.inc"
+#include "SERVER/Dynamic/Dynamic_Basement/funcs.inc"
+#include "SERVER/Dynamic/Dynamic_Basement/action.inc"
+#include "SERVER/Dynamic/Dynamic_Basement/cmd.inc"
 
 
 #include "SERVER/Dynamic/Dynamic_PublicGarage/Header.pwn"
@@ -7619,7 +7624,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_MINER;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a miner!");
        	MinerJobStuffs(playerid);
-       	NotifJobs(playerid,"Penambang");
+       	NotifJobs(playerid,"Miner");
 	}
 	if(playertextid == JoinJobTD[playerid][9])
 	{
@@ -7627,7 +7632,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_BUTCHER;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Chicken Butcher!");
        	LoadVarsButcher(playerid);
-       	NotifJobs(playerid,"Tukang Ayam");
+       	NotifJobs(playerid,"Chicken seller");
 	}
 	if(playertextid == JoinJobTD[playerid][10])
 	{
@@ -7643,7 +7648,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_MILKER;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Milk Milker!");
        	LoadVarsMilker(playerid);
-       	NotifJobs(playerid,"Pemeras Susu");
+       	NotifJobs(playerid,"Milk extractor");
 	}
 	if(playertextid == JoinJobTD[playerid][12])
 	{
@@ -7651,7 +7656,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_OILMAN;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as an Oil Worker!");
        	LoadVarsOilman(playerid);
-       	NotifJobs(playerid,"Minyak");
+       	NotifJobs(playerid,"Oil");
 	}
 	if(playertextid == JoinJobTD[playerid][13])
 	{
@@ -7659,7 +7664,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_TAILOR;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Tailor!");
        	LoadVarsTailor(playerid);
-       	NotifJobs(playerid,"Penjahit");
+       	NotifJobs(playerid,"Tailor");
 	}
 	if(playertextid == JoinJobTD[playerid][14])
 	{
@@ -7667,7 +7672,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_FARMER;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Farmer!");
        	LoadVarsFarmer(playerid);
-       	NotifJobs(playerid,"Petani");
+       	NotifJobs(playerid,"Farmer");
 	}
 	if(playertextid == JoinJobTD[playerid][15])
 	{
@@ -7675,7 +7680,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_LUMBERJACK;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Carpenter!");
        	LoadVarsLumber(playerid);
-       	NotifJobs(playerid,"Tukang Wood");
+       	NotifJobs(playerid,"Lumberjack");
 	}
 	if(playertextid == JoinJobTD[playerid][16])
 	{
@@ -7690,7 +7695,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_NONE;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully become unemployed!");
-      	NotifJobs(playerid,"Pengangguran");
+      	NotifJobs(playerid,"Unemployed");
 	}
 	if(playertextid == JoinJobTD[playerid][53])
 	{
@@ -7698,7 +7703,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_FISHERMAN;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Fisherman!");
        	LoadVarsFisherman(playerid);
-       	NotifJobs(playerid,"Nelayan");
+       	NotifJobs(playerid,"Fisherman");
 	}
 	if(playertextid == JoinJobTD[playerid][54])
 	{
@@ -7706,14 +7711,14 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_KARGO;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the Cargo job!");
        	LoadVarsKargo(playerid);
-       	NotifJobs(playerid,"Kargo");
+       	NotifJobs(playerid,"Cargo");
 	}
 	if(playertextid == JoinJobTD[playerid][61])
 	{
 	    UnloadVarsPlayerJob(playerid);
      	AccountData[playerid][pJob] = JOB_DRIVER_MIXERS;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Mixer Driver!");
-      	NotifJobs(playerid,"Driver Mixer");
+      	NotifJobs(playerid,"Concrete Mixer Driver");
 	}
 	if(playertextid == JoinJobTD[playerid][65])
 	{

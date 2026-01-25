@@ -77,7 +77,7 @@ stock CreateBox(const playerid, index, i, const Float:new_x)
     TextDrawBox[playerid][++i] = CreatePlayerTextDraw(playerid, 12.000, 239.000+posisibaru, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, TextDrawBox[playerid][i], 38.000, 1.000);
     PlayerTextDrawAlignment(playerid, TextDrawBox[playerid][i], 1);
-    PlayerTextDrawColor(playerid, TextDrawBox[playerid][i], 16423679);
+    PlayerTextDrawColor(playerid, TextDrawBox[playerid][i], 2214625791);
     PlayerTextDrawSetShadow(playerid, TextDrawBox[playerid][i], 0);
     PlayerTextDrawSetOutline(playerid, TextDrawBox[playerid][i], 0);
     PlayerTextDrawBackgroundColor(playerid, TextDrawBox[playerid][i], 255);

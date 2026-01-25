@@ -150,7 +150,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [13:33:24] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [13:33:24] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [13:33:24] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[13:33:24] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
+[13:33:24] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
 [13:33:24] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [13:33:24] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [13:33:24] [koran]: 1 Loaded.
@@ -347,7 +347,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [09:13:40] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [09:13:40] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [09:13:40] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[09:13:40] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
+[09:13:40] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
 [09:13:40] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [09:13:40] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [09:13:40] [koran]: 1 Loaded.
@@ -2117,7 +2117,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [00:29:55] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [00:29:55] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [00:29:55] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[00:29:55] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
+[00:29:55] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
 [00:29:55] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [00:29:55] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [00:29:55] [koran]: 1 Loaded.
@@ -2411,7 +2411,7 @@ v0.3.7-R2, (C)2005-2015 SA-MP Team
 [20:16:47] [Dynamic Map Icon]: amount total Icon Map yang dimuat 15.
 [20:16:47] [Dynamic Label Fivem]: amount total Label yang dimuat 8.
 [20:16:47] [Dynamic Deer]: amount total Rusa yang dimuat 22
-[20:16:47] [Ladang Petani]: amount Tanaman ladang petani yang dimuat 37
+[20:16:47] [Ladang Farmer]: amount Tanaman ladang Farmer yang dimuat 37
 [20:16:47] [Dynamic Slot]: Total Dynamic Slot yang dimuat 66
 [20:16:47] [Dynamic Object Text]: amount total dynamic object text yang dimuat 0.
 [20:16:47] [koran]: 1 Loaded.

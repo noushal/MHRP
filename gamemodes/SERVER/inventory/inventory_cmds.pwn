@@ -21,7 +21,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][1] = CreatePlayerTextDraw(playerid, 149.000, 148.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][1], 5.000, 5.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][1], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][1], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][1], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][1], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][1], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][1], 255);
@@ -31,7 +31,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][2] = CreatePlayerTextDraw(playerid, 185.000, 148.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][2], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][2], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][2], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][2], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][2], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][2], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][2], 255);
@@ -41,7 +41,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][3] = CreatePlayerTextDraw(playerid, 221.000, 148.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][3], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][3], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][3], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][3], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][3], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][3], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][3], 255);
@@ -51,7 +51,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][4] = CreatePlayerTextDraw(playerid, 257.000, 148.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][4], 4.000, 6.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][4], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][4], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][4], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][4], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][4], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][4], 255);
@@ -347,7 +347,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][33] = CreatePlayerTextDraw(playerid, 142.000, 114.000, "_");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][33], 18.000, 28.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][33], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][33], 16423468);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][33], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][33], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][33], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][33], 0);
@@ -373,7 +373,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][35] = CreatePlayerTextDraw(playerid, 149.000, 126.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][35], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][35], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][35], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][35], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][35], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][35], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][35], 255);
@@ -383,7 +383,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][36] = CreatePlayerTextDraw(playerid, 148.000, 130.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][36], 6.000, 4.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][36], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][36], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][36], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][36], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][36], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][36], 255);
@@ -393,7 +393,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][37] = CreatePlayerTextDraw(playerid, 158.000, 126.000, "Player");
 	PlayerTextDrawLetterSize(playerid, Inv_Textdraw[playerid][37], 0.140, 0.699);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][37], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][37], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][37], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][37], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][37], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][37], 150);
@@ -1293,7 +1293,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][119] = CreatePlayerTextDraw(playerid, 359.000, 119.000, "_");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][119], 18.000, 28.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][119], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][119], 16423468);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][119], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][119], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][119], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][119], 0);
@@ -1329,7 +1329,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][122] = CreatePlayerTextDraw(playerid, 366.000, 130.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][122], 4.000, 5.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][122], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][122], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][122], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][122], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][122], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][122], 255);
@@ -1339,7 +1339,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][123] = CreatePlayerTextDraw(playerid, 365.000, 134.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, Inv_Textdraw[playerid][123], 6.000, 4.000);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][123], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][123], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][123], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][123], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][123], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][123], 255);
@@ -1349,7 +1349,7 @@ CreateInventoryTextdraw(playerid)
 	Inv_Textdraw[playerid][124] = CreatePlayerTextDraw(playerid, 375.000, 131.000, "Grounds");
 	PlayerTextDrawLetterSize(playerid, Inv_Textdraw[playerid][124], 0.128, 0.799);
 	PlayerTextDrawAlignment(playerid, Inv_Textdraw[playerid][124], 1);
-	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][124], 16423679);
+	PlayerTextDrawColor(playerid, Inv_Textdraw[playerid][124], 2214625791);
 	PlayerTextDrawSetShadow(playerid, Inv_Textdraw[playerid][124], 0);
 	PlayerTextDrawSetOutline(playerid, Inv_Textdraw[playerid][124], 0);
 	PlayerTextDrawBackgroundColor(playerid, Inv_Textdraw[playerid][124], 150);

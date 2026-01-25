@@ -5249,7 +5249,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][48] = CreatePlayerTextDraw(playerid, 599.000, 241.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][48], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][48], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][48], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][48], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][48], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][48], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][48], 150);
@@ -5259,7 +5259,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][49] = CreatePlayerTextDraw(playerid, 599.000, 265.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][49], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][49], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][49], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][49], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][49], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][49], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][49], 150);
@@ -5269,7 +5269,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][50] = CreatePlayerTextDraw(playerid, 599.000, 289.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][50], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][50], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][50], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][50], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][50], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][50], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][50], 150);
@@ -5279,7 +5279,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][51] = CreatePlayerTextDraw(playerid, 599.000, 313.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][51], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][51], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][51], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][51], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][51], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][51], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][51], 150);
@@ -5289,7 +5289,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][52] = CreatePlayerTextDraw(playerid, 599.000, 337.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][52], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][52], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][52], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][52], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][52], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][52], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][52], 150);
@@ -5299,7 +5299,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][53] = CreatePlayerTextDraw(playerid, 599.000, 361.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][53], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][53], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][53], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][53], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][53], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][53], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][53], 150);
@@ -5309,7 +5309,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneKontak[playerid][54] = CreatePlayerTextDraw(playerid, 599.000, 386.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneKontak[playerid][54], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneKontak[playerid][54], 1);
-	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][54], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneKontak[playerid][54], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneKontak[playerid][54], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneKontak[playerid][54], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneKontak[playerid][54], 150);
@@ -6090,7 +6090,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][48] = CreatePlayerTextDraw(playerid, 599.000, 241.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][48], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][48], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][48], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][48], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][48], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][48], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][48], 150);
@@ -6100,7 +6100,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][49] = CreatePlayerTextDraw(playerid, 599.000, 265.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][49], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][49], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][49], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][49], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][49], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][49], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][49], 150);
@@ -6110,7 +6110,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][50] = CreatePlayerTextDraw(playerid, 599.000, 289.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][50], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][50], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][50], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][50], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][50], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][50], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][50], 150);
@@ -6120,7 +6120,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][51] = CreatePlayerTextDraw(playerid, 599.000, 313.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][51], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][51], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][51], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][51], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][51], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][51], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][51], 150);
@@ -6130,7 +6130,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][52] = CreatePlayerTextDraw(playerid, 599.000, 337.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][52], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][52], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][52], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][52], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][52], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][52], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][52], 150);
@@ -6140,7 +6140,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][53] = CreatePlayerTextDraw(playerid, 599.000, 361.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][53], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][53], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][53], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][53], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][53], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][53], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][53], 150);
@@ -6150,7 +6150,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneWhatsapp[playerid][54] = CreatePlayerTextDraw(playerid, 599.000, 386.000, "Online");
 	PlayerTextDrawLetterSize(playerid, HandphoneWhatsapp[playerid][54], 0.108, 0.597);
 	PlayerTextDrawAlignment(playerid, HandphoneWhatsapp[playerid][54], 1);
-	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][54], 2147418367);
+	PlayerTextDrawColor(playerid, HandphoneWhatsapp[playerid][54], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneWhatsapp[playerid][54], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneWhatsapp[playerid][54], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneWhatsapp[playerid][54], 150);
@@ -8678,7 +8678,7 @@ mhrpPhoneLoad(playerid)
 	HandphoneMenuApk[playerid][21] = CreatePlayerTextDraw(playerid, 575.000, 204.000, "LD_SPAC:white");
 	PlayerTextDrawTextSize(playerid, HandphoneMenuApk[playerid][21], 19.000, 22.000);
 	PlayerTextDrawAlignment(playerid, HandphoneMenuApk[playerid][21], 1);
-	PlayerTextDrawColor(playerid, HandphoneMenuApk[playerid][21], 16423679);
+	PlayerTextDrawColor(playerid, HandphoneMenuApk[playerid][21], 2214625791);
 	PlayerTextDrawSetShadow(playerid, HandphoneMenuApk[playerid][21], 0);
 	PlayerTextDrawSetOutline(playerid, HandphoneMenuApk[playerid][21], 0);
 	PlayerTextDrawBackgroundColor(playerid, HandphoneMenuApk[playerid][21], 255);

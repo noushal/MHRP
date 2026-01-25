@@ -15,7 +15,7 @@ CreateTDShortKey(playerid)
     PlayerTextdraws[playerid][textdraw_interaksi][1] = CreatePlayerTextDraw(playerid, 564.000, 225.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 1.000, 15.000);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 1);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 16423679);
+    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 2214625791);
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 0);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 0);
     PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][1], 255);
@@ -25,7 +25,7 @@ CreateTDShortKey(playerid)
     PlayerTextdraws[playerid][textdraw_interaksi][2] = CreatePlayerTextDraw(playerid, 564.000, 225.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 14.000, -1.000);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 1);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 16423679);
+    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 2214625791);
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 0);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 0);
     PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][2], 255);
@@ -35,7 +35,7 @@ CreateTDShortKey(playerid)
     PlayerTextdraws[playerid][textdraw_interaksi][3] = CreatePlayerTextDraw(playerid, 564.000, 240.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 13.000, -1.000);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 1);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 16423679);
+    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 2214625791);
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 0);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 0);
     PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][3], 255);
@@ -45,7 +45,7 @@ CreateTDShortKey(playerid)
     PlayerTextdraws[playerid][textdraw_interaksi][4] = CreatePlayerTextDraw(playerid, 577.000, 225.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 1.000, 15.000);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 1);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 16423679);
+    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 2214625791);
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 0);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 0);
     PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][4], 255);
@@ -76,7 +76,7 @@ CreateTDShortKey(playerid)
     PlayerTextdraws[playerid][textdraw_interaksi][7] = CreatePlayerTextDraw(playerid, 582.000, 224.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 2.000, 2.000);
     PlayerTextDrawAlignment(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 1);
-    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 16423679);
+    PlayerTextDrawColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 2214625791);
     PlayerTextDrawSetShadow(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 0);
     PlayerTextDrawSetOutline(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 0);
     PlayerTextDrawBackgroundColor(playerid, PlayerTextdraws[playerid][textdraw_interaksi][7], 255);

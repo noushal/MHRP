@@ -405,7 +405,7 @@ hook OnTrailerUnhooked(playerid,vehicleid,trailerid)
     return 1;
 }
 
-// ----------------------------- Timering Kargo
+// ----------------------------- Timering Cargo
 ptask KargoVehicle_Update[1000](playerid)
 {
     if(PlayerKargoVars[playerid][KargoStarted])

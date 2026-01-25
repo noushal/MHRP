@@ -1412,7 +1412,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(994, 2292.922607, -1687.659179, 12.489483, 0.000000, 0.000000, 0.000000, 0, 0, -1, 250.00, 250.00);
 	tmpobjid = CreateDynamicObject(994, 2404.039062, -1823.218994, 12.586874, 0.000000, 0.000000, -90.899971, 0, 0, -1, 250.00, 250.00);
 
-	/* Penambang Goa */
+	/* Miner Goa */
 	tmpobjid = CreateDynamicObject(19834, 697.495300, 905.317261, -37.765472, 0.000000, -63.199966, 119.999962, -1, -1, -1, 250.00, 250.00);
     tmpobjid = CreateDynamicObject(1497, 696.468689, 907.318909, -39.027435, -0.000013, 0.000007, -59.999977, -1, -1, -1, 250.00, 250.00);
     tmpobjid = CreateDynamicObject(1497, 697.973877, 904.711914, -39.027435, 0.000013, -0.000007, 119.999954, -1, -1, -1, 250.00, 250.00);
@@ -3969,7 +3969,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(979, 37.790977, -1517.513427, 5.101519, 0.000000, 0.000000, 173.199996, 0, 0, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(979, 28.657146, -1516.106689, 4.724531, 0.000000, 4.499999, 169.700027, 0, 0, -1, 300.0, 300.00);
 
-	// Toll Arah Penambang2
+	// Toll Arah Miner2
 	tmpobjid = CreateDynamicObject(973, -179.985122, 322.092254, 11.768125, 0.000000, 0.000000, -104.700065, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "cof_wood2", 0x00000000);
 	tmpobjid = CreateDynamicObject(973, -177.607437, 331.155334, 11.768125, 0.000000, 0.000000, -104.700065, 0, 0, -1, 300.0, 300.00);
@@ -3986,7 +3986,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(1238, -171.616088, 353.757720, 11.368130, 0.000000, 0.000000, -14.700000, 0, 0, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(967, -177.635147, 357.066619, 11.268128, 0.000000, 0.000000, 255.599975, 0, 0, -1, 300.0, 300.00);
 
-	// Toll Arah Penambang
+	// Toll Arah Miner
 	tmpobjid = CreateDynamicObject(18762, 532.308654, 455.756011, 15.629688, 0.000000, 0.000000, 36.099987, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(18762, 504.969390, 494.842742, 15.629688, 0.000000, 0.000000, 36.099987, 0, 0, -1, 300.0, 300.00);
@@ -4295,7 +4295,7 @@ LoadMap2()
     tmpobjid = CreateDynamicObject(19907, 146.854004, 1846.008057, 16.533581, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
     tmpobjid = CreateDynamicObject(19905, 188.208908, 1835.033569, 16.450596, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
 
-	// Kargo
+	// Cargo
 	tmpobjid = CreateDynamicObject(19445, -1678.450073, 17.926742, 3.246938, 0.000000, 0.000000, -21.800004, 0, 0, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 6094, "canalsg_law", "sw_brewbrick01", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, -1674.873901, 26.868072, 3.246938, 0.000000, 0.000000, -21.800004, 0, 0, -1, 300.0, 300.00);
@@ -4374,7 +4374,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(983, -1678.796020, 37.017429, 3.254686, 0.000000, 0.000000, -56.000026, 0, 0, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(970, -1674.139892, 34.290775, 3.054687, 0.000000, 0.000000, 0.000000, 0, 0, -1, 300.0, 300.00);
 
-	// Petani
+	// Farmer
 	tmpobjid = CreateDynamicObject(12921, -75.693717, 99.966522, 5.257189, 0.000000, 0.000000, -109.899993, object_world, object_int, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 17036, "cuntwbt", "des_woodslats1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 2, 10765, "airportgnd_sfse", "white", 0xFF72D172);
@@ -4445,7 +4445,7 @@ LoadMap2()
 	tmpobjid = CreateDynamicObject(3286, -23.939025, 62.365230, 6.419646, 0.000000, 0.000000, -23.399997, object_world, object_int, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(3286, -20.681001, 60.955360, 6.419646, 0.000000, 0.000000, -23.399997, object_world, object_int, -1, 300.0, 300.00);
 
-	// Penambang V2
+	// Miner V2
 	// tmpobjid = CreateDynamicObject(3929, 672.875183, 932.473022, -39.548580, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.0, 300.00);
 	// tmpobjid = CreateDynamicObject(3929, 678.368896, 931.528930, -38.935825, 0.000000, 4.699999, 0.000000, -1, -1, -1, 300.0, 300.00);
 	// tmpobjid = CreateDynamicObject(3929, 683.770935, 928.128540, -38.488441, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.0, 300.00);
