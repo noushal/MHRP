@@ -3040,7 +3040,7 @@ mhrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneTrans[playerid][26], 4);
 	PlayerTextDrawSetProportional(playerid, HandphoneTrans[playerid][26], 1);
 
-	HandphoneTrans[playerid][27] = CreatePlayerTextDraw(playerid, 551.000, 203.000, "Transportation");
+	HandphoneTrans[playerid][27] = CreatePlayerTextDraw(playerid, 551.000, 203.000, "Trans");
 	PlayerTextDrawLetterSize(playerid, HandphoneTrans[playerid][27], 0.260, 2.698);
 	PlayerTextDrawAlignment(playerid, HandphoneTrans[playerid][27], 1);
 	PlayerTextDrawColor(playerid, HandphoneTrans[playerid][27], -1);
@@ -9134,7 +9134,7 @@ mhrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneMenuApk[playerid][65], 1);
 	PlayerTextDrawSetProportional(playerid, HandphoneMenuApk[playerid][65], 1);
 
-	HandphoneMenuApk[playerid][66] = CreatePlayerTextDraw(playerid, 557.000, 268.000, "Transportation");
+	HandphoneMenuApk[playerid][66] = CreatePlayerTextDraw(playerid, 557.000, 268.000, "Trans");
 	PlayerTextDrawLetterSize(playerid, HandphoneMenuApk[playerid][66], 0.140, 0.699);
 	PlayerTextDrawAlignment(playerid, HandphoneMenuApk[playerid][66], 1);
 	PlayerTextDrawColor(playerid, HandphoneMenuApk[playerid][66], -1);

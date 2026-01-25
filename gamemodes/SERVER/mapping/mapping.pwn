@@ -34179,7 +34179,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(3334, 1674.945068, -2309.578857, 13.686875, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-95-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1674.927368, -2309.665039, 15.086868, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /mhrp2025 \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /ilovemhrp \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(1271, 1676.531250, -2309.718017, 12.882698, 0.000000, 0.000000, -25.500000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 1598, "beachball", "beachball", 0x00000000);
 	tmpobjid = CreateDynamicObject(1271, 1675.491455, -2309.853759, 12.882698, 0.000000, 0.000000, 2.100001, object_world, object_int, -1, 300.00, 300.00);

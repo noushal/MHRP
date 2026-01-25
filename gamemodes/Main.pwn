@@ -2838,7 +2838,7 @@ public OnPlayerSpawn(playerid)
                 SendClientMessageEx(playerid, COLOR_RED, "(Server) Blowing into the microphone is strictly prohibited!.");
                 if(!AccountData[playerid][pStarterpack])
                 {
-                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/mhrp2025' {FFFF00}to claim it!.");
+                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/ilovemhrp' {FFFF00}to claim it!.");
                 }
 
 	            if(AccountData[playerid][pLevel] == 1)

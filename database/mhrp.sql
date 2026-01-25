@@ -27421,7 +27421,7 @@ ALTER TABLE `bike_rentals`
 --
 -- Indexes for table `workshop_storage`
 --
-ALTER TABLE `workshop_safe`
+ALTER TABLE `workshop_storage`
   ADD PRIMARY KEY (`id`);
 
 --
