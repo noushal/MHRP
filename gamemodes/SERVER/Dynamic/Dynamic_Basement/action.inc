@@ -32,7 +32,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         else
         {
             index = Underground_Nearest(playerid);
-            if(IsPlayerInDynamicCP(playerid, UndergroundData[index][enterCP]) && IsPlayerInRangeOfPoint(playerid, 3.0, -1745.4021, 987.9285, 17.6099))
+            if(index != -1 && IsPlayerInDynamicCP(playerid, UndergroundData[index][enterCP]) && IsPlayerInRangeOfPoint(playerid, 3.0, -1745.4021, 987.9285, 17.6099))
             {
                 SetCameraBehindPlayer(playerid);
 

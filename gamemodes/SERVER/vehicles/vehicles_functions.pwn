@@ -363,21 +363,25 @@ stock Vehicle_Inside(playerid)
 
 Vehicle_GetStatus(carid)
 {
+	if(carid < 0)
+		return 0;
+
 	if(PlayerVehicle[carid][pVehExists])
 	{
-		if(IsValidVehicle(PlayerVehicle[carid][pVehPhysic]) && PlayerVehicle[carid][pVehPhysic] != INVALID_VEHICLE_ID)
+		new vehPhysic = PlayerVehicle[carid][pVehPhysic];
+		if(vehPhysic >= 1 && vehPhysic < MAX_VEHICLES && IsValidVehicle(vehPhysic))
 		{
-			GetVehicleDamageStatus(PlayerVehicle[carid][pVehPhysic], PlayerVehicle[carid][pVehDamage][0], PlayerVehicle[carid][pVehDamage][1], PlayerVehicle[carid][pVehDamage][2], PlayerVehicle[carid][pVehDamage][3]);
+			GetVehicleDamageStatus(vehPhysic, PlayerVehicle[carid][pVehDamage][0], PlayerVehicle[carid][pVehDamage][1], PlayerVehicle[carid][pVehDamage][2], PlayerVehicle[carid][pVehDamage][3]);
 
-			GetVehicleHealth(PlayerVehicle[carid][pVehPhysic], PlayerVehicle[carid][pVehHealth]);
+			GetVehicleHealth(vehPhysic, PlayerVehicle[carid][pVehHealth]);
 			// if(PlayerVehicle[carid][pVehHealth] < 0.0 || PlayerVehicle[carid][pVehHealth] > 1000.0) PlayerVehicle[carid][pVehHealth] = PlayerVehicle[carid][pVehHealth];
 
-			PlayerVehicle[carid][pVehFuel] = VehicleCore[PlayerVehicle[carid][pVehPhysic]][vCoreFuel];
-			PlayerVehicle[carid][pVehWorld] = GetVehicleVirtualWorld(PlayerVehicle[carid][pVehPhysic]);
-			PlayerVehicle[carid][pVehInterior] = GetVehicleInterior(PlayerVehicle[carid][pVehPhysic]);
+			PlayerVehicle[carid][pVehFuel] = VehicleCore[vehPhysic][vCoreFuel];
+			PlayerVehicle[carid][pVehWorld] = GetVehicleVirtualWorld(vehPhysic);
+			PlayerVehicle[carid][pVehInterior] = GetVehicleInterior(vehPhysic);
 
-			GetVehiclePos(PlayerVehicle[carid][pVehPhysic], PlayerVehicle[carid][pVehPos][0], PlayerVehicle[carid][pVehPos][1], PlayerVehicle[carid][pVehPos][2]);
-			GetVehicleZAngle(PlayerVehicle[carid][pVehPhysic], PlayerVehicle[carid][pVehPos][3]);
+			GetVehiclePos(vehPhysic, PlayerVehicle[carid][pVehPos][0], PlayerVehicle[carid][pVehPos][1], PlayerVehicle[carid][pVehPos][2]);
+			GetVehicleZAngle(vehPhysic, PlayerVehicle[carid][pVehPos][3]);
 		}
 	}
 	return 1;

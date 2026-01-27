@@ -18,6 +18,7 @@ new OpenVote = 0,
     VoteText[128];
 
 new bool: TogOOC;
+new bool: TogGlobalChat = true;
 
 #define GetWeaponNames(%0) WeaponNamesc[%0]
 

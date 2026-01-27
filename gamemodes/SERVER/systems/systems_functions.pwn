@@ -488,13 +488,13 @@ public CheckPlayerUCP(playerid, rcc)
 
 		if(!Blacklist_Check(playerid, "name", AccountData[playerid][pUCP]))
 		{
-			if(AccountData[playerid][pPassword] < 1)
+			if(strlen(AccountData[playerid][pPassword]) < 1)
 			{
 				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
 				\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
 				ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, "UCP - Verification", frmxtdialog, "Input", "Exit");
 			}
-			else if(AccountData[playerid][pPassword] > 10)
+			else
 			{
 			    PlayerTextDrawSetString(playerid, LoginTD[playerid][21], sprintf("%s", AccountData[playerid][pUCP]));
 			    PlayerTextDrawSetString(playerid, LoginTD[playerid][27], sprintf("%s",AccountData[playerid][pLastLogin]));
@@ -1060,7 +1060,19 @@ public OnPlayerRegister(playerid)
 	SetPVarInt(playerid, "CreateWeight", 0);
 	SetPVarInt(playerid, "CreateHeight", 0);
 	SetPVarInt(playerid, "CreateOrigin", 0);
-	
+
+	// Save character creation data (Age, Gender, Height, Weight, Origin, Skin) to database
+	new charDataQuery[512];
+	mysql_format(g_SQL, charDataQuery, sizeof(charDataQuery), "UPDATE `player_characters` SET `Char_Age` = '%e', `Char_Gender` = %d, `Char_BodyHeight` = %d, `Char_BodyWeight` = %d, `Char_Origin` = '%e', `Char_Skin` = %d WHERE `pID` = %d",
+		AccountData[playerid][pAge],
+		AccountData[playerid][pGender],
+		AccountData[playerid][pTinggiBadan],
+		AccountData[playerid][pBeratBadan],
+		AccountData[playerid][pOrigin],
+		AccountData[playerid][pSkin],
+		AccountData[playerid][pID]);
+	mysql_tquery(g_SQL, charDataQuery);
+
 	new query[255], rand = RandomEx(111111, 999999);
 	new rekening = rand+AccountData[playerid][pID];
 	mysql_format(g_SQL, query, sizeof(query), "SELECT `Char_BankRek` FROM `player_characters` WHERE `Char_BankRek`=%d", rekening);

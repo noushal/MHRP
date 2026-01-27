@@ -2154,7 +2154,7 @@ static const JOBName[15][] = {
 
 new const PlayerLevelName[][] = {
 	"Unknown",
-	""WHITE"Warga Baru",
+	""WHITE"New Citizen",
 	""WHITE"Starty I",
 	""WHITE"Starty II",
 	""GRAY"Middly I",
@@ -3456,6 +3456,8 @@ stock ReturnIP(playerid)
 
 stock GetFuel(vehicleid)
 {
+	if(vehicleid < 1 || vehicleid >= MAX_VEHICLES)
+		return 0;
 	return VehicleCore[vehicleid][vCoreFuel];
 }
 

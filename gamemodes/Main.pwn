@@ -1647,11 +1647,6 @@ new Strcmd[1028];
 #include "SERVER/Dynamic/Dynamic_Object/object_funcs.pwn"
 #include "SERVER/Dynamic/Dynamic_Workshop/Workshop.pwn"
 
-#include "SERVER/Dynamic/Dynamic_Basement/core.inc"
-#include "SERVER/Dynamic/Dynamic_Basement/funcs.inc"
-#include "SERVER/Dynamic/Dynamic_Basement/action.inc"
-#include "SERVER/Dynamic/Dynamic_Basement/cmd.inc"
-
 
 #include "SERVER/Dynamic/Dynamic_PublicGarage/Header.pwn"
 #include "SERVER/Dynamic/Dynamic_PublicGarage/Function.pwn"
@@ -6984,19 +6979,30 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == RegisterPixel[playerid][27])
     {
-        /*forex(i, 55)
+        // Hide all RegisterPixel textdraws
+        for(new i = 0; i < 55; i++)
         {
             PlayerTextDrawHide(playerid, RegisterPixel[playerid][i]);
-        }*/
-        //ShowCharacterList(playerid);
+        }
+        // Reset character creation flags
+        AccountData[playerid][pBetulNama] = 0;
+        AccountData[playerid][pBetulAge] = 0;
+        AccountData[playerid][pBetulHeight] = 0;
+        AccountData[playerid][pBetulWeight] = 0;
+        AccountData[playerid][pBetulGender] = 0;
+        AccountData[playerid][pBetulOrigin] = 0;
+        // Reset PlayerSpawn to prevent date of birth dialog from showing
+        PlayerSpawn[playerid] = 0;
+        // Show character selection
+        ShowCharacterList(playerid);
     }
     if(playertextid == RegisterPixel[playerid][17])
     {
         PlayerTextDrawHide(playerid, RegisterPixel[playerid][17]);
-        PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], 461004191);
+        PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], 2214625791);
         PlayerTextDrawShow(playerid, RegisterPixel[playerid][17]);
         PlayerTextDrawHide(playerid, RegisterPixel[playerid][18]);
-        PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], -125);
+        PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], 0x4A148CFF);
         PlayerTextDrawShow(playerid, RegisterPixel[playerid][18]);
         AccountData[playerid][pGender] = 1;
 		AccountData[playerid][pSkin] = 59;
@@ -7005,10 +7011,10 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == RegisterPixel[playerid][18])
     {
         PlayerTextDrawHide(playerid, RegisterPixel[playerid][17]);
-        PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], -125);
+        PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], 0x4A148CFF);
         PlayerTextDrawShow(playerid, RegisterPixel[playerid][17]);
         PlayerTextDrawHide(playerid, RegisterPixel[playerid][18]);
-        PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], 461004191);
+        PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], 2214625791);
         PlayerTextDrawShow(playerid, RegisterPixel[playerid][18]);
         AccountData[playerid][pGender] = 2;
 		AccountData[playerid][pSkin] = 193;

@@ -1866,7 +1866,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][1] = CreatePlayerTextDraw(playerid, 74.000, 133.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][1], 74.000, 3.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][1], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][1], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][1], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][1], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][1], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][1], 255);
@@ -1876,7 +1876,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][2] = CreatePlayerTextDraw(playerid, 45.000, 129.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][2], 6.000, -10.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][2], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][2], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][2], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][2], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][2], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][2], 255);
@@ -1886,7 +1886,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][3] = CreatePlayerTextDraw(playerid, 43.000, 110.000, "LD_BEAT:chit");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][3], 9.000, 9.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][3], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][3], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][3], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][3], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][3], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][3], 255);
@@ -1896,7 +1896,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][4] = CreatePlayerTextDraw(playerid, 51.000, 117.000, ")");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][4], 0.200, 1.299);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][4], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][4], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][4], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][4], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][4], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][4], 150);
@@ -1906,7 +1906,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][5] = CreatePlayerTextDraw(playerid, 42.000, 117.000, "(");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][5], 0.200, 1.299);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][5], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][5], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][5], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][5], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][5], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][5], 150);
@@ -1916,7 +1916,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][6] = CreatePlayerTextDraw(playerid, 54.000, 128.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][6], 6.000, -10.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][6], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][6], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][6], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][6], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][6], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][6], 255);
@@ -1926,7 +1926,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][7] = CreatePlayerTextDraw(playerid, 36.000, 128.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][7], 6.000, -10.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][7], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][7], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][7], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][7], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][7], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][7], 255);
@@ -1936,7 +1936,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][8] = CreatePlayerTextDraw(playerid, 52.000, 109.000, "LD_BEAT:chit");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][8], 9.000, 9.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][8], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][8], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][8], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][8], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][8], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][8], 255);
@@ -1946,7 +1946,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][9] = CreatePlayerTextDraw(playerid, 34.000, 109.000, "LD_BEAT:chit");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][9], 9.000, 9.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][9], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][9], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][9], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][9], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][9], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][9], 255);
@@ -1956,7 +1956,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][10] = CreatePlayerTextDraw(playerid, 60.000, 116.000, ")");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][10], 0.200, 1.299);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][10], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][10], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][10], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][10], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][10], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][10], 150);
@@ -1966,7 +1966,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][11] = CreatePlayerTextDraw(playerid, 33.000, 115.000, "(");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][11], 0.200, 1.299);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][11], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][11], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][11], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][11], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][11], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][11], 150);
@@ -1976,7 +1976,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][12] = CreatePlayerTextDraw(playerid, 70.000, 109.000, "Identity Creation");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][12], 0.170, 1.199);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][12], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][12], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][12], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][12], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][12], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][12], 150);
@@ -2026,7 +2026,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][17] = CreatePlayerTextDraw(playerid, 50.000, 172.000, "LD_SPAC:white"); //male
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][17], 55.000, 21.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][17], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], -125);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][17], 0x4A148CFF);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][17], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][17], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][17], 255);
@@ -2037,7 +2037,7 @@ CreatePlayerTextDraws(playerid)
 	RegisterPixel[playerid][18] = CreatePlayerTextDraw(playerid, 113.000, 172.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][18], 55.000, 21.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][18], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], -125);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][18], 0x4A148CFF);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][18], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][18], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][18], 255);
@@ -2123,7 +2123,7 @@ CreatePlayerTextDraws(playerid)
 	RegisterPixel[playerid][26] = CreatePlayerTextDraw(playerid, 44.000, 318.000, "LD_SPAC:white");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][26], 57.000, 17.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][26], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][26], 461004191);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][26], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][26], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][26], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][26], 255);
@@ -2305,7 +2305,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][44] = CreatePlayerTextDraw(playerid, 51.000, 211.000, "LD_BEAT:chit");
     PlayerTextDrawTextSize(playerid, RegisterPixel[playerid][44], 3.000, 3.000);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][44], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][44], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][44], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][44], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][44], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][44], 255);
@@ -2385,7 +2385,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][52] = CreatePlayerTextDraw(playerid, 53.000, 251.000, "Kg"); // Already in English
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][52], 0.119, 0.799);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][52], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][52], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][52], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][52], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][52], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][52], 150);
@@ -2395,7 +2395,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][53] = CreatePlayerTextDraw(playerid, 52.000, 230.000, "Cm"); // Already in English
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][53], 0.119, 0.799);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][53], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][53], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][53], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][53], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][53], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][53], 150);
@@ -2405,7 +2405,7 @@ CreatePlayerTextDraws(playerid)
     RegisterPixel[playerid][54] = CreatePlayerTextDraw(playerid, 52.000, 271.000, "+");
     PlayerTextDrawLetterSize(playerid, RegisterPixel[playerid][54], 0.270, 1.199);
     PlayerTextDrawAlignment(playerid, RegisterPixel[playerid][54], 1);
-    PlayerTextDrawColor(playerid, RegisterPixel[playerid][54], 502184703);
+    PlayerTextDrawColor(playerid, RegisterPixel[playerid][54], 2214625791);
     PlayerTextDrawSetShadow(playerid, RegisterPixel[playerid][54], 0);
     PlayerTextDrawSetOutline(playerid, RegisterPixel[playerid][54], 0);
     PlayerTextDrawBackgroundColor(playerid, RegisterPixel[playerid][54], 150);
@@ -4260,7 +4260,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][3] = CreatePlayerTextDraw(playerid, 264.000, 306.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][3], 13.000, 20.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][3], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][3], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][3], 0xF44336FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][3], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][3], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][3], 255);
@@ -4270,7 +4270,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][4] = CreatePlayerTextDraw(playerid, 314.000, 306.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][4], 13.000, 20.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][4], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][4], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][4], 0xF44336FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][4], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][4], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][4], 255);
@@ -4291,7 +4291,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][6] = CreatePlayerTextDraw(playerid, 332.000, 306.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][6], 13.000, 20.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][6], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][6], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][6], 0x4CAF50FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][6], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][6], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][6], 255);
@@ -4301,7 +4301,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][7] = CreatePlayerTextDraw(playerid, 383.000, 306.000, "LD_BEAT:chit");
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][7], 13.000, 20.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][7], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][7], 2214625791);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][7], 0x4CAF50FF);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][7], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][7], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][7], 255);
@@ -4461,7 +4461,7 @@ CreatePlayerTextDraws(playerid)
 	LoginTD[playerid][23] = CreatePlayerTextDraw(playerid, 272.000, 202.000, "LD_SPAC:white"); // Already in English
 	PlayerTextDrawTextSize(playerid, LoginTD[playerid][23], 106.000, 14.000);
 	PlayerTextDrawAlignment(playerid, LoginTD[playerid][23], 1);
-	PlayerTextDrawColor(playerid, LoginTD[playerid][23], 0x7C4DFFFF);
+	PlayerTextDrawColor(playerid, LoginTD[playerid][23], 2214625791);
 	PlayerTextDrawSetShadow(playerid, LoginTD[playerid][23], 0);
 	PlayerTextDrawSetOutline(playerid, LoginTD[playerid][23], 0);
 	PlayerTextDrawBackgroundColor(playerid, LoginTD[playerid][23], 255);

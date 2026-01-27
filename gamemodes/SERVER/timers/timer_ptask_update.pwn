@@ -622,7 +622,7 @@ ptask PlayerVehUpdate[1000](playerid)
 				ShowPlayerFooter(playerid, "~w~Engine~r~ Totalled", 2000);
 			}
 		}
-		if(IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+		if(IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && vehid >= 1 && vehid < MAX_VEHICLES)
 		{
 			new vFuel = GetFuel(vehid);
 
@@ -633,7 +633,7 @@ ptask PlayerVehUpdate[1000](playerid)
 			kecepatan = GetVehicleSpeed(vehid);
 
 			PlayerTextDrawSetString(playerid, speedoBaru[playerid][20], sprintf("%.0f", GetVehicleSpeed(vehid)));
-			PlayerTextDrawTextSize(playerid, speedoBaru[playerid][64], 3.000, VehicleCore[vehid][vCoreFuel] * (-38.000/100));
+			PlayerTextDrawTextSize(playerid, speedoBaru[playerid][64], 3.000, vFuel * (-38.000/100));
             PlayerTextDrawShow(playerid, speedoBaru[playerid][64]);
 			//bargearbox
 			if(kecepatan < 0.0)

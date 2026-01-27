@@ -1532,12 +1532,12 @@ CMD:togooc(playerid, params[])
 
 	if(!TogOOC)
 	{
-		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has enabled Global OOC Chat!", AccountData[playerid][pAdminname]);
+		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has enabled OOC Chat!", AccountData[playerid][pAdminname]);
 		TogOOC = true;
 	}
 	else 
 	{
-		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd]"RED"%s"ARWIN1" has disabled Global OOC Chat!", AccountData[playerid][pAdminname]);
+		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd]"RED"%s"ARWIN1" has disabled OOC Chat!", AccountData[playerid][pAdminname]);
 		TogOOC = false;
 	}
 	return 1;
@@ -1545,27 +1545,27 @@ CMD:togooc(playerid, params[])
 
 CMD:o(playerid, params[])
 {
-	if(!TogOOC && AccountData[playerid][pAdmin] < 1 && !AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Global OOC Server is currently closed by an admin!");
-	if(isnull(params)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/o [global chat]");
+	if(!TogOOC && AccountData[playerid][pAdmin] < 1 && !AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "OOC chat is currently closed by an admin!");
+	if(isnull(params)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/o [message]");
 	foreach(new i : Player) if (AccountData[i][pSpawned])
 	{
 		if(AccountData[i][pTogGlobal])
 		{
 			if(strlen(params) < 255)
 			{
-				if(AccountData[playerid][pAdmin] > 0 && AccountData[playerid][pAdminDuty]) SendClientMessageEx(i, -1, "[G] %s "RED"%s: "WHITE"(( %s ))", GetStaffRank(playerid), AccountData[playerid][pAdminname], params);
+				if(AccountData[playerid][pAdmin] > 0 && AccountData[playerid][pAdminDuty]) SendClientMessageEx(i, -1, "[OOC] %s "RED"%s: "WHITE"(( %s ))", GetStaffRank(playerid), AccountData[playerid][pAdminname], params);
 				else if(AccountData[playerid][pVip] > 0 && !AccountData[playerid][pAdminDuty]) 
 				{
 					if(!strcmp(AccountData[playerid][pVipNameCustom], "-"))
 					{
-						SendClientMessageEx(i, -1, "[G] %s "WHITE"| %s [%d]: (( %s ))", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
+						SendClientMessageEx(i, -1, "[OOC] %s "WHITE"| %s [%d]: (( %s ))", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
 					}
 					else 
 					{
-						SendClientMessageEx(i, -1, "[G] %s "WHITE"| %s [%d]: (( %s ))", AccountData[playerid][pVipNameCustom], AccountData[playerid][pUCP], playerid, params);
+						SendClientMessageEx(i, -1, "[OOC] %s "WHITE"| %s [%d]: (( %s ))", AccountData[playerid][pVipNameCustom], AccountData[playerid][pUCP], playerid, params);
 					}
 				}
-				else SendClientMessageEx(i, -1, "[G] %s "WHITE"| %s [%d]: (( %s ))", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
+				else SendClientMessageEx(i, -1, "[OOC] %s "WHITE"| %s [%d]: (( %s ))", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
 			}
 			else return ShowTDN(playerid, NOTIFICATION_ERROR, "Max Characters 255!");
 		}
@@ -1573,8 +1573,65 @@ CMD:o(playerid, params[])
 	return 1;
 }
 
+CMD:togglobal(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid))
+		return 0;
+
+	if(AccountData[playerid][pAdmin] < 2) return PermissionError(playerid);
+
+	if(!TogGlobalChat)
+	{
+		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has enabled Global Chat!", AccountData[playerid][pAdminname]);
+		TogGlobalChat = true;
+	}
+	else
+	{
+		SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has disabled Global Chat!", AccountData[playerid][pAdminname]);
+		TogGlobalChat = false;
+	}
+	return 1;
+}
+
+CMD:g(playerid, params[])
+{
+	if(!TogGlobalChat && AccountData[playerid][pAdmin] < 1 && !AccountData[playerid][pVip])
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "Global Chat is currently disabled by an admin!");
+
+	if(isnull(params)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/g [message]");
+
+	if(strlen(params) > 255) return ShowTDN(playerid, NOTIFICATION_ERROR, "Max Characters 255!");
+
+	foreach(new i : Player)
+	{
+		if(!AccountData[i][pSpawned]) continue;
+		if(!AccountData[i][pTogGlobal]) continue;
+
+		if(AccountData[playerid][pAdmin] > 0 && AccountData[playerid][pAdminDuty])
+		{
+			SendClientMessageEx(i, -1, ""SBLUE_E"[G] %s "RED"%s: "WHITE"%s", GetStaffRank(playerid), AccountData[playerid][pAdminname], params);
+		}
+		else if(AccountData[playerid][pVip] > 0 && !AccountData[playerid][pAdminDuty])
+		{
+			if(!strcmp(AccountData[playerid][pVipNameCustom], "-"))
+			{
+				SendClientMessageEx(i, -1, ""SBLUE_E"[G] %s "WHITE"| %s [%d]: %s", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
+			}
+			else
+			{
+				SendClientMessageEx(i, -1, ""SBLUE_E"[G] %s "WHITE"| %s [%d]: %s", AccountData[playerid][pVipNameCustom], AccountData[playerid][pUCP], playerid, params);
+			}
+		}
+		else
+		{
+			SendClientMessageEx(i, -1, ""SBLUE_E"[G] %s "WHITE"| %s [%d]: %s", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
+		}
+	}
+	return 1;
+}
+
 CMD:id(playerid, params[])
-{	
+{
 	new otherid, hours, minutes, seconds;
 	if(sscanf(params, "u", otherid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/id [ID/Name]");
 	if(!IsPlayerConnected(otherid))	return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
