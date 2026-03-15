@@ -37,7 +37,8 @@ new PlayerText: SpectatorInfoTD[MAX_PLAYERS][8];
 //Td char selection
 new PlayerText: speedoBaru[MAX_PLAYERS][65];
 new PlayerText: InfoJoinJobs[MAX_PLAYERS][6];
-new PlayerText: JoinJobTD[MAX_PLAYERS][69];
+new PlayerText: JoinJobTD[MAX_PLAYERS][78];
+new pJobTDPage[MAX_PLAYERS]; // 0 = page 1, 1 = page 2
 new PlayerText: EmoteMenu[MAX_PLAYERS][18];
 new PlayerText: emoteList[MAX_PLAYERS][35];
 new PlayerText: EpropList1[MAX_PLAYERS][35];
@@ -8100,6 +8101,103 @@ CreatePlayerTextDraws(playerid)
 	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][68], 150);
 	PlayerTextDrawFont(playerid, JoinJobTD[playerid][68], 1);
 	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][68], 1);
+
+	// Beekeeper Job TextDraw (index 69-72) - Page 2 Only - Centered position
+	JoinJobTD[playerid][69] = CreatePlayerTextDraw(playerid, 366.000, 153.000, "LD_SPAC:white");
+	PlayerTextDrawTextSize(playerid, JoinJobTD[playerid][69], 121.000, 33.000);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][69], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][69], 2214625791);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][69], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][69], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][69], 255);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][69], 4);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][69], 1);
+	PlayerTextDrawSetSelectable(playerid, JoinJobTD[playerid][69], 1);
+
+	JoinJobTD[playerid][70] = CreatePlayerTextDraw(playerid, 371.000, 161.000, "HUD:radar_saveHouse");
+	PlayerTextDrawTextSize(playerid, JoinJobTD[playerid][70], 8.000, 9.000);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][70], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][70], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][70], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][70], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][70], 255);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][70], 4);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][70], 1);
+
+	JoinJobTD[playerid][71] = CreatePlayerTextDraw(playerid, 384.000, 159.000, "Beekeeper");
+	PlayerTextDrawLetterSize(playerid, JoinJobTD[playerid][71], 0.180, 1.098);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][71], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][71], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][71], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][71], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][71], 150);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][71], 1);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][71], 1);
+
+	JoinJobTD[playerid][72] = CreatePlayerTextDraw(playerid, 371.000, 172.000, "Produce and sell honey");
+	PlayerTextDrawLetterSize(playerid, JoinJobTD[playerid][72], 0.108, 0.898);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][72], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][72], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][72], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][72], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][72], 150);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][72], 1);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][72], 1);
+
+	// Next Page Button (index 73-74) - Below jobs - Page 1 Only
+	JoinJobTD[playerid][73] = CreatePlayerTextDraw(playerid, 494.000, 425.000, "LD_SPAC:white");
+	PlayerTextDrawTextSize(playerid, JoinJobTD[playerid][73], 121.000, 25.000);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][73], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][73], 572662527);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][73], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][73], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][73], 255);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][73], 4);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][73], 1);
+	PlayerTextDrawSetSelectable(playerid, JoinJobTD[playerid][73], 1);
+
+	JoinJobTD[playerid][74] = CreatePlayerTextDraw(playerid, 530.000, 430.000, "Next Page >>");
+	PlayerTextDrawLetterSize(playerid, JoinJobTD[playerid][74], 0.180, 1.098);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][74], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][74], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][74], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][74], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][74], 150);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][74], 1);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][74], 1);
+
+	// Previous Page Button (index 75-76) - Below jobs - Page 2 Only
+	JoinJobTD[playerid][75] = CreatePlayerTextDraw(playerid, 366.000, 425.000, "LD_SPAC:white");
+	PlayerTextDrawTextSize(playerid, JoinJobTD[playerid][75], 121.000, 25.000);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][75], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][75], 572662527);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][75], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][75], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][75], 255);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][75], 4);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][75], 1);
+	PlayerTextDrawSetSelectable(playerid, JoinJobTD[playerid][75], 1);
+
+	JoinJobTD[playerid][76] = CreatePlayerTextDraw(playerid, 393.000, 430.000, "<< Previous Page");
+	PlayerTextDrawLetterSize(playerid, JoinJobTD[playerid][76], 0.180, 1.098);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][76], 1);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][76], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][76], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][76], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][76], 150);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][76], 1);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][76], 1);
+
+	// Page Indicator (index 77) - Centered below jobs
+	JoinJobTD[playerid][77] = CreatePlayerTextDraw(playerid, 450.000, 430.000, "Page 1/2");
+	PlayerTextDrawLetterSize(playerid, JoinJobTD[playerid][77], 0.150, 0.898);
+	PlayerTextDrawAlignment(playerid, JoinJobTD[playerid][77], 2);
+	PlayerTextDrawColor(playerid, JoinJobTD[playerid][77], -1);
+	PlayerTextDrawSetShadow(playerid, JoinJobTD[playerid][77], 0);
+	PlayerTextDrawSetOutline(playerid, JoinJobTD[playerid][77], 0);
+	PlayerTextDrawBackgroundColor(playerid, JoinJobTD[playerid][77], 150);
+	PlayerTextDrawFont(playerid, JoinJobTD[playerid][77], 1);
+	PlayerTextDrawSetProportional(playerid, JoinJobTD[playerid][77], 1);
 
 	//NEW SPEEDO
  	speedoBaru[playerid][0] = CreatePlayerTextDraw(playerid, 153.000, 387.000, "_");

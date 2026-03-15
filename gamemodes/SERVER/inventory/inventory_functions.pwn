@@ -115,7 +115,16 @@ new const g_aInventoryItems[][e_InventoryItems] =
     {"Chip", 1915},
     {"Uranium ACD", 3046},
     {"Uranium", 2958},
-    {"Flashlight", 18641}
+    {"Flashlight", 18641},
+    // Beekeeping Items
+    {"Bee House", 2912},
+    {"LS Honey", 2958},
+    {"LV Honey", 2958},
+    {"SF Honey", 2958},
+    {"Bee Wax", 1279},
+    {"Bee Medicine", 11738},
+    {"Queen Bee", 1603},
+    {"Worker Bee", 1603}
 };
 
 /*Function*/
@@ -596,6 +605,31 @@ stock Inventory_Remove(playerid, item[], quantity = 1)
             {
                 AccountData[playerid][pBeratItem] -= quantity*0.006;
             }
+            // Beekeeping Items
+            else if(!strcmp(item, "Bee House"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*5.0;
+            }
+            else if(!strcmp(item, "LS Honey") || !strcmp(item, "LV Honey") || !strcmp(item, "SF Honey"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*0.5;
+            }
+            else if(!strcmp(item, "Bee Wax"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*0.3;
+            }
+            else if(!strcmp(item, "Bee Medicine"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*0.2;
+            }
+            else if(!strcmp(item, "Queen Bee"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*0.1;
+            }
+            else if(!strcmp(item, "Worker Bee"))
+            {
+                AccountData[playerid][pBeratItem] -= quantity*0.05;
+            }
 	        InventoryData[playerid][itemid][invQuantity] -= quantity;
 		}
 		if (quantity == -1 || InventoryData[playerid][itemid][invQuantity] < 1)
@@ -1004,6 +1038,31 @@ FUNC::TambahkanBerat(playerid, item[], quantity)
     else if(!strcmp(item, "Flashlight"))
     {
         AccountData[playerid][pBeratItem] += quantity*0.006;
+    }
+    // Beekeeping Items
+    else if(!strcmp(item, "Bee House"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*5.0;
+    }
+    else if(!strcmp(item, "LS Honey") || !strcmp(item, "LV Honey") || !strcmp(item, "SF Honey"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*0.5;
+    }
+    else if(!strcmp(item, "Bee Wax"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*0.3;
+    }
+    else if(!strcmp(item, "Bee Medicine"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*0.2;
+    }
+    else if(!strcmp(item, "Queen Bee"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*0.1;
+    }
+    else if(!strcmp(item, "Worker Bee"))
+    {
+        AccountData[playerid][pBeratItem] += quantity*0.05;
     }
     return 1;
 }
@@ -1430,6 +1489,31 @@ stock Inventory_Add(playerid, item[], model, quantity = 1)
         {
             AccountData[playerid][pBeratItem] += quantity*0.006;
         }
+        // Beekeeping Items
+        else if(!strcmp(item, "Bee House"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*5.0;
+        }
+        else if(!strcmp(item, "LS Honey") || !strcmp(item, "LV Honey") || !strcmp(item, "SF Honey"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*0.5;
+        }
+        else if(!strcmp(item, "Bee Wax"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*0.3;
+        }
+        else if(!strcmp(item, "Bee Medicine"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*0.2;
+        }
+        else if(!strcmp(item, "Queen Bee"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*0.1;
+        }
+        else if(!strcmp(item, "Worker Bee"))
+        {
+            AccountData[playerid][pBeratItem] += quantity*0.05;
+        }
 	    InventoryData[playerid][itemid][invQuantity] += quantity;
         mysql_tquery(g_SQL, sprintf("UPDATE player_characters SET Char_BackpackWeight = '%.3f' WHERE pID = '%d'", AccountData[playerid][pBeratItem], AccountData[playerid][pID]));
 
@@ -1493,6 +1577,14 @@ ItemCantUse(const item[])
     if(!strcmp(item, "Meat", true)) return 1;
     if(!strcmp(item, "Horn", true)) return 1;
     if(!strcmp(item, "Chip", true)) return 1;
+    // Beekeeping items that can't be used directly
+    if(!strcmp(item, "LS Honey", true)) return 1;
+    if(!strcmp(item, "LV Honey", true)) return 1;
+    if(!strcmp(item, "SF Honey", true)) return 1;
+    if(!strcmp(item, "Bee Wax", true)) return 1;
+    if(!strcmp(item, "Bee Medicine", true)) return 1;
+    if(!strcmp(item, "Queen Bee", true)) return 1;
+    if(!strcmp(item, "Worker Bee", true)) return 1;
     return 0;
 }
 
@@ -2175,6 +2267,11 @@ public OnPlayerUseItem(playerid, itemid, itemname[])
         SetPVarInt(playerid, "BBVW", GetPlayerVirtualWorld(playerid));
         ApplyAnimation(playerid,"BOMBER","BOM_Plant",4.0,0,0,0,0,0);
         ApplyAnimation(playerid,"BOMBER","BOM_Plant",4.0,0,0,0,0,0);
+        Inventory_Close(playerid);
+    }
+    else if(!strcmp(itemname, "Bee House", true))
+    {
+        OnPlayerUseBeeHouse(playerid);
         Inventory_Close(playerid);
     }
     return true;

@@ -1783,6 +1783,9 @@ new Strcmd[1028];
 // #include "SERVER/PlayerSpawn/spawn_functions.inc" Dimatikan sementara
 #include "SERVER/jobs/LaborDepartment/labor_department_functions.pwn"
 #include "SERVER/jobs/porter/porter.pwn"
+#include "SERVER/jobs/beekeeper/beekeeper_vars.inc"
+#include "SERVER/jobs/beekeeper/beekeeper_dialogs.inc"
+#include "SERVER/jobs/beekeeper/beekeeper_functions.pwn"
 
 // #include "commands\boxing_funcs.inc"
 #include "commands\management.pwn"
@@ -2679,7 +2682,6 @@ public OnPlayerConnect(playerid)
 
 public OnPlayerDisconnect(playerid, reason)
 {
-    fAutoC[playerid] = 0;
     shotTime[playerid] = 0;
     SlotMachineStarted[playerid]=0;
     AccountData[playerid][pNambangBatu] = 0;
@@ -7618,11 +7620,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == JoinJobTD[playerid][7])
 	{
-	    forex(i, 69)
-     	{
-      		PlayerTextDrawHide(playerid, JoinJobTD[playerid][i]);
-        	CancelSelectTextDraw(playerid);
-      	}
+	    HideJobTD(playerid);
 	}
 	if(playertextid == JoinJobTD[playerid][8])
 	{
@@ -7732,6 +7730,25 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
      	AccountData[playerid][pJob] = JOB_PORTER;
       	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Porter!");
       	NotifJobs(playerid,"Porter");
+	}
+	if(playertextid == JoinJobTD[playerid][69])
+	{
+	    UnloadVarsPlayerJob(playerid);
+     	AccountData[playerid][pJob] = JOB_BEEKEEPER;
+      	ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully taken the job as a Beekeeper!");
+       	LoadVarsBeekeeper(playerid);
+       	NotifJobs(playerid,"Beekeeper");
+       	HideJobTD(playerid);
+	}
+	// Next Page Button (73)
+	if(playertextid == JoinJobTD[playerid][73])
+	{
+	    ShowJobTDPage(playerid, 1); // Go to page 2
+	}
+	// Previous Page Button (75)
+	if(playertextid == JoinJobTD[playerid][75])
+	{
+	    ShowJobTDPage(playerid, 0); // Go to page 1
 	}
     if(playertextid == jobs::Pmixer[playerid][5])
 	{

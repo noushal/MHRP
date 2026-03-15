@@ -3653,6 +3653,7 @@ UnloadVarsPlayerJob(playerid)
 	UnloadVarsOilman(playerid);
 	UnloadVarsFisherman(playerid);
 	UnloadVarsMilker(playerid);
+	UnloadVarsBeekeeper(playerid);
 	return 1;
 }
 
@@ -3704,6 +3705,10 @@ LoadPlayerJob(playerid)
     {
         LoadVarsDaur(playerid);
     }
+    if(AccountData[playerid][pJob] == JOB_BEEKEEPER)
+    {
+        LoadVarsBeekeeper(playerid);
+    }
     return 1;
 }
 
@@ -3754,6 +3759,10 @@ LoadPlayerJobIcon(playerid)
     if(AccountData[playerid][pJob] == JOB_RECYCLER)
     {
         LoadVarsDaur(playerid);
+    }
+    if(AccountData[playerid][pJob] == JOB_BEEKEEPER)
+    {
+        LoadVarsBeekeeper(playerid);
     }
     return 1;
 }

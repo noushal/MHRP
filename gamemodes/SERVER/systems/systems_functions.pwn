@@ -491,8 +491,8 @@ public CheckPlayerUCP(playerid, rcc)
 			if(strlen(AccountData[playerid][pPassword]) < 1)
 			{
 				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-				\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter the PIN sent by the MHRP Bot to your Discord below):", AccountData[playerid][pUCP]);
-				ShowPlayerDialog(playerid, DIALOG_VERIFYCODE, DIALOG_STYLE_INPUT, "UCP - Verification", frmxtdialog, "Input", "Exit");
+				\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please create a password to register):", AccountData[playerid][pUCP]);
+				ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", frmxtdialog, "Register", "Decline");
 			}
 			else
 			{
@@ -511,12 +511,12 @@ public CheckPlayerUCP(playerid, rcc)
 	}
 	else
 	{
-		new shstr[596];
-		format(shstr, sizeof(shstr), ""WHITE"From: Mallu Hub Roleplay Bot\nTo: Prospective Actor (roleplayer) in our Mallu Hub Roleplay, "RED"%s\
-		\n\n"WHITE"Please first get a Mallu Hub Roleplay ticket on Discord before you can enter Mallu Hub Roleplay.\
-		\nDiscord Link: "YELLOW"discord.gg/mhrp", AccountData[playerid][pUCP]);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Checking Ticket", shstr, "Exit", "");
-		KickEx(playerid);
+		new shstr[596], insertQuery[256];
+		mysql_format(g_SQL, insertQuery, sizeof(insertQuery), "INSERT IGNORE INTO `playerucp` (`ucp`) VALUES ('%e')", AccountData[playerid][pUCP]);
+		mysql_tquery(g_SQL, insertQuery);
+		format(shstr, sizeof(shstr), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"New UCP! Create your account.\nUCP Name: "LIGHTGREEN"%s\
+		\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please create a password to register):", AccountData[playerid][pUCP]);
+		ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", shstr, "Register", "Decline");
 	}
 	return 1;
 }

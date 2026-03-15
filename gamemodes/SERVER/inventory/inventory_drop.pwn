@@ -373,7 +373,32 @@ Float: GetItemWeight(itemname[], quantity)
     {
         weight = quantity*0.006;
     }
-	
+    // Beekeeping Items
+    else if(!strcmp(itemname, "Bee House"))
+    {
+        weight = quantity*5.0;
+    }
+    else if(!strcmp(itemname, "LS Honey") || !strcmp(itemname, "LV Honey") || !strcmp(itemname, "SF Honey"))
+    {
+        weight = quantity*0.5;
+    }
+    else if(!strcmp(itemname, "Bee Wax"))
+    {
+        weight = quantity*0.3;
+    }
+    else if(!strcmp(itemname, "Bee Medicine"))
+    {
+        weight = quantity*0.2;
+    }
+    else if(!strcmp(itemname, "Queen Bee"))
+    {
+        weight = quantity*0.1;
+    }
+    else if(!strcmp(itemname, "Worker Bee"))
+    {
+        weight = quantity*0.05;
+    }
+
 	return weight;
 }
 

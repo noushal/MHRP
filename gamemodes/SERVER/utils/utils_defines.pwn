@@ -9,10 +9,10 @@
 // #define		MYSQL_PASSWORD 		""
 // #define		MYSQL_DATABASE 		"mhrp"
 
-#define		MYSQL_HOST 			"in.eternalshosting.shop"
-#define		MYSQL_USER 			"u68_wBxsXYMckp"
-#define		MYSQL_PASSWORD 		"8m@5KaAymZ@i5eAK@DAxE7Th"
-#define		MYSQL_DATABASE 		"s68_mhrp"
+#define		MYSQL_HOST 			"db.eternalshosting.shop"
+#define		MYSQL_USER 			"u26_xqd6Lg5RLx"
+#define		MYSQL_PASSWORD 		"ib8G66n.HdP2=M94uSVYOt^6"
+#define		MYSQL_DATABASE 		"s26_karikku"
 
 #define Loop(%0,%1,%2) for(new %0 = %2; %0 < %1; %0++)
 #define GetUCPSQLID(%0)                 AccountData[%0][pID]
@@ -85,6 +85,7 @@ const BAN_MASK = (-1 << (32 - (/*this is the CIDR ip detection range [def: 26]*/
 #define JOB_RECYCLER     11
 #define JOB_DRIVER_MIXERS  12
 #define JOB_PORTER  13
+#define JOB_BEEKEEPER  14
 
 #define FACTION_NONE            0
 #define FACTION_POLICE          1

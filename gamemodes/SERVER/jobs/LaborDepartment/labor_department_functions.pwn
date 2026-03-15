@@ -1,5 +1,70 @@
 #include <YSI\y_hooks>
 
+// Show Job TextDraw page (0 = page 1, 1 = page 2)
+stock ShowJobTDPage(playerid, page)
+{
+    // First hide all job TextDraws
+    for(new i = 0; i < 78; i++)
+    {
+        PlayerTextDrawHide(playerid, JoinJobTD[playerid][i]);
+    }
+
+    pJobTDPage[playerid] = page;
+
+    if(page == 0) // Page 1 - Show existing jobs
+    {
+        // Show header and decoration (0-7)
+        for(new i = 0; i <= 7; i++)
+        {
+            PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
+        }
+        // Show existing jobs (8-68)
+        for(new i = 8; i <= 68; i++)
+        {
+            PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
+        }
+        // Show Next Page button (73-74)
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][73]);
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][74]);
+        // Show page indicator
+        PlayerTextDrawSetString(playerid, JoinJobTD[playerid][77], "Page 1/2");
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][77]);
+    }
+    else // Page 2 - Show Beekeeper
+    {
+        // Show header and decoration (0-7)
+        for(new i = 0; i <= 7; i++)
+        {
+            PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
+        }
+        // Show Beekeeper job (69-72)
+        for(new i = 69; i <= 72; i++)
+        {
+            PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
+        }
+        // Show Previous Page button (75-76)
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][75]);
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][76]);
+        // Show page indicator
+        PlayerTextDrawSetString(playerid, JoinJobTD[playerid][77], "Page 2/2");
+        PlayerTextDrawShow(playerid, JoinJobTD[playerid][77]);
+    }
+
+    SelectTextDraw(playerid, COLOR_LOGS);
+    return 1;
+}
+
+// Hide all Job TextDraws
+stock HideJobTD(playerid)
+{
+    for(new i = 0; i < 78; i++)
+    {
+        PlayerTextDrawHide(playerid, JoinJobTD[playerid][i]);
+    }
+    CancelSelectTextDraw(playerid);
+    return 1;
+}
+
 hook OnGameModeInit()
 {
     CreateDynamic3DTextLabel(""GREEN"[Y]"WHITE" MHRP Government", -1, 1480.9910, -1803.2869, 13.6628, 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
@@ -16,77 +81,8 @@ Dialog:DISNAKER_MENU(playerid, response, listitem, inputtext[])
         {
             case 0: // Get Job
             {
-                /*new string[666], countMiner, countpenebang, countbus, countayam, countpenjahit, countminyak, countnelayan, countpemerah, countpetani, countkargo, countrecycler,countmixers;
-                foreach(new i : Player) 
-                {
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_MINER) {
-                        countMiner++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_LUMBERJACK) {
-                        countpenebang++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_BUS) {
-                        countbus++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_BUTCHER) {
-                        countayam++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_TAILOR) {
-                        countpenjahit++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_OILMAN) {
-                        countminyak++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_FISHERMAN) {
-                        countnelayan++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_MILKER) {
-                        countpemerah++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_FARMER) {
-                        countpetani++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_KARGO) {
-                        countkargo++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_RECYCLER) {
-                        countrecycler++;
-                    }
-                    if(IsPlayerConnected(i) && GetPlayerJob(i) == JOB_DRIVER_MIXERS) {
-                        countmixers++;
-                    }
-                }
-                format(string, sizeof(string), "Job\tPeWork\
-                \nMiner\t"YELLOW"%d Orang\
-                \n"GRAY"Tukang Kayu\t"YELLOW"%d Orang\
-                \nSupir Bus\t"YELLOW"%d Orang\
-                \n"GRAY"Chicken seller\t"YELLOW"%d Orang\
-                \nTukang Jahit\t"YELLOW"%d Orang\
-                \n"GRAY"Tukang Oil\t"YELLOW"%d Orang\
-                \nNelayan\t"YELLOW"%d Orang\
-                \n"GRAY"Pemerah Susu\t"YELLOW"%d Orang\
-                \nPetani\t"YELLOW"%d Orang\
-                \n"GRAY"Cargo\t"YELLOW"%d Orang\
-                \nRecycler/Pendaur Ulang\t"YELLOW"%d Orang\
-                \nDriver Mixer\t"YELLOW"%d Orang",
-                countMiner, 
-                countpenebang, 
-                countbus, 
-                countayam, 
-                countpenjahit, 
-                countminyak, 
-                countnelayan, 
-                countpemerah, 
-                countpetani, 
-                countkargo, 
-                countrecycler,
-				countmixers);
-                ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- LaborDepartment", string, "Select", "Cancel");*/
-                forex(i, 69)
-                {
-                    PlayerTextDrawShow(playerid, JoinJobTD[playerid][i]);
-                    SelectTextDraw(playerid, COLOR_LOGS);
-                }
+                pJobTDPage[playerid] = 0; // Start at page 1
+                ShowJobTDPage(playerid, 0);
             }
             case 1: // Create ID Card
             {

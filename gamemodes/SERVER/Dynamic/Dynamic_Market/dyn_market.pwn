@@ -77,6 +77,10 @@ Pasar_Refresh(id)
         {
             PasarData[id][pasarLabel] = CreateDynamic3DTextLabel(sprintf(""LIGHTGREY"[PID: %d]\n"WHITE"Press"VERONA_GREEN" [Y]"WHITE" to sell Fish", id), -1, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2] + 0.3, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
         }
+        else if(PasarData[id][pasarType] == 10)
+        {
+            PasarData[id][pasarLabel] = CreateDynamic3DTextLabel(sprintf(""LIGHTGREY"[PID: %d]\n"WHITE"Press"VERONA_GREEN" [Y]"WHITE" to sell Bee Products", id), -1, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2] + 0.3, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+        }
     }
     return 1;
 }
@@ -106,7 +110,7 @@ CMD:createmarket(playerid, params[])
 
     if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot add more markets!");
     if(sscanf(params, "d", type))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/createmarket [type] [1 - 9]");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/createmarket [type] [1 - 10]");
     
     new Float:x, Float:y, Float:z;
     GetPlayerPos(playerid, x, y, z);
@@ -152,6 +156,10 @@ CMD:createmarket(playerid, params[])
     else if(type == 9)
     {
         PasarData[id][pasarLabel] = CreateDynamic3DTextLabel(sprintf(""LIGHTGREY"[PID: %d]\n"WHITE"Press"VERONA_GREEN" [Y]"WHITE" to sell Fish", id), -1, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2] + 0.3, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
+    }
+    else if(type == 10)
+    {
+        PasarData[id][pasarLabel] = CreateDynamic3DTextLabel(sprintf(""LIGHTGREY"[PID: %d]\n"WHITE"Press"VERONA_GREEN" [Y]"WHITE" to sell Bee Products", id), -1, PasarData[id][pasarPos][0], PasarData[id][pasarPos][1], PasarData[id][pasarPos][2] + 0.3, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0);
     }
     else
     {
@@ -299,6 +307,16 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     GivePlayerMoneyEx(playerid, hasil);
                     ShowItemBox(playerid, sprintf("Removed %dx", total), "Fish", 19630);
                     ShowItemBox(playerid, sprintf("Received %s", FormatMoney(hasil)), "Money", 1212);
+                }
+                else if(PasarData[id][pasarType] == 10)
+                {
+                    // Bee Products Market
+                    Dialog_Show(playerid, BEE_MARKET_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Bee Products",
+                    "Product\tPrice/unit\n\
+                    LS Honey\t"GREEN"$100\n\
+                    "GRAY"LV Honey\t"GREEN"$120\n\
+                    SF Honey\t"GREEN"$130\n\
+                    "GRAY"Bee Wax\t"GREEN"$50", "Sell", "Cancel");
                 }
             }
         }
