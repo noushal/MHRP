@@ -288,7 +288,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             strcat(sstr, ""WHITE"Sugar\t"WHITE"Sugarcane: 4 | Cloth: 1\n");
             strcat(sstr, ""WHITE"Salt\t"WHITE"SaltCrystal: 4 | Bottle: 1\n");
             strcat(str, sstr, sizeof sstr);
-            ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Process Plants", str, "Select", "Cancel");   
+            ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KCRP Roleplay "WHITE"- Process Plants", str, "Select", "Cancel");   
         }
 
         if(IsPlayerInDynamicArea(playerid, PlayerFarmVars[playerid][PetaniTebu]) && !PlayerFarmVars[playerid][DurringTebu])
@@ -2200,7 +2200,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/ChiliSauce\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Rice", true) == 0)
@@ -2238,7 +2238,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Salt", true) == 0)
@@ -2257,7 +2257,7 @@ CMD:buyplant(playerid, params[])
             static
                 sstr[10000];
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }
@@ -2278,7 +2278,7 @@ CMD:setlumbung(playerid, params[])
     static
         sstr[10000];
 
-    format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+    format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
     UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
     return 1;
 }
@@ -2308,7 +2308,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Rice", true) == 0)
@@ -2325,7 +2325,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "Salt", true) == 0)
@@ -2342,7 +2342,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
         else if(strcmp(name, "ChiliSauce", true) == 0)
@@ -2359,7 +2359,7 @@ CMD:sellplant(playerid, params[])
             Stock += total;
             Lumbung_Save();
 
-            format(sstr, sizeof sstr, ""YELLOW"[Farmer’s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
+            format(sstr, sizeof sstr, ""YELLOW"[Farmerâ€™s Barn]\n\n"YELLOW"`/sellplant`"WHITE" -> Sell all crops.\n"YELLOW"[Selling Price]:\n"WHITE"Chili Sauce "VERONA_GREEN"$18/saus\n"WHITE"Rice "VERONA_GREEN"$18/Rice\n"WHITE"Sugar "VERONA_GREEN"$18/Sugar\n"WHITE"Salt "VERONA_GREEN"$18/Salt\n\n"YELLOW"`/buyplant` "WHITE"-> Buy plants.\n"YELLOW"[Purchase Price];\n"WHITE"Chili Sauce "VERONA_GREEN"$3/Saus\n"WHITE"Rice "VERONA_GREEN"$3/Rice\n"WHITE"Sugar "VERONA_GREEN"$3/Sugar\n"WHITE"Salt "VERONA_GREEN"$3/Salt\n\n"YELLOW"[Stock]: %dx", Stock);
             UpdateDynamic3DTextLabelText(PlayerFarmVars[playerid][StoreLabel], -1, sstr);
         }
     }

@@ -238,7 +238,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 2)
                 {
-                    Dialog_Show(playerid, Pasar_HasilTambang, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Mining Products",
+                    Dialog_Show(playerid, Pasar_HasilTambang, DIALOG_STYLE_TABLIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sell Mining Products",
                     "Iron\t"GREEN"%s"ARWIN1"/pcs\
                     \n"GRAY"Copper\t"GREEN"%s"ARWIN1"/pcs\
                     \nGold\t"GREEN"%s"ARWIN1"/pcs\
@@ -269,7 +269,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else if(PasarData[id][pasarType] == 5)
                 {
-                    Dialog_Show(playerid, Pasar_HasilDaur, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Recycled Products",
+                    Dialog_Show(playerid, Pasar_HasilDaur, DIALOG_STYLE_TABLIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sell Recycled Products",
                     "Steel\t"GREEN"%s"ARWIN1"/pcs\
                     \n"GRAY"Glass\t"GREEN"%s"ARWIN1"/pcs\
                     \nRubber\t"GREEN"%s"ARWIN1"/pcs\
@@ -311,7 +311,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 else if(PasarData[id][pasarType] == 10)
                 {
                     // Bee Products Market
-                    Dialog_Show(playerid, BEE_MARKET_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Bee Products",
+                    Dialog_Show(playerid, BEE_MARKET_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sell Bee Products",
                     "Product\tPrice/unit\n\
                     LS Honey\t"GREEN"$100\n\
                     "GRAY"LV Honey\t"GREEN"$120\n\

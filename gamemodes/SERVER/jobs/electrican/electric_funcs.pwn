@@ -203,7 +203,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(ToggleElectric == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "The Electrician job is currently disabled for certain reasons.");
             
             ShowElectricianJobTD(playerid);
-            /*Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Electrican Job", // This is a comment, not user-facing text.
+            /*Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Electrican Job", // This is a comment, not user-facing text.
             "Create new group\
             \nInvite to group\
             \nKick from group\
@@ -241,7 +241,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
     {
         if(checkpointid == ElectricCheckpoint[playerid][0])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "GREEN"[BLUE]" ""WHITE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -249,7 +249,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][1])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric2, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric2, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"GREEN"[RED] "YELLOW"[GREEN]" ""RED"[PURPLE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -257,7 +257,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][2])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric3, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric3, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"PURPLE"[GRAY] "RED"[YELLOW]" ""YELLOW"[PURPLE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -265,7 +265,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][3])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric4, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric4, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[GREEN] "YELLOW"[PURPLE]" ""GREEN"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -273,7 +273,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][4])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric5, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric5, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"YELLOW"[YELLOW] "PURPLE"[PURPLE]" ""RED"[YELLOW]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -281,7 +281,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][5])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric6, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric6, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"PURPLE"[YELLOW] "PURPLE"[BLUE]" ""RED"[GREEN]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -289,7 +289,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][6])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric7, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric7, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "BLACK"[BLUE]" ""GREEN"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -297,7 +297,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][7])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric8, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric8, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"BLUE"[GREEN] "PURPLE"[YELLOW]" ""GREEN"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -305,7 +305,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][8])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric9, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric9, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"BLUE"[YELLOW] "RED"[PURPLE]" ""GREEN"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -313,7 +313,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
         if(checkpointid == ElectricCheckpoint[playerid][9])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric10, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric10, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "GREEN"[BLUE]" ""PURPLE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -321,7 +321,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][10])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric11, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric11, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"YELLOW"[PURPLE] "YELLOW"[BLUE]" ""RED"[ORANGE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -329,7 +329,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][11])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric12, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric12, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"LIGHTGREY"[GRAY] "GREEN"[BLUE]" ""RED"[YELLOW]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -337,7 +337,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][12])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric13, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric13, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"ORANGE"[RED] "GREEN"[ORANGE]" ""PURPLE"[GRAY]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -345,7 +345,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][13])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric14, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric14, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"WHITE"[YELLOW] "BLUE"[GREEN]" ""YELLOW"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -353,7 +353,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][14])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric15, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric15, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"ORANGE"[ORANGE] "RED"[BLUE]" ""YELLOW"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -361,7 +361,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][15])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric16, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric16, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "BLUE"[GREEN]" ""GREEN"[ORANGE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -369,7 +369,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][16])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric17, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric17, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "LIGHTGREY"[PURPLE]" ""PURPLE"[GREEN]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -377,7 +377,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][17])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric18, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric18, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"BLUE"[ORANGE] "RED"[BLUE]" ""YELLOW"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -385,7 +385,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][18])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric19, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric19, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"PURPLE"[GREEN] "RED"[YELLOW]" ""PURPLE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -393,7 +393,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][19])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric20, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric20, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "RED"[BLUE]" ""PURPLE"[ORANGE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -401,7 +401,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][20])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric21, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric21, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"YELLOW"[PURPLE] "RED"[ORANGE]" ""ORANGE"[BLACK]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -409,7 +409,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][21])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric22, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric22, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"GREEN"[WHITE] "GREEN"[PURPLE]" ""ORANGE"[ORANGE]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -417,7 +417,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][22])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric23, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric23, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"WHITE"[WHITE] "YELLOW"[BLUE]" ""RED"[YELLOW]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -425,7 +425,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][23])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric24, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric24, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"ORANGE"[ORANGE] "RED"[RED]" ""GREEN"[YELLOW]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -433,7 +433,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][24])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric25, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric25, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"BLUE"[YELLOW] "ORANGE"[BLUE]" ""PURPLE"[BLACK]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -441,7 +441,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][25])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric26, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric26, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"YELLOW"[YELLOW] "PURPLE"[RED]" ""LIGHTGREY"[GRAY]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -449,7 +449,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][26])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric27, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric27, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"RED"[YELLOW] "GREEN"[BLUE]" ""PURPLE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -457,7 +457,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][27])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric28, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric28, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"PURPLE"[YELLOW] "YELLOW"[BLUE]" ""BLUE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -465,7 +465,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][28])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric29, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric29, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"GREEN"[YELLOW] "WHITE"[BLUE]" ""ORANGE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -473,7 +473,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
         
         if(checkpointid == ElectricCheckpoint[playerid][29])
         { // This is a comment, not user-facing text.
-            Dialog_Show(playerid, FixElectric30, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+            Dialog_Show(playerid, FixElectric30, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
             "Please provide the color name in Indonesian that corresponds to the color around the text below\
             \n\n"YELLOW"[YELLOW] "YELLOW"[BLUE]" ""PURPLE"[RED]\
             \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -491,22 +491,22 @@ Dialog:ElectricanMenu(playerid, response, listitem, inputtext[])
         {
             case 0: // Create New Group
             {
-                Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+                Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
                 "Please enter your group name below:", "Input", "Cancel");
             }
             case 1: // Invite person
             {
-                Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+                Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
                 "Please enter the player ID you want to invite to the group:", "Invite", "Cancel");
             }
             case 2: // Kick Group Member
             {
-                Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+                Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
                 "Please enter the player ID you want to kick from your group:", "Invite", "Cancel");
             }
             case 3: // Join Group Member
             {
-                Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+                Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
                 "Please enter the job group ID you want to join:", "Invite", "Cancel");
             }
             case 4: // Start Job
@@ -614,10 +614,10 @@ Dialog:ElectricJoinGroup(playerid, response, listitem, inputtext[])
     if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are injured!");
     if(PlayerElectricJob[playerid][ElectricWithPlayerID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are already in a group!");
     
-    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Cannot be empty!\nPlease enter the job group ID you want to join:", "Invite", "Cancel");
 
-    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricJoinGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Only numbers can be entered!\nPlease enter the job group ID you want to join:", "Invite", "Cancel");
     
     new bool: found = false;
@@ -646,15 +646,15 @@ Dialog:ElectricKick(playerid, response, listitem, inputtext[])
     if(!response) return Info(playerid, "You have canceled the selection!");
     if(PlayerElectricJob[playerid][ElectricGroup][0] == EOS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don't have a group in this job!");
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Cannot be empty!\nPlease enter the player ID you want to kick from your group:", "Invite", "Cancel");
 
-    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Only numbers can be entered!\nPlease enter the player ID you want to kick from your group:", "Invite", "Cancel");    
 
     new otherid = strval(inputtext);
 
-    if(PlayerElectricJob[otherid][ElectricWithPlayerID] != playerid) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(PlayerElectricJob[otherid][ElectricWithPlayerID] != playerid) return Dialog_Show(playerid, ElectricKick, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: That player is not in your group!\nPlease enter the player ID you want to kick from your group:", "Invite", "Cancel");
 
     PlayerElectricJob[playerid][ElectricWithPlayerID] = INVALID_PLAYER_ID;
@@ -669,13 +669,13 @@ Dialog:ElectricanInputGroup(playerid, response, listitem, inputtext[])
     if(!response) return Info(playerid, "You have canceled the selection!");
     if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are injured!");
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Cannot be empty!\nPlease enter your group name below:", "Input", "Cancel");
 
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Cannot be numbers!\nPlease enter your group name below:", "Input", "Cancel");
 
-    if(strlen(inputtext) < 7) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Create Group",
+    if(strlen(inputtext) < 7) return Dialog_Show(playerid, ElectricanInputGroup, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Create Group",
     "Error: Group name must be at least 7 characters long!\nPlease enter your group name below:", "Input", "Cancel");
 
     PlayerElectricJob[playerid][ElectricLeader] = playerid;
@@ -690,18 +690,18 @@ Dialog:ElectricInvite(playerid, response, listitem, inputtext[])
     if(!response) return Info(playerid, "You have canceled the selection!");
     if(PlayerElectricJob[playerid][ElectricGroup][0] == EOS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must create a group first!");
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Group",
+    if(isnull(inputtext)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Group",
     "Error: Cannot be empty!\nPlease enter the player ID you want to invite to the group:", "Input", "Cancel");
 
-    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Group",
+    if(!IsNumeric(inputtext)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Group",
     "Error: Only numbers can be entered!\nPlease enter the player ID you want to invite to the group:", "Input", "Cancel");
 
-    if(strval(inputtext) == INVALID_PLAYER_ID || !IsPlayerConnected(strval(inputtext))) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Group",
+    if(strval(inputtext) == INVALID_PLAYER_ID || !IsPlayerConnected(strval(inputtext))) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Group",
     "Error: The player you invited is not on the server!\nPlease enter the player ID you want to invite to the group:", "Input", "Cancel");
 
     new otherid = strval(inputtext);
 
-    if(!IsPlayerNearPlayer(playerid, otherid, 5.0)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Group",
+    if(!IsPlayerNearPlayer(playerid, otherid, 5.0)) return Dialog_Show(playerid, ElectricInvite, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Group",
     "Error: That player must be near you!\nPlease enter the player ID you want to invite to the group:", "Input", "Cancel");
 
     Info(playerid, "You invited "YELLOW"%s(%d)"WHITE" to the group. Please wait for their response", ReturnName(otherid), otherid);
@@ -738,7 +738,7 @@ CMD:group(playerid, params[])
     if(!strcmp(type, "accept", true))
     {
         new groupid = GetPVarInt(playerid, "ElectricInviteID");
-        if(PlayerElectricJob[playerid][ElectricWithPlayerID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already joined another person’s group!");
+        if(PlayerElectricJob[playerid][ElectricWithPlayerID] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already joined another personâ€™s group!");
         
         foreach(new i : Player) if (IsPlayerConnected(i)) 
         {
@@ -771,7 +771,7 @@ Dialog:FixElectric1(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "GREEN"[BLUE]", ""WHITE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -840,7 +840,7 @@ Dialog:FixElectric2(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric2, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric2, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"GREEN"[RED] "YELLOW"[GREEN]" ""RED"[PURPLE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -909,7 +909,7 @@ Dialog:FixElectric3(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric3, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric3, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"PURPLE"[GRAY] "RED"[YELLOW]" ""YELLOW"[PURPLE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -978,7 +978,7 @@ Dialog:FixElectric4(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric4, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric4, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[GREEN] "YELLOW"[PURPLE]" ""GREEN"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1047,7 +1047,7 @@ Dialog:FixElectric5(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric5, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric5, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"YELLOW"[YELLOW] "PURPLE"[PURPLE]" ""RED"[YELLOW]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1116,7 +1116,7 @@ Dialog:FixElectric6(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric6, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric6, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"PURPLE"[YELLOW] "PURPLE"[BLUE]" ""RED"[GREEN]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1185,7 +1185,7 @@ Dialog:FixElectric7(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric7, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric7, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "BLACK"[BLUE]" ""GREEN"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1254,7 +1254,7 @@ Dialog:FixElectric8(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric8, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric8, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"BLUE"[GREEN] "PURPLE"[YELLOW]" ""GREEN"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1323,7 +1323,7 @@ Dialog:FixElectric9(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric9, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric9, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"BLUE"[YELLOW] "RED"[PURPLE]" ""GREEN"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1392,7 +1392,7 @@ Dialog:FixElectric10(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric10, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric10, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "GREEN"[BLUE]" ""PURPLE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1461,7 +1461,7 @@ Dialog:FixElectric11(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric11, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric11, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"YELLOW"[PURPLE] "YELLOW"[BLUE]" ""RED"[ORANGE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1530,7 +1530,7 @@ Dialog:FixElectric12(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric12, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric12, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"LIGHTGREY"[GRAY] "GREEN"[BLUE]" ""RED"[YELLOW]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1599,7 +1599,7 @@ Dialog:FixElectric13(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric13, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric13, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"ORANGE"[RED] "GREEN"[ORANGE]" ""PURPLE"[GRAY]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1668,7 +1668,7 @@ Dialog:FixElectric14(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric14, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric14, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"WHITE"[YELLOW] "BLUE"[GREEN]" ""YELLOW"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1737,7 +1737,7 @@ Dialog:FixElectric15(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric15, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric15, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"ORANGE"[ORANGE] "RED"[BLUE]" ""YELLOW"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1806,7 +1806,7 @@ Dialog:FixElectric16(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric16, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric16, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "BLUE"[GREEN]" ""GREEN"[ORANGE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1875,7 +1875,7 @@ Dialog:FixElectric17(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric17, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric17, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "LIGHTGREY"[PURPLE]" ""PURPLE"[GREEN]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -1944,7 +1944,7 @@ Dialog:FixElectric18(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric18, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric18, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"BLUE"[ORANGE] "RED"[BLUE]" ""YELLOW"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2013,7 +2013,7 @@ Dialog:FixElectric19(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric19, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric19, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"PURPLE"[GREEN] "RED"[YELLOW]" ""PURPLE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2082,7 +2082,7 @@ Dialog:FixElectric20(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric20, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric20, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "RED"[BLUE]" ""PURPLE"[ORANGE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2151,7 +2151,7 @@ Dialog:FixElectric21(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric21, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric21, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"YELLOW"[PURPLE] "RED"[ORANGE]" ""ORANGE"[BLACK]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2220,7 +2220,7 @@ Dialog:FixElectric22(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric22, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric22, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"GREEN"[WHITE] "GREEN"[PURPLE]" ""ORANGE"[ORANGE]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2289,7 +2289,7 @@ Dialog:FixElectric23(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric23, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric23, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"WHITE"[WHITE] "YELLOW"[BLUE]" ""RED"[YELLOW]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2358,7 +2358,7 @@ Dialog:FixElectric24(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric24, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric24, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"ORANGE"[ORANGE] "RED"[RED]" ""GREEN"[YELLOW]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2427,7 +2427,7 @@ Dialog:FixElectric25(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric25, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric25, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"BLUE"[YELLOW] "ORANGE"[BLUE]" ""PURPLE"[BLACK]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2496,7 +2496,7 @@ Dialog:FixElectric26(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric26, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric26, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"YELLOW"[YELLOW] "PURPLE"[RED]" ""LIGHTGREY"[GRAY]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2565,7 +2565,7 @@ Dialog:FixElectric27(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric27, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric27, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"RED"[YELLOW] "GREEN"[BLUE]" ""PURPLE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2634,7 +2634,7 @@ Dialog:FixElectric28(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric28, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric28, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"PURPLE"[YELLOW] "YELLOW"[BLUE]" ""BLUE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2703,7 +2703,7 @@ Dialog:FixElectric29(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric29, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric29, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"GREEN"[YELLOW] "WHITE"[BLUE]" ""ORANGE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");
@@ -2772,7 +2772,7 @@ Dialog:FixElectric30(playerid, response, listitem, inputtext[])
     new color1[64], color2[64], color3[64];
     if(sscanf(inputtext, "s[64]s[64]s[64]", color1, color2, color3))
     {
-        return Dialog_Show(playerid, FixElectric30, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Electrical system",
+        return Dialog_Show(playerid, FixElectric30, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Electrical system",
         "Please provide the color name in Indonesian that corresponds to the color around the text below\
         \n\n"YELLOW"[YELLOW] "YELLOW"[BLUE]" ""PURPLE"[RED]\
         \n"RED"(Please provide only the color name based on the text color above without '[' or ']')", "Input", "Cancel");

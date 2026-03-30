@@ -1,18 +1,18 @@
 #define TEXT_GAMEMODE	"0.1 BETA"
 #define TEXT_WEBURL		"Coming Soon"
 #define TEXT_LANGUAGE	"English"
-#define SERVER_BOT      "MHRP BOT"
-#define SERVER_NAME     "Mallu Hub Roleplay"
+#define SERVER_BOT      "KCRP BOT"
+#define SERVER_NAME     "KRYPTON CITY ROLEPLAY"
 
 // #define		MYSQL_HOST 			"127.0.0.1"
 // #define		MYSQL_USER 			"root"
 // #define		MYSQL_PASSWORD 		""
-// #define		MYSQL_DATABASE 		"mhrp"
+// #define		MYSQL_DATABASE 		"kcrp"
 
-#define		MYSQL_HOST 			"db.eternalshosting.shop"
-#define		MYSQL_USER 			"u26_xqd6Lg5RLx"
-#define		MYSQL_PASSWORD 		"ib8G66n.HdP2=M94uSVYOt^6"
-#define		MYSQL_DATABASE 		"s26_karikku"
+#define		MYSQL_HOST 			"theta.optiklink.com"
+#define		MYSQL_USER 			"u289945_mCoWSFcqSx"
+#define		MYSQL_PASSWORD 		"qT.2Cl^zAKksla+vqHg@+gT="
+#define		MYSQL_DATABASE 		"s289945_mhrp"
 
 #define Loop(%0,%1,%2) for(new %0 = %2; %0 < %1; %0++)
 #define GetUCPSQLID(%0)                 AccountData[%0][pID]
@@ -45,7 +45,7 @@
 #define PermissionError(%0) ShowTDN(%0, NOTIFICATION_ERROR, "You do not have access to use that command!")
 #define SCM SendClientMessage
 #define SM(%0,%1) \
-    SendClientMessageEx(%0, COLOR_YELLOW, "»"WHITE_E" "%1)
+    SendClientMessageEx(%0, COLOR_YELLOW, "Â»"WHITE_E" "%1)
 
 #define PRESSED(%0) \
     (((newkeys & (%0)) == (%0)) && ((oldkeys & (%0)) != (%0)))

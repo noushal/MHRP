@@ -361,7 +361,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             
             pTimerTakingTrash[playerid] = SetTimerEx("TakingTrash", 1000, true, "dd", playerid, trashid);
             ApplyAnimationEx(playerid, "BD_FIRE", "wash_up", 4.1, 1, 0, 0, 0, 0, 1);
-            SendRPMeAboveHead(playerid, "Memulung tong sampah didepannya", X11_PLUM1);
+            SendRPMeAboveHead(playerid, "Scavenging the trash can in front of them", X11_PLUM1);
         }
     }
     return 1;

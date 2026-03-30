@@ -1156,7 +1156,7 @@ CMD:eilist(playerid, params[])
 	if(!IsPlayerConnected(playerid)) return false;
 	new xjjs[512];
 	format(xjjs, sizeof(xjjs), "greet\nhug");
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Interaction Animations", xjjs, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Interaction Animations", xjjs, "Close", "");
 	return 1;
 }
 

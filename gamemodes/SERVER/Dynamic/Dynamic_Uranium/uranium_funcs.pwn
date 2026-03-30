@@ -276,17 +276,17 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
         if(IsPlayerInRangeOfPoint(playerid, 2.0, -953.216, -494.536, 25.960))
         {
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only Family members can process Uranium!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only Gang members can process Uranium!");
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot perform this action.");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are busy, please wait until the progress is complete!");
 
-            Dialog_Show(playerid, MixerUraniumConf, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Make Uranium",
+            Dialog_Show(playerid, MixerUraniumConf, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Make Uranium",
             "Are you sure you want to make Uranium with the following ingredients?\n\n"ORANGE"Uranium ACD (%d/5)\nSalt (%d/15)\nBottle (%d/1)\nMineral Water (%d/5)", "Yes", "No",
             Inventory_Count(playerid, "Uranium ACD"), Inventory_Count(playerid, "Salt"), Inventory_Count(playerid, "Bottle"), Inventory_Count(playerid, "Mineral Water"));
         }
         /*if(IsPlayerInRangeOfPoint(playerid, 2.0, -953.216, -494.536, 25.960))
         {
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Hanya Member Family yang dapat mengambil Uranium!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Hanya Member Gang yang dapat mengambil Uranium!");
             if(AccountData[playerid][pLevel] < 15) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus memiliki level 15 None mengambil Uranium!");
             if(!PlayerHasItem(playerid, "Uranium ACD")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki Uranium ACD!");
             if(!PlayerHasItem(playerid, "GAS")) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No memiliki GAS!");
@@ -307,7 +307,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 Dialog:MixerUraniumConf(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have cancelled the selection.");
-    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only Family members can process Uranium!");
+    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only Gang members can process Uranium!");
     if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot perform this action.");
     if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are busy, please wait until the progress is complete!");
     if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are injured and cannot perform this action!");
@@ -609,3 +609,4 @@ hook OnPlayerDisconnect(playerid, reason)
     pMixUraniumTimer[playerid] = -1;
 	return 1;
 }
+

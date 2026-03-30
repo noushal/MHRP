@@ -13,8 +13,8 @@ hook OnPlayerUpdate(playerid)
             {
                 if(AccountData[playerid][pAdmin] == 0)
                 {
-                    format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-                    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd, "Okay", "");
+                    format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  AccountData[playerid][pName]);
+                    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd, "Okay", "");
                    	KickEx(playerid);
                 }
             }
@@ -32,8 +32,8 @@ hook OnPlayerUpdate(playerid)
 		}
         if(AccountData[playerid][pAdmin] == 0)
         {
-            format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-            ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd, "Okay", "");
+            format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  AccountData[playerid][pName]);
+            ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd, "Okay", "");
             KickEx(playerid);
         }
 	}
@@ -71,8 +71,8 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
                 SetPVarInt(playerid, "carspam", GetPVarInt(playerid, "carspam")+1);//Increase ticks
                 if(GetPVarInt(playerid, "carspam") >= 5) // allows 5 seconds leeway to compensate for glitching, then kicks
                 {
-                    format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-                    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd, "Okay", "");
+                    format(Strcmd, sizeof(Strcmd), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}CarTroll-Hack\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake,\nplease contact an Admin!",  AccountData[playerid][pName]);
+                    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd, "Okay", "");
                     KickEx(playerid);
                 }
             }
@@ -81,3 +81,4 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
     }
     return 1;
 }
+

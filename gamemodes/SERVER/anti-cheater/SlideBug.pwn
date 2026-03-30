@@ -36,9 +36,7 @@ forward CheckPlayerSlide(playerid);
 	forward SBA_OnPlayerDisconnect(playerid, reason);
 #endif
 
-#if defined SBA_OnPlayerKeyStateChange
-	forward SBA_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
-#endif
+forward SBA_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
 
 static GetPlayerOnFootSpeed(playerid)//I didn't create this
 {
@@ -119,8 +117,8 @@ public OnPlayerDisconnect(playerid, reason)
 
 public OnPlayerSlide(playerid, weaponid, speed)
 {
-    format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Slide-Bug\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd1, "Okay", "");
+    format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Slide-Bug\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+    ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd1, "Okay", "");
     KickEx(playerid);
     return 1;
 }
@@ -152,3 +150,6 @@ public OnPlayerSlide(playerid, weaponid, speed)
 #endif
 
 #endif
+
+
+

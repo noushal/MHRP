@@ -137,13 +137,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the safe!");
 
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 "Store Item\n"GRAY"Take Item", "Select", "Cancel");
             }
 
             if(IsPlayerInDynamicArea(playerid, Trans_Stuff[TransLocker]) && AccountData[playerid][pDutyTrans])
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANS_LOCKER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Locker Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANS_LOCKER, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Locker Transportation",
                 "Normal Clothes\n"GRAY"Clothes 1\nClothes 2", "Select", "Cancel");
             }
 
@@ -151,7 +151,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 
-				ShowPlayerDialog(playerid, DIALOG_TRANS_DESK, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boss Desk",
+				ShowPlayerDialog(playerid, DIALOG_TRANS_DESK, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Boss Desk",
 				"Invite\
 				\n"GRAY"Manage Positions\
 				\nKick\
@@ -163,7 +163,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2]) && AccountData[playerid][pDutyTrans])
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Garage",
+                ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Garage",
                 "Take out vehicle\
                 \n"GRAY"Store Vehicle\
                 \nBeli Vehicle\
@@ -181,7 +181,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_DESK:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
             switch(listitem)
             {
@@ -198,11 +198,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite",
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite",
 						"There is no one around you!", "Close", "");
 					}
 
-					ShowPlayerDialog(playerid, DIALOG_TRANS_INVITECONF, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+					ShowPlayerDialog(playerid, DIALOG_TRANS_INVITECONF, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite", frmxt, "Select", "Cancel");
                 }
                 case 1:
                 {
@@ -222,12 +222,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, TransRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", shstr, "Select", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "There are no Transportation members!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", "There are no Transportation members!", "Close", "");
 					}
                 }
                 case 2:
@@ -248,12 +248,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, TransRank[fckrank], fcklastlogin);
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", shstr, "Kick", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "There are no Transportation members!", "Close", "");
+						return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", "There are no Transportation members!", "Close", "");
 					}
                 }
                 case 3:
@@ -264,23 +264,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						format(list, sizeof(list), "%s%s\t%s\t%s\n", list, AccountData[i][pName], GetFactionRank(i), AccountData[i][pDutyTrans] ? ""GREEN"On Duty" : ""DARKRED"Off Duty");
 					}
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Member", list, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Member", list, "Close", "");
                 }
                 case 4:
                 {
                     new frmxt[158];
-					format(frmxt, sizeof(frmxt), "The MHRP Transportation Company currently has a balance of:\
+					format(frmxt, sizeof(frmxt), "The KCRP Transportation Company currently has a balance of:\
 					\n"DARKGREEN"%s", FormatMoney(TransMoneyVault));
-					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Transportation Money", frmxt, "Close", "");
+					ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transportation Money", frmxt, "Close", "");
                 }
 				case 5:
 				{
-					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transportation Deposit",
+					ShowPlayerDialog(playerid, DIALOG_DEPOSIT_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transportation Deposit",
 					"Please enter the deposit amount for the company balance:", "Input", "Cancel");
 				}
 				case 6:
 				{
-					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transportation Withdraw",
+					ShowPlayerDialog(playerid, DIALOG_WITHDRAW_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transportation Withdraw",
 					"Please enter the cash withdrawal amount from the company balance:", "Input", "Cancel");
 				}
             }
@@ -288,7 +288,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_LOCKER:
         {
             if(!response) return 0;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 
             switch(listitem)
             {
@@ -301,7 +301,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             static icsr[855];
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 
             new targetid = NearestPlayer[playerid][listitem];
@@ -316,7 +316,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANSSETRANK:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction`= 4 ORDER BY `Char_FactionRank` DESC");
@@ -327,7 +327,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot assign a rank higher than yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions",
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions",
                 "Please select a position to assign (enter numbers only):\
                 \n1. Trainee\
                 \n2. Junior\
@@ -339,7 +339,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANSKICKMEMBER:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the Boss Desk!");
 
             mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 4 ORDER BY `Char_FactionRank` DESC");
@@ -395,7 +395,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                             AccountData[i][pUsingUniform] = false;
                         SetPlayerSkin(i, AccountData[i][pSkin]);
                         RefreshFactionMap(i);
-                        ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the MHRP Transportation faction!");
+                        ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the KCRP Transportation faction!");
                     }
                 }
                 mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -404,7 +404,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 \nName: %s\
                 \nRank: %s\
                 \nLast Online: %s", fckname, TransRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
                 kckstr, "Close", "");
 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -414,10 +414,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_RANK_SET_TRANS:
 		{
 			if(!response) return 1;
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 
-			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
 			"Error: Cannot be left empty!\n\
 			Please select a position to assign (enter numbers only):\
 			\n1. Trainee\
@@ -426,7 +426,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			\n4. Transport Manager\
 			\n5. Transportation CEO", "Set", "Cancel");
 
-			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
 			"Error: Numbers only!\n\
 			Please select a position to assign (enter numbers only):\
 			\n1. Trainee\
@@ -435,7 +435,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			\n4. Transport Manager\
 			\n5. Transportation CEO", "Set", "Cancel");
 
-			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+			if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
 			"Error: Cannot be set below 1 or higher than your position!\n\
 			Please select a position to assign (enter numbers only):\
 			\n1. Trainee\
@@ -457,29 +457,29 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 				}
 			}
 
-			ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully changed the player’s faction position");
+			ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully changed the playerâ€™s faction position");
 		}
         case DIALOG_DEPOSIT_TRANS:
 		{
 			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 			new depocash = strval(inputtext), frmtmny[128];
-			if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have that much money!");
+			if(depocash > AccountData[playerid][pMoney]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have that much money!");
 			if(depocash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot deposit an amount less than $1!");
 			TakePlayerMoneyEx(playerid, depocash);
 			TransMoneyVault += depocash;
 			mysql_format(g_SQL, frmtmny, sizeof(frmtmny), "UPDATE `stuffs` SET `transmoneyvault` = %d WHERE `ID` = 0", TransMoneyVault);
 			mysql_tquery(g_SQL, frmtmny);
-			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s into MHRP Transportation", FormatMoney(depocash)));
+			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s into KCRP Transportation", FormatMoney(depocash)));
 		}
 		case DIALOG_WITHDRAW_TRANS:
 		{
 			if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 			if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 			new withdrawcash = strval(inputtext), frmtmny[128];
-			if(withdrawcash > TransMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "The company doesn’t have that much money!");
+			if(withdrawcash > TransMoneyVault) return ShowTDN(playerid, NOTIFICATION_ERROR, "The company doesnâ€™t have that much money!");
 			if(withdrawcash < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot withdraw an amount less than $1!");
 			TransMoneyVault -= withdrawcash;
 			GivePlayerMoneyEx(playerid, withdrawcash);
@@ -489,18 +489,18 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 			AddFMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], withdrawcash, "Transportation");
 
-			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully withdrawn %s from MHRP Transportation", FormatMoney(withdrawcash)));
+			ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully withdrawn %s from KCRP Transportation", FormatMoney(withdrawcash)));
 		}
         case DIALOG_TRANS_GARAGE:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 
             switch(listitem)
             {
                 case 0: //takeout
                 {
-                    if(CountPlayerFactVehInGarage(playerid, FACTION_TRANSPORT) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You don’t have any vehicles stored in this garage!");
+                    if(CountPlayerFactVehInGarage(playerid, FACTION_TRANSPORT) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You donâ€™t have any vehicles stored in this garage!");
 
                     new id, count = CountPlayerFactVehInGarage(playerid, FACTION_TRANSPORT), list[596];
                     format(list,sizeof(list),"No\tVehicle Model\tNumber Plate\n");
@@ -512,7 +512,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							format(list,sizeof(list),"%s%d\t%s\t%s",list,x+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
 						} else format(list,sizeof(list),"%s%d\t%s\t%s\n",list,x+1,GetVehicleModelName(PlayerVehicle[id][pVehModelID]),PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Garage Transportation", list, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Garage Transportation", list, "Select", "Cancel");
                 }
                 case 1:// in
 				{
@@ -521,7 +521,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 					{
 						if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
 						if(PlayerVehicle[carid][pVehRental] > 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rental vehicles cannot be stored in faction garages!");
-						if(PlayerVehicle[carid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not an MHRP Transportation vehicle!");
+						if(PlayerVehicle[carid][pVehFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "That vehicle is not an KCRP Transportation vehicle!");
 						
 						Vehicle_GetStatus(carid);
 						PlayerVehicle[carid][pVehFactStored] = FACTION_TRANSPORT;
@@ -537,11 +537,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 							PlayerVehicle[carid][pVehPhysic] = INVALID_VEHICLE_ID;
 						}
 					}
-					if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no MHRP Transportation vehicles of yours nearby!");
+					if(!foundnearby) return ShowTDN(playerid, NOTIFICATION_ERROR, "There are no KCRP Transportation vehicles of yours nearby!");
 				}
                 case 2: //buy
                 {
-                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
+                    ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Buy Vehicle",
                     "Model\tHarga\
                     \nTaxi\t$8500\
                     \n"GRAY"Cabbie\t"GRAY"$5000\
@@ -567,12 +567,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
 							format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
 						}
-						ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+						ShowPlayerDialog(playerid, DIALOG_TRANS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
 					}
 					else 
 					{
 						PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You don’t have a Transportation vehicle!", "Close", "");
+						return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", "You donâ€™t have a Transportation vehicle!", "Close", "");
 					}
 				}
             }
@@ -580,11 +580,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_TAKEOUT:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
-            if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected a vehicle to take out!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
+            if(listitem == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected a vehicle to take out!");
 
             new id = GetVehicleIDStoredFactGarage(playerid, listitem, FACTION_TRANSPORT);
-            if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected a vehicle to take out!");
+            if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected a vehicle to take out!");
 
             if(!IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Transportation Garage!");
             if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This vehicle does not belong to you!");
@@ -612,7 +612,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_BUY:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+            if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             if(!IsPlayerInRangeOfPoint(playerid, 2.0, Trans_Stuff[TransgaragePos][0], Trans_Stuff[TransgaragePos][1], Trans_Stuff[TransgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not at the Transportation Garage!");
 
             // new count = 0;
@@ -627,28 +627,28 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0:// Taxi
                 {
-                    if(AccountData[playerid][pMoney] < 8500) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money!");
+                    if(AccountData[playerid][pMoney] < 8500) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have enough money!");
                     TakePlayerMoneyEx(playerid, 8500);
                     VehicleFaction_Create(playerid, 420, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 8500);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
                 }
                 case 1:// Cabbie
                 {
-                    if(AccountData[playerid][pMoney] < 5000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money!");
+                    if(AccountData[playerid][pMoney] < 5000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have enough money!");
                     TakePlayerMoneyEx(playerid, 5000);
                     VehicleFaction_Create(playerid, 438, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 5000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
                 }
                 case 2:// Stratum
                 {
-                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money!");
+                    if(AccountData[playerid][pMoney] < 15000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have enough money!");
                     TakePlayerMoneyEx(playerid, 15000);
                     VehicleFaction_Create(playerid, 561, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 15000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
                 }
                 case 3:// Sentinel
                 {
-                    if(AccountData[playerid][pMoney] < 8000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money!");
+                    if(AccountData[playerid][pMoney] < 8000) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have enough money!");
                     TakePlayerMoneyEx(playerid, 8000);
                     VehicleFaction_Create(playerid, 405, FACTION_TRANSPORT, Trans_Stuff[TransgaragespawnPos][0], Trans_Stuff[TransgaragespawnPos][1], Trans_Stuff[TransgaragespawnPos][2], Trans_Stuff[TransgaragespawnPos][3], 6, 6, 8000);
                     ShowTDN(playerid, NOTIFICATION_SUKSES, "Purchase completed successfully");
@@ -658,7 +658,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TRANS_GARAGE_DELETE:
 		{
 			if(!response) return 1;
-			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_INFO, "You are not a member of MHRP Transportation!");
+			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_INFO, "You are not a member of KCRP Transportation!");
 
 			new frmtdel[158], Cache:execute;
 			mysql_format(g_SQL, frmtdel, sizeof(frmtdel), "SELECT * FROM `player_vehicles` WHERE `PVeh_Faction` = 4 AND `PVeh_OwnerID` = %d", AccountData[playerid][pID]);
@@ -678,7 +678,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", havpid, GetVehicleModelName(havmods));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_TRANSPORT);
 
@@ -710,7 +710,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) 
             {
                 AccountData[playerid][menuShowed] = false;   
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
             }
 			switch(listitem)
 			{
@@ -735,14 +735,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
-                        "You don’t have any items stored!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
+                        "You donâ€™t have any items stored!", "Close", "");
                     }
                 }
                 case 1: //withdraw
@@ -759,12 +759,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                         "There are no items in the safe right now!", "Close", "");
                     }
                 }
@@ -781,7 +781,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(listitem == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected an item yet!");
             }
 
             new tss[128];
@@ -795,7 +795,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
             }
 		}
@@ -812,7 +812,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nCannot be left empty!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -821,7 +821,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nNumbers only!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -830,7 +830,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\namount No valid!\nPlease enter the amount of items you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -866,7 +866,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(listitem == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected an item yet!");
             }
 
             new shstr[1218];
@@ -879,13 +879,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
             }
             else 
             {
                 AccountData[playerid][menuShowed] = false;
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 "This safe is empty!", "Close", "");
             }
 		}
@@ -902,7 +902,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\nCannot be left empty!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -911,7 +911,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\nNumbers only!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -920,7 +920,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nStored amount: %d\namount No valid!\nPlease enter the amount you want to take:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Transportation",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -966,7 +966,7 @@ public OnTransDeposit(playerid)
 /*DialogPages:TransSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction`= 4 ORDER BY `Char_FactionRank` DESC");
@@ -977,7 +977,7 @@ public OnTransDeposit(playerid)
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot assign a rank higher than yours!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions",
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_TRANS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions",
 		"Please select a position to assign (enter numbers only):\
 		\n1. Trainee\
 		\n2. Junior\
@@ -991,7 +991,7 @@ public OnTransDeposit(playerid)
 DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return 1;
-    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+    if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
     if(AccountData[playerid][pFactionRank] < 4) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must have at least Transport Manager rank to access the Boss Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 4 ORDER BY `Char_FactionRank` DESC");
@@ -1047,7 +1047,7 @@ DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
 					AccountData[i][pUsingUniform] = false;
 				SetPlayerSkin(i, AccountData[i][pSkin]);
 				RefreshFactionMap(i);
-                ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the MHRP Transportation faction!");
+                ShowTDN(i, NOTIFICATION_WARNING, "You have been removed from the KCRP Transportation faction!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -1056,7 +1056,7 @@ DialogPages:TransKickMember(playerid, response, listitem, inputtext[])
         \nName: %s\
         \nRank: %s\
         \nLast Online: %s", fckname, TransRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
         kckstr, "Close", "");
 
 		AccountData[playerid][pTempSQLFactMemberID] = -1;

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(sampctl package:*)",
+      "Bash(/tmp/tables.txt:*)",
+      "Read(//tmp/**)",
+      "Bash(python3:*)",
+      "Bash(find 'D:/MHRP/Mallu Hub Roleplay/MHRP' -name *.inc)",
+      "WebSearch",
+      "WebFetch(domain:open.mp)",
+      "WebFetch(domain:wiki.sa-mp.com)",
+      "WebFetch(domain:sampforum.blast.hk)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:forum.sa-mp.com)",
+      "WebFetch(domain:web.archive.org)",
+      "WebFetch(domain:gta.fandom.com)",
+      "WebFetch(domain:pawno-scripting.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:pastebin.com)",
+      "WebFetch(domain:forum.open.mp)",
+      "WebFetch(domain:gtaforums.com)",
+      "WebFetch(domain:www.gtamodding.com)",
+      "WebFetch(domain:gtamods.com)",
+      "WebFetch(domain:wiki.gtanet.work)",
+      "Bash(find 'D:\\\\MHRP\\\\Mallu Hub Roleplay\\\\MHRP\\\\pawno\\\\include' -name y_hooks*)",
+      "Bash(find 'D:\\\\MHRP\\\\Mallu Hub Roleplay\\\\MHRP\\\\pawno\\\\include' -name *.inc)"
+    ]
+  }
+}

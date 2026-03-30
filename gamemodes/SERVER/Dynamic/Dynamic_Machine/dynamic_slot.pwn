@@ -248,7 +248,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 //             new title[100];
 //             if(isnull(inputtext))
 //             {
-//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
 //                 "Error: Cannot be left empty!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;
@@ -256,7 +256,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 //             if(!IsNumeric(inputtext))
 //             {
-//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
 //                 "Error: Numbers only!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;
@@ -264,7 +264,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 //             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pMoney])
 //             {
-//                 format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- Mesin %02d", id+1);
+//                 format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Mesin %02d", id+1);
 //                 ShowPlayerDialog(playerid, DIALOG_SLOT_BID, DIALOG_STYLE_INPUT, title, 
 //                 "Error: amount No valid!\nMasukkan berapa amount Money yang ingin anda bid:", "Bid", "Cancel");
 //                 return 1;

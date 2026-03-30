@@ -44,27 +44,27 @@ GetFactNameGarage(id)
     {
         if(FactionGarage[id][fgType] == 1) //Police
         {
-            format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[MHRP Police Department]");
+            format(frmtname, sizeof(frmtname), ""ROYALBLUE1"[KCRP Police Department]");
         }
         else if(FactionGarage[id][fgType] == 2) // Government
         {
-            format(frmtname, sizeof(frmtname), ""LIGHTSKYBLUE1"[MHRP Regional Government]");
+            format(frmtname, sizeof(frmtname), ""LIGHTSKYBLUE1"[KCRP Regional Government]");
         }
         else if(FactionGarage[id][fgType] == 3) // EMS
         {
-            format(frmtname, sizeof(frmtname), ""VIOLETRED1"[MHRP EMS]");
+            format(frmtname, sizeof(frmtname), ""VIOLETRED1"[KCRP EMS]");
         }
         else if(FactionGarage[id][fgType] == 4) // Transportation
         {
-            format(frmtname, sizeof(frmtname), ""YELLOW"[MHRP Transportation]");
+            format(frmtname, sizeof(frmtname), ""YELLOW"[KCRP Transportation]");
         }
         else if(FactionGarage[id][fgType] == 5) // Workshop
         {
-            format(frmtname, sizeof(frmtname), ""LIGHTGREEN"[MHRP Workshop]");
+            format(frmtname, sizeof(frmtname), ""LIGHTGREEN"[KCRP Workshop]");
         }
         else if(FactionGarage[id][fgType] == 6) // Merchant
         {
-            format(frmtname, sizeof(frmtname), ""TOMATO1"[MHRP Merchant]");
+            format(frmtname, sizeof(frmtname), ""TOMATO1"[KCRP Merchant]");
         }
     }
     return frmtname;
@@ -290,7 +290,7 @@ CMD:fgarage(playerid, params[])
     {
         if(AccountData[playerid][pFaction] != FactionGarage[fgid][fgType]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This garage is only for members of a specific faction!");
         if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
-        ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE_MENU, DIALOG_STYLE_LIST, sprintf(""MHRP"MHRP Roleplay "WHITE"- Garage %s", GetFactGarageType(fgid)), "Take out vehicle\n"GRAY"Store Vehicle", "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE_MENU, DIALOG_STYLE_LIST, sprintf(""KCRP"KCRP Roleplay "WHITE"- Garage %s", GetFactGarageType(fgid)), "Take out vehicle\n"GRAY"Store Vehicle", "Select", "Cancel");
     }
     else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near the faction garage!");
     return 1;
@@ -359,7 +359,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         case 1: //Police
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE1, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE1, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Sultan Patrol\
                             \n"GRAY"Sanchez Patrol\
                             \nFBI Rancher\
@@ -371,14 +371,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         } // The dialog options are in Indonesian, I will leave them as is unless you want them translated too.
                         case 2: //government
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE2, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE2, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Governors Car\
                             \n"GRAY"Stratum\
                             \nRomero", "Select", "Cancel");
                         }
                         case 3: //EMS
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE3, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE3, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Ambulance\
                             \n"GRAY"FBI Rancher\
                             \nSanchez EMS\
@@ -386,20 +386,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                         case 4: //Transportation
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE4, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE4, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Taxi\
                             \n"GRAY"Cabbie\
                             \nPremier Transportation", "Select", "Cancel");
                         }
                         case 5: // Workshop
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE5, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE5, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Tow Truck\
                             \n"GRAY"Sanchez", "Select", "Cancel");
                         }
                         case 6: //merchant
                         {
-                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE6, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Take Out Vehicle",
+                            ShowPlayerDialog(playerid, DIALOG_FACTION_GARAGE6, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Take Out Vehicle",
                             "Rancher\
                             \n"GRAY"Sanchez", "Select", "Cancel");
                         }

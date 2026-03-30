@@ -36,18 +36,6 @@ ptask AntiCheat_Update[999](playerid)
 		GivePlayerMoney(playerid, AccountData[playerid][pMoney]);
 		//SendAdminMessage(COLOR_RED, "Possible money hacks detected on %s(%i). Check on this player. "LG_E"($%d).", AccountData[playerid][pName], playerid, GetPlayerMoney(playerid) - AccountData[playerid][pMoney]);
 	}
-	//Anti Armour Hacks
-	new Float:A;
-	GetPlayerArmour(playerid, A);
-	if(AccountData[playerid][pAdmin] < 2 && AccountData[playerid][pFaction] != FACTION_POLICE && !IsPlayerInEvent(playerid))
-	{
-		if(A > 105.0)
-		{
-			SetPlayerArmourEx(playerid, 0);
-			SendClientMessageToAllEx(COLOR_RED, "[ANTICHEAT]: "GREY2_E"%s(%i) has been auto kicked for armour hacks!", AccountData[playerid][pName], playerid);
-			KickEx(playerid);
-		}
-	}
 	//Weapon AC
 	if(AccountData[playerid][pAdmin] < 2 && GetPlayerFaction(playerid) != FACTION_POLICE)
 	{
@@ -81,37 +69,6 @@ ptask AntiCheat_Update[999](playerid)
 				}
 			}
 		}
-	}
-	//Weapon Atth
-	if(NetStats_GetConnectedTime(playerid) - WeaponTick[playerid] >= 250)
-	{
-		static weaponid, ammo, objectslot, count, index;
- 
-		for (new i = 2; i <= 7; i++) //Loop only through the slots that may contain the wearable weapons
-		{
-			GetPlayerWeaponData(playerid, i, weaponid, ammo);
-			index = weaponid - 22;
-		   
-			if (weaponid && ammo && !WeaponSettings[playerid][index][Hidden] && IsWeaponWearable(weaponid) && EditingWeapon[playerid] != weaponid)
-			{
-				objectslot = GetWeaponObjectSlot(weaponid);
- 
-				if (GetPlayerWeapon(playerid) != weaponid)
-					SetPlayerAttachedObject(playerid, objectslot, GetWeaponModel(weaponid), WeaponSettings[playerid][index][Bone], WeaponSettings[playerid][index][Position][0], WeaponSettings[playerid][index][Position][1], WeaponSettings[playerid][index][Position][2], WeaponSettings[playerid][index][Position][3], WeaponSettings[playerid][index][Position][4], WeaponSettings[playerid][index][Position][5], 1.0, 1.0, 1.0);
- 
-				else if (IsPlayerAttachedObjectSlotUsed(playerid, objectslot)) RemovePlayerAttachedObject(playerid, objectslot);
-			}
-		}
-		for (new i = 4; i <= 8; i++) if (IsPlayerAttachedObjectSlotUsed(playerid, i))
-		{
-			count = 0;
- 
-			for (new j = 22; j <= 38; j++) if (PlayerHasWeapon(playerid, j) && GetWeaponObjectSlot(j) == i)
-				count++;
- 
-			if(!count) RemovePlayerAttachedObject(playerid, i);
-		}
-		WeaponTick[playerid] = NetStats_GetConnectedTime(playerid);
 	}
     return 1;
 }

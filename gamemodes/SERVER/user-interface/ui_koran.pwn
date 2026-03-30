@@ -53,7 +53,7 @@ CreateKoranTD()
     TextDrawFont(KoranTD[4], 0);
     TextDrawSetProportional(KoranTD[4], 1);
 
-    KoranTD[5] = TextDrawCreate(428.000, 148.000, "MHRP CITY NEWSPAPER");
+    KoranTD[5] = TextDrawCreate(428.000, 148.000, "KCRP CITY NEWSPAPER");
     TextDrawLetterSize(KoranTD[5], 0.160, 0.999);
     TextDrawAlignment(KoranTD[5], 2);
     TextDrawColor(KoranTD[5], 255);

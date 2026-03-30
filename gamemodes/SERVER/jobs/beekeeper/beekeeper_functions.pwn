@@ -63,7 +63,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         // Check if near bee shop
         if(IsPlayerInRangeOfPoint(playerid, 2.0, BEE_SHOP_X, BEE_SHOP_Y, BEE_SHOP_Z))
         {
-            Dialog_Show(playerid, BEE_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Bee Shop",
+            Dialog_Show(playerid, BEE_SHOP, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Bee Shop",
                 "Item\tPrice\n\
                 Bee House\t"GREEN"$5,000\n\
                 "GRAY"Queen Bee\t"GREEN"$1,000\n\
@@ -86,7 +86,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 format(infectedStr, sizeof(infectedStr), ""GRAY"Use Medicine (Healthy)");
             }
 
-            Dialog_Show(playerid, BEE_HOUSE_MANAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Bee House Management",
+            Dialog_Show(playerid, BEE_HOUSE_MANAGE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Bee House Management",
                 sprintf("Add Queen Bees (Current: %d/%d)\n\
                 "GRAY"Add Worker Bees (Current: %d/%d)\n\
                 Collect Honey (Stored: %d)\n\
@@ -513,7 +513,7 @@ CMD:beestat(playerid, params[])
         }
     }
 
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Your Bee Houses", string, "Close", "");
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Your Bee Houses", string, "Close", "");
     return 1;
 }
 
@@ -567,7 +567,7 @@ stock OnPlayerUseBeeHouse(playerid)
     format(city, sizeof(city), "%s", GetCityFromPos(x, y, z));
 
     PlayerBeekeeperVars[playerid][bkPlacingHouse] = 1;
-    Dialog_Show(playerid, BEE_CONFIRM_PLACE, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Place Bee House",
+    Dialog_Show(playerid, BEE_CONFIRM_PLACE, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Place Bee House",
         sprintf(""WHITE"You are about to place a bee house.\n\nLocation: "YELLOW"%s\n"WHITE"City: "YELLOW"%s\n\n"WHITE"Honey produced here will be "YELLOW"%s Honey"WHITE".\n\nConfirm placement?",
             (firstHouse == -1) ? "First Location (Anywhere)" : "Within 50m of first house",
             city,

@@ -54,7 +54,7 @@ Button_Rebuild(id)
 Button_Save(id)
 {
     new query[1218];
-    mysql_format(g_SQL, query, sizeof(query), "UPDATE `buttons` SET `DoorModel`=%d, `Faction`=%d, `Faction2`=%d, `Family`=%d, `Owner`=%d, `Speed`=%f, `ButtonX`=%f, `ButtonY`=%f, `ButtonZ`=%f, `ButtonRX`=%f, `ButtonRY`=%f, `ButtonRZ`=%f,\
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `buttons` SET `DoorModel`=%d, `Faction`=%d, `Faction2`=%d, `Gang`=%d, `Owner`=%d, `Speed`=%f, `ButtonX`=%f, `ButtonY`=%f, `ButtonZ`=%f, `ButtonRX`=%f, `ButtonRY`=%f, `ButtonRZ`=%f,\
     `DoorCX`=%f, `DoorCY`=%f, `DoorCZ`=%f, `DoorCRX`=%f, `DoorCRY`=%f, `DoorCRZ`=%f, `DoorOX`=%f, `DoorOY`=%f, `DoorOZ`=%f, `DoorORX`=%f, `DoorORY`=%f, `DoorORZ`=%f, `World`=%d, `Interior`=%d WHERE `ID`=%d",
     ButtonData[id][DoorModelID], ButtonData[id][bFactionID], ButtonData[id][bFaction2ID], ButtonData[id][bFamilyID], ButtonData[id][bOwnerID], ButtonData[id][DoorSpeed], ButtonData[id][ButtonPos][0], ButtonData[id][ButtonPos][1], ButtonData[id][ButtonPos][2], ButtonData[id][ButtonRPos][0], ButtonData[id][ButtonRPos][1], ButtonData[id][ButtonRPos][2],
     ButtonData[id][DoorcPos][0], ButtonData[id][DoorcPos][1], ButtonData[id][DoorcPos][2], ButtonData[id][DoorcRPos][0], ButtonData[id][DoorcRPos][1], ButtonData[id][DoorcRPos][2], ButtonData[id][DooroPos][0], ButtonData[id][DooroPos][1], ButtonData[id][DooroPos][2], ButtonData[id][DooroRPos][0], ButtonData[id][DooroRPos][1], ButtonData[id][DooroRPos][2],
@@ -74,7 +74,7 @@ public LoadButtons()
             cache_get_value_name_int(i, "ID", id);
             cache_get_value_name_int(i, "Faction", ButtonData[id][bFactionID]);
             cache_get_value_name_int(i, "Faction2", ButtonData[id][bFaction2ID]);
-            cache_get_value_name_int(i, "Family", ButtonData[id][bFamilyID]);
+            cache_get_value_name_int(i, "Gang", ButtonData[id][bFamilyID]);
             cache_get_value_name_int(i, "Owner", ButtonData[id][bOwnerID]);
             cache_get_value_name_int(i, "DoorModel", ButtonData[id][DoorModelID]);
             cache_get_value_name_int(i, "World", ButtonData[id][bWorld]);
@@ -141,7 +141,7 @@ CMD:addbutton(playerid, params[])
     Iter_Add(Buttons, id);
 
     new query[596];
-    mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `buttons` SET `ID`=%d, `ButtonX`=%f, `ButtonY`=%f, `ButtonZ`=%f, `ButtonRX`=%f, `ButtonRY`=%f, `ButtonRZ`=%f, `Faction`=0, `Faction2`=0, `Family`=-1, `World`=%d, `Interior`=%d",
+    mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `buttons` SET `ID`=%d, `ButtonX`=%f, `ButtonY`=%f, `ButtonZ`=%f, `ButtonRX`=%f, `ButtonRY`=%f, `ButtonRZ`=%f, `Faction`=0, `Faction2`=0, `Gang`=-1, `World`=%d, `Interior`=%d",
     id, ButtonData[id][ButtonPos][0], ButtonData[id][ButtonPos][1], ButtonData[id][ButtonPos][2], ButtonData[id][ButtonRPos][0], ButtonData[id][ButtonRPos][1], ButtonData[id][ButtonRPos][2], ButtonData[id][bWorld], ButtonData[id][bInterior]);
     mysql_tquery(g_SQL, query, "OnButtonCreated", "dd", playerid, id);
     return 1;
@@ -179,7 +179,7 @@ CMD:editbutton(playerid, params[])
 
     if(sscanf(params, "ds[24]S()[128]", id, type, string))
     {
-        Syntax(playerid, "/editbutton [id] [name] (doormodel, buttonpos, faction, family, close, open, speed)");
+        Syntax(playerid, "/editbutton [id] [name] (doormodel, buttonpos, faction, gang, close, open, speed)");
         return 1;
     }
     if((id < 0 || id >= MAX_DYNAMIC_BUTTON)) return Error(playerid, "Invalid Button ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "ID Button No valid!");
@@ -221,16 +221,16 @@ CMD:editbutton(playerid, params[])
         Success(playerid, "You have set Button ID: %d for Faction ID: %d", id, fid);
         Button_Save(id);
     }
-    else if(!strcmp(type, "family", true))
+    else if(!strcmp(type, "gang", true))
     {
         new fid;
         
-        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [family] [family id] (Use: -1 None)");
+        if(sscanf(string, "d", fid)) return Syntax(playerid, "/editbutton [id] [gang] [gang id] (Use: -1 None)");
         
-        if(fid < -1) return Error(playerid, "Invalid Family ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family ID!");
+        if(fid < -1) return Error(playerid, "Invalid Gang ID!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang ID!");
 
         ButtonData[id][bFamilyID] = fid;
-        Success(playerid, "You have set Button ID: %d for Family ID: %d", id, fid);
+        Success(playerid, "You have set Button ID: %d for Gang ID: %d", id, fid);
         Button_Save(id);
     }
     else if(!strcmp(type, "owner", true))
@@ -344,7 +344,7 @@ public PressButon(playerid, buttonid)
     if(ButtonData[buttonid][bFamilyID] > -1)
     {
         if(ButtonData[buttonid][bFamilyID] != AccountData[playerid][pFamily])
-            return Error(playerid, "This door is for members of a specific Family only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus Member salah satu Families!");
+            return Error(playerid, "This door is for members of a specific Gang only!"); //ShowTDN(playerid, NOTIFICATION_ERROR, "Pintu ini khusus Member salah satu Gangs!");
     }
     if(ButtonData[buttonid][bOwnerID] > -1)
     {

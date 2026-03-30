@@ -6,7 +6,7 @@ CMD:fhelp(playerid, params[])
 	{
 		case 1: // Polisi
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Commands",
 			"Command\tDescription\n\
 			/taser\tUse a Taser Gun to create a shock effect\n\
 			"GRAY"/takektp\t"GRAY"To forcibly confiscate someone's ID card\n\
@@ -27,7 +27,7 @@ CMD:fhelp(playerid, params[])
 		}
 		case 2: // Government
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Commands",
 			"Command\tDescription\n\
 			/changenameid\tChange someone's ID card name\n\
 			"GRAY"/makehuntlic\t"GRAY"Create a hunting license for someone\n\
@@ -37,7 +37,7 @@ CMD:fhelp(playerid, params[])
 		}
 		case 3: //ems
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Commands",
 			"Command\tDescription\n\
 			/makesks\tCreate a Credit Hours for someone\n\
 			"GRAY"/makebpjs\t"GRAY"Create a BPJS (Health Insurance) for someone\n\
@@ -50,7 +50,7 @@ CMD:fhelp(playerid, params[])
 		}
 		case 5: // Workshop
 		{
-			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Commands",
+			ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Workshop Commands",
 			"Command\tDescription\n\
 			/modif\tModify a vehicle at a modification point\n\
 			"GRAY"/togsiren\t"GRAY"Turn on the siren on a workshop vehicle\n\
@@ -86,6 +86,25 @@ CMD:ro(playerid, params[])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "The maximum message length is 128 characters!");
 	
 	SendFactionMessage(FACTION_POLICE, 0x8D8DFFFF, "(( %s %s: %s ))", GetFactionRank(playerid), ReturnName(playerid), text);
+	DCLog_WarChat(playerid, "Police Radio (/ro)", text);
+	return 1;
+}
+
+CMD:fb(playerid, params[])
+{
+	if(!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged in!");
+	if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
+	if(isnull(params)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/fb [message]");
+	if(strlen(params) > 200) return ShowTDN(playerid, NOTIFICATION_ERROR, "Max characters: 200!");
+
+	new fmsg[300];
+	format(fmsg, sizeof(fmsg), "{ff69b4}[Family] %s: "WHITE"%s", AccountData[playerid][pName], params);
+	foreach(new i : Player)
+	{
+		if(AccountData[i][pFamily] == AccountData[playerid][pFamily] && AccountData[i][pSpawned])
+			SendClientMessageEx(i, -1, fmsg);
+	}
+	DCLog_FBChat(playerid, params);
 	return 1;
 }
 
@@ -306,7 +325,7 @@ CMD:trace(playerid, params[])
 // 	if(GetPlayerFaction(playerid) != FACTION_POLICE)
 // 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Police!");
 	
-// 	Dialog_Show(playerid, DialogTrace, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Tracking", ""WHITE"Lacak Nomor Telepon\n"GRAY"Lacak Plate Vehicle\n"WHITE"Lacak Akun Twitter", "Select", "Cancel");
+// 	Dialog_Show(playerid, DialogTrace, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Tracking", ""WHITE"Lacak Nomor Telepon\n"GRAY"Lacak Plate Vehicle\n"WHITE"Lacak Akun Twitter", "Select", "Cancel");
 // 	return 1;
 // }
 
@@ -317,15 +336,15 @@ Dialog:DialogTrace(playerid, response, listitem, inputtext[])
 	{
 		case 0:// nomor hp
 		{
-			Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 		}
 		case 1:// Plate Nomor
 		{
-			Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 		}
 		case 2:// Akun Twitter
 		{
-			Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Social Media", "Please enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
+			Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Social Media", "Please enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
 		}
 	}
 	return 1;
@@ -334,7 +353,7 @@ Dialog:TrackAkunTwitter(playerid, response, listitem, inputtext[])
 {
 	if(!response) return false;
 	if(isnull(inputtext))
-		return Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Social Media", "ERROR: Cannot be empty!\nPlease enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackAkunTwitter, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Social Media", "ERROR: Cannot be empty!\nPlease enter the username of the Twitter account you want to track\n"YELLOW"(Enter a valid username below):", "Track", "Cancel");
 
 	static 
 		Float:fX,
@@ -371,7 +390,7 @@ Dialog:TrackNoPhone(playerid, response, listitem, inputtext[])
 {
 	if(!response) return 1;
 	if(isnull(inputtext))
-		return Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackNoPhone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Phone", "Please enter a valid phone number\nExample: 55261, 02521\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 	
 	static 
 		Float:fX,
@@ -408,7 +427,7 @@ Dialog:TrackPlateNomor(playerid, response, listitem, inputtext[])
 {
 	if(!response) return 1;
 	if(isnull(inputtext) || IsNumeric(inputtext))
-		return Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
+		return Dialog_Show(playerid, TrackPlateNomor, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Track Plate", "Please enter a valid vehicle plate number\nExample: VR 5233 BOS, VR 2122 DAN\n"YELLOW"(Please enter in the field below):", "Track", "Cancel");
 	
 	static 
 		Float:fX,
@@ -444,7 +463,7 @@ Dialog:TrackPlateNomor(playerid, response, listitem, inputtext[])
 CMD:makesks(playerid, params[])
 {
 	if(AccountData[playerid][pFaction] != FACTION_EMS)
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP EMS Partner!");
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP EMS Partner!");
 	
 	new otherid, reason[128];
 	if(sscanf(params, "us[128]", otherid, reason)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makesks [playerid/Name] [Keterangan]");
@@ -465,7 +484,7 @@ CMD:makesks(playerid, params[])
 CMD:makebpjs(playerid, params[])
 {
 	if(AccountData[playerid][pFaction] != FACTION_EMS)
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP EMS Partner!");
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP EMS Partner!");
 
 	new otherid, level[128];
 	if(sscanf(params, "us[128]", otherid, level)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makesks [name/playerid] [faskes]");
@@ -483,7 +502,7 @@ CMD:makebpjs(playerid, params[])
 
 CMD:makeskck(playerid, params[])
 {
-	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP Police!");
+	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP Police!");
 
 	new otherid, reason[128];
 	if(sscanf(params, "us[128]", otherid, reason)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/makeskck [playerid/Name] [Keterangan]");
@@ -504,7 +523,7 @@ CMD:makeskck(playerid, params[])
 /*CMD:takeradio(playerid, params[])
 {
 	if(!IsPlayerConnected(playerid) || !AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus terkoneksi kedalam server!");
-	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City Police!");
+	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP City Police!");
 	if(IsPlayerInjured(playerid) == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
 
 	new otherid;
@@ -625,7 +644,7 @@ CMD:togsiren(playerid, params[])
 CMD:111(playerid, params[])
 {
 	new minsty[512];
-	if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City EMS!");
+	if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP City EMS!");
 	new string[128];
 	if(sscanf(params, "s[128]", string)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/111 [message]");
 	
@@ -638,13 +657,14 @@ CMD:110(playerid, params[])
 {
 	new minsty[512];
 	if(!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be connected to the server!");
-	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the MHRP City Police!");
+	if(AccountData[playerid][pFaction] != FACTION_POLICE) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of the KCRP City Police!");
 	if(!AccountData[playerid][pDutyPD]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on police duty!");
 	new string[128];
 	if(sscanf(params, "s[128]", string)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/110 [message]");
 	
 	format(minsty, sizeof(minsty), "{201ee5}%s %s"WHITE": %s", GetFactionRank(playerid), ReturnName(playerid), params);
 	SendFactionMessage(FACTION_POLICE, -1, minsty);
+	DCLog_WarChat(playerid, "Police Dispatch (/110)", params);
 	return 1;
 }
 
@@ -701,5 +721,30 @@ CMD:fa(playerid, params[])
 		format(lstr, sizeof(lstr), "TENTARA | %s: "WHITE"%s", ReturnName(playerid), params);
 		SendClientMessageToAllEx(X11_DARKGREEN, lstr);
 	}
+	DCLog_WarChat(playerid, "Faction Announcement (/fa)", params);
+	return 1;
+}
+
+CMD:war(playerid, params[])
+{
+	if(!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged in!");
+	if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not in a gang!");
+	if(isnull(params)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/war [message]");
+	if(strlen(params) > 200) return ShowTDN(playerid, NOTIFICATION_ERROR, "Max characters: 200!");
+
+	new famid = AccountData[playerid][pFamily];
+	new warmsg[400];
+	format(warmsg, sizeof(warmsg), "{%s}[War] %s | %s: "WHITE"%s",
+		FamData[famid][famColor],
+		FamData[famid][famName],
+		AccountData[playerid][pName],
+		params);
+
+	foreach(new i : Player)
+	{
+		if(AccountData[i][pFamily] == famid && AccountData[i][pSpawned])
+			SendClientMessageEx(i, -1, warmsg);
+	}
+	DCLog_WarChat(playerid, "War Chat (/war)", params, FamData[famid][famName]);
 	return 1;
 }

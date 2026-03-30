@@ -135,7 +135,7 @@ hook OnGameModeInitEx()
 	TextDrawBoxColor(ReadyText, 0x00000077);
 	TextDrawTextSize(ReadyText, 350, 210);
 	
-	VerText = TextDrawCreate(194.0, SLOT_MACHINE_POS_Y-21, "~r~MHRP ~w~SLOT MACHINE");
+	VerText = TextDrawCreate(194.0, SLOT_MACHINE_POS_Y-21, "~r~KCRP ~w~SLOT MACHINE");
 	TextDrawFont(VerText, 1);
 	TextDrawSetShadow(VerText, 0);
 	TextDrawSetOutline(VerText, 1);
@@ -377,7 +377,7 @@ CMD:changebet(playerid, params[])
 {
 	if(Gambling[playerid] == G_STATE_READY)
 	{
-		Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$5\n"WHITE"Max Bet: "GREEN"$10", // "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 	} else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not in slot machine mode!");
@@ -425,11 +425,11 @@ Dialog:ChangeBetSpin(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bet = strval(inputtext);
-		if(bet < MIN_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		if(bet < MIN_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"ERROR: Minimum Bet $10!\n"WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$10\n"WHITE"Max Bet: "GREEN"$10", // "ERROR: Minimum Bet $10!", "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 
-		if(bet > MAX_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Bet", // "Change Bet"
+		if(bet > MAX_BET) return Dialog_Show(playerid, ChangeBetSpin, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Bet", // "Change Bet"
 		""WHITE"ERROR: You don't have enough chips!\n"WHITE"Your current bet: "GREEN"%s\n\n"WHITE"Please enter the amount you want to bet:\nMin Bet: "GREEN"$10\n"WHITE"Max Bet: "GREEN"$10", // "ERROR: You don't have enough chips!", "Your current bet:", "Please enter the amount you want to bet:", "Min Bet:", "Max Bet:"
 		"Bet", "Cancel", FormatMoney(Bet[playerid])); // "Bet", "Cancel"
 

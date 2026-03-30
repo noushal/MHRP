@@ -4798,7 +4798,7 @@ LoadMap()
     Niobio = CreateDynamicObject(2722, 2521.806884, -1272.508300, 36.910099, -0.000007, -0.000000, -89.999977, -1, -1, -1, 300.00, 300.00);
     SetDynamicObjectMaterialText(Niobio, 0, "{ffffff}NIOBIO", 90, "Ariel", 50, 1, 0x00000000, 0x00000000, 1);
     Niobio = CreateDynamicObject(2722, 2521.806884, -1272.478271, 36.710094, -0.000007, -0.000000, -89.999977, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(Niobio, 0, "{FFFF00}MHRP ACADEMY", 130, "Ariel", 50, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(Niobio, 0, "{FFFF00}KCRP ACADEMY", 130, "Ariel", 50, 1, 0x00000000, 0x00000000, 1);
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -7983,19 +7983,19 @@ LoadMap()
     GARAGEelite = CreateDynamicObject(18762, 1791.263916, -1711.061401, 12.517399, 90.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
     SetDynamicObjectMaterial(GARAGEelite, 0, 14853, "gen_pol_vegas", "grey_carpet_256", 0x00000000);
     GARAGEelite = CreateDynamicObject(19482, 1811.165649, -1693.944458, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19482, 1811.165649, -1697.566528, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19482, 1811.165649, -1711.018188, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19482, 1811.165649, -1714.738159, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19482, 1772.555297, -1704.258178, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19866, 1780.246948, -1722.085449, 12.945199, 0.000000, 0.000000, -90.099998, -1, -1, -1, 300.00, 300.00);
     SetDynamicObjectMaterial(GARAGEelite, 0, 14853, "gen_pol_vegas", "grey_carpet_256", 0x00000000);
     GARAGEelite = CreateDynamicObject(19482, 1772.545166, -1700.387695, 13.326903, 360.000000, 0.000000, 180.000000, -1, -1, -1, 300.00, 300.00);
-    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}MHRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(GARAGEelite, 0, "{FFFF00}KCRP", 90, "Ariel", 20, 1, 0x00000000, 0x00000000, 1);
     GARAGEelite = CreateDynamicObject(19866, 1780.246948, -1721.935302, 12.945199, 0.000000, 0.000000, -90.099998, -1, -1, -1, 300.00, 300.00);
     SetDynamicObjectMaterial(GARAGEelite, 0, 14853, "gen_pol_vegas", "grey_carpet_256", 0x00000000);
     GARAGEelite = CreateDynamicObject(19866, 1780.246948, -1721.935302, 12.495200, 0.000000, 0.000000, -90.099998, -1, -1, -1, 300.00, 300.00);
@@ -8852,7 +8852,7 @@ LoadMap()
 	CreateDynamicObject(3517, 1335.87744, 102.54144, 32.76441,   0.00000, 0.00000, 0.00000);
 	CreateDynamicObject(821, 1335.82703, 70.29450, 21.95532,   -5.10000, 0.00000, 90.00000);
 	CreateDynamicObject(3517, 1335.87744, 72.40144, 32.76441,   0.00000, 0.00000, 0.00000);
-		/* New Year MHRP City */
+		/* New Year KCRP City */
 	tmpobjid = CreateDynamicObject(10991, -2939.619628, 464.462341, -1.370002, 0.000006, -0.000066, -178.819625, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
@@ -9511,7 +9511,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19445, 1303.842529, -1877.578613, 13.265919, 89.999992, 494.999969, 44.999889, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2821, "gb_foodwrap01", "midgrey64", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.753662, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1297.772949, -1868.753662, 15.946870, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Clothes Store", 130, "Ariel", 35, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19445, 1293.992675, -1868.858398, 17.665933, 0.000007, -0.000014, -90.000137, -1, -1, -1, 300.0, 300.00);
@@ -9519,13 +9519,13 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19445, 1303.572265, -1873.618408, 17.515909, 0.000021, 0.000000, 179.999832, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2821, "gb_foodwrap01", "midgrey64", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.743652, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1297.772949, -1868.743652, 15.946870, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Clothes Store", 130, "Ariel", 35, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19445, 1303.572265, -1874.448486, 17.355936, 0.000021, 0.000000, 179.999832, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2821, "gb_foodwrap01", "midgrey64", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.733642, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(18980, 1289.678955, -1875.578125, 6.824006, 0.000000, 0.000014, 89.999900, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 9903, "pier69", "pier69_brown3", 0x00000000);
 	tmpobjid = CreateDynamicObject(19353, 1289.092773, -1877.818847, 14.265934, 0.000014, 0.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
@@ -9569,7 +9569,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19378, 1293.886718, -1874.146240, 19.298120, -0.000000, 270.000000, -89.999725, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14407, "carter_block", "mp_carter_windows", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.145019, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19353, 1289.044189, -1873.558837, 17.675951, 0.000014, 0.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2755, "ab_dojowall", "ab_trellis", 0x00000000);
 	tmpobjid = CreateDynamicObject(19426, 1289.307861, -1873.329589, 15.981896, 0.000000, 89.999984, -90.000106, -1, -1, -1, 300.0, 300.00);
@@ -9619,7 +9619,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 5, 1426, "break_scaffold", "CJ_BLUE_WOOD", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 6, 1426, "break_scaffold", "CJ_BLUE_WOOD", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.723632, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19445, 1293.992065, -1879.329101, 14.355931, 0.000015, -0.000021, -90.000228, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2821, "gb_foodwrap01", "midgrey64", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, 1293.992065, -1879.329101, 17.685976, 0.000015, -0.000021, -90.000228, -1, -1, -1, 300.0, 300.00);
@@ -9668,7 +9668,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19426, 1299.108398, -1868.929931, 15.981896, 0.000014, 90.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-80-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.713623, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(2708, 1302.278808, -1878.972167, 12.684002, 0.000014, 0.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-50-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19378, 1293.516479, -1873.496093, 19.398126, -0.000000, 270.000000, -89.999862, -1, -1, -1, 300.0, 300.00);
@@ -9707,27 +9707,27 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19426, 1295.648193, -1868.929931, 15.981896, 0.000014, 90.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-80-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1298.673706, -1868.703613, 16.356874, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 49, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1297.772949, -1868.703613, 15.946870, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Clothes Store", 130, "Ariel", 35, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.135009, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.278076, -1879.135009, 15.984001, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{2596be}Style", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.125000, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.278076, -1879.125000, 15.984001, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{2596be}Style", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.114990, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.278076, -1879.114990, 15.984001, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{2596be}Style", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.104980, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.278076, -1879.104980, 15.984001, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{2596be}Style", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.928100, -1879.094970, 16.354007, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP City", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1294.278076, -1879.094970, 15.984001, 0.000000, 0.000000, 90.000000, -1, -1, -1, 300.0, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{2596be}Style", 130, "Ariel", 40, 1, 0x00000000, 0x00000000, 0);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9768,7 +9768,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(2372, 1298.179687, -1875.271484, 12.684002, 0.000014, 0.000000, 179.999847, -1, -1, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(19940, 1295.471069, -1868.741943, 16.925943, 89.999992, 494.999969, 44.999904, -1, -1, -1, 300.0, 300.00);
 	tmpobjid = CreateDynamicObject(2626, 1293.696533, -1876.094482, 13.204009, 0.000000, 0.000000, 180.000000, -1, -1, -1, 300.0, 300.00);
-    	/* Full Market MHRP City */
+    	/* Full Market KCRP City */
 	tmpobjid = CreateDynamicObject(18981, 2519.966064, -1526.831054, 22.518123, 0.000022, 270.000000, -0.000144, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "ws_airpt_concrete", 0x00000000);
 	tmpobjid = CreateDynamicObject(19379, 2532.380126, -1519.170166, 21.158138, -0.000022, 0.000037, 179.999893, 0, 0, -1, 300.00, 300.00);
@@ -9936,9 +9936,9 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 2522.838134, -1514.269775, 26.935981, -0.000051, -0.000022, 90.000297, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} 7", 90, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 2527.088867, -1514.259765, 26.935981, -0.000045, -0.000022, 90.000267, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 2527.088867, -1514.279785, 26.985969, -0.000045, -0.000022, 90.000267, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18066, 2522.878906, -1514.340332, 27.617973, -0.000022, 0.000022, 179.999862, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
@@ -10202,7 +10202,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(7313, 2532.309326, -1528.645263, 25.338123, 0.000014, 0.000022, -90.000129, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 7088, "casinoshops1", "247sign1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 MHRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 KCRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
 	tmpobjid = CreateDynamicObject(2582, 2516.059814, -1514.806152, 23.878116, 0.000022, -0.000022, -0.000296, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 7088, "casinoshops1", "247sign1", 0x00000000);
 	tmpobjid = CreateDynamicObject(2871, 2525.538330, -1525.622314, 23.018123, 0.000022, -0.000037, -0.000388, 0, 0, -1, 300.00, 300.00);
@@ -10437,9 +10437,9 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 38.544372, 1128.333129, 22.695968, -0.000088, -0.000022, 179.800292, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} 7", 90, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 38.549255, 1132.584350, 22.695968, -0.000080, -0.000022, 179.800277, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 38.569274, 1132.584106, 22.745956, -0.000080, -0.000022, 179.800277, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18066, 38.615173, 1128.373657, 23.377960, -0.000022, 0.000058, -90.200325, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
@@ -10703,7 +10703,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(7313, 52.953063, 1137.754272, 21.098098, 0.000050, 0.000022, -0.200340, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 7088, "casinoshops1", "247sign1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 MHRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 KCRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
 	tmpobjid = CreateDynamicObject(2582, 39.057312, 1121.553100, 19.638107, 0.000022, -0.000058, 89.799392, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 7088, "casinoshops1", "247sign1", 0x00000000);
 	tmpobjid = CreateDynamicObject(2871, 49.906188, 1130.994262, 18.778121, 0.000022, -0.000073, 89.799331, 0, 0, -1, 300.00, 300.00);
@@ -10940,9 +10940,9 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 2578.453613, 51.563880, 29.555969, -0.000088, -0.000037, -90.199882, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} 7", 90, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 2574.202392, 51.568763, 29.555969, -0.000080, -0.000037, -90.199897, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 2574.202636, 51.588783, 29.605957, -0.000080, -0.000037, -90.199897, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nMHRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Supermarket\nKCRP City", 90, "Arial Black", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18066, 2578.413085, 51.634681, 30.237960, -0.000037, 0.000058, -0.200507, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
@@ -11206,7 +11206,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(7313, 2569.032470, 65.972572, 27.958099, 0.000050, 0.000037, 89.799476, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 7088, "casinoshops1", "247sign1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 MHRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Supermarket 24/7 KCRP City", 70, "Times New Roman", 20, 1, 0x00000000, 0xFF423231, 1);
 	tmpobjid = CreateDynamicObject(2582, 2585.233642, 52.076820, 26.498107, 0.000037, -0.000058, 179.799118, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 7088, "casinoshops1", "247sign1", 0x00000000);
 	tmpobjid = CreateDynamicObject(2871, 2575.792480, 62.925697, 25.638122, 0.000037, -0.000073, 179.799057, 0, 0, -1, 300.00, 300.00);
@@ -11602,7 +11602,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ff0000} FINISH", 110, "Arial Black", 70, 0, 0x00000000, 0x00000001, 1);
 	tmpobjid = CreateDynamicObject(19481, 2878.102050, 2056.485351, 25.636125, -0.000022, 0.000000, -89.999931, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2878.091552, 2057.520996, 20.116092, 0.000023, 0.000000, 89.999870, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11611,7 +11611,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2877.931640, 2056.415527, 25.636125, -0.000022, 0.000000, -89.999931, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2878.321777, 2057.541015, 22.876089, 0.000014, 0.000000, 89.999893, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11620,7 +11620,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.239746, 2219.025146, 25.636125, -0.000029, 0.000000, -89.999908, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.839843, 2220.062255, 20.116092, 0.000037, 0.000000, 89.999824, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11629,7 +11629,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.069335, 2218.955078, 25.636125, -0.000029, 0.000000, -89.999908, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2874.070068, 2220.082275, 22.876089, 0.000030, 0.000000, 89.999847, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11682,7 +11682,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 2423, "cj_ff_counters", "shop_floor1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 2877.541503, 2057.495605, 25.636125, -0.000029, 0.000000, 90.000030, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2874.070312, 2219.041259, 20.116092, 0.000037, 0.000000, -90.000144, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11691,7 +11691,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2877.711914, 2057.565429, 25.636125, -0.000029, 0.000000, 90.000030, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.840087, 2219.021240, 22.876089, 0.000030, 0.000000, -90.000122, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11700,7 +11700,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2881.935546, 1917.921508, 25.636125, -0.000007, 0.000000, 89.999961, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2882.265625, 1917.921508, 20.116092, 0.000007, 0.000000, 89.999916, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11709,7 +11709,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2882.105957, 1917.991333, 25.636125, -0.000007, 0.000000, 89.999961, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2882.495849, 1917.941528, 22.876089, 0.000000, 0.000000, 89.999938, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11718,7 +11718,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.677490, 2220.049560, 25.636125, 0.000029, 0.000000, 89.999847, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2877.473632, 2056.482666, 20.116092, 0.000014, 0.000000, -90.000076, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11727,7 +11727,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2873.847900, 2220.119384, 25.636125, 0.000029, 0.000000, 89.999847, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP City", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 2877.243408, 2056.462646, 22.876089, 0.000007, 0.000000, -90.000053, 0, 0, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} DRAG RACE", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
@@ -11735,7 +11735,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "Bow_Abpave_Gen", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} CIRCUIT", 130, "Arial Black", 80, 0, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(7313, 2862.970214, 1888.258178, 14.957307, 0.000000, 0.000007, 270.000000, 0, 0, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ff0000} MHRP City DRAG RACE CIRCUIT", 110, "Arial Black", 40, 0, 0x00000000, 0x00000001, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ff0000} KCRP City DRAG RACE CIRCUIT", 110, "Arial Black", 40, 0, 0x00000000, 0x00000001, 1);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -28620,11 +28620,11 @@ LoadMap()
     Insurance1 = CreateDynamicObject(19445, 1011.172668, -1952.974365, 17.484512, -0.000067, 90.000000, -91.699783, -1, -1, -1, 400.000000, 400.000000);
     SetDynamicObjectMaterial(Insurance1, 0, 18646, "matcolours", "grey-20-percent", 0);*/
     Insurance1 = CreateDynamicObject(19482, 1022.096924, -1955.744263, 16.407398, -0.000000, 0.000036, -1.700011, -1, -1, -1, 400.000000, 400.000000);
-    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}MHRP", 130, "Ariel", 60, 1, 0, 0, 1);
+    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}KCRP", 130, "Ariel", 60, 1, 0, 0, 1);
     Insurance1 = CreateDynamicObject(19482, 1022.086914, -1955.744019, 16.407398, -0.000000, 0.000036, -1.700011, -1, -1, -1, 400.000000, 400.000000);
-    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}MHRP", 130, "Ariel", 60, 1, 0, 0, 1);
+    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}KCRP", 130, "Ariel", 60, 1, 0, 0, 1);
     Insurance1 = CreateDynamicObject(19482, 1022.076965, -1955.743774, 16.407398, -0.000000, 0.000036, -1.700011, -1, -1, -1, 400.000000, 400.000000);
-    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}MHRP", 130, "Ariel", 60, 1, 0, 0, 1);
+    SetDynamicObjectMaterialText(Insurance1, 0, "{ffffff}KCRP", 130, "Ariel", 60, 1, 0, 0, 1);
     Insurance1 = CreateDynamicObject(19445, 1011.172668, -1952.974365, 19.104389, -0.000059, 90.000000, -91.699806, -1, -1, -1, 400.000000, 400.000000);
     SetDynamicObjectMaterial(Insurance1, 0, 18646, "matcolours", "grey-50-percent", 0);
     Insurance1 = CreateDynamicObject(19482, 1022.096924, -1955.744263, 18.477360, -0.000000, 0.000036, -1.700011, -1, -1, -1, 400.000000, 400.000000);
@@ -30394,7 +30394,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{33ff00} BANK", 130, "Ariel", 86, 0, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 765.541015, -1428.243774, 15.698104, 0.000000, 0.000007, 0.000000, -1, -1, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} MHRP", 130, "Ariel", 86, 0, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} KCRP", 130, "Ariel", 86, 0, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 765.541015, -1426.433471, 15.698104, 0.000000, 0.000007, 0.000000, -1, -1, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{33ff00} ", 130, "Ariel", 86, 0, 0x00000000, 0x00000000, 0);
@@ -30544,7 +30544,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(11726, 782.283935, -1429.433959, 19.065250, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
 	tmpobjid = CreateDynamicObject(1290, 756.203186, -1428.027954, 18.603256, 0.000000, 0.000000, 0.000000, -1, -1, -1, 300.00, 300.00);
 
-	//MHRP Bandara
+	//KCRP Bandara
 	tmpobjid = CreateDynamicObject(19362, 1641.966552, -2286.371826, -0.437480, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 8391, "ballys01", "vgncorpdoor1_512", 0x00000000);
 	tmpobjid = CreateDynamicObject(19866, 1643.039062, -2286.183105, 1.585379, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -30640,7 +30640,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18762, 1682.269165, -2288.348144, -1.631971, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13598, "destructo", "sjmfnce", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1681.752929, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2782, 1685.312866, -2283.235595, -1.887480, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13598, "destructo", "sjmfnce", 0x00000000);
 	tmpobjid = CreateDynamicObject(19940, 1713.440307, -2290.239257, -2.431544, 90.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -30648,23 +30648,23 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18762, 1682.269165, -2284.607910, -1.631971, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13598, "destructo", "sjmfnce", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1681.732910, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1681.712890, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1681.692871, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18981, 1636.866333, -2286.866210, 3.098454, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1681.652832, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(3850, 1676.964965, -2301.957031, -1.637482, 0.000007, 0.000000, 89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
 	tmpobjid = CreateDynamicObject(3850, 1672.056762, -2301.967041, -1.637482, 0.000007, 0.000000, 89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1681.612792, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1681.582763, -2286.340087, 0.168026, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19377, 1682.233764, -2286.521484, -2.209146, 0.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2821, "gb_foodwrap01", "sm_marble", 0x00000000);
 	tmpobjid = CreateDynamicObject(19450, 1682.340209, -2281.601562, -3.297127, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -31029,11 +31029,11 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(18766, 1442.514526, -809.172973, 79.496505, -0.000005, 90.000038, -7.799992, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterial(tmpobjid, 0, 982, "bar_chainlink", "awirex2", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.329345, 85.583297, -0.000029, -0.000003, 262.300109, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	// tmpobjid = CreateDynamicObject(18766, 1390.959228, -801.496337, 79.496505, -0.000003, 90.000030, -7.799994, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterial(tmpobjid, 0, 982, "bar_chainlink", "awirex2", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -804.687988, 85.583297, -0.000029, -0.000003, 262.300109, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -805.955505, 85.583297, -0.000029, -0.000003, 262.300109, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.004943, 85.583297, -0.000029, -0.000003, 262.300109, object_world, object_int, -1, 300.00, 300.00);
@@ -31045,9 +31045,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -801.981689, 85.583297, -0.000037, -0.000005, -97.699867, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.399414, 85.583297, -0.000037, -0.000005, -97.699867, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -804.758056, 85.583297, -0.000037, -0.000005, -97.699867, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.025573, 85.583297, -0.000037, -0.000005, -97.699867, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.075012, 85.583297, -0.000037, -0.000005, -97.699867, object_world, object_int, -1, 300.00, 300.00);
@@ -31063,9 +31063,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.171630, 85.583297, -0.000045, -0.000006, -97.699844, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.589355, 85.583297, -0.000045, -0.000006, -97.699844, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -804.947998, 85.583297, -0.000045, -0.000006, -97.699844, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.215515, 85.583297, -0.000045, -0.000006, -97.699844, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18766, 1412.201782, -804.405700, 79.496505, -0.000003, 90.000030, -7.799994, object_world, object_int, -1, 300.00, 300.00);
@@ -31079,9 +31079,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.351867, 85.583297, -0.000052, -0.000007, -97.699821, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.769592, 85.583297, -0.000052, -0.000007, -97.699821, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.128234, 85.583297, -0.000052, -0.000007, -97.699821, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18766, 1420.503540, -805.542968, 79.496505, -0.000003, 90.000030, -7.799994, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 982, "bar_chainlink", "awirex2", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.395751, 85.583297, -0.000052, -0.000007, -97.699821, object_world, object_int, -1, 300.00, 300.00);
@@ -31097,9 +31097,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.421936, 85.583297, -0.000060, -0.000008, -97.699798, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.839660, 85.583297, -0.000060, -0.000008, -97.699798, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.198303, 85.583297, -0.000060, -0.000008, -97.699798, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.465820, 85.583297, -0.000060, -0.000008, -97.699798, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.515258, 85.583297, -0.000060, -0.000008, -97.699798, object_world, object_int, -1, 300.00, 300.00);
@@ -31111,11 +31111,11 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.571960, 85.583297, -0.000067, -0.000009, -97.699775, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -803.989685, 85.583297, -0.000067, -0.000009, -97.699775, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	// tmpobjid = CreateDynamicObject(18766, 1435.513305, -807.855224, 79.496505, -0.000005, 90.000038, -7.799992, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterial(tmpobjid, 0, 982, "bar_chainlink", "awirex2", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.348327, 85.583297, -0.000067, -0.000009, -97.699775, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.615844, 85.583297, -0.000067, -0.000009, -97.699775, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.665283, 85.583297, -0.000067, -0.000009, -97.699775, object_world, object_int, -1, 300.00, 300.00);
@@ -31127,9 +31127,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.692077, 85.583297, -0.000075, -0.000010, -97.699752, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -804.109802, 85.583297, -0.000075, -0.000010, -97.699752, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.468444, 85.583297, -0.000075, -0.000010, -97.699752, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.735961, 85.583297, -0.000075, -0.000010, -97.699752, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.785400, 85.583297, -0.000075, -0.000010, -97.699752, object_world, object_int, -1, 300.00, 300.00);
@@ -31141,9 +31141,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.812194, 85.583297, -0.000082, -0.000011, -97.699729, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -804.229919, 85.583297, -0.000082, -0.000011, -97.699729, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.588562, 85.583297, -0.000082, -0.000011, -97.699729, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.856079, 85.583297, -0.000082, -0.000011, -97.699729, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -807.905517, 85.583297, -0.000082, -0.000011, -97.699729, object_world, object_int, -1, 300.00, 300.00);
@@ -31155,9 +31155,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -802.942321, 85.583297, -0.000090, -0.000012, -97.699707, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -804.360046, 85.583297, -0.000090, -0.000012, -97.699707, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.718688, 85.583297, -0.000090, -0.000012, -97.699707, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -806.986206, 85.583297, -0.000090, -0.000012, -97.699707, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -808.035644, 85.583297, -0.000090, -0.000012, -97.699707, object_world, object_int, -1, 300.00, 300.00);
@@ -31169,9 +31169,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -803.052368, 85.583297, -0.000098, -0.000013, -97.699684, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -804.470092, 85.583297, -0.000098, -0.000013, -97.699684, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.828735, 85.583297, -0.000098, -0.000013, -97.699684, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -807.096252, 85.583297, -0.000098, -0.000013, -97.699684, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -808.145690, 85.583297, -0.000098, -0.000013, -97.699684, object_world, object_int, -1, 300.00, 300.00);
@@ -31183,9 +31183,9 @@ LoadMap()
 	// tmpobjid = CreateDynamicObject(19481, 1389.498413, -803.162475, 85.583297, -0.000105, -0.000014, -97.699661, object_world, object_int, -1, 300.00, 300.00);
 	// SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1399.983032, -804.580200, 85.583297, -0.000105, -0.000014, -97.699661, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} M", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} K", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1410.031738, -805.938842, 85.583297, -0.000105, -0.000014, -97.699661, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} H", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} C", 80, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1419.406494, -807.206359, 85.583297, -0.000105, -0.000014, -97.699661, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} R", 110, "Arial", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1427.166015, -808.255798, 85.583297, -0.000105, -0.000014, -97.699661, object_world, object_int, -1, 300.00, 300.00);
@@ -34159,7 +34159,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(3334, 1692.595214, -2309.578857, 13.686875, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-95-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1581.234008, -2315.670166, 17.932815, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}MHRP", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}KCRP", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1581.234008, -2321.842285, 17.932815, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}AIRPORT", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1581.234008, -2319.041259, 17.782812, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -34169,17 +34169,17 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1581.254028, -2321.902343, 17.932815, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff}AIRPORT", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1581.244018, -2315.710205, 17.932815, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff}MHRP", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff}KCRP", 120, "Arial Black", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1692.617187, -2309.665039, 15.336880, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}WELCOME", 130, "Arial Black", 45, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1692.637207, -2309.665039, 14.696870, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}MHRP CITY", 130, "Arial Black", 45, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}KCRP CITY", 130, "Arial Black", 45, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1692.617187, -2309.665039, 15.016876, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}TO", 130, "Arial Black", 45, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(3334, 1674.945068, -2309.578857, 13.686875, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-95-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1674.927368, -2309.665039, 15.086868, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /ilovemhrp \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}PLEASE USE \n /ilovekcrp \n TO GET \n STARTER GIFT", 130, "Arial Black", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(1271, 1676.531250, -2309.718017, 12.882698, 0.000000, 0.000000, -25.500000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 1598, "beachball", "beachball", 0x00000000);
 	tmpobjid = CreateDynamicObject(1271, 1675.491455, -2309.853759, 12.882698, 0.000000, 0.000000, 2.100001, object_world, object_int, -1, 300.00, 300.00);
@@ -34615,10 +34615,10 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 3967, "cj_airprt", "Road_blank256HV", 0x00000000);
 	tmpobjid = CreateDynamicObject(2789, 1606.943359, -2286.785644, 13.671241, 0.000000, 0.000000, 450.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 19480, "signsurf", "sign", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}MHRP", 130, "Arial Black", 110, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}KCRP", 130, "Arial Black", 110, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2789, 1607.003417, -2286.635498, 13.711242, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 19480, "signsurf", "sign", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}MHRP", 130, "Arial Black", 110, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{00bfff}KCRP", 130, "Arial Black", 110, 1, 0x00000000, 0x00000000, 1);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -34970,7 +34970,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19375, 1773.732299, -1791.939453, 13.065921, 89.999992, 353.225952, -83.225975, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1811.078247, -1773.518676, 13.642812, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police  MHRP", 120, "Arial Black", 50, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police  KCRP", 120, "Arial Black", 50, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19375, 1768.570800, -1765.071289, 13.065921, 89.999992, -91.374114, -83.225997, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19426, 1787.146484, -1771.279418, 22.669992, 89.999992, 443.225891, -83.225997, object_world, object_int, -1, 300.00, 300.00);
@@ -35504,7 +35504,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(17951, 1751.317504, -1787.974609, 14.269001, -0.000007, 0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 9515, "bigboxtemp1", "garagedoor5_law", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1755.501708, -1787.935302, 16.579000, 0.000007, 0.000000, 89.999977, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police Garage\nMHRP", 100, "Arial", 35, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police Garage\nKCRP", 100, "Arial", 35, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18764, 1746.101074, -1765.454223, 14.569002, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18065, "ab_sfammumain", "breezewall", 0x00000000);
 	tmpobjid = CreateDynamicObject(18764, 1746.101074, -1770.454101, 14.569002, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -35570,7 +35570,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1777.447998, -1776.647338, 20.505424, 0.000000, 0.000000, 360.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 15040, "cuntcuts", "csnewspaper02", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1777.754150, -1768.379028, 15.355924, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police\nMHRP", 130, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police\nKCRP", 130, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1769.229248, -1775.734130, 16.685949, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Protecting and\nProtecting you", 130, "Arial", 75, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1769.229248, -1771.754028, 14.465941, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -35578,7 +35578,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(2691, 1782.533447, -1768.116943, 15.425923, 360.000000, 90.000000, 540.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10810, "ap_build4e", "redwhite_stripe", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1773.644531, -1770.344116, 20.492858, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police\nMHRP", 130, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Police\nKCRP", 130, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1772.765991, -1780.118408, 19.010751, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Your safety.\n Our priority !", 100, "Arial", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2691, 1772.873291, -1780.116577, 20.995916, 360.000000, 90.000000, 720.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -36391,7 +36391,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(2699, 939.551635, -1675.125488, 13.290305, 0.000000, 0.000007, -0.000068, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-50-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 932.051086, -1676.729492, 15.980291, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Distro\n      MHRP", 130, "Times New Roman", 50, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Distro\n      KCRP", 130, "Times New Roman", 50, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2660, 930.024047, -1676.743774, 15.950303, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14489, "carlspics", "AH_picture2", 0x00000000);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -36739,7 +36739,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1946.003417, -1986.066284, 19.116878, -0.000000, 0.000007, -0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} Distro", 120, "Times New Roman", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1946.003417, -1983.436157, 19.116878, -0.000000, 0.000007, -0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 120, "Times New Roman", 80, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 120, "Times New Roman", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(2722, 1945.992187, -1981.158691, 19.061878, 0.000007, 0.000000, 89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14489, "carlspics", "AH_picture2", 0x00000000);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -37063,7 +37063,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19353, 1011.520690, -1347.565063, 12.365330, 0.000000, 270.000000, -90.000007, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10778, "airportcpark_sfse", "ws_carpark1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1005.011535, -1362.971191, 16.103113, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Toko Clothes\n              MHRP", 130, "Times New Roman", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{ffffff} Toko Clothes\n              KCRP", 130, "Times New Roman", 70, 1, 0x00000000, 0x00000000, 1);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -37209,7 +37209,7 @@ LoadMap()
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} Wedding", 130, "Times New Roman", 90, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, -2534.394775, -287.021636, 36.991539, 0.000000, 0.000000, 171.699996, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Times New Roman", 80, 1, 0x00000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Times New Roman", 80, 1, 0x00000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(18762, -2522.866455, -238.923599, 39.670310, 12.300004, 0.000000, 179.999877, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(18762, -2510.447021, -238.923599, 39.670310, 12.300004, 0.000000, 179.999877, object_world, object_int, -1, 300.00, 300.00);
@@ -37357,11 +37357,11 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19481, 1034.994873, -327.804992, 83.152198, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Stone Smelting ", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1042.273559, -327.804992, 83.152198, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} MHRP", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} KCRP", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1034.994873, -327.894989, 83.152198, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Stone Smelting ", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1042.273559, -327.894989, 83.152198, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} MHRP", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} KCRP", 120, "Arial", 20, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19353, 1026.119140, -296.992156, 72.997497, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18996, "mattextures", "lava1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19353, 1029.607910, -296.992156, 72.997497, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -37531,7 +37531,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18766, 2711.791259, -2437.898437, 13.120800, 44.999992, 270.000000, -0.700092, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 2723.145751, -2459.679687, 15.614302, 0.000000, 0.000000, 269.200012, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} MHRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} KCRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 2721.118896, -2451.683349, 16.054119, 0.000000, 90.000022, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14534, "ab_wooziea", "walp72S", 0x00000000);
 	tmpobjid = CreateDynamicObject(18981, 2729.480712, -2443.268554, 12.164295, 0.000000, 90.000022, -0.700012, object_world, object_int, -1, 300.00, 300.00);
@@ -37584,7 +37584,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19866, 2728.989257, -2459.865234, 15.054302, 89.999992, 179.949981, -90.649993, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-70-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 2733.506591, -2446.913330, 15.614302, 0.000000, 0.000000, 359.200012, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 2717.730224, -2451.642089, 16.053119, 0.000000, 90.000022, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(18981, 2704.771240, -2439.583740, 12.164295, 0.000000, 90.000022, -0.700012, object_world, object_int, -1, 300.00, 300.00);
@@ -37603,9 +37603,9 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "orange", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-70-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 2714.169921, -2440.187744, 18.774297, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 120, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 120, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 2714.129882, -2440.187744, 18.774297, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 120, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 120, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 2717.847900, -2442.013183, 16.054119, 0.000000, 90.000030, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14534, "ab_wooziea", "walp72S", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, 2724.656005, -2454.872802, 19.560085, 0.000000, 90.000038, -0.700012, object_world, object_int, -1, 300.00, 300.00);
@@ -37650,7 +37650,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19353, 2697.367675, -2446.652099, 10.922122, 0.000096, -180.000045, 59.299896, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 2713.209472, -2446.167236, 18.704292, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 2733.359375, -2437.877929, 17.882534, 0.000000, -0.000022, 179.299804, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-70-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19926, 2720.876220, -2446.334716, 16.241039, 0.000029, -0.000000, 179.299301, object_world, object_int, -1, 300.00, 300.00);
@@ -37695,7 +37695,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 2713.189453, -2446.167236, 18.704292, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 2714.235595, -2450.394042, 17.882534, 0.000000, 0.000034, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-70-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19866, 2717.148925, -2459.720703, 15.054302, 89.999992, 179.949996, -90.649978, object_world, object_int, -1, 300.00, 300.00);
@@ -37713,7 +37713,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18981, 2741.455566, -2465.027587, 2.248928, 0.000000, 0.000014, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 2713.289550, -2446.167236, 15.574290, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18075, 2723.747070, -2439.979248, 19.470188, 0.000022, 0.000000, 89.299919, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, 2728.186279, -2442.139648, 16.053119, 0.000000, 90.000030, -0.700012, object_world, object_int, -1, 300.00, 300.00);
@@ -37758,13 +37758,13 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18765, 2719.333740, -2448.049316, 10.174387, 0.000000, 0.000037, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 16640, "a51", "ws_stationfloor", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 2713.269531, -2446.167236, 15.574290, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Times New Roman", 40, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18981, 2729.176025, -2468.226318, 12.164295, 0.000000, 90.000022, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14714, "vghss1int2", "HS1_2Floor1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, 2715.845947, -2454.765136, 19.560085, 0.000000, 90.000068, -0.700012, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 2724.282226, -2432.932861, 15.614302, 0.000000, 0.000000, 449.200012, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} MHRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{3A3B3C} KCRP", 130, "Arial Black", 35, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(1762, 2715.115234, -2451.642578, 12.710047, 0.000029, 0.000000, 89.299835, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-93-percent", 0x00000000);
@@ -38921,7 +38921,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(1806, 1320.725708, -1357.275878, 12.669139, 0.000000, -0.000029, 179.999679, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 11391, "hubprops2_sfse", "blackbag", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1317.404907, -1353.343750, 13.999829, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1317.525024, -1353.343750, 13.469310, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "HOSPITAL", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(1727, 1320.802978, -1369.691162, 12.664990, -0.000006, -0.000029, 179.999710, object_world, object_int, -1, 300.00, 300.00);
@@ -39954,11 +39954,11 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1317.525024, -1353.383789, 13.469310, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "HOSPITAL", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1317.404907, -1353.353759, 13.999829, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1317.404907, -1353.363769, 13.999829, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1317.404907, -1353.373779, 13.999829, -0.000029, 0.000000, -89.999946, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19445, 1299.367919, -1349.636596, 11.173900, -0.000051, 0.000003, -89.999931, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19445, 1298.587158, -1349.636596, 11.173900, -0.000051, 0.000003, -89.999931, object_world, object_int, -1, 300.00, 300.00);
@@ -40521,7 +40521,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1277.730468, -1384.927246, 17.559152, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "I", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1278.469970, -1384.927246, 17.499151, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1283.249877, -1384.927246, 17.499151, -0.000007, -0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "HOSPITAL", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1325.002319, -1384.926269, 18.099157, -0.000015, 0.000000, -89.999954, object_world, object_int, -1, 300.00, 300.00);
@@ -40531,7 +40531,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1325.461547, -1384.927246, 17.559152, -0.000015, 0.000000, -89.999954, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "I", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1326.201049, -1384.927246, 17.499151, -0.000015, 0.000000, -89.999954, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 1330.980957, -1384.927246, 17.499151, -0.000015, 0.000000, -89.999954, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "HOSPITAL", 130, "Arial", 90, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19445, 1285.684448, -1347.272583, 12.590051, -0.000015, 90.000000, -90.000007, object_world, object_int, -1, 300.00, 300.00);
@@ -41344,7 +41344,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(3850, 409.634155, -2087.625488, 7.403934, 0.000000, 0.000000, 1440.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2755, "ab_dojowall", "ab_trellis", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.797973, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18762, 371.849639, -2048.320068, 6.191874, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13598, "destructo", "sjmfnce", 0x00000000);
 	tmpobjid = CreateDynamicObject(3850, 350.902191, -2089.358398, 7.401936, 0.000000, 0.000000, 2250.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -41362,15 +41362,15 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18762, 365.989746, -2048.320068, 6.191874, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 13598, "destructo", "sjmfnce", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.777954, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.747924, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.707885, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.677856, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 369.946746, -2047.637817, 7.761874, 0.000000, 0.000000, 90.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 30, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(3850, 392.173400, -2089.357421, 7.402935, 0.000000, 0.000000, 1890.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 2755, "ab_dojowall", "ab_trellis", 0x00000000);
 	tmpobjid = CreateDynamicObject(3850, 394.134460, -2089.356445, 7.403934, 0.000000, 0.000000, 1710.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -42105,21 +42105,21 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 14714, "vghss1int2", "HS1_2Floor1", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 14714, "vghss1int2", "HS1_2Floor1", 0x00000000);
 	tmpobjid = CreateDynamicObject(19481, 1789.935302, 706.161743, 26.245906, 0.000000, 0.000000, -100.300003, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1789.922729, 706.092895, 26.245906, 0.000000, 0.000000, -100.300003, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1789.904785, 705.994567, 26.245906, 0.000000, 0.000000, -100.300003, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1789.894165, 705.935424, 26.245906, 0.000000, 0.000000, -100.300003, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1790.160766, 707.401428, 26.405906, 0.000000, 0.000000, 79.699996, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1790.175048, 707.480041, 26.405906, 0.000000, 0.000000, 79.699996, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1790.194702, 707.588195, 26.405906, 0.000000, 0.000000, 79.699996, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19481, 1790.209106, 707.666931, 26.405906, 0.000000, 0.000000, 79.699996, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP\n TOL LAS VENTURAS", 120, "Arial", 17, 1, 0x00000000, 0x00000000, 1);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42853,7 +42853,7 @@ LoadMap()
     SetDynamicObjectMaterial(tmpobjid, 3, 19962, "samproadsigns", "materialtext1", 0x00000000);
     tmpobjid = CreateDynamicObject(19482, 59.188682, -1526.787109, 15.515369, -0.799979, 1.000026, -7.000088, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-60-percent", 0x00000000);
-    SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Arial", 69, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Arial", 69, 1, 0x00000000, 0x00000000, 1);
     tmpobjid = CreateDynamicObject(12846, 58.705776, -1536.984375, 13.321619, -0.000002, 0.000022, -6.899996, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-60-percent", 0x00000000);
     SetDynamicObjectMaterial(tmpobjid, 3, 19962, "samproadsigns", "materialtext1", 0x00000000);
@@ -42891,7 +42891,7 @@ LoadMap()
     SetDynamicObjectMaterial(tmpobjid, 3, 19962, "samproadsigns", "materialtext1", 0x00000000);
     tmpobjid = CreateDynamicObject(19482, 42.696392, -1538.013671, 15.515369, -0.799972, 1.000027, 172.999786, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-60-percent", 0x00000000);
-    SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} MHRP", 130, "Arial", 69, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(tmpobjid, 0, "{840091} KCRP", 130, "Arial", 69, 1, 0x00000000, 0x00000000, 1);
     tmpobjid = CreateDynamicObject(12846, 43.179302, -1527.816406, 13.321619, 0.000004, 0.000023, 173.099884, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-60-percent", 0x00000000);
     SetDynamicObjectMaterial(tmpobjid, 3, 19962, "samproadsigns", "materialtext1", 0x00000000);
@@ -44823,7 +44823,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 2, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 3, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1317.180664, 730.422668, 16.410316, 0.000000, 0.000014, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.180664, 735.092834, 16.410316, 0.000000, 0.000014, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.180664, 739.782531, 16.410316, 0.000000, 0.000014, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -45110,37 +45110,37 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19445, 1282.195312, 777.232604, 8.730319, 0.000000, 0.000022, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1317.150634, 730.422668, 16.410316, 0.000000, 0.000022, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.150634, 735.092834, 16.410316, 0.000000, 0.000022, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.150634, 739.782531, 16.410316, 0.000000, 0.000022, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} CUSTOMS", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.120605, 730.422668, 16.410316, 0.000000, 0.000029, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.120605, 735.092834, 16.410316, 0.000000, 0.000029, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.120605, 739.782531, 16.410316, 0.000000, 0.000029, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} CUSTOMS", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.050537, 730.422668, 16.410316, 0.000000, 0.000037, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.050537, 735.092834, 16.410316, 0.000000, 0.000037, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1317.050537, 739.782531, 16.410316, 0.000000, 0.000037, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} CUSTOMS", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.980468, 730.422668, 16.410316, 0.000000, 0.000045, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.980468, 735.092834, 16.410316, 0.000000, 0.000045, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.980468, 739.782531, 16.410316, 0.000000, 0.000045, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} CUSTOMS", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.920410, 730.422668, 16.410316, 0.000000, 0.000052, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.920410, 735.092834, 16.410316, 0.000000, 0.000052, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.920410, 739.782531, 16.410316, 0.000000, 0.000052, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} CUSTOMS", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.880371, 730.422668, 16.410316, 0.000000, 0.000060, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.880371, 735.092834, 16.410316, 0.000000, 0.000060, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} AUTO", 120, "Arial", 117, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1316.880371, 739.782531, 16.410316, 0.000000, 0.000060, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -45194,7 +45194,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19786, 1302.258544, 777.176330, 12.090312, -0.000007, 0.000000, -89.999977, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 1, 11301, "carshow_sfse", "ws_Transfender_dirty", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1282.301269, 774.906677, 12.020313, 0.000000, 0.000007, 0.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFFF00} MHRP", 130, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFFF00} KCRP", 130, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1282.301269, 778.056884, 12.020313, 0.000000, 0.000007, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFFF00} AUTO", 130, "Arial", 80, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1282.301269, 781.247070, 12.020313, 0.000000, 0.000007, 0.000000, object_world, object_int, -1, 300.00, 300.00);
@@ -46621,7 +46621,7 @@ LoadMap()
     SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Massage Parlor", 80, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
     tmpobjid = CreateDynamicObject(19483, -1642.519775, -2233.854492, 31.802179, 0.000000, 0.000000, 182.600006, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 14738, "whorebar", "AH_wdblinds", 0x00000000);
-    SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Grandma’s House", 80, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} Grandmaâ€™s House", 80, "Arial", 25, 1, 0x00000000, 0x00000000, 1);
     tmpobjid = CreateDynamicObject(19760, -1641.302612, -2254.313476, 30.251068, 180.000000, 90.000000, 0.000000, object_world, object_int, -1, 500.00, 500.00);
     SetDynamicObjectMaterial(tmpobjid, 0, 3820, "boxhses_sfsx", "stonewall_la", 0x00000000);
     tmpobjid = CreateDynamicObject(19760, -1639.988281, -2254.313476, 30.312442, 180.000000, 82.600090, 180.000000, object_world, object_int, -1, 500.00, 500.00);
@@ -48006,7 +48006,7 @@ LoadMap()
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 927.646972, -1733.828613, 15.486877, 0.000000, 0.000000, -179.999984, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 120, "Arial", 55, 1, 0xFF000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 120, "Arial", 55, 1, 0xFF000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(993, 932.202819, -1750.621704, 13.014628, 0.000000, 0.000007, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-93-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 10765, "airportgnd_sfse", "white", 0x00000000);
@@ -53704,11 +53704,11 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18765, 1810.789550, -1398.838134, 14.759646, 0.000000, 0.000000, 0.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
 	tmpobjid = CreateDynamicObject(19482, 1822.406738, -1409.412353, 14.507408, 0.000000, 0.000000, 270.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} ASURANSI\nMHRP", 130, "Times New Roman", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000} ASURANSI\nKCRP", 130, "Times New Roman", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.205932, -1438.301513, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} ASURANSI", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.641845, -1417.525024, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.255981, -1438.302734, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} ASURANSI", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.296020, -1438.303710, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
@@ -53718,13 +53718,13 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19482, 1827.386108, -1438.305908, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} ASURANSI", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.691894, -1417.526245, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.731933, -1417.527221, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.771972, -1417.528198, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19482, 1827.781982, -1417.528442, 16.542486, 0.000000, 0.000000, -1.200000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} MHRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{FFD700} KCRP", 120, "Arial", 70, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18766, 1818.393554, -1441.168090, 12.377413, 89.999992, 359.414459, -90.514205, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "walp45S", 0x00000000);
 	tmpobjid = CreateDynamicObject(18766, 1823.392211, -1441.264282, 12.377413, 89.999992, 359.414459, -90.514205, object_world, object_int, -1, 300.00, 300.00);
@@ -54012,7 +54012,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19445, 1046.180541, 236.178680, 19.769245, 0.000000, 0.000014, 539.999755, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-30-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(18667, 1046.048950, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 1041.263671, 253.628692, 19.769245, 0.000000, 0.000014, 269.999725, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-30-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(2267, 1022.233459, 237.557617, 16.639236, 0.000000, 0.000000, 90.000000, -1, -1, -1, 250.00, 250.00);
@@ -54066,7 +54066,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18667, 1046.045898, 233.643096, 16.369247, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Showroom", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.052001, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19445, 1022.134338, 237.673889, 18.059139, 360.000000, 90.000007, -0.000167, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-20-percent", 0x00000000);
 	tmpobjid = CreateDynamicObject(19939, 1037.728637, 243.598510, 15.646820, 46.400039, 360.000000, -94.100051, -1, -1, -1, 250.00, 250.00);
@@ -54122,7 +54122,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19445, 1046.230590, 230.553787, 16.279205, 0.000007, 0.000007, -90.000167, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 14581, "ab_mafiasuitea", "walp45S", 0x00000000);
 	tmpobjid = CreateDynamicObject(18667, 1046.045898, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(19929, 1043.514038, 232.054138, 14.539244, 0.000000, 0.000007, 0.000000, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterial(tmpobjid, 0, 18646, "matcolours", "grey-20-percent", 0x00000000);
 	SetDynamicObjectMaterial(tmpobjid, 1, 18646, "matcolours", "grey-50-percent", 0x00000000);
@@ -54153,15 +54153,15 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(18667, 1046.042846, 233.643096, 16.369247, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Showroom", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.042846, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.039794, 233.643096, 16.369247, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Showroom", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.039794, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.036743, 233.643096, 16.369247, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "{000000}Showroom", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	tmpobjid = CreateDynamicObject(18667, 1046.036743, 234.493087, 16.699249, 0.000000, 0.000000, 0.000000, -1, -1, -1, 250.00, 250.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}MHRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "{F0635E}KCRP", 140, "Ariel", 100, 1, 0x00000000, 0x00000000, 1);
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -56006,7 +56006,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19327, 558.626708, -1812.403808, 8.892511, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "LOUNGE PANTAI", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 558.526611, -1812.403808, 8.362506, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 558.346435, -1812.403808, 8.642503, 0.000000, -0.000007, 179.999954, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "l", 130, "Arial", 65, 0, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19327, 558.196289, -1812.403808, 8.642503, 0.000000, -0.000007, 179.999954, object_world, object_int, -1, 300.00, 300.00);
@@ -56024,7 +56024,7 @@ LoadMap()
 	tmpobjid = CreateDynamicObject(19327, 557.037658, -1812.403808, 8.742511, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "ES TEH", 130, "Arial", 30, 1, 0xFFFFFFFF, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 552.801025, -1822.781005, 12.142518, 0.000000, 0.000000, 180.000000, object_world, object_int, -1, 300.00, 300.00);
-	SetDynamicObjectMaterialText(tmpobjid, 0, "MHRP", 130, "Arial", 50, 0, 0xFF000000, 0x00000000, 0);
+	SetDynamicObjectMaterialText(tmpobjid, 0, "KCRP", 130, "Arial", 50, 0, 0xFF000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 552.801025, -1823.902099, 11.522517, 0.000000, -0.000014, 179.999908, object_world, object_int, -1, 300.00, 300.00);
 	SetDynamicObjectMaterialText(tmpobjid, 0, "0 )", 130, "Arial", 100, 0, 0xFF000000, 0x00000000, 0);
 	tmpobjid = CreateDynamicObject(19482, 552.801025, -1824.062255, 10.862518, 0.000000, -0.000014, 179.999908, object_world, object_int, -1, 300.00, 300.00);
@@ -60467,7 +60467,7 @@ LoadMap()
     SetDynamicObjectMaterial(rdxts, 3, 17540, "gymblok2_lae2", "roadsignbackground128", 0x00000000);
     rdxts = CreateDynamicObject(2714, 2377.609130, -1263.910522, 25.043516, 0.000056, -0.000019, -153.300140, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(rdxts, 0, 17540, "gymblok2_lae2", "roadsignbackground128", 0x00000000);
-    SetDynamicObjectMaterialText(rdxts, 0, " MHRP", 140, "Arial", 50, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(rdxts, 0, " KCRP", 140, "Arial", 50, 1, 0xFFFFFFFF, 0x00000000, 1);
     rdxts = CreateDynamicObject(19981, 2377.598632, -1263.962768, 22.338354, 0.000056, -0.000019, -153.300140, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(rdxts, 1, 5150, "wiresetc_las2", "ganggraf01_LA_m", 0x00000000);
     SetDynamicObjectMaterial(rdxts, 3, 17540, "gymblok2_lae2", "roadsignbackground128", 0x00000000);
@@ -64083,7 +64083,7 @@ LoadMap()
     carnvalst = CreateDynamicObject(18667, 418.324768, -1912.693115, 11.613780, -0.000029, 0.000000, -89.999908, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(carnvalst, 0, "CARNAVAL", 100, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
     carnvalst = CreateDynamicObject(18667, 416.284790, -1912.693115, 11.613780, -0.000029, 0.000000, -89.999908, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(carnvalst, 0, "MHRP", 100, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(carnvalst, 0, "KCRP", 100, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
     carnvalst = CreateDynamicObject(18667, 416.494812, -1913.003295, 11.863778, -0.000014, 0.000000, 90.000045, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(carnvalst, 0, "DATANG", 100, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
     carnvalst = CreateDynamicObject(18667, 418.254821, -1913.003295, 11.863778, -0.000014, 0.000000, 90.000045, 0, 0, -1, 200.00, 200.00);
@@ -67105,7 +67105,7 @@ LoadMap()
     CreateDynamicObject(334, 651.034423, -1858.522827, 6.423959, 0.000000, 59.399978, 90.000000, 0, 0, -1, 200.00, 200.00);
 
 */
-    //+MHRP
+    //+KCRP
     brgstxt = CreateDynamicObject(18981, -300.771087, 1304.141357, 40.861827, 0.000022, 0.000000, 89.999931, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(brgstxt, 0, 18646, "matcolours", "grey-80-percent", 0x00000000);
     brgstxt = CreateDynamicObject(18766, -288.770385, 1298.647827, 50.860992, 0.000022, 0.000000, 89.999931, 0, 0, -1, 200.00, 200.00);
@@ -70173,13 +70173,13 @@ LoadMap()
     clothestextobj = CreateDynamicObject(2662, 211.533843, -1440.589111, 15.559405, 0.000005, 180.000000, 48.499988, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 90, "Arial", 130, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19482, 211.370407, -1440.672241, 13.699547, 0.000002, 0.000005, -41.499946, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE\n\nMHRP STYLE\n\nMHRP STYLE\n\nMHRP STYLE\n\nMHRP STYLE", 130, "Arial", 20, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE\n\nKCRP STYLE\n\nKCRP STYLE\n\nKCRP STYLE\n\nKCRP STYLE", 130, "Arial", 20, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 204.071334, -1432.911499, 14.739392, 0.000009, 180.000000, -41.500064, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "V", 90, "Arial", 130, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 204.304199, -1433.116333, 14.669392, 0.000009, 180.000000, -41.500064, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 90, "Arial", 130, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19482, 206.066833, -1434.618408, 14.677506, -0.000005, 0.000002, -131.499954, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 45, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 45, 1, 0xFFFFFFFF, 0x00000000, 1);
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70709,7 +70709,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19866, -2236.496093, -2274.842041, 35.706382, 0.000014, 180.000000, -128.400009, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
     clothestextobj = CreateDynamicObject(19482, -2236.514648, -2274.697265, 35.686897, -0.000007, 0.000000, 51.600006, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 55, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2736, -2246.496582, -2283.475097, 32.816833, 0.000000, 0.000007, 141.600006, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 18646, "matcolours", "grey-70-percent", 0x00000000);
     clothestextobj = CreateDynamicObject(19482, -2246.232177, -2283.607666, 33.076828, 0.000014, -179.999984, -128.400009, 0, 0, -1, 200.00, 200.00);
@@ -70717,7 +70717,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -2246.728515, -2283.215576, 32.946823, 0.000014, -179.999984, -128.400009, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -2246.457275, -2283.405273, 32.006835, 0.000006, 0.000022, 141.600006, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(970, -2231.500976, -2266.289306, 31.090156, 0.000000, 0.000000, -38.399997, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
     SetDynamicObjectMaterial(clothestextobj, 1, 10765, "airportgnd_sfse", "black64", 0x00000000);
@@ -71264,7 +71264,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -1664.151855, 1331.951538, 9.234669, 0.000012, -179.999984, 44.099910, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -1664.395874, 1332.174926, 8.294684, -0.000009, 0.000019, -45.900028, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2247, -1665.379272, 1330.107177, 7.579657, 0.000004, 0.000012, 44.700038, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 1, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
     clothestextobj = CreateDynamicObject(2736, -1671.193115, 1318.660766, 10.614698, -0.000003, 0.000036, 44.099964, 0, 0, -1, 200.00, 200.00);
@@ -71274,13 +71274,13 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -1670.905517, 1318.856811, 10.744688, 0.000043, -179.999984, 134.099807, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -1671.128906, 1318.612792, 9.804701, 0.000000, 0.000050, 44.099964, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19426, -1669.186889, 1320.785888, 10.632900, 89.999992, 199.376632, -64.676612, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
     clothestextobj = CreateDynamicObject(19426, -1666.749023, 1323.198242, 10.632900, 89.999992, 199.376632, -64.676612, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
     clothestextobj = CreateDynamicObject(19482, -1668.931030, 1320.767700, 10.644688, -0.000035, 0.000004, -45.900184, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP", 130, "Arial", 80, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP", 130, "Arial", 80, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19482, -1666.647583, 1322.980834, 10.644688, -0.000035, 0.000004, -45.900184, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "STYLE", 130, "Arial", 80, 1, 0xFFFFFFFF, 0x00000000, 1);
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -71711,7 +71711,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -2389.434326, 131.420639, 37.074325, 0.000023, -179.999984, -0.300102, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -2389.452392, 131.750961, 36.134338, -0.000008, 0.000031, -90.299987, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2247, -2391.589599, 130.557601, 36.439323, -0.000007, -0.000000, -90.000015, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 1, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
     clothestextobj = CreateDynamicObject(1897, -2402.560302, 131.344223, 37.579010, 89.999992, 424.471160, -64.471290, 0, 0, -1, 200.00, 200.00);
@@ -72384,7 +72384,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, 2324.256835, 985.111755, 12.333893, 0.000009, -179.999984, 0.099979, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 2324.236083, 985.442077, 11.393906, -0.000057, 0.000017, -89.899772, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2459, 2317.217285, 984.140502, 9.898909, 0.000000, 0.000014, 0.000000, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
     SetDynamicObjectMaterial(clothestextobj, 1, 17588, "lae2coast_alpha", "plainglass", 0x00000000);
@@ -72417,7 +72417,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(1817, 2306.398925, 990.651672, 14.570314, 0.000000, 180.000000, 90.000000, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     clothestextobj = CreateDynamicObject(19482, 2306.180908, 998.206481, 11.790316, -0.000007, 0.000000, -89.999977, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19482, 2308.921386, 998.206481, 11.790316, -0.000007, 0.000000, -89.999977, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(18075, 2318.511230, 988.355834, 15.059909, 0.000007, 0.000000, 89.999977, 0, 0, -1, 200.00, 200.00);
@@ -72486,7 +72486,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, 2313.025634, 982.630432, 12.295310, 0.000037, -179.999984, 89.599784, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 2312.694824, 982.612854, 11.355321, 0.000011, 0.000046, -0.400083, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19866, 2314.166503, 983.433593, 16.391883, 90.000000, 0.000000, 0.000000, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     clothestextobj = CreateDynamicObject(19866, 2314.166503, 983.433593, 11.521882, 90.000000, 0.000000, 0.000000, 0, 0, -1, 200.00, 200.00);
@@ -72842,7 +72842,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, 2001.540649, 2096.734130, 15.845302, 0.000007, -179.999984, 179.899856, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 2001.559936, 2096.403808, 14.905316, 0.000033, 0.000014, 89.899879, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19866, 2000.780395, 2098.237792, 12.030311, 90.000000, 0.000000, 90.000000, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     clothestextobj = CreateDynamicObject(19866, 2000.780395, 2098.237792, 15.560317, 90.000000, 0.000000, 90.000000, 0, 0, -1, 200.00, 200.00);
@@ -73005,7 +73005,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, 1987.317993, 2092.441894, 12.225305, 0.000007, -179.999984, 179.899765, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, 1987.337280, 2092.111572, 11.285319, 0.000048, 0.000014, 89.899833, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2643, 1993.395751, 2080.682861, 12.482460, 0.000000, -0.000014, 179.999908, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "black64", 0x00000000);
     clothestextobj = CreateDynamicObject(2662, 1993.526977, 2080.790527, 12.552225, 0.000000, 180.000000, 179.999862, 0, 0, -1, 200.00, 200.00);
@@ -73013,7 +73013,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(2662, 1993.216918, 2080.789550, 12.482225, 0.000000, 180.000000, 179.999862, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 90, "Arial", 130, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19482, 1991.013305, 2080.703125, 12.496221, 0.000000, 0.000000, 90.000000, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 120, "Arial", 40, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 120, "Arial", 40, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2387, 1991.975585, 2094.564208, 9.837212, 0.000000, -0.000007, 179.999847, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 3, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
     SetDynamicObjectMaterial(clothestextobj, 4, 10101, "2notherbuildsfe", "ferry_build14", 0x00000000);
@@ -73666,7 +73666,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -2477.723388, 2281.707763, 6.225083, 0.000007, -179.999984, -0.599944, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -2477.739746, 2282.038085, 5.285097, -0.000027, 0.000015, -90.599792, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2736, -2477.572265, 2274.522216, 11.345104, -0.000025, 0.000031, -0.599844, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 7650, "vgnusedcar", "lightgreen2_32", 0x00000000);
     clothestextobj = CreateDynamicObject(19482, -2477.862548, 2274.464843, 11.605098, 0.000038, -179.999984, 89.399932, 0, 0, -1, 200.00, 200.00);
@@ -73674,7 +73674,7 @@ LoadMap()
     clothestextobj = CreateDynamicObject(19482, -2477.229980, 2274.459472, 11.475093, 0.000038, -179.999984, 89.399932, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(clothestextobj, 0, "S", 130, "Arial", 170, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(2662, -2477.560302, 2274.443115, 10.535106, -0.000019, 0.000046, -0.599844, 0, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(clothestextobj, 0, "MHRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(clothestextobj, 0, "KCRP STYLE", 130, "Arial", 70, 1, 0xFFFFFFFF, 0x00000000, 1);
     clothestextobj = CreateDynamicObject(19866, -2476.322265, 2275.236083, 10.501684, 89.999992, 89.999992, -90.499977, 0, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(clothestextobj, 0, 10765, "airportgnd_sfse", "white", 0x00000000);
     clothestextobj = CreateDynamicObject(19866, -2476.322265, 2275.236083, 6.301686, 89.999992, 89.999992, -90.499977, 0, 0, -1, 200.00, 200.00);
@@ -86448,7 +86448,7 @@ LoadMap()
     showroomxts = CreateDynamicObject(2662, 398.887664, -1326.044067, 16.157043, -0.000020, 180.000000, -58.999954, -1, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(showroomxts, 0, "V", 90, "Arial", 199, 1, 0xFFFFFFFF, 0x00000000, 1);
     showroomxts = CreateDynamicObject(19482, 400.035614, -1327.573242, 16.057037, -0.000003, -0.000020, -149.000030, -1, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(showroomxts, 0, "MHRP", 130, "Arial", 50, 1, 0xFF000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(showroomxts, 0, "KCRP", 130, "Arial", 50, 1, 0xFF000000, 0x00000000, 1);
     showroomxts = CreateDynamicObject(19482, 401.354400, -1329.767944, 16.057037, -0.000003, -0.000020, -149.000030, -1, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(showroomxts, 0, "SHOWROOM", 130, "Arial", 50, 1, 0xFFFF0000, 0x00000000, 1);
     showroomxts = CreateDynamicObject(19482, 398.026550, -1328.616943, 14.447037, -0.000003, -0.000020, -149.000030, -1, 0, -1, 200.00, 200.00);
@@ -93656,7 +93656,7 @@ LoadMap()
     SetDynamicObjectMaterial(arrtxt, 0, 2423, "cj_ff_counters", "CJ_Laminate1", 0x00000000);
     arrtxt = CreateDynamicObject(8324, 1772.738891, -2517.475097, 26.256921, -0.000007, 0.000000, -89.399986, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(arrtxt, 0, 19480, "signsurf", "sign", 0x00000000);
-    SetDynamicObjectMaterialText(arrtxt, 1, "MHRP INTERNATIONAL AIRPORT", 120, "Calibri", 20, 1, 0xFF333333, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arrtxt, 1, "KCRP INTERNATIONAL AIRPORT", 120, "Calibri", 20, 1, 0xFF333333, 0x00000000, 1);
     arrtxt = CreateDynamicObject(1297, 1767.983642, -2525.215087, 31.286954, 0.000000, 171.999984, -179.999938, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(arrtxt, 0, 19480, "signsurf", "sign", 0x00000000);
     arrtxt = CreateDynamicObject(18766, 1745.960815, -2534.542968, 16.426906, 0.000004, 90.000007, 44.999988, 60, 0, -1, 200.00, 200.00);
@@ -94818,7 +94818,7 @@ LoadMap()
     arrtxt = CreateDynamicObject(18765, 1754.886596, -2516.939208, 30.436908, 0.000000, 0.000000, 0.000000, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(arrtxt, 0, 14581, "ab_mafiasuitea", "barbersmir1", 0x00000000);
     arrtxt = CreateDynamicObject(19861, 1751.108886, -2516.324218, 17.206909, 0.000000, 0.000000, 270.000000, 60, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(arrtxt, 0, "MHRP GATE", 130, "Arial", 65, 1, 0xFFFFFFFF, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arrtxt, 0, "KCRP GATE", 130, "Arial", 65, 1, 0xFFFFFFFF, 0x00000000, 1);
     arrtxt = CreateDynamicObject(19443, 1751.201904, -2514.947753, 16.066909, 90.000000, 0.000000, 0.000000, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(arrtxt, 0, 2423, "cj_ff_counters", "CJ_Laminate1", 0xFF706353);
     arrtxt = CreateDynamicObject(19443, 1751.201049, -2517.388183, 16.066909, 90.000000, 0.000000, 0.000000, 60, 0, -1, 200.00, 200.00);
@@ -94860,7 +94860,7 @@ LoadMap()
     arrtxt = CreateDynamicObject(19861, 1737.078857, -2514.944335, 18.796915, 0.000022, 0.000000, 89.999931, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterialText(arrtxt, 0, "International Airport", 130, "Segoe UI", 55, 1, 0xFFBBBBBB, 0x00000000, 1);
     arrtxt = CreateDynamicObject(19861, 1737.078857, -2514.944335, 18.126909, 0.000022, 0.000000, 89.999931, 60, 0, -1, 200.00, 200.00);
-    SetDynamicObjectMaterialText(arrtxt, 0, "MHRP", 130, "Segoe UI", 125, 1, 0xFFBBBBBB, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arrtxt, 0, "KCRP", 130, "Segoe UI", 125, 1, 0xFFBBBBBB, 0x00000000, 1);
     arrtxt = CreateDynamicObject(19373, 1737.007324, -2509.244628, 21.346916, -0.000007, 0.000052, 0.000022, 60, 0, -1, 200.00, 200.00);
     SetDynamicObjectMaterial(arrtxt, 0, 16640, "a51", "scratchedmetal", 0xFF555555);
     arrtxt = CreateDynamicObject(19128, 1737.099365, -2509.826660, 20.546913, 89.999992, 182.939514, -92.939422, 60, 0, -1, 200.00, 200.00);
@@ -96784,7 +96784,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 1415, 732.851013, -1332.897949, 12.687000, 0.250000);
 	RemoveBuildingForPlayer(playerid, 1439, 732.726013, -1341.772949, 12.632000, 0.250000);
 /*
-	//MHRP Carnaval
+	//KCRP Carnaval
 	RemoveBuildingForPlayer(playerid, 1232, 364.609, -2036.180, 9.500, 0.250);
 	RemoveBuildingForPlayer(playerid, 6466, 374.695, -2054.878, 8.703, 0.250);
 	RemoveBuildingForPlayer(playerid, 6462, 368.053, -2028.239, 8.734, 0.250);
@@ -96836,7 +96836,7 @@ LoadRemoveBuilding(playerid)
 	RemoveBuildingForPlayer(playerid, 1215, 360.453, -2086.669, 7.375, 0.250);
 	RemoveBuildingForPlayer(playerid, 1215, 386.570, -2049.350, 7.375, 0.250);
 	RemoveBuildingForPlayer(playerid, 1308, 353.015, -2050.479, 6.593, 0.250);*/
-	//MHRP Bandara
+	//KCRP Bandara
 	RemoveBuildingForPlayer(playerid, 3657, 1671.140, -2290.138, -1.718, 0.250);
 	RemoveBuildingForPlayer(playerid, 3657, 1671.140, -2282.520, -1.718, 0.250);
 	RemoveBuildingForPlayer(playerid, 3657, 1675.068, -2282.520, -1.718, 0.250);
@@ -97420,7 +97420,7 @@ LoadRemoveBuilding(playerid)
     RemoveBuildingForPlayer(playerid, 1226, 2085.800, -1636.229, 16.351, 0.250);
     RemoveBuildingForPlayer(playerid, 712, 2100.810, -1764.380, 21.390, 0.250);
     RemoveBuildingForPlayer(playerid, 620, 2105.090, -1765.609, 10.804, 0.250);
-    //+MHRP
+    //+KCRP
     RemoveBuildingForPlayer(playerid, 16143, -324.148, 1302.229, 52.664, 0.250);
     RemoveBuildingForPlayer(playerid, 16751, -324.148, 1302.229, 52.664, 0.250);
     RemoveBuildingForPlayer(playerid, 16144, -324.148, 1302.229, 52.664, 0.250);

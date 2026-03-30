@@ -1,3 +1,21 @@
+CMD:turf(playerid, params[])
+{
+    printf("[TURF-DEBUG] /turf called by playerid=%d adminlevel=%d", playerid, AccountData[playerid][pAdmin]);
+    if(AccountData[playerid][pAdmin] < TURF_ADMIN_LEVEL)
+        return PermissionError(playerid);
+    if(gTurfWarState != TURF_WAR_NONE)
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "A turf war is already active.");
+    Turf_ShowSetupMenu(playerid);
+    return 1;
+}
+
+CMD:turfs(playerid, params[])
+{
+    printf("[TURF-DEBUG] /turfs called by playerid=%d", playerid);
+    Turf_ShowAllTurfsDialog(playerid);
+    return 1;
+}
+
 CMD:ubound(playerid,params[])
 {
 	new TargetID;
@@ -250,7 +268,7 @@ CMD:afactduty(playerid, params[])
 // 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
 // 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
 // 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Health", string, "Close", "");
 //     return 1;
 // }
 
@@ -280,12 +298,12 @@ CMD:checkdiscorducp(playerid, params[])
 
 	new DCID[24], cQuery[200], Cache:execute;
 	if(sscanf(params, "s", DCID)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/checkdiscorducp [discord id]");
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT `ucp` FROM `playerucp` WHERE `DiscordID`='%s'", DCID);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT `Char_Name` FROM `player_characters` WHERE `Char_DiscordID`='%s'", DCID);
 	execute = mysql_query(g_SQL, cQuery, true);
 	if(cache_num_rows())
 	{
 		new playerUCP[24];
-		cache_get_value_name(0, "ucp", playerUCP);
+		cache_get_value_name(0, "Char_Name", playerUCP);
 
 		SendClientMessageEx(playerid, X11_DARKORANGE, "[Discord Checker]: DiscordID: %s // UCP Name: %s // Status: "GREEN"Valid", DCID, playerUCP);
 	}
@@ -321,11 +339,11 @@ CMD:aweap(playerid, params[])
 	if(!found)
     {
         PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
-        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Ownership",
+        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Weapon Ownership",
         "That player does not have any weapons!", "Close", "");
     }
 
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", ReturnName(otherid)),
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", ReturnName(otherid)),
 	sha, "Close", "");
 	return 1;
 }
@@ -473,7 +491,7 @@ CMD:fightstyle(playerid, params[])
 	if(AccountData[playerid][pAdmin] < 3) return PermissionError(playerid);
 	if(!Dialog_Opened(playerid))
 	{
-		Dialog_Show(playerid, DIALOG_SELECT_FSTYLE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Fight Style",
+		Dialog_Show(playerid, DIALOG_SELECT_FSTYLE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fight Style",
 		"Fight Normal\
 		\n"GRAY"Fight Boxing\
 		\nFight Kungfu\
@@ -565,7 +583,7 @@ CMD:onlinelist(playerid, params[])
 		GetElapsedTime(AccountData[i][OnlineTimer], hours, minutes, seconds);
 		format(string, sizeof(string), "%s"PINK"P%d:"WHITE" %s\t%d Hours %d Minutes\n", string, i, AccountData[i][pName], hours, minutes);
 	}
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Online List", string, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Online List", string, "Close", "");
 	return 1;
 }
 
@@ -581,9 +599,9 @@ CMD:listafk(playerid, params[])
 		find = true;
 	}
 	if(!find)
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- AFK Players", "There are no AFK players", "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- AFK Players", "There are no AFK players", "Close", "");
 	else 
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- AFK Players", string, "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- AFK Players", string, "Close", "");
 	return 1;		
 }
 
@@ -774,7 +792,7 @@ CMD:clearrole(playerid, params[])
 	RefreshFactionMap(otherid);
 
 	ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You made %s a regular citizen", ReturnName(otherid)));
-	SendClientMessageEx(otherid, -1, "[i] Admin %s has set your Faction or Family status to: Citizen", GetAdminName(playerid));
+	SendClientMessageEx(otherid, -1, "[i] Admin %s has set your Faction or Gang status to: Citizen", GetAdminName(playerid));
 	
 	new query[200];
 	mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Faction`=%d, `Char_FactionRank`=%d, `Char_Family`=%d, `Char_FamilyRank`=%d WHERE `pID`=%d", AccountData[otherid][pFaction], AccountData[otherid][pFactionRank], AccountData[otherid][pFamily], AccountData[otherid][pFamilyRank], AccountData[otherid][pID]);
@@ -812,9 +830,9 @@ CMD:panel(playerid, params[])
 		return PermissionError(playerid);
 
 	if(g_ServerLocked)
-		Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Panel", "Unlock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
+		Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Server Panel", "Unlock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
 
-	else Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Panel", "Lock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
+	else Dialog_Show(playerid, ServerPanel, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Server Panel", "Lock Server\n"GRAY"Set Hostname\nSet Weburl\n"GRAY"Server Info", "Select", "Cancel");
 	return 1;
 }
 Dialog:ServerPanel(playerid, response, listitem, inputtext[])
@@ -835,11 +853,11 @@ Dialog:ServerPanel(playerid, response, listitem, inputtext[])
 					SendRconCommand("password 0");
 					SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has unlocked the Server", GetAdminName(playerid));
 				}
-				else Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Cancel");
+				else Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Cancel");
 			}
-            case 1: Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
-            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/mhrp", "Submit", "Cancel");
-			case 3: Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Server Information", "Category\tValue\nDynamic Object:\t%d\nVehicle's Count:\t%d", "Close", "", Streamer_CountItems(STREAMER_TYPE_OBJECT), GetVehiclePoolSize());
+            case 1: Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
+            case 2: Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Weburl", "Please enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/kcrp", "Submit", "Cancel");
+			case 3: Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Server Information", "Category\tValue\nDynamic Object:\t%d\nVehicle's Count:\t%d", "Close", "", Streamer_CountItems(STREAMER_TYPE_OBJECT), GetVehiclePoolSize());
 		}
 	}
 	else ShowTDN(playerid, NOTIFICATION_INFO, "You canceled the selection!");
@@ -853,7 +871,7 @@ Dialog:LockServer(playerid, response, listitem, inputtext[])
     if(response)
     {
         if(isnull(inputtext) || !strcmp(inputtext, "0"))
-            return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
+            return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Lock Server", "Please enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
 
         if(strlen(inputtext) > 32)
             return Dialog_Show(playerid, LockServer, DIALOG_STYLE_INPUT, "Lock Server", "Error: Please enter less than 32 characters.\n\nPlease enter the password to lock the server\n"YELLOW"(Enter in the field below):", "Lock", "Back");
@@ -878,7 +896,7 @@ Dialog:SetHostname(playerid, response, listitem, inputtext[])
     if(response)
     {
         if(isnull(inputtext))
-            return Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
+            return Dialog_Show(playerid, SetHostname, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Hostname", "Please enter the new server hostname\n"YELLOW"(Enter in the field below):", "Submit", "Back");
 
         static
             str[128];
@@ -898,8 +916,8 @@ Dialog:SetWeburl(playerid, response, listitem, inputtext[])
 
 	if(!response) return callcmd::panel(playerid, "\1");
 
-	if(isnull(inputtext)) return Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Weburl",
-	"Error: Cannot be empty!\nPlease enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/mhrp", "Submit", "Cancel");
+	if(isnull(inputtext)) return Dialog_Show(playerid, SetWeburl, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Weburl",
+	"Error: Cannot be empty!\nPlease enter the Weburl / MOTD of the Server to be used\nE.g.: discord.gg/kcrp", "Submit", "Cancel");
 
 	static frmxt[225];
 	format(frmxt, sizeof(frmxt), "weburl %s", inputtext);
@@ -981,10 +999,10 @@ CMD:near(playerid, params[])
 	for(new i = 0; i < MAX_FAMILIES; i ++)
 	{
 		if(IsPlayerInRangeOfPoint(playerid, 2.5, FamData[i][famgaragePos][0], FamData[i][famgaragePos][1], FamData[i][famgaragePos][2]))
-			return Warning(playerid, "Dynamic Families Garage nearest to you, ID %d", i);	
+			return Warning(playerid, "Dynamic Gangs Garage nearest to you, ID %d", i);	
 		
 		if(IsPlayerInRangeOfPoint(playerid, 2.5, FamData[i][famExtPos][0], FamData[i][famExtPos][1], FamData[i][famExtPos][2]))
-			return Warning(playerid, "Dynamic Families Door nearest to you, ID %d", i);	
+			return Warning(playerid, "Dynamic Gangs Door nearest to you, ID %d", i);	
 	}
 	
 	for(new i = 0; i < MAX_RUMAH; i ++)
@@ -1031,6 +1049,56 @@ CMD:near(playerid, params[])
 	return 1;
 }
 
+CMD:nearest(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid)) return 0;
+	if(AccountData[playerid][pAdmin] < 5) return PermissionError(playerid);
+
+	new id, found, Float:px, Float:py, Float:pz;
+	GetPlayerPos(playerid, px, py, pz);
+
+	SendClientMessage(playerid, COLOR_YELLOW, "[Nearest] Nearby Dynamic IDs:");
+
+	if((id = House_Nearest(playerid)) != -1)
+	{
+		SendClientMessageEx(playerid, COLOR_WHITE, " House ID: "YELLOW_E"%d", id);
+		found++;
+	}
+	if((id = RusunNearest(playerid)) != -1)
+	{
+		SendClientMessageEx(playerid, COLOR_WHITE, " Apartment ID: "YELLOW_E"%d", id);
+		found++;
+	}
+	if((id = GarkotNearby(playerid)) != -1)
+	{
+		SendClientMessageEx(playerid, COLOR_WHITE, " Public Garage ID: "YELLOW_E"%d", id);
+		found++;
+	}
+	if((id = NearestAtm(playerid)) != -1)
+	{
+		SendClientMessageEx(playerid, COLOR_WHITE, " ATM ID: "YELLOW_E"%d", id);
+		found++;
+	}
+	if((id = Warung_Nearest(playerid)) != -1)
+	{
+		SendClientMessageEx(playerid, COLOR_WHITE, " Shop ID: "YELLOW_E"%d", id);
+		found++;
+	}
+
+	foreach(new i : Gate)
+	{
+		if(GetDistanceBetweenPoints(GateData[i][gateclosePos][0], GateData[i][gateclosePos][1], GateData[i][gateclosePos][2], px, py, pz) <= 15.0)
+		{
+			SendClientMessageEx(playerid, COLOR_WHITE, " Gate ID: "YELLOW_E"%d", i);
+			found++;
+		}
+	}
+
+	if(!found)
+		SendClientMessage(playerid, COLOR_GREY, " Nothing found nearby.");
+
+	return 1;
+}
 
 CMD:ainv(playerid, params[])
 {
@@ -1159,7 +1227,7 @@ Function: RespawnVehicleJobs(playerid)
 CMD:ahelp(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 1 && AccountData[playerid][pTheStars] < 1) return PermissionError(playerid);
-	ShowPlayerDialog(playerid, DIALOG_ADMIN_HELP, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Admin Help",
+	ShowPlayerDialog(playerid, DIALOG_ADMIN_HELP, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Admin Help",
 	"Trainee Admin\
 	\n"GRAY" Helper\
 	\nAdmin I\
@@ -1189,13 +1257,15 @@ CMD:dynhelp(playerid, params[])
 	\n"GRAY"Dynamic Shop\t"GRAY"Contains commands related to Dynamic Shop\
 	\nDynamic Hunting\tContains commands related to Dynamic Deer\
 	\n"GRAY"Dynamic Warehouse\t"GRAY"Contains commands related to Dynamic Storage Warehouse\
-	\nDynamic Families Garage\tContains commands related to Dynamic Families Garage\
+	\nDynamic Gangs Garage\tContains commands related to Dynamic Gangs Garage\
 	\n"GRAY"Dynamic House\t"GRAY"Contains commands related to Dynamic House\
 	\nDynamic Map Icon\tContains commands related to Dynamic Map Icon\
 	\n"GRAY"Dynamic Button Door\t"GRAY"Contains commands related to Dynamic Button Door\
 	\nDynamic Object [Mapping]\tContains commands related to Dynamic Object\
-	\n"GRAY"Dynamic Uranium\tContains commands related to Dynamic Uranium");
-	ShowPlayerDialog(playerid, DIALOG_DYNAMIC_HELP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Help", shstr, "Select", "Cancel");
+	\n"GRAY"Dynamic Uranium\tContains commands related to Dynamic Uranium\
+	\nDynamic Paintball Actor\tContains commands related to Paintball NPC Actor\
+	\n"GRAY"Dynamic Custom Room Actor\t"GRAY"Contains commands related to Custom Room NPC Actor");
+	ShowPlayerDialog(playerid, DIALOG_DYNAMIC_HELP, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Dynamic Help", shstr, "Select", "Cancel");
 	return 1;
 }
 
@@ -1329,9 +1399,9 @@ CMD:stafflist(playerid, params[])
 		count++;
 	}
 	if(count == 0)
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Staff List", "No administrators are online!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Staff List", "No administrators are online!", "Close", "");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Staff List", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Staff List", shstr, "Close", "");
 	return 1;
 }
 
@@ -1367,7 +1437,7 @@ CMD:checknetwork(playerid, params[])
 		;
 
 		GetNetworkStats(stats, sizeof(stats));
-		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Network Stats", stats, "Close", "");
+		Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Network Stats", stats, "Close", "");
 	}
 	return 1;
 }
@@ -1406,9 +1476,9 @@ CMD:admins(playerid, params[])
 		}
 	}
 	if(count == 0)
-		Error(playerid, "No administrators are online in the city!"); // ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Online Administrator", "No administrators are online in the city!", "Close", "");
+		Error(playerid, "No administrators are online in the city!"); // ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Online Administrator", "No administrators are online in the city!", "Close", "");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Online Administrators", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Online Administrators", list, "Close", "");
 	return 1;
 }
 
@@ -1429,9 +1499,9 @@ CMD:ajail(playerid, params[])
 		}
 	}
 	if(count == 0)
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Jailed Players", "No players are currently in admin jail!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Jailed Players", "No players are currently in admin jail!", "Close", "");
 	else 
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Jailed Players", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Jailed Players", shstr, "Close", "");
 	return 1;
 }
 
@@ -1627,6 +1697,7 @@ CMD:g(playerid, params[])
 			SendClientMessageEx(i, -1, ""SBLUE_E"[G] %s "WHITE"| %s [%d]: %s", GetPlayerLevelName(playerid), AccountData[playerid][pUCP], playerid, params);
 		}
 	}
+	DCLog_GChat(playerid, params);
 	return 1;
 }
 
@@ -1727,6 +1798,37 @@ CMD:goto(playerid, params[])
 
 	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" teleported to player "YELLOW"%s(%d)", AccountData[playerid][pAdminname], ReturnName(otherid), otherid);
 	SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd]:"RED"%s "ARWIN1"teleported to your position.", AccountData[playerid][pAdminname]);
+	return 1;
+}
+
+CMD:tp(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid)) return 0;
+	if(AccountData[playerid][pAdmin] < 5) return PermissionError(playerid);
+
+	new otherid;
+	new Float:x, Float:y, Float:z;
+
+	if(!sscanf(params, "ifff", otherid, x, y, z))
+	{
+		// coords mode
+	}
+	else
+	{
+		new dest[8];
+		if(sscanf(params, "is[8]", otherid, dest) || strcmp(dest, "mall", true))
+			return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/tp [ID] [x] [y] [z] or /tp [ID] mall");
+		x = 1129.3982; y = -1432.5464; z = 15.7969;
+	}
+
+	if(!IsPlayerConnected(otherid))
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
+	if(!AccountData[otherid][pSpawned])
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "That player has not spawned yet!");
+
+	SetPlayerPos(otherid, x, y, z);
+	SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has teleported you to "YELLOW"%.2f, %.2f, %.2f", AccountData[playerid][pAdminname], x, y, z);
+	SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" teleported "YELLOW"%s(%d)"ARWIN1" to "YELLOW"%.2f, %.2f, %.2f", AccountData[playerid][pAdminname], AccountData[otherid][pName], otherid, x, y, z);
 	return 1;
 }
 
@@ -2904,14 +3006,14 @@ CMD:awarn(playerid, params[])
 
 			format(list, sizeof(list), "%s%s\t%s\t%s\t%s\n", list, typename, sender, ReturnDateNoTime(date), reason);
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
 	}
 	else
 	{
 		new list[255];
 		format(list, sizeof(list), "Type\tIssuer\tDate\tReason\n");
 		format(list, sizeof(list), "%sThere are no warnings to display to you.", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d)", AccountData[otherid][pName], otherid), list, "Close", "");
 	}
 	cache_delete(execute);
 	return 1;
@@ -4153,7 +4255,7 @@ CMD:stopsong(playerid)
 CMD:joblist(playerid, params[])
 {
 	if(AccountData[playerid][pAdmin] < 1) return PermissionError(playerid);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Job List",
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Job List",
 	"0\tUnemployed\
 	\n"GRAY"1\tBus Driver\
 	\n2\tMiner\
@@ -4243,11 +4345,11 @@ CMD:fixes(playerid, params[])
 	if(count == 0)
 	{
 		PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Request",
+		return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Request",
 		"There are no player fix requests at the moment!", "Close", "");
 	}
 
-	ShowPlayerDialog(playerid, DIALOG_FIXMEACC, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Fix Request", list, "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_FIXMEACC, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Fix Request", list, "Select", "Cancel");
 	return 1;
 }
 
@@ -4380,7 +4482,7 @@ public OfflineStats(playerid, const name[])
 		format(shstr, sizeof(shstr), "%sFaction\t\t:	%s\n", shstr, FactionName);
 		format(shstr, sizeof(shstr), "%s"GRAY"Faction Rank\t\t:	"GRAY"%s\n", shstr, GetFactRank(Faction, FactRank));
 		format(shstr, sizeof(shstr), "%sFamilies\t\t:	%s\n", shstr, FamName);
-		format(shstr, sizeof(shstr), "%s"GRAY"Families Rank\t\t:	"GRAY"%s\n", shstr, FamsRName);
+		format(shstr, sizeof(shstr), "%s"GRAY"Gangs Rank\t\t:	"GRAY"%s\n", shstr, FamsRName);
 		format(shstr, sizeof(shstr), "%sDirty Money\t\t:	"RED"%s\n", shstr, FormatMoney(RedMoney));
 		format(shstr, sizeof(shstr), "%s"GRAY"Cash\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(WMoney));
 		format(shstr, sizeof(shstr), "%sBank Money\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(BMoney));
@@ -4400,8 +4502,63 @@ public OfflineStats(playerid, const name[])
 		format(shstr, sizeof(shstr), "%s"GRAY"Skin ID\t\t:	"GRAY"%d\n", shstr, Skin);
 		format(shstr, sizeof(shstr), "%sAccount Creation Date\t\t:	%s\n", shstr, RegDate);
 		format(shstr, sizeof(shstr), "%s"GRAY"Last Login History\t\t:	"GRAY"%s\n", shstr, LastLogin);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Offline Stats", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Offline Stats", shstr, "Close", "");
 		cache_delete(CheckFamilies);
 	}
 	return 1;
 }
+
+CMD:whitelist(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid))
+		return 0;
+
+	if(AccountData[playerid][pAdmin] < 1) return PermissionError(playerid);
+
+	new ucpname[24];
+	if(sscanf(params, "s[24]", ucpname)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/whitelist [ucp name]");
+
+	new query[256];
+	mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Whitelist` = 1 WHERE `Char_Name` = '%e'", ucpname);
+	mysql_tquery(g_SQL, query);
+
+	SendStaffMessage(X11_YELLOW, "[Whitelist] %s has whitelisted UCP: %s", AccountData[playerid][pAdminname], ucpname);
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "UCP has been whitelisted successfully.");
+	return 1;
+}
+
+CMD:unwhitelist(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid))
+		return 0;
+
+	if(AccountData[playerid][pAdmin] < 1) return PermissionError(playerid);
+
+	new ucpname[24];
+	if(sscanf(params, "s[24]", ucpname)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/unwhitelist [ucp name]");
+
+	new query[256];
+	mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Whitelist` = 0 WHERE `Char_Name` = '%e'", ucpname);
+	mysql_tquery(g_SQL, query);
+
+	SendStaffMessage(X11_YELLOW, "[Whitelist] %s has removed whitelist from UCP: %s", AccountData[playerid][pAdminname], ucpname);
+	ShowTDN(playerid, NOTIFICATION_SUKSES, "UCP whitelist has been removed.");
+	return 1;
+}
+
+CMD:myangle(playerid, params[])
+{
+	if(!SQL_IsCharacterLogged(playerid)) return 0;
+	if(AccountData[playerid][pAdmin] < 1) return PermissionError(playerid);
+
+	new Float:x, Float:y, Float:z, Float:a;
+	GetPlayerPos(playerid, x, y, z);
+	GetPlayerFacingAngle(playerid, a);
+
+	SendClientMessageEx(playerid, -1, ""VERONADOT"[MyAngle] X: "WHITE"%.4f "VERONADOT"Y: "WHITE"%.4f "VERONADOT"Z: "WHITE"%.4f "VERONADOT"A: "WHITE"%.4f "VERONADOT"Int: "WHITE"%d "VERONADOT"VW: "WHITE"%d",
+		x, y, z, a, GetPlayerInterior(playerid), GetPlayerVirtualWorld(playerid));
+
+	DCLog_MyAngle(playerid, x, y, z, a);
+	return 1;
+}
+

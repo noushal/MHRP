@@ -2,7 +2,7 @@ new RandomMSG[18][] =
 {
     "{FBFF00}Tips:{FFFFFF} Don't forget to drink, so your character's stamina doesn't drop!",
     "{FBFF00}Tips:{FFFFFF} Don't forget to pray when you play roleplay",
-    "{FBFF00}Admin:{FFFFFF} If you tear my heart, there's only MHRP RP inside",
+    "{FBFF00}Admin:{FFFFFF} If you tear my heart, there's only KCRP RP inside",
     "{FBFF00}Admin:{FFFFFF} Make yourselves at home in this city, don't move to another city ;)",
     "{FBFF00}Admin:{FFFFFF} Let's create content about this city and make it as interesting as possible",
     "{FBFF00}Admin:{FFFFFF} Whether it's dark RP or mommy-daddy RP, it's all still part of the roleplay you create",
@@ -16,7 +16,7 @@ new RandomMSG[18][] =
     "{FBFF00}Tips:{FFFFFF} Call a mechanic if your vehicle is damaged!",
     "{FBFF00}Tips:{FFFFFF} Call a medic if your friend is in a coma!",
     "{FBFF00}Tips:{FFFFFF} Call a taxi if you need one!",
-    "{FBFF00}Tips:{FFFFFF} If you want to donate, please check {E5FF00}MHRP's {FFFFFF}Discord!"
+    "{FBFF00}Tips:{FFFFFF} If you want to donate, please check {E5FF00}KCRP's {FFFFFF}Discord!"
 };
 
 stock RandomSendMSG()

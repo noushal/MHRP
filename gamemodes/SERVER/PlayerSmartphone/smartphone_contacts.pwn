@@ -307,10 +307,10 @@ ShowWhatsappList(playerid)
 // 	{
 // 		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
 // 		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
-// 		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
+// 		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
 // 		return 1;
 // 	}
-// 	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
+// 	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 // 	return 1;
 // }
 
@@ -376,10 +376,10 @@ ShowWhatsappList(playerid)
 		cache_delete(result);
 		if(rowcount == 15) strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
 		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), sha, "Select", "Cancel");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), sha, "Select", "Cancel");
 		return 1;
 	}
-	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
+	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List | Halaman (%d)", PlayerContactPage[playerid] + 1), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 	return 1;
 }
 
@@ -418,9 +418,9 @@ ShowContactList(playerid)
 		ListedContacts[playerid][count ++] = i;
 	}
 	if(count != 0)
-		ShowPlayerDialogPages(playerid, "ContactListDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "Select", "Cancel", 15, ""LIGHTGREEN">> Next Page", ""RED"<< Previous Page");
+		ShowPlayerDialogPages(playerid, "ContactListDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "Select", "Cancel", 15, ""LIGHTGREEN">> Next Page", ""RED"<< Previous Page");
 	else
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
 	return 1;
 }*/
 
@@ -451,9 +451,9 @@ ShowContactList(playerid)
 		ListedContacts[playerid][count ++] = i;
 	}
 	if(count > 0)
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), shstr, "Select", "Cancel");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), shstr, "Select", "Cancel");
 	else 
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (0/100)", "You have no saved contacts!", "Close", "");
 	return 1;
 }*/
 

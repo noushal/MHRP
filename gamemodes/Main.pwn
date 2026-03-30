@@ -30,12 +30,27 @@
 #include <FiTimestamp>
 #define ENABLE_3D_TRYG_YSI_SUPPORT
 #include <3DTryg>
+
+forward EVF_OnPlayerEditDynamicObject(playerid, STREAMER_TAG_OBJECT:objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz);
+forward ac_OnPlayerClickMap(playerid, Float:fX, Float:fY, Float:fZ);
+forward ac_OnVehicleSpawn(vehicleid);
+forward ac_OnPlayerEnterRaceCheckpoint(playerid);
+forward ac_OnVehicleDamageStatusUpdate(vehicleid, playerid);
+forward ac_OnVehicleSirenStateChange(playerid, vehicleid, newstate);
+forward ac_OnPlayerEditAttachedObject(playerid, response, index, modelid, boneid, Float:fOffsetX, Float:fOffsetY, Float:fOffsetZ, Float:fRotX, Float:fRotY, Float:fRotZ, Float:fScaleX, Float:fScaleY, Float:fScaleZ);
+forward CB_OnPlayerClickTextDraw(playerid, Text:clickedid);
+forward CB_OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart);
+forward SetCameraData(playerid);
+forward GetPlayerNameEx(playerid);
+forward RemovePlayerWeapon(playerid, weaponid);
+forward tHBEDITZY(playerid, bool:Option);
 #include <EVF2>
 
 #include <nex-ac>                   //BY Nexus
 #include <nex-ac_id.lang>
 
 #include <strlib>                   //by Slice
+#include <discord-connector>
 #include <sampvoice>
 #include <selection>
 #include <garageblock>
@@ -342,8 +357,7 @@ enum E_PLAYERS
 {
     pID,
     pUCP[22],
-    pExtraChar,
-    pCharSlots,
+    pWhitelist,
     pChar,
     pName[MAX_PLAYER_NAME],
     pAdminname[MAX_PLAYER_NAME],
@@ -812,7 +826,28 @@ enum E_PLAYERS
     bool:newCitizen,
     newCitizenTimer,
     bool:pProgress,
-    bool:pJerryCanUse
+    bool:pJerryCanUse,
+
+    // Helper System
+    pHelper,
+    pHelperNewbieMuted,
+    pHelperHelpMuted,
+    pToggleHelper,
+    pToggleNewbie,
+    pHelperNewbies,
+    pHelperRequests,
+    pHelpRequest[128],
+    pAcceptedHelp,
+    pHelperLastNewbie,
+    pHelperLastRequest,
+    Float:pHelperSavedX,
+    Float:pHelperSavedY,
+    Float:pHelperSavedZ,
+    Float:pHelperSavedA,
+    Float:pHelperSavedHP,
+    Float:pHelperSavedArmour,
+    pHelperSavedInt,
+    pHelperSavedWorld
 };
 new AccountData[MAX_PLAYERS][E_PLAYERS];
 #define COLOR_SYNTAX        0x1DF0BB85
@@ -1361,6 +1396,8 @@ enum
     DIALOG_VEHICLE_DETAIL,
     DIALOG_UPGRADE,
     DIALOG_MODSHOP,
+    DIALOG_NEWBWELCOME,
+    DIALOG_NEWBIE,
 }
 #include <matheval>     //By Sreyas-Sreelal
 new AksesorisHat[87] =
@@ -1601,10 +1638,11 @@ new VehicleSpec[][e_vehspec] = {
 
 new Strcmd1[1028];
 new Strcmd[1028];
+//#include "SERVER/anti-cheater/mobile_check.pwn"
 #include "SERVER/anti-cheater/car-troll-1.pwn"
 #include "SERVER/anti-cheater/car-shot.pwn"
 #include "SERVER/anti-cheater/car-spawn.pwn"
-#include "SERVER/anti-cheater/FakeKill.pwn"
+//#include "SERVER/anti-cheater/FakeKill.pwn"
 #include "SERVER/anti-cheater/Fly-Mode.pwn"
 #include "SERVER/anti-cheater/SlideBug.pwn"
 #include "SERVER/anti-cheater/ghost-afk.pwn"
@@ -1706,6 +1744,7 @@ new Strcmd[1028];
 #include "SERVER/PlayerStuff/gameslotpoker.pwn"
 /*PhoneSystem*/
 #include "SERVER/FactionPlayer/FAMILIES/families_functions.pwn"
+#include "SERVER/FactionPlayer/turf/turf_system.pwn"
 // #include "SERVER/FactionPlayer/FAMILIES/families_garage.inc"
 
 #include "SERVER/jobs/miner/minerv2_functions.pwn"
@@ -1769,11 +1808,15 @@ new Strcmd[1028];
 #include "SERVER/reports/systems_reports.pwn"
 #include "SERVER/systems/systems_sp.pwn"
 #include "SERVER/events/admin_events.inc"
+#include "SERVER/events/arena_restore.pwn"
+#include "SERVER/events/paintball.pwn"
+#include "SERVER/events/custom_room.pwn"
 #include "commands/cmds_hooks.pwn"
 #include "SERVER/systems/systems_dialogs.pwn"
 // #include "SERVER/systems/systems_spawn.inc" Dimatikan sementara
 #include "SERVER/systems/systems_functions.pwn"
 #include "SERVER/systems/systems_native.pwn"
+#include "SERVER/logs/discord_logs.pwn"
 // #include "SERVER/systems/systems_anticheat.inc"
 #include "SERVER/systems/systems_anticheatv2.pwn"
 // #include "SERVER/systems/antiremcs_dan.inc"
@@ -1793,8 +1836,8 @@ new Strcmd[1028];
 #include "commands\cmds_faction.pwn"
 #include "commands\cmds_player.pwn"
 #include "commands\cmds_admin.pwn"
+#include "commands\discord_cmds.pwn"
 #include "commands\earthquake.pwn"
-#include "commands\NoClip.pwn"
 
 #include "SERVER/carsteal/carsteal_functions.pwn"
 #include "SERVER/PlayerStuff/player_toystd.pwn"
@@ -1835,6 +1878,7 @@ new Strcmd[1028];
 #include "SERVER/timers/timer_ptask_jail.pwn"
 #include "SERVER/timers/timer_ptask_update.pwn"
 #include "SERVER/playermarker/playermark.pwn"
+#include "SERVER/helper/helper_system.pwn"
 
 forward OnGameModeInitEx();
 forward OnGameModeExitEx();
@@ -1849,12 +1893,12 @@ stock DatabaseConnection()
     g_SQL = mysql_connect(MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE);
     if (g_SQL == MYSQL_INVALID_HANDLE || mysql_errno(g_SQL) != 0)
     {
-        print("Mallu Hub Roleplay: Connection To MYSQL Failed! Server Shutting Down!");
+        print("KRYPTON CITY ROLEPLAY: Connection To MYSQL Failed! Server Shutting Down!");
         SendRconCommand("Exit");
     }
     else
     {
-        print("Mallu Hub Roleplay: Database successfully connected to MySQL.");
+        print("KRYPTON CITY ROLEPLAY: Database successfully connected to MySQL.");
     }
     return 1;
 }
@@ -1874,6 +1918,7 @@ public OnGameModeInit()
     LoadWarungArea();
     LoadArea();
     LoadGangZone();
+    Turf_Init();
     LoadServerPickup();
     LoadAreaWarung();
     ManualVehicleEngineAndLights();
@@ -1914,7 +1959,7 @@ public OnGameModeInit()
     SetGameModeText(sprintf("%s", TEXT_GAMEMODE));
     SendRconCommand(sprintf("weburl %s", TEXT_WEBURL));
     SendRconCommand(sprintf("language %s", TEXT_LANGUAGE));
-    // SendRconCommand("hostname Mallu Hub Roleplay | SA-MP India");
+    // SendRconCommand("hostname KRYPTON CITY ROLEPLAY | SA-MP India");
     SendRconCommand("mapname San Andreas");
     BlockGarages(.text = "Close");
 //    SetTimer("CheckGhostVehicle", 3000, true); // Cek setiap 3 detik
@@ -2122,6 +2167,13 @@ public OnPlayerEnterDynamicArea(playerid, areaid)
 			MoveDynamicObject(SriMersingDoor[3], -302.752136, 1285.466064, 53.548587, 0.6, 0.000000, 0.000000, 180.000000);
 		}
 	}
+	if(gTurfWarTurfID != -1 && TurfData[gTurfWarTurfID][tExists] && areaid == TurfData[gTurfWarTurfID][tArea])
+	{
+		if((gTurfWarState == TURF_WAR_RUNNING || gTurfWarState == TURF_WAR_PAUSED) && Turf_IsTurfPlayer(playerid))
+		{
+			TextDrawShowForPlayer(playerid, TurfInfoTD);
+		}
+	}
     return 1;
 }
 
@@ -2185,6 +2237,10 @@ public OnPlayerLeaveDynamicArea(playerid, areaid)
 			MoveDynamicObject(SriMersingDoor[3], -304.222167, 1285.466064, 53.548587, 0.6, 0.000000, 0.000000, 180.000000);
 		}
 	}
+	if(gTurfWarTurfID != -1 && TurfData[gTurfWarTurfID][tExists] && areaid == TurfData[gTurfWarTurfID][tArea])
+	{
+		TextDrawHideForPlayer(playerid, TurfInfoTD);
+	}
 	return 1;
 }
 
@@ -2224,8 +2280,8 @@ public OnPlayerClickPlayer(playerid, clickedplayerid, source)
         if (clickedplayerid == playerid) return 0;
 
         new title[127];
-        format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(clickedplayerid), clickedplayerid);
-        ShowPlayerDialog(playerid, DIALOG_CLICKPLAYER, DIALOG_STYLE_LIST, title, ""MHRP"Admin Menu\n\
+        format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d)", ReturnName(clickedplayerid), clickedplayerid);
+        ShowPlayerDialog(playerid, DIALOG_CLICKPLAYER, DIALOG_STYLE_LIST, title, ""KCRP"Admin Menu\n\
 		\nSpectate Player\
 		\n"GRAY"Pull Player\
 		\nTeleport to Player\
@@ -2244,7 +2300,7 @@ public OnPlayerRequestClass(playerid, classid)
     if (!AccountData[playerid][IsLoggedIn])
     {
         new query[268];
-        mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `playerucp` WHERE `ucp` = '%s' LIMIT 1", AccountData[playerid][pUCP]);
+        mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `player_characters` WHERE `Char_Name` = '%s' LIMIT 1", AccountData[playerid][pName]);
         mysql_pquery(g_SQL, query, "CheckPlayerUCP", "id", playerid, g_RaceCheck[playerid]);
         SetPlayerColor(playerid, X11_GRAY);
     }
@@ -2416,12 +2472,19 @@ public OnPlayerText(playerid, text[])
         {
             SendNearbyMessage(playerid, 15.0, -1, "Admin "RED"%s"WHITE": (( %s ))", AccountData[playerid][pAdminname], text);
         }
+        return 0;
     }
+
+    SendNearbyMessage(playerid, 20.0, -1, ""WHITE"%s"GREY" says: %s", ReturnName(playerid), text);
     return 0;
 }
 
 public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
 {
+    if(!strcmp(cmd, "turf", true) || !strcmp(cmd, "turfs", true))
+    {
+        printf("[TURF-DEBUG] OnPlayerCommandPerformed: cmd='%s' result=%d playerid=%d", cmd, result, playerid);
+    }
     if (result != -1 && !AccountData[playerid][IsLoggedIn])
     {
         SendClientMessage(playerid, -1, ""RED"[AntiCheat]"ARWIN1" You were kicked from the server for using CMD while not logged in!");
@@ -2440,11 +2503,26 @@ public OnPlayerCommandPerformed(playerid, cmd[], params[], result, flags)
         }
         return 0;
     }
+
+    // Discord command logs (only for logged-in players with valid commands)
+    if (result != -1 && AccountData[playerid][IsLoggedIn])
+    {
+        DCLog_AllCmd(playerid, cmd, params);
+        if (AccountData[playerid][pAdmin] >= 1 || AccountData[playerid][pTheStars] >= 1)
+        {
+            if (strcmp(cmd, "g", true) != 0 && strcmp(cmd, "war", true) != 0)
+                DCLog_AdminCmd(playerid, cmd, params);
+        }
+    }
     return 1;
 }
 
 public OnPlayerCommandReceived(playerid, cmd[], params[], flags)
 {
+    if(!strcmp(cmd, "turf", true) || !strcmp(cmd, "turfs", true))
+    {
+        printf("[TURF-DEBUG] OnPlayerCommandReceived: cmd='%s' playerid=%d", cmd, playerid);
+    }
     return 1;
 }
 
@@ -2506,7 +2584,8 @@ public OnPlayerConnect(playerid)
         }
     }
 
-    GetPlayerName(playerid, AccountData[playerid][pUCP], MAX_PLAYER_NAME + 1);
+    GetPlayerName(playerid, AccountData[playerid][pName], MAX_PLAYER_NAME + 1);
+    format(AccountData[playerid][pUCP], 22, "%s", AccountData[playerid][pName]);
 
     // if (AccountData[playerid][pHead] < 0) return AccountData[playerid][pHead] = 20;
     // if (AccountData[playerid][pPerut] < 0) return AccountData[playerid][pPerut] = 20;
@@ -2734,6 +2813,7 @@ public OnPlayerDisconnect(playerid, reason)
 
     if (AccountData[playerid][IsLoggedIn])
     {
+        DCLog_Quit(playerid, reason);
         UpdatePlayerData(playerid);
         UnloadPlayerVehicle(playerid);
 
@@ -2790,7 +2870,7 @@ public OnPlayerSpawn(playerid)
 	        SetPlayerCameraLookAt(playerid, 582.755, -2178.958, 129.546);
 	        InterpolateCameraPos(playerid, 584.769, -2183.039, 131.617, 584.769, -2183.039, 131.617, 20000, CAMERA_MOVE);
 	        SetPlayerVirtualWorld(playerid, 3);
-	        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter your date of birth in the format dd/mm/yyyy e.g.: (25/09/2001)", "Input", "");
+	        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Date of Birth", "Please enter your date of birth in the format dd/mm/yyyy e.g.: (25/09/2001)", "Input", "");
 	    }
 	    else
 	    {
@@ -2835,7 +2915,7 @@ public OnPlayerSpawn(playerid)
                 SendClientMessageEx(playerid, COLOR_RED, "(Server) Blowing into the microphone is strictly prohibited!.");
                 if(!AccountData[playerid][pStarterpack])
                 {
-                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/ilovemhrp' {FFFF00}to claim it!.");
+                    SendClientMessageEx(playerid, COLOR_RED, "(Server) {FFFF00}You haven't claimed the starterpack yet, use {FF0000}'/ilovekcrp' {FFFF00}to claim it!.");
                 }
 
 	            if(AccountData[playerid][pLevel] == 1)
@@ -2857,6 +2937,20 @@ public OnPlayerSpawn(playerid)
 	                    GetElapsedTime(AccountData[playerid][newCitizenTimer], hours, minutes, seconds);
 	                    PlayerTextDrawSetString(playerid, UI_NEWPLAYER[playerid][9], sprintf("%02d:%02d", hours, minutes));
 	                }
+
+                    // Show new-player welcome dialog offering a helper
+                    ShowPlayerDialog(playerid, DIALOG_NEWBWELCOME, DIALOG_STYLE_MSGBOX,
+                        "Welcome to MHRP!",
+                        "Welcome! Would you like a helper? Click Yes to request one, or No to explore on your own.",
+                        "Yes, help me!", "No thanks");
+                }
+
+	            // Helper/Admin MOTD on spawn
+	            if ((AccountData[playerid][pHelper] > 0 || AccountData[playerid][pAdmin] > 0) && strlen(helperMOTD) > 0)
+				{
+	                new motdBuf[160];
+	                format(motdBuf, sizeof(motdBuf), "[Helper MOTD] %s", helperMOTD);
+	                SendClientMessage(playerid, COLOR_HELPER_MSG, motdBuf);
 	            }
 
 	            new vQuery[300];
@@ -2864,12 +2958,12 @@ public OnPlayerSpawn(playerid)
 	            mysql_tquery(g_SQL, vQuery, "Vehicle_Load", "d", playerid);
 
 	            if (VoucherData[0][voucherExists] && AccountData[playerid][pKompensasi] < 1)
-                {
-                    SendClientMessageEx(playerid, -1, "[i] You have unclaimed compensation! use "YELLOW"'/claimcompensation'"WHITE" to take it.");
-                }
+				{
+	                SendClientMessageEx(playerid, -1, "[i] You have unclaimed compensation! use "YELLOW"'/claimcompensation'"WHITE" to take it.");
+	            }
 	            if (AccountData[playerid][pDutyPD] || AccountData[playerid][pDutyPemerintah] || AccountData[playerid][pDutyEms]
 	                    || AccountData[playerid][pDutyBengkel] || AccountData[playerid][pDutyTrans] || AccountData[playerid][pDutyPedagang])
-	            {
+				{
 	                AccountData[playerid][pDutyTimer] = SetTimerEx("FactDutyHour", 1000, true, "d", playerid);
 	            }
 
@@ -2879,7 +2973,7 @@ public OnPlayerSpawn(playerid)
 	            }
 	        }
 
-	        if (IsPlayerInEvent(playerid))
+	        if (IsPlayerInEvent(playerid) || PBJoined[playerid] || CRoomJoined[playerid])
 	            return 0;
 
 	        Streamer_ToggleIdleUpdate(playerid, true);
@@ -2953,12 +3047,6 @@ public OnPlayerDeath(playerid, killerid, reason)
     if (!AccountData[playerid][pSpawned])
         return 0;
 
-    if(killerid != INVALID_PLAYER_ID && IsPlayerConnected(killerid))
-    {
-        new bool:wasHeadshot = (LastHitWasHeadshot[killerid] == 1);
-        ShowKillTD(killerid, wasHeadshot);
-        LastHitWasHeadshot[killerid] = 0;
-    }
 
     foreach (new i : Player) if (IsPlayerConnected(i))
         {
@@ -3021,32 +3109,8 @@ public OnPlayerDeath(playerid, killerid, reason)
 
 public OnPlayerEditAttachedObject(playerid, response, index, modelid, boneid, Float:fOffsetX, Float:fOffsetY, Float:fOffsetZ, Float:fRotX, Float:fRotY, Float:fRotZ, Float:fScaleX, Float:fScaleY, Float:fScaleZ)
 {
-    new weaponid = EditingWeapon[playerid];
     if (response)
     {
-        if (weaponid)
-        {
-            new enum_index = weaponid - 22, weaponname[18], string[340];
-
-            GetWeaponName(weaponid, weaponname, sizeof(weaponname));
-
-            WeaponSettings[playerid][enum_index][Position][0] = fOffsetX;
-            WeaponSettings[playerid][enum_index][Position][1] = fOffsetY;
-            WeaponSettings[playerid][enum_index][Position][2] = fOffsetZ;
-            WeaponSettings[playerid][enum_index][Position][3] = fRotX;
-            WeaponSettings[playerid][enum_index][Position][4] = fRotY;
-            WeaponSettings[playerid][enum_index][Position][5] = fRotZ;
-
-            RemovePlayerAttachedObject(playerid, GetWeaponObjectSlot(weaponid));
-            SetPlayerAttachedObject(playerid, GetWeaponObjectSlot(weaponid), GetWeaponModel(weaponid), WeaponSettings[playerid][enum_index][Bone], fOffsetX, fOffsetY, fOffsetZ, fRotX, fRotY, fRotZ, 1.0, 1.0, 1.0);
-
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("Berhasil merubah posisi letak %s", weaponname));
-
-            EditingWeapon[playerid] = 0;
-            mysql_format(g_SQL, string, sizeof(string), "INSERT INTO weaponsettings (Owner, WeaponID, PosX, PosY, PosZ, RotX, RotY, RotZ) VALUES ('%d', %d, %.3f, %.3f, %.3f, %.3f, %.3f, %.3f) ON DUPLICATE KEY UPDATE PosX = VALUES(PosX), PosY = VALUES(PosY), PosZ = VALUES(PosZ), RotX = VALUES(RotX), RotY = VALUES(RotY), RotZ = VALUES(RotZ)", AccountData[playerid][pID], weaponid, fOffsetX, fOffsetY, fOffsetZ, fRotX, fRotY, fRotZ);
-            mysql_tquery(g_SQL, string);
-        }
-
         if (AccountData[playerid][toySelected] != -1)
         {
             new id = AccountData[playerid][toySelected];
@@ -3067,13 +3131,6 @@ public OnPlayerEditAttachedObject(playerid, response, index, modelid, boneid, Fl
     }
     else
     {
-        if (EditingWeapon[playerid])
-        {
-            new enum_index = weaponid - 22;
-            SetPlayerAttachedObject(playerid, GetWeaponObjectSlot(weaponid), GetWeaponModel(weaponid), WeaponSettings[playerid][enum_index][Bone], fOffsetX, fOffsetY, fOffsetZ, fRotX, fRotY, fRotZ, 1.0, 1.0, 1.0);
-            EditingWeapon[playerid] = 0;
-        }
-
         if (AccountData[playerid][toySelected] != -1)
         {
             new id = AccountData[playerid][toySelected];
@@ -3485,14 +3542,6 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         }
 	}
     
-    new playerState = GetPlayerState(playerid); // Get the killer's state
-    if(playerState == PLAYER_STATE_ONFOOT) // If the killer was in a vehicle
-    {
-	if (PRESSED( KEY_CROUCH | KEY_AIM ))
-	{
-	ApplyAnimation(playerid, "PED", "EV_dive", 4.1, 0, 1, 1, 1, 5, 1);
-	}
-	}
 
     if (newkeys & KEY_CTRL_BACK)
     {
@@ -3532,7 +3581,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
 
     /* Greenzone */
-    if (newkeys & KEY_FIRE && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && AccountData[playerid][newCitizen]) {
+    if (newkeys & KEY_FIRE && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT && AccountData[playerid][newCitizen] && !PBJoined[playerid] && !CRoomJoined[playerid]) {
         ClearAnimations(playerid, 1);
         SetPlayerArmedWeapon(playerid, 0);
     }
@@ -3606,12 +3655,12 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     }
     if (newkeys & KEY_YES && AccountData[playerid][pInjured])
     {
-        Dialog_Show(playerid, DeathRespawnConf, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Comma Confirmation",
+        Dialog_Show(playerid, DeathRespawnConf, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Comma Confirmation",
                     "Are you really sure you want to perform this action?\n"RED"NOTE: This action may remove all items in the Bag, including cash money.", "Yes", "No");
     }
     if (newkeys & KEY_SECONDARY_ATTACK && GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
     {
-        foreach (new famid : Families)
+        foreach (new famid : Gangs)
         {
             if (IsPlayerInRangeOfPoint(playerid, 2.5, FamData[famid][famExtPos][0], FamData[famid][famExtPos][1], FamData[famid][famExtPos][2]))
             {
@@ -3634,7 +3683,7 @@ public OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     SetPlayerWeather(playerid, 0);
                     AccountData[playerid][pInFamily] = famid;
                 }
-                else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Family!");
+                else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Gang!");
             }
             new infamily = AccountData[playerid][pInFamily];
             if (AccountData[playerid][pInFamily] != -1 && IsPlayerInRangeOfPoint(playerid, 2.5, FamData[infamily][famIntPos][0], FamData[infamily][famIntPos][1], FamData[infamily][famIntPos][2]))
@@ -3849,7 +3898,7 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 
     if (newstate == PLAYER_STATE_WASTED && AccountData[playerid][pJail] < 1)
     {
-        if (IsPlayerInEvent(playerid))
+        if (IsPlayerInEvent(playerid) || PBJoined[playerid] || CRoomJoined[playerid])
             return 1;
 
         SetPlayerArmedWeapon(playerid, 0);
@@ -3892,10 +3941,6 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
 	        {
 	            PlayerTextDrawShow(playerid, JADENCOMPAS[playerid][i]);
 	        }
-	        for(new i = 0; i < 3; i++)
-            {
-                PlayerTextDrawHide(playerid, MHRPTD[playerid][i]);
-            }
 	        CompassTimer[playerid] = SetTimerEx("Compass_UpdateTimer", 50, true, "i", playerid);
         }
     }
@@ -3907,10 +3952,6 @@ public OnPlayerStateChange(playerid, newstate, oldstate)
             for(new i = 0; i < 11; i++)
             {
                 PlayerTextDrawHide(playerid, JADENCOMPAS[playerid][i]);
-            }
-            for(new i = 0; i < 3; i++)
-            {
-                PlayerTextDrawShow(playerid, MHRPTD[playerid][i]);
             }
             if(CompassTimer[playerid])
             {
@@ -4056,14 +4097,10 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 
     if (1 <= weaponid <= 46 && AccountData[playerid][pGuns][g_aWeaponSlots[weaponid]] == weaponid)
     {
-        AccountData[playerid][pAmmo][g_aWeaponSlots[weaponid]]--;
-        if (AccountData[playerid][pGuns][g_aWeaponSlots[weaponid]] != 0 && !AccountData[playerid][pAmmo][g_aWeaponSlots[weaponid]])
-        {
-            AccountData[playerid][pGuns][g_aWeaponSlots[weaponid]] = 0;
-        }
+        SetPlayerAmmo(playerid, weaponid, 9999);
     }
 
-    if(AccountData[playerid][newCitizen]) {
+    if(AccountData[playerid][newCitizen] && !PBJoined[playerid] && !CRoomJoined[playerid]) {
         SetPlayerArmedWeapon(playerid, 0);
     }
 
@@ -4947,7 +4984,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5010,7 +5047,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5074,7 +5111,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -5138,7 +5175,7 @@ public OnPlayerClickTextDraw(playerid, Text:clickedid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6459,7 +6496,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6522,7 +6559,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6586,7 +6623,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6650,7 +6687,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -6940,7 +6977,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == notesbook[playerid][Note::p_td][50])
 	{
         if(notesbook[playerid][Note::ReadMode]) return 0;
-        Dialog_Show(playerid, DialogNoteCreate, DIALOG_STYLE_INPUT, ""MHRP""SERVER_NAME""WHITE" - Note", "{FFFFFF}Please enter the text you want to create", "Submit", "Cancel");
+        Dialog_Show(playerid, DialogNoteCreate, DIALOG_STYLE_INPUT, ""KCRP""SERVER_NAME""WHITE" - Note", "{FFFFFF}Please enter the text you want to create", "Submit", "Cancel");
     }
 	if(playertextid == scmiw_notes[playerid][Note::p_td][7])
 	{
@@ -6974,29 +7011,19 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		new characterQuery[178];
 		if(GetPVarInt(playerid, "CreateName") && GetPVarInt(playerid, "CreateOrigin") && GetPVarInt(playerid, "CreateAge") && GetPVarInt(playerid, "CreateHeight") && GetPVarInt(playerid, "CreateWeight"))
 		{
-			mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "INSERT INTO `player_characters` (`Char_Name`, `Char_UCP`, `Char_RegisterDate`) VALUES ('%s', '%s', CURRENT_TIMESTAMP())", AccountData[playerid][pTempName], AccountData[playerid][pUCP]);
+			if(AccountData[playerid][pID] > 0)
+				mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "UPDATE `player_characters` SET `Char_UCP`='%s', `Char_RegisterDate`=CURRENT_TIMESTAMP() WHERE `pID`=%d", AccountData[playerid][pUCP], AccountData[playerid][pID]);
+			else
+				mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "INSERT INTO `player_characters` (`Char_Name`, `Char_UCP`, `Char_RegisterDate`) VALUES ('%s', '%s', CURRENT_TIMESTAMP())", AccountData[playerid][pTempName], AccountData[playerid][pUCP]);
 			mysql_tquery(g_SQL, characterQuery, "OnPlayerRegister", "d", playerid);
 			SetPlayerName(playerid, AccountData[playerid][pTempName]);
 		}
     }
     if(playertextid == RegisterPixel[playerid][27])
     {
-        // Hide all RegisterPixel textdraws
-        for(new i = 0; i < 55; i++)
-        {
-            PlayerTextDrawHide(playerid, RegisterPixel[playerid][i]);
-        }
-        // Reset character creation flags
-        AccountData[playerid][pBetulNama] = 0;
-        AccountData[playerid][pBetulAge] = 0;
-        AccountData[playerid][pBetulHeight] = 0;
-        AccountData[playerid][pBetulWeight] = 0;
-        AccountData[playerid][pBetulGender] = 0;
-        AccountData[playerid][pBetulOrigin] = 0;
-        // Reset PlayerSpawn to prevent date of birth dialog from showing
-        PlayerSpawn[playerid] = 0;
-        // Show character selection
-        ShowCharacterList(playerid);
+        // Cancel character creation - kick the player
+        SendClientMessage(playerid, 0xFF0000FF, "[Server] You have cancelled character creation. Please reconnect to try again.");
+        KickEx(playerid);
     }
     if(playertextid == RegisterPixel[playerid][17])
     {
@@ -7024,29 +7051,27 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == RegisterPixel[playerid][21])
     {
-        ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Character Creation",
-        ""WHITE"Welcome to "MHRP"MHRP\n"WHITE"Before playing you must create a character first\
-        \nEnter a character name (Roleplay Format)\nEx: John_Doe, Michael_Smith", "Ok", "");
+        // Character name is fixed as SA-MP username - no action needed
     }
     // Date of Birth
     if(playertextid == RegisterPixel[playerid][25])
     {
-        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter date of birth in format dd/mm/yyyy ex: (25/09/2001)", "Ok", "");
+        ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Date of Birth", "Please enter date of birth in format dd/mm/yyyy ex: (25/09/2001)", "Ok", "");
     }
     // Height
     if(playertextid == RegisterPixel[playerid][22])
     {
-        ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Height (cm)", "Please enter character height (cm)!\nNote: Format only numbers in cm (ex: 163).", "Ok", "");
+        ShowPlayerDialog(playerid, DIALOG_TINGGIBADAN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE" - Height (cm)", "Please enter character height (cm)!\nNote: Format only numbers in cm (ex: 163).", "Ok", "");
     }
     // Weight
     if(playertextid == RegisterPixel[playerid][23])
     {
-        ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight (kg)", "Please enter character weight (kg)!\nNote: Format only numbers in kg (ex: 75).", "Ok", "");
+        ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE" - Weight (kg)", "Please enter character weight (kg)!\nNote: Format only numbers in kg (ex: 75).", "Ok", "");
     }
     // Origin/Country
     if(playertextid == RegisterPixel[playerid][24])
     {
-        ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (ex: India/USA).", "Ok", "");
+        ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (ex: India/USA).", "Ok", "");
     }
 /*
     if(playertextid == RegisterTD[playerid][12])//daftar select
@@ -7069,7 +7094,10 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		new characterQuery[178];
 		if(GetPVarInt(playerid, "CreateName") && GetPVarInt(playerid, "CreateOrigin") && GetPVarInt(playerid, "CreateAge") && GetPVarInt(playerid, "CreateHeight") && GetPVarInt(playerid, "CreateWeight"))
 		{
-			mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "INSERT INTO `player_characters` (`Char_Name`, `Char_UCP`, `Char_RegisterDate`) VALUES ('%s', '%s', CURRENT_TIMESTAMP())", AccountData[playerid][pTempName], AccountData[playerid][pUCP]);
+			if(AccountData[playerid][pID] > 0)
+				mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "UPDATE `player_characters` SET `Char_UCP`='%s', `Char_RegisterDate`=CURRENT_TIMESTAMP() WHERE `pID`=%d", AccountData[playerid][pUCP], AccountData[playerid][pID]);
+			else
+				mysql_format(g_SQL, characterQuery, sizeof(characterQuery), "INSERT INTO `player_characters` (`Char_Name`, `Char_UCP`, `Char_RegisterDate`) VALUES ('%s', '%s', CURRENT_TIMESTAMP())", AccountData[playerid][pTempName], AccountData[playerid][pUCP]);
 			mysql_tquery(g_SQL, characterQuery, "OnPlayerRegister", "d", playerid);
 			SetPlayerName(playerid, AccountData[playerid][pTempName]);
 		}
@@ -7098,25 +7126,25 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	}
 	if(playertextid == RegisterTD[playerid][24])//Name
 	{
-	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP"WHITE"- Character Creation",
-		""WHITE"Welcome to "MHRP"MHRP\n"WHITE"Before playing you must create a character first\
+	    ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""KCRP"KCRP"WHITE"- Character Creation",
+		""WHITE"Welcome to "KCRP"KCRP\n"WHITE"Before playing you must create a character first\
 		\nEnter character name in Firstname_Lastname format\nExample: John_Smith, Mike_Johnson", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][25])//Date lahir
 	{
-	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date of Birth", "Please enter date of birth in DD/MM/YYYY format e.g: (25/09/2001)", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Date of Birth", "Please enter date of birth in DD/MM/YYYY format e.g: (25/09/2001)", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][26])//negara
 	{
-	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (e.g: India/USA).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_ORIGIN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Country of Origin", "Please enter the character's country of origin.\nNote: Enter a valid country name (e.g: India/USA).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][27])//tinggi
 	{
-	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE" - Weight Badan (kg)", "Mohon masukkan Weight badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
+	    ShowPlayerDialog(playerid, DIALOG_BERATBADAN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE" - Weight Badan (kg)", "Mohon masukkan Weight badan (kg) karakter!\nPerhatian: Format hanya berupa angka satuan kg (cth: 75).", "Input", "");
 	}
 	if(playertextid == RegisterTD[playerid][28])//Weight badan
 	{
-	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Jenis Kelamin", ""WHITE"Male\n"GRAY"Female", "Select", "");
+	    ShowPlayerDialog(playerid, DIALOG_GENDER, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Jenis Kelamin", ""WHITE"Male\n"GRAY"Female", "Select", "");
 	}*/
     if(playertextid == LoginTD[playerid][2])//quit
 	{
@@ -7139,8 +7167,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	if(playertextid == LoginTD[playerid][23])//password
 	{
 	    new frmxtdialog[128];
-        format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is registered!\nUCP Name: "LIGHTGREEN"%s\
-        \n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
+        format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "KCRP"KRYPTON CITY ROLEPLAY\n"WHITE"This UCP is registered!\nUCP Name: "LIGHTGREEN"%s\
+        \n"WHITE"Version: "KCRP"KCRP 2026\n"YELLOW"(Please enter your password correctly to login):", AccountData[playerid][pUCP]);
         ShowPlayerDialog(playerid, DIALOG_LOGIN2, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 	}
     if(playertextid == EmoteMenu[playerid][4])
@@ -7287,37 +7315,22 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         SpawnChar(playerid, 0);
     }
-    if(playertextid == Character_Select[playerid][6]) //SPAWN Slot 2
+    if(playertextid == Character_Select[playerid][6]) //SPAWN Slot 2 (legacy stub)
     {
-        if(AccountData[playerid][pCharSlots] >= 2) SpawnChar(playerid, 1);
+        SpawnChar(playerid, 1);
     }
-    if(playertextid == Character_Select[playerid][35]) //SPAWN Slot 3
+    if(playertextid == Character_Select[playerid][35]) //SPAWN Slot 3 (legacy stub)
     {
-        if(AccountData[playerid][pCharSlots] >= 3) SpawnChar(playerid, 2);
+        SpawnChar(playerid, 2);
     }
-    if(playertextid == Character_Select[playerid][3]) // Slot 1 Box
+    if(playertextid == Character_Select[playerid][3]) // Slot 1 Box (legacy stub)
     {
-        if(PlayerChar[playerid][0][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][0]);
-        else SetPlayerSkin(playerid, RandomEx(1, 255));
-        ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
     }
-    if(playertextid == Character_Select[playerid][34]) // Slot 3 Box
+    if(playertextid == Character_Select[playerid][34]) // Slot 3 Box (legacy stub)
     {
-        if(AccountData[playerid][pCharSlots] >= 3)
-        {
-            if(PlayerChar[playerid][2][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][2]);
-            else SetPlayerSkin(playerid, RandomEx(1, 255));
-            ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
-        }
     }
-    if(playertextid == Character_Select[playerid][5]) // Slot 2 Box
+    if(playertextid == Character_Select[playerid][5]) // Slot 2 Box (legacy stub)
     {
-        if(AccountData[playerid][pCharSlots] >= 2)
-        {
-            if(PlayerChar[playerid][1][0] != EOS) SetPlayerSkin(playerid, CharSkin[playerid][1]);
-            else SetPlayerSkin(playerid, RandomEx(1, 255));
-            ApplyAnimation(playerid, "Attractors", "Stepsit_in", 4.0, 0, 0, 0, 1, 0, 1);
-        }
     }
     if(playertextid == emoteList[playerid][29])
 	{
@@ -7985,11 +7998,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop",
                         "There are no players near you!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop", frmxt, "Select", "Cancel");
     }
     if(playertextid == HandphoneMenuApk[playerid][73])
     {
@@ -8224,7 +8237,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         if(AccountData[playerid][phoneAirplaneMode]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Smartphone is in Airplane Mode!");
         if(AccountData[playerid][pTaxiPlayer] != INVALID_PLAYER_ID) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently a passenger in Transportation!");
-        ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transport",
+        ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Order Transport",
         "Hi, you want to order Transportation, where are you going today?", "Input", "Cancel");
     }
     // bank
@@ -8254,22 +8267,22 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         new minsty[4096];
         format(minsty, sizeof(minsty), "Name\tLocation\tDistance\
-        \nMHRP City Hall\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP Police HQ\t"GRAY"%s\t"YELLOW"%.2f m\
+        \nKCRP City Hall\t%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP Police HQ\t"GRAY"%s\t"YELLOW"%.2f m\
         \nPillbox Hospital\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP City Workshop\t"GRAY"%s\t"YELLOW"%.2f m\
-        \nMHRP Lounge\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP Wedding\t"GRAY"%s\t"YELLOW"%.2f m\
-        \nMHRP Marketplace\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP Dealer\t"GRAY"%s\t"YELLOW"%.2f m\
-        \nMHRP Carnival\t%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP City Workshop\t"GRAY"%s\t"YELLOW"%.2f m\
+        \nKCRP Lounge\t%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP Wedding\t"GRAY"%s\t"YELLOW"%.2f m\
+        \nKCRP Marketplace\t%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP Dealer\t"GRAY"%s\t"YELLOW"%.2f m\
+        \nKCRP Carnival\t%s\t"YELLOW"%.2f m\
         \n"GRAY"Warehouse 1\t"GRAY"%s\t"YELLOW"%.2f m\
         \nWarehouse 2\t%s\t"YELLOW"%.2f m\
         \n"GRAY"Warehouse 3\t"GRAY"%s\t"YELLOW"%.2f m\
         \nSports Store\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP Motel\t"GRAY"%s\t"YELLOW"%.2f m\
-        \nMHRP Insurance LS\t%s\t"YELLOW"%.2f m\
-        \n"GRAY"MHRP Insurance LV\t"GRAY"%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP Motel\t"GRAY"%s\t"YELLOW"%.2f m\
+        \nKCRP Insurance LS\t%s\t"YELLOW"%.2f m\
+        \n"GRAY"KCRP Insurance LV\t"GRAY"%s\t"YELLOW"%.2f m\
         \n"GRAY"Island\t"GRAY"%s\t"YELLOW"%.2f m\
         \n"GRAY"Drag Race\t"GRAY"%s\t"YELLOW"%.2f m\
         ",
@@ -8291,7 +8304,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(40.9869, 1211.4176, 19.0493), GetPlayerDistanceFromPoint(playerid, 40.9869, 1211.4176, 19.0493), //AsuransiLV
         GetLocation(-2608.0696, -2323.1155, 11.2235), GetPlayerDistanceFromPoint(playerid, -2608.0696, -2323.1155, 11.2235), //Pulau
         GetLocation(2832.8967, 1903.7570, 10.8203), GetPlayerDistanceFromPoint(playerid, 2832.8967, 1903.7570, 10.8203)); //drag race
-        ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][29])//lokasi garkot
     {
@@ -8314,7 +8327,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         new minsty[4012];
         format(minsty, sizeof(minsty), "Job\tName\tLocation\tDistance\
         \n"GRAY"Electrician Job\t"GRAY"( Multiplayer Job )\t"GRAY"%s\t"YELLOW"%.2f m\
-        \nBus Driver\tMHRP Terminal\t%s\t"YELLOW"%.2f m\
+        \nBus Driver\tKCRP Terminal\t%s\t"YELLOW"%.2f m\
         \n"GRAY"Butcher #1\t"GRAY"Chicken Coop\t%s\t"YELLOW"%.2f m\
         \nButcher #2\tChicken Office\t%s\t"YELLOW"%.2f m\
         \n"GRAY"Farmer #1\t"GRAY"Seed Purchase\t%s\t"YELLOW"%.2f m\
@@ -8374,7 +8387,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1001.3441, -1445.8391, 13.5469), GetPlayerDistanceFromPoint(playerid, 1001.3441, -1445.8391, 13.5469),
         GetLocation(-1723.7289, -63.5671, 3.5547), GetPlayerDistanceFromPoint(playerid, -1723.7289, -63.5671, 3.5547),
         GetLocation(2386.5820,563.6393,10.3691), GetPlayerDistanceFromPoint(playerid, 2386.5820,563.6393,10.3691));
-        ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][32])//Hobby Locations
     {
@@ -8389,7 +8402,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         GetLocation(1052.0156,-345.4073,73.9922), GetPlayerDistanceFromPoint(playerid, 1052.0156,-345.4073,73.9922),
         GetLocation(-387.3126,-2259.8279,45.5646), GetPlayerDistanceFromPoint(playerid, -387.3126,-2259.8279,45.5646),
         GetLocation(-1693.3431,-88.9088,3.5654), GetPlayerDistanceFromPoint(playerid, -1693.3431,-88.9088,3.5654));
-        ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+        ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
     }
     if(playertextid == HandphoneGps[playerid][33])//lokasi Shop
     {
@@ -8411,7 +8424,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneGps[playerid][35])//lokasi toko
     {
-        ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS",
+        ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS",
         "Nearest Clothing Store\
         \n"GRAY"Nearest Electronics Store", "Select", "Cancel");
     }
@@ -8470,7 +8483,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     if(playertextid == HandphoneMenuApk[playerid][26])//telepon
     {
         Toggle_PhoneTD(playerid, true, "Call");
-        //ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Telepon", "Mohon masukan nomor telepon yang ingin anda hubungi:", "Telfon", "Cancel");
+        //ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Telepon", "Mohon masukan nomor telepon yang ingin anda hubungi:", "Telfon", "Cancel");
     }
     if(playertextid == HandphoneMenuApk[playerid][27])//whatsapp
     {
@@ -8483,13 +8496,13 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         if(PlayerKargoVars[playerid][KargoStarted]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently working as a cargo driver!");
 
         if(AccountData[playerid][pFaction] == FACTION_EMS && AccountData[playerid][pDutyEms]) {
-            Dialog_Show(playerid, GpsMenu, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Menu Gps",
+            Dialog_Show(playerid, GpsMenu, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Menu Gps",
             "GPS Location\n"GRAY"Signal Emergency (EMS)", "Select", "Cancel");
         }
 		else
 		{
 		    Toggle_PhoneTD(playerid, true, "gps");
-            /*ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Lokasi",
+            /*ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Lokasi",
             "Lokasi Umum\
             \n"GRAY"Lokasi PeWorkan\
             \nLokasi Hobi\
@@ -8508,7 +8521,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
 	if(playertextid == HandphoneMbanking[playerid][39])
     {
-		ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+		ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
         "Please enter the account number you want to transfer to:", "Submit", "Cancel");
     }
     if(playertextid == HandphoneMbanking[playerid][40])//delay
@@ -8525,7 +8538,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		AccountData[playerid][pSweeperTime]/60,
 		AccountData[playerid][pForkliftTime]/60,
 		AccountData[playerid][pTrashmasterDelay]/60);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delay Time", shstr, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delay Time", shstr, "Close", "");
     }
     if(playertextid == HandphoneMbanking[playerid][44])//invoice
     {
@@ -8544,7 +8557,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             {
                 AccountData[playerid][pContact] = i;
 
-                ShowPlayerDialog(playerid, DialogContactMenu, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
+                ShowPlayerDialog(playerid, DialogContactMenu, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
                 "Call\
                 \n"GRAY"Share Location\
                 \nEdit Contact Name\
@@ -8625,7 +8638,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if(playertextid == HandphoneTwitter[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet", "Enter the tweet you want to create below:", "Send", "Back");
+        ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet", "Enter the tweet you want to create below:", "Send", "Back");
     }
     if(playertextid == HandphoneAds[playerid][60])
     {
@@ -8640,7 +8653,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == HandphoneAds[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Yellow Pages",
+        ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Yellow Pages",
         "View ad queue\nSend a new advertisement", "Select", "Cancel");    }
     // Phone
     if(playertextid == HandphoneKontak[playerid][40])
@@ -8690,7 +8703,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
     if(playertextid == HandphoneKontak[playerid][29])
     {
-        ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact",
+        ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact",
                     "Please enter the contact name to be saved below:", "Set", "Cancel");
     }
 
@@ -8706,11 +8719,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	\nPhone Number: %s\
      	\nModel Series Name: X25\
       	\nSerial Number: VR81AXS23S33\nIMEI (slot 1): 7182991211\nIMEI (slot 2): 9928192882", ReturnName(playerid), AccountData[playerid][pPhone]);
-       	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- About Phone", minsty, "Close", "");
+       	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- About Phone", minsty, "Close", "");
     }
     if(playertextid == HandphoneSetting[playerid][28])
     {
-		Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone",
+		Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Ringtone",
   		"Please enter the MP3 link that you have uploaded anywhere to be used as the ringtone when an incoming call is received\
     	\nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
     }
@@ -8746,7 +8759,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		{
 			if(IsPlayerInRangeOfPoint(playerid, 3.0, GetPVarFloat(playerid, "BBX"), GetPVarFloat(playerid, "BBY"), GetPVarFloat(playerid, "BBZ")))
 			{
-				ShowPlayerDialog(playerid, DANN_BOOMBOX, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boombox", "Turn off the boombox\nPlay Music", "Select", "Cancel");
+				ShowPlayerDialog(playerid, DANN_BOOMBOX, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Boombox", "Turn off the boombox\nPlay Music", "Select", "Cancel");
 			}
 			else
 			{
@@ -8762,7 +8775,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
 		if(AccountData[playerid][pEarphone] != 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have earphones!");
 
-        ShowPlayerDialog(playerid, DialogSpotify, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Spotify", "Turn off the music\nPlay Music", "Select", "Cancel");
+        ShowPlayerDialog(playerid, DialogSpotify, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Spotify", "Turn off the music\nPlay Music", "Select", "Cancel");
     }
     if(playertextid == RedButtonincomingCall[playerid])
     {
@@ -9098,12 +9111,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
         PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
         ShowPlayerRadialNew(playerid, false);
-        Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Document",
+        Dialog_Show(playerid, DOKUMENT_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Document",
         ""YELLOW"Identity:\
 		\n\n> View ID Card\
 		\n"GRAY"> Show ID Card\
-		\n> View Driver’s License\
-		\n"GRAY"> Show Driver’s License\
+		\n> View DriverÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢s License\
+		\n"GRAY"> Show DriverÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢s License\
 		\n> View Well being certificate\
 		\n"GRAY"> Show Well being certificate\
 		\n\n"YELLOW"Document:\
@@ -9140,7 +9153,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		\nHolster\
 		\n"GRAY"Enter the trunk");
 		
-		ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
+		ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Menu",
 		string, "Select", "Cancel");
 	}
 /*
@@ -9154,7 +9167,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		strcat(lstr, ""WHITE"Phone\n");
 		strcat(lstr, ""GREY"Invoice\n");
 		strcat(lstr, ""WHITE"Fashion\n");
-		Dialog_Show(playerid, RadialGeneral, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- General Menu", lstr, "Select", "Cancel");
+		Dialog_Show(playerid, RadialGeneral, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- General Menu", lstr, "Select", "Cancel");
 	}
 
     if (playertextid == RadialTD2[4]) // Invoice
@@ -9176,19 +9189,19 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			
 		if (AccountData[playerid][pFaction] == FACTION_NONE && AccountData[playerid][pFamily] == -1)
 		{
-			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
+			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 			ShowPlayerRadialNew(playerid, false);
 		}
 		else if (AccountData[playerid][pFaction] == FACTION_TRANSPORT && AccountData[playerid][pFamily] == -1)
 		{
-			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
+			Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 			ShowPlayerRadialNew(playerid, false);
 		}
 		else
 		{
 			if (count > 0)
 			{
-				Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
+				Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
 			}
 			else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 			
@@ -9199,7 +9212,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		{
 			if (count > 0)
 			{
-				Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
+				Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
 			}
 			else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 			return ShowPlayerRadialNew(playerid, false);
@@ -9210,11 +9223,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		Dialog_Show(playerid, A_ACTION_LIST, DIALOG_STYLE_LIST, ""LB_E""SERVER_NAME""WHITE_E" - Action Menu", "{FFFFFF}Emote Menu\n{BABABA}Action Panel", "Select", "Cancel");
 	}
 
-    if(playertextid == MHRPSpawn[playerid][28])
+    if(playertextid == KCRPSpawn[playerid][28])
 	{ //last spawn
         if(gettime() < AccountData[playerid][LastSpawn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Please wait a moment for the last spawn!");
         if(AccountData[playerid][pPosX] == 0.0 && AccountData[playerid][pPosY] == 0.0 && AccountData[playerid][pPosZ] == 0.0) return ShowTDN(playerid, NOTIFICATION_ERROR, "Select another spawn location!");
-        forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+        forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 		AccountData[playerid][pPosX] = AccountData[playerid][pPosX];
 		AccountData[playerid][pPosY] = AccountData[playerid][pPosY];
@@ -9225,9 +9238,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         AccountData[playerid][playerClickSpawn] = 1;
         SetPlayerPositionEx(playerid, AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ], AccountData[playerid][pPosA], 6000);
     }
-    if (playertextid == MHRPSpawn[playerid][24])  // House Spawn
+    if (playertextid == KCRPSpawn[playerid][24])  // House Spawn
     {
-        forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+        forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 
         new bool:foundHouse = false;
@@ -9256,8 +9269,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
 
 
-    if(playertextid == MHRPSpawn[playerid][23]) {  //carnival
-        forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+    if(playertextid == KCRPSpawn[playerid][23]) {  //carnival
+        forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 
 		AccountData[playerid][pPosX] = 376.8560;
@@ -9271,9 +9284,9 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     
     }
 
-    if(playertextid == MHRPSpawn[playerid][22]) { //bandara
+    if(playertextid == KCRPSpawn[playerid][22]) { //bandara
     
-        forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+        forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 
 		AccountData[playerid][pPosX] = 1651.8059;
@@ -9287,17 +9300,17 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     
     }
 
-    if(playertextid == MHRPSpawn[playerid][25]) { //instansi
+    if(playertextid == KCRPSpawn[playerid][25]) { //instansi
     
         return ShowTDN(playerid, NOTIFICATION_ERROR, "This institution is currently under development!");
     }
-    if(playertextid == MHRPSpawn[playerid][27]) { //instansi
+    if(playertextid == KCRPSpawn[playerid][27]) { //instansi
 
         return ShowTDN(playerid, NOTIFICATION_ERROR, "Property is currently under development!");
     }
-    if(playertextid == MHRPSpawn[playerid][26]) { //motel
+    if(playertextid == KCRPSpawn[playerid][26]) { //motel
     
-        forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+        forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
         CancelSelectTextDraw(playerid);
 
 		AccountData[playerid][pPosX] = 910.2739;
@@ -9321,7 +9334,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
-    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Identity",
+    	ShowPlayerDialog(playerid, DIALOG_PLAYER_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Identity",
     	"View ID Card\
     	\n"GRAY"Show ID card\
     	\nLihat SIM\
@@ -9346,7 +9359,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     	\n"GRAY"Holster\
     	\nMasuk ke dalam bagasi");
 
-    	ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Menu",
+    	ShowPlayerDialog(playerid, DIALOG_VEHICLE_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Menu",
     	string, "Select", "Cancel");
     	CancelSelectTextDraw(playerid);
     }
@@ -9361,7 +9374,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     {
     	PlayerPlaySound(playerid, 21000, 0.0, 0.0, 0.0);
     	ShowPanel(playerid, false);
-    	ShowPlayerDialog(playerid, DIALOG_PLAYER_DOKUMENT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Dokumen Pribadi",
+    	ShowPlayerDialog(playerid, DIALOG_PLAYER_DOKUMENT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Dokumen Pribadi",
     	"View health insurance\
     	\n"GRAY"Show health insurance\
     	\nLihat Police Clearance Certificate\
@@ -9733,7 +9746,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9784,7 +9797,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9835,7 +9848,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -9886,7 +9899,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             pToys[playerid][AccountData[playerid][toySelected]][toy_sy] = 1.0;
             pToys[playerid][AccountData[playerid][toySelected]][toy_sz] = 1.0;
 
-            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE"- Change Bones(Bone)",
+            ShowPlayerDialog(playerid, DIALOG_TOYPOSISIBUY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Change Bones(Bone)",
                              "Spine\
 			\n"GRAY"Head\
 			\nLeft Upper Arm\
@@ -10036,11 +10049,11 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
         {
             PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
             Inventory_Close(playerid);
-            return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Give Item",
+            return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Give Item",
             "No player nearby!", "Close", "");
         }
 
-        Dialog_Show(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Give Item", frmxt, "Select", "Close");
+        Dialog_Show(playerid, DIALOG_GIVEITEM, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Give Item", frmxt, "Select", "Close");
     }
     if (playertextid == Inv_Textdraw[playerid][19])//drop
     {
@@ -10140,8 +10153,8 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 	            }
 	            else
 	            {
-            		if(AccountData[playerid][pSelectItem] < 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven’t selected an item yet!");
-					if(AccountData[playerid][pGiveAmount] == 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven’t specified the item quantity yet!");
+            		if(AccountData[playerid][pSelectItem] < 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven't selected an item yet!");
+					if(AccountData[playerid][pGiveAmount] == 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You haven't specified the item quantity yet!");
 					if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something. Please wait until the progress is complete!");
 
 					new itemid = AccountData[playerid][pSelectItem],
@@ -10432,7 +10445,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 
         if (id == -1) 
         {
-            ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet");
+            ShowTDN(playerid, NOTIFICATION_ERROR, "You havenÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢t selected an item yet");
         } 
         else 
         {
@@ -10452,7 +10465,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
             }
         }
     } 
-    if(playertextid == WorkInfo[playerid][23]) // MEMULAI BEWork
+    if(playertextid == WorkInfo[playerid][23])
 	{
 		if(ToggleElectric == 1)
 		{
@@ -10460,7 +10473,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 			return 1;
 		}
 
-		Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""MHRP"MHRP"WHITE"- Electrican Job",
+		Dialog_Show(playerid, ElectricanMenu, DIALOG_STYLE_LIST, ""KCRP"KCRP"WHITE"- Electrican Job",
 		"Creating a new group\n\
 		Invite to the group\n\
 		Remove from the group\n\
@@ -10476,11 +10489,10 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
 		HideElectricianJobTD(playerid);
 		return 1;
 	}
-	//=================[ SUSUSAPI ]====================
-	if(playertextid == SusuInfo[playerid][23]) // MEMULAI Work
+	if(playertextid == SusuInfo[playerid][23])
 	{
 
-		ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""MHRP"MHRP"WHITE"- Milk Job",
+		ShowPlayerDialog(playerid, DIALOG_SUSU_START, DIALOG_STYLE_LIST, ""KCRP"KCRP"WHITE"- Milk Job",
 		"Start milking\nComplete the job", "Select", "Cancel");
 
 		HideSusuJobTD(playerid);
@@ -10532,12 +10544,12 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][12])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Store",
+        ShowPlayerDialog(playerid, DIALOG_BUY_NASIUDUK, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Store",
         "You are buying Rice Noodles for "GREEN"$250/pcs\n"YELLOW"(Enter amount to buy):", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][13])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Store",
+        ShowPlayerDialog(playerid, DIALOG_BUY_AIRMINERAL, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Store",
         "You are buying Mineral Water for "GREEN"$200/pcs\n"YELLOW"(Enter amount to buy):", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][14])
@@ -10575,7 +10587,7 @@ public ClickDynamicPlayerTextdraw(playerid, PlayerText: playertextid)
     }
     if (playertextid == WarungBiasaTD[playerid][18])
     {
-        ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Food stall",
+        ShowPlayerDialog(playerid, DIALOG_BUY_UMPAN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Food stall",
 			"You are about to buy bait for the price of "GREEN"$18/bait\n"YELLOW"(Enter how many you want to buy)", "Buy", "Cancel");
     }
     if (playertextid == WarungBiasaTD[playerid][19])
@@ -11244,10 +11256,10 @@ CMD:ShowContactList(playerid)
 	{
 		if(count == 15)  strcat(sha, ""LIGHTGREEN">> Next Page\t\n");
 		if(page != 0) strcat(sha, ""RED"<< Previous Page\t\n");
-		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
+		ShowPlayerDialog(playerid, DialogContact, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), sha, "Select", "Cancel");
 		return 1;
 	}
-	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
+	else ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Contact List (%d/100)", CountPlayerContact(playerid)), "You have no saved contacts!", "Close", ""), PlayerContactPage[playerid] = 0;
 	return 1;
 }
 
@@ -11275,19 +11287,19 @@ Dialog:A_ACTION_LIST(playerid, response, listitem, inputtext[])
 
 			if (AccountData[playerid][pFaction] == FACTION_NONE && AccountData[playerid][pFamily] == -1)
 			{
-				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
+				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 				ShowPlayerRadialNew(playerid, false);
 			}
 			else if (AccountData[playerid][pFaction] == FACTION_TRANSPORT && AccountData[playerid][pFamily] == -1)
 			{
-				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
+				Dialog_Show(playerid, PANEL_NONE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Citizen Menu", "Drag/Undrag Person", "Select", "Cancel");
 				ShowPlayerRadialNew(playerid, false);
 			}
 			else
 			{
 				if (count > 0)
 				{
-					Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
+					Dialog_Show(playerid, DialogKantongPanel, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Faction Panel", frmtx, "Select", "Cancel");
 				}
 				else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 
@@ -11298,7 +11310,7 @@ Dialog:A_ACTION_LIST(playerid, response, listitem, inputtext[])
 			{
 				if (count > 0)
 				{
-					Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
+					Dialog_Show(playerid, FamiliesKantongList, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Faction Panel (Gang)", frmtx, "Select", "Cancel");
 				}
 				else ShowTDN(playerid, NOTIFICATION_WARNING, "There is no one around you!");
 				return ShowPlayerRadialNew(playerid, false);
@@ -11364,3 +11376,9 @@ public UpdateDamageBar(playerid, Text3D:bar3D, Float:amount, Float:offset, updat
     SetTimerEx("UpdateDamageBar", TIME_BLOW, 0, "iiffii", playerid, _:bar3D, amount, offset, updated, color);
     return 1;
 }
+
+
+
+
+
+

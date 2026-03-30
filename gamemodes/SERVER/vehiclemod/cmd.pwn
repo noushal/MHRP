@@ -144,7 +144,7 @@ CMD:buymod(playerid, params[])
         else 
         {
             Player_EditVehicleObject[playerid] = vehicleid;
-            Dialog_Show(playerid, EditingVehObject, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Modshop", string, "Select", "Exit");
+            Dialog_Show(playerid, EditingVehObject, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KCRP Roleplay "WHITE"- Modshop", string, "Select", "Exit");
         }
     }
     return 1;

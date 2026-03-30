@@ -308,7 +308,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             \nSkin\t%dx\t$20",
             Inventory_Count(playerid, "Raw Meat"), Inventory_Count(playerid, "Animal Horn"), Inventory_Count(playerid, "Animal Skin")); // Assuming "Raw Meat", "Animal Horn", "Animal Skin" are item names
 
-            ShowPlayerDialog(playerid, DIALOG_HUNTING_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Hunting Results",
+            ShowPlayerDialog(playerid, DIALOG_HUNTING_SELL, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sell Hunting Results",
             shstr, "Sell", "Cancel");
         }
     }

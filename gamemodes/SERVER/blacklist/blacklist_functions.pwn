@@ -291,23 +291,23 @@ ShowDurringBlacklist(playerid, targetid)
     } 
     
     format(strgbg, sizeof(strgbg), ""GRAY"Blacklist from "YELLOW"%s.\
-    \n\n"GRAY"- [MHRP Regional Police] -\
+    \n\n"GRAY"- [KCRP Regional Police] -\
     \nStatus: "YELLOW"%s\
     \n"GRAY"Officer: %s\
     \nReason: %s\
-    \n\n- [MHRP Regional Government] -\
+    \n\n- [KCRP Regional Government] -\
     \nStatus: "YELLOW"%s\
     \n"GRAY"Officer: %s\
     \nReason: %s\
-    \n\n- [MHRP City EMS] -\
+    \n\n- [KCRP City EMS] -\
     \nStatus: "YELLOW"%s\
     \n"GRAY"Officer: %s\
     \nReason: %s\
-    \n\n- [MHRP City Workshop]-\
+    \n\n- [KCRP City Workshop]-\
     \nStatus: "YELLOW"%s\
     \n"GRAY"Officer: %s\
     \nReason: %s\
-    \n\n- [MHRP City Merchant] -\
+    \n\n- [KCRP City Merchant] -\
     \nStatus: "YELLOW"%s\
     \n"GRAY"Officer: %s\
     \nReason: %s", 
@@ -327,7 +327,7 @@ ShowDurringBlacklist(playerid, targetid)
     status5,
     BlackListInfo[targetid][PEDAIssuer],
     BlackListInfo[targetid][PEDAReason]);
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Check Blacklist", strgbg, "Close", "");
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Check Blacklist", strgbg, "Close", "");
     return 1;
 }
 

@@ -59,7 +59,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(PlayerKargoVars[playerid][KargoStarted]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are on a cargo delivery, please deliver it immediately!");
 
-                Dialog_Show(playerid, DialogKargoRute, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Cargo", ""WHITE"Pertamina\n"VERONA_ARWIN"Goods", "Select", "Cancel");
+                Dialog_Show(playerid, DialogKargoRute, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Cargo", ""WHITE"Pertamina\n"VERONA_ARWIN"Goods", "Select", "Cancel");
             }
         }
     }

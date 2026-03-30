@@ -196,7 +196,7 @@ CMD:alert(playerid, params[])
 	PlayerTextDrawSetString(userid, ALERTTD[userid][14], sprintf("Warned by: %s", AccountData[playerid][pAdminname]));
 	for(new x = 0; x < 3; x ++)
 	{
-		PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
+		PlayerTextDrawHide(playerid, KCRPTD[playerid][x]);
 	}
 	return 1;
 }
@@ -213,7 +213,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}	
 			for(new x = 0; x < 3; x ++)
 			{
-				PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
+				PlayerTextDrawShow(playerid, KCRPTD[playerid][x]);
 			}
 		}
 	}

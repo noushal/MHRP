@@ -102,7 +102,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInDynamicArea(playerid, EMSStuff[EMSLocker]) && AccountData[playerid][pDutyEms])
             {
-                ShowPlayerDialog(playerid, DIALOG_EMS_LOCKER, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Locker EMS",
+                ShowPlayerDialog(playerid, DIALOG_EMS_LOCKER, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Locker EMS",
                 "Normal Clothes\n"GRAY"Duty Clothes", "Select", "Cancel");
             }
 
@@ -110,7 +110,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Disciplinary Committee rank required to access the desk!");
 
-                ShowPlayerDialog(playerid, DIALOG_EMS_BOSDESK, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boss Desk",
+                ShowPlayerDialog(playerid, DIALOG_EMS_BOSDESK, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Boss Desk",
                 "Invite\
                 \n"GRAY"Manage Position\
                 \nKick\
@@ -141,7 +141,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
             if(IsPlayerInRangeOfPoint(playerid, 2.0, EMSStuff[EMSGaragePOS][0], EMSStuff[EMSGaragePOS][1], EMSStuff[EMSGaragePOS][2]) && AccountData[playerid][pDutyEms])
             {
-                ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Garage",
+                ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Garage",
                 "Take Out Vehicle\
                 \n"GRAY"Store Vehicle\
                 \nBuy Vehicle\
@@ -153,7 +153,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "A nearby player is opening the safe!");
                 
                 AccountData[playerid][menuShowed] = true;
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 "Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
             }
 
@@ -165,7 +165,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 format(sstr, sizeof sstr, "Item\tStock\tPrice\n");
                 format(sstr, sizeof sstr, "%sBandage\t%d\t$25\n", sstr, Bandage);
                 format(sstr, sizeof sstr, "%sMedkit\t%d\t$75\n", sstr, Medkit);
-                Dialog_Show(playerid, ems_safe, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", sstr, "Select", "Cancel");
+                Dialog_Show(playerid, ems_safe, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", sstr, "Select", "Cancel");
             }
         }
     }
@@ -282,15 +282,15 @@ Dialog:ems_storage(playerid, response, listitem, inputtext[])
         {
             case 0:
             {
-                Dialog_Show(playerid, Perban_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, Perban_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 1:
             {
-                Dialog_Show(playerid, Medkit_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, Medkit_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
             }
             case 2:
             {
-                Dialog_Show(playerid, Pill_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+                Dialog_Show(playerid, Pill_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
             }
         }
     }
@@ -304,7 +304,7 @@ Dialog:Pill_Ems(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext, "s[128]d", option, amount))
         {
-            Dialog_Show(playerid, Pill_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, Pill_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
@@ -349,7 +349,7 @@ Dialog:Medkit_Ems(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext, "s[128]d", option, amount))
         {
-            Dialog_Show(playerid, Medkit_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS", "Please follow the format below:\n[take] [amount] or [deposit] [amount]\nPlease enter without symbols ][ in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, Medkit_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS", "Please follow the format below:\n[take] [amount] or [deposit] [amount]\nPlease enter without symbols ][ in the field below:", "Input", "Cancel");
             return 1;
         }
 
@@ -397,7 +397,7 @@ Dialog:Perban_Ems(playerid, response, listitem, inputtext[])
         new option[128], amount;
         if(sscanf(inputtext, "s[128]d", option, amount))
         {
-            Dialog_Show(playerid, Perban_Ems, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
+            Dialog_Show(playerid, Perban_Ems, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", "Please follow this format:\n[take] [amount] or [deposit] [amount]\nPlease enter without brackets [] in the field below:", "Input", "Cancel");
             return 1;
         }
 
@@ -452,7 +452,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0:// bandage
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS",
+                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS",
                     ""WHITE"You are about to buy a Bandage with:\
                     \n\nMoney: $150\
                     \nCloth: 50x\
@@ -463,7 +463,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1:// medkit 
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS",
+                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS",
                     ""WHITE"You are about to buy a Medkit with:\
                     \n\nMoney: $150\
                     \nCloth: 20x\
@@ -474,7 +474,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 2:// Alprazolam
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS",
+                    ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS",
                     ""WHITE"You are about to buy Alprazolam with:\
                     \n\nMoney: $150\
                     \nCloth: 5x\
@@ -490,10 +490,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection!");
             if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not an EMS member!");
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS",
             "Error: Cannot be empty!\
             \n( Enter the amount you want to buy! )", "Input", "Cancel");
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe EMS",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EMSBKCONFIRM, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe EMS",
             "Error: Only numbers can be entered!\
             \n( Enter the amount you want to buy! )", "Input", "Cancel");
 
@@ -607,7 +607,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                         else format(lstr, sizeof(lstr), "%s%d\t%s\t%s\n", lstr, itt+1, GetVehicleModelName(PlayerVehicle[id][pVehModelID]), PlayerVehicle[id][pVehPlate]);
                     }
-                    ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Garage", lstr, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_TAKEOUT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Garage", lstr, "Select", "Cancel");
                 }
                 case 1:// Store Vehicle
                 {
@@ -635,7 +635,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 2:// Buy Vehicle
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Garage",
+                    ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_BUY, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Garage",
                     "Model\
                     \nAmbulance\
                     \n"GRAY"Hearse\
@@ -661,12 +661,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(list, sizeof(list), "%s%d\t%s\n", list, havpid, GetVehicleModelName(havmod));
                         }
-                        ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_EMS_GARAGE_DELETE, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", list, "Delete", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", "You do not have an EMS vehicle.", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", "You do not have an EMS vehicle.", "Close", "");
                     }
                 }
             }
@@ -897,13 +897,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_EMSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_EMSVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                         "You don't have any items to store!", "Close", "");
                     }
                 }
@@ -921,13 +921,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_EMSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_EMSVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         AccountData[playerid][menuShowed] = false;
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -958,7 +958,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -975,7 +975,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nCannot be empty!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -984,7 +984,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nOnly numbers are allowed!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -993,7 +993,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nInvalid amount!\nPlease enter the amount you want to store:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1046,13 +1046,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Quantity", FactionBrankas[playerid][factionBrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
             }
             else 
             {
                 AccountData[playerid][menuShowed] = false;
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 "This safe is empty!", "Close", "");
             }
         }
@@ -1069,7 +1069,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nCannot be empty!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1078,7 +1078,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nOnly numbers are allowed!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1087,7 +1087,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to retrieve an item:\nName: %s\nAmount stored: %d\nInvalid amount!\nPlease enter the amount you want to retrieve:", FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Safe",
+                ShowPlayerDialog(playerid, DIALOG_EMSVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1141,7 +1141,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     format(kckstr, sizeof(kckstr), "You have successfully deleted the vehicle:\
                     \nDatabase ID: %d\
                     \nModel: %s", hvid, GetVehicleModelName(hvmod));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delete Vehicle", kckstr, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delete Vehicle", kckstr, "Close", "");
 
                     new pvid = GetFactionVehicleIDFromListitem(playerid, listitem, FACTION_EMS);
 
@@ -1183,10 +1183,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", "There are no players nearby!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite", "There are no players nearby!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_EMS_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_EMS_INVITE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite", frmxt, "Select", "Cancel");
                 }
                 case 1:// Manage Positions
                 {
@@ -1206,12 +1206,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, EMSRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_EMSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_EMSSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", shstr, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "No EMS Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", "No EMS Members!", "Close", "");
                     }
                 }
                 case 2:// Kick Offline / Online
@@ -1231,12 +1231,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, EMSRank[fckrank], fcklastlogin);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_EMSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_EMSKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", shstr, "Kick", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "No EMS Members!", "Close", "");
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", "No EMS Members!", "Close", "");
                     }
                 }
                 case 3:// Member Online
@@ -1261,23 +1261,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         }
                     }
                     format(lstr, sizeof lstr, "%s\n", lstr);
-                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Members", lstr, "Close", "");
+                    Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Members", lstr, "Close", "");
                 }
                 case 4:// Account Balance
                 {
                     new frmxt[158];
                     format(frmxt, sizeof(frmxt), "The EMS company currently has a balance of:\
                     \n"DARKGREEN"%s", FormatMoney(EMSMoneyVault));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Money", frmxt, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Money", frmxt, "Close", "");
                 }
                 case 5:// Deposit saldo
                 {
-                    ShowPlayerDialog(playerid, DIALOG_DEPOSIT_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Deposit",
+                    ShowPlayerDialog(playerid, DIALOG_DEPOSIT_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Deposit",
                     "Please enter the deposit amount for the company balance:", "Input", "Cancel");
                 }
                 case 6://
                 {
-                    ShowPlayerDialog(playerid, DIALOG_WITHDRAW_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Withdraw",
+                    ShowPlayerDialog(playerid, DIALOG_WITHDRAW_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Withdraw",
                     "Please enter the cash withdrawal amount from the company balance:", "Input", "Cancel");
                 }
             }
@@ -1294,7 +1294,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             EMSMoneyVault += depocash;
             mysql_format(g_SQL, frmtmny, sizeof(frmtmny), "UPDATE `stuffs` SET `emsmoneyvault` = %d WHERE `ID` = 0", EMSMoneyVault);
             mysql_tquery(g_SQL, frmtmny);
-            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s for EMS MHRP", FormatMoney(depocash)));
+            ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have successfully deposited %s for EMS KCRP", FormatMoney(depocash)));
 
             static frmtx[255];
             format(frmtx, sizeof(frmtx), "EMS - Deposited %s into the company", FormatMoney(depocash));
@@ -1388,7 +1388,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, EMSRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
                 kckstr, "Close", "");
                 
                 AccountData[playerid][pTempSQLFactMemberID] = -1;
@@ -1409,7 +1409,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Cannot set a position for a rank higher than yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Position", \
                 "Please select the position to be set (enter numbers only):\n\
                 1. Trainee\n\
                 2. Nurse\n\
@@ -1430,7 +1430,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not an EMS member!");
             if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum Disciplinary Committee rank required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
             "Error: Cannot be left empty!\n\
             Please select a position to assign (enter numbers only):\n\
             1. Training\n\
@@ -1445,7 +1445,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             10.Deputy Director General\n\
             11.President Director", "Set", "Cancel");
             
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
             "Error: Numbers only!\n\
             Please select a position to assign (enter numbers only):\n\
             1. Training\n\
@@ -1460,7 +1460,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             10.Deputy Director General\n\
             11.President Director", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Position", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFactionRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Position", \
             "Error: Cannot be set below 1 or higher than your position!\n\
             Please select a position to assign (enter numbers only):\n\
             1. Training\n\
@@ -1519,7 +1519,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1:
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EMS_CLOTHES, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- EMS Locker",
+                    ShowPlayerDialog(playerid, DIALOG_EMS_CLOTHES, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- EMS Locker",
                     "Doctor 1\
                     \n"GRAY"Doctor 2\
                     \nDoctor 3\
@@ -1676,7 +1676,7 @@ public EMSReviving(playerid, targetid)
 /*DialogPages:EmsSetRank(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-    if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Member EMS MHRP!");
+    if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Member EMS KCRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Disciplinary Committee None mengakses Boss Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 3 ORDER BY `Char_FactionRank` DESC");
@@ -1687,7 +1687,7 @@ public EMSReviving(playerid, targetid)
         cache_get_value_name_int(listitem, "Char_FactionRank", AccountData[playerid][pTempSQLFactRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFactMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
         if(AccountData[playerid][pTempSQLFactRank] >= AccountData[playerid][pFactionRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot assign a rank higher than yours!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
         "Please select a position to assign (enter numbers only):\n\
         1. Training\n\
         2. Nurse\n\
@@ -1707,7 +1707,7 @@ public EMSReviving(playerid, targetid)
 DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
-    if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Member EMS MHRP!");
+    if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan Member EMS KCRP!");
     if(AccountData[playerid][pFactionRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimal rank Disciplinary Committee None mengakses Boss Desk!");
 
     mysql_query(g_SQL, "SELECT * FROM `player_characters` WHERE `Char_Faction` = 3 ORDER BY `Char_FactionRank` DESC");
@@ -1762,7 +1762,7 @@ DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
                 if(AccountData[i][pUsingUniform])
                     AccountData[i][pUsingUniform] = false;
                 SetPlayerSkin(i, AccountData[i][pSkin]);
-                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction EMS MHRP!");
+                ShowTDN(i, NOTIFICATION_WARNING, "Anda telah dikeluarkan dari faction EMS KCRP!");
             }
         }
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Faction`=0, `Char_FactionRank`=0, `Char_UsingUniform`=0 WHERE `pID`=%d", pidrow);
@@ -1771,7 +1771,7 @@ DialogPages:EmsKickMember(playerid, response, listitem, inputtext[])
         Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, EMSRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
         kckstr, "Close", "");
         
         AccountData[playerid][pTempSQLFactMemberID] = -1;

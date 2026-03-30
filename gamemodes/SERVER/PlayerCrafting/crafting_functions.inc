@@ -1092,10 +1092,10 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         if(IsPlayerInDynamicArea(playerid, Stuff_Craft[CraftingArea]))
         {
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot craft yet.");
-            if(AccountData[playerid][pFamily] < 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a family!");
+            if(AccountData[playerid][pFamily] < 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a gang!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
 
-            ShowPlayerDialog(playerid, DIALOG_CRAFTING, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Crafting", 
+            ShowPlayerDialog(playerid, DIALOG_CRAFTING, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Crafting", 
             "Vest\
             \n"GRAY"Colt 45\
             \nDesert Eagle\
@@ -1112,14 +1112,14 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
 {
     if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled the selection");
     if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot craft yet.");
-    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a family!");
+    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a gang!");
     if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
     if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot craft!");
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+    if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
     "Error: Cannot be empty!\nPlease enter the keyword/password to craft the weapon:", "Input", "Cancel");
 
-    if(IsNumeric(inputtext)) if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+    if(IsNumeric(inputtext)) if(isnull(inputtext)) return Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
     "Error: Cannot be a number!\nPlease enter the keyword/password to craft the weapon:", "Input", "Cancel");
     
     new jskc[600];
@@ -1141,7 +1141,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"),
                 Inventory_Count(playerid, "Copper"), Inventory_Count(playerid, "Diamond"), Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Glass"), 
                 Inventory_Count(playerid, "Packed Wood"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 4: // MP5
             {
@@ -1152,7 +1152,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Aluminum: "ORANGE"%d/75\
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Packed Wood"), 
                 Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 5: // AK
             {
@@ -1162,7 +1162,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n"WHITE"Steel: "ORANGE"%d/150\
                 \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Packed Wood"), 
                 Inventory_Count(playerid, "Steel"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
             case 6: // TEC
             {
@@ -1177,7 +1177,7 @@ Dialog:DIALOG_CRAFTPASS(playerid, response, listitem, inputtext[])
                 \n\n"YELLOW"( Are you sure you want to craft this item? )",
                 Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"), Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Alumunium"), Inventory_Count(playerid, "Copper"),
                 Inventory_Count(playerid, "Gold"), Inventory_Count(playerid, "Diamond"));
-                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
             }
         }
     }
@@ -1197,7 +1197,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(!response) return 1;
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen and cannot craft yet.");
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of a gang!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently busy, please wait!");
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious and cannot craft!");
             
@@ -1213,7 +1213,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Clothes: "ORANGE"%d/100\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Iron"),
                     Inventory_Count(playerid, "Packed Wood"), Inventory_Count(playerid, "Cloth"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 1: // Colt
                 {
@@ -1224,7 +1224,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Packed Wood: "ORANGE"%d/8\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Copper"),
                     Inventory_Count(playerid, "Steel"), Inventory_Count(playerid, "Packed Wood"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 2: // Desert Eagle
                 {
@@ -1235,26 +1235,26 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"WHITE"Packed Wood: "ORANGE"%d/20\
                     \n\n"YELLOW"( Are you sure you want to craft this item? )", Inventory_Count(playerid, "Material"), Inventory_Count(playerid, "Steel"),
                     Inventory_Count(playerid, "Glass"), Inventory_Count(playerid, "Packed Wood"));
-                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
+                    ShowPlayerDialog(playerid, DIALOG_CRAFTINGCONF, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Crafting", jskc, "Yes", "No");
                 }
                 case 3: // Shotgun
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 4: // MP5
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 5: // AK47
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
                 case 6: // TEC-9
                 {
-                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Crafting Password",
+                    Dialog_Show(playerid, DIALOG_CRAFTPASS, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Crafting Password",
                     "Please enter the keyword/password to craft this weapon:", "Input", "Cancel");
                 }
             }

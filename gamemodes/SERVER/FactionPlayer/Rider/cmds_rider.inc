@@ -36,7 +36,7 @@ ShowMenuOrderan(playerid, targetid)
     amountKeranjang[targetid][7],
     notes,
     targetid);
-    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"MHRP Roleplay "WHITE"- Rider App", frmtmenu, "Close", "");
+    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KCRP Roleplay "WHITE"- Rider App", frmtmenu, "Close", "");
     return 1;
 }
 
@@ -65,7 +65,7 @@ ShowGofoodMenu(playerid)
     amountKeranjang[playerid][7],
     FormatMoney(TotalHarga[playerid]),
     TotalKeranjang[playerid]);
-    ShowPlayerDialog(playerid, DIALOG_GOFOOD_PESAN, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Rider App", frmtmenu, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_GOFOOD_PESAN, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KCRP Roleplay "WHITE"- Rider App", frmtmenu, "Select", "Cancel");
     return 1;
 }
 
@@ -239,27 +239,27 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay"WHITE"- Rider App", 
                 "ERROR: Cannot be empty!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay"WHITE"- Rider App", 
                 "ERROR: Cannot be numbers!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay"WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDE, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay"WHITE"- Rider App", 
                 "ERROR: Must be between 1 and 128 characters!\nHi, you are about to order a GoRide. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             strpack(AccountData[playerid][pEditingItem], inputtext, 64);
-            ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
             sprintf("Alright, you want to go to %s\nPlease enter the fare you want to offer:", inputtext), "Submit", "Cancel");
         }
         case DIALOG_PESANGORIDECONF:
@@ -273,7 +273,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Cannot be empty!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -281,7 +281,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Only numbers can be entered!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -289,7 +289,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pSaldoGopay])
             {
                 format(shstr, sizeof(shstr), "Error: Invalid amount or insufficient Gopay balance!\nAlright, you want to go to %s\nPlease enter the fare you want to offer:", frmtloc);
-                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGORIDECONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -325,20 +325,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "ERROR: Cannot be empty!\n\nHi, you are about to order a GoCar. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCAR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "ERROR: Cannot be numbers!\n\nHi, you are about to order a GoCar. Where to today?", "Input", "Cancel");
                 return 1;
             }
 
             strpack(AccountData[playerid][pEditingItem], inputtext, 64);
-            ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
             "Enter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
         }
         case DIALOG_PESANGOCARPENUMPANG:
@@ -349,21 +349,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 "Error: Cannot be empty!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext)) 
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 "Error: Only numbers can be entered!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > 3)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARPENUMPANG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 "Error: Minimum 1 person and maximum 3 people!\nEnter the number of people for the GoCar (Max 3 people):", "Submit", "Cancel");
                 return 1;
             }
@@ -372,7 +372,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             strpack(AccountData[playerid][pEditingPenumpang], inputtext, 32);
 
             format(twsmk, sizeof(twsmk), "Alright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, inputtext);
-            ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+            ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
             twsmk, "Submit", "Cancel");
         }
         case DIALOG_PESANGOCARCONF:
@@ -387,7 +387,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(isnull(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Cannot be empty!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -395,7 +395,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsNumeric(inputtext))
             {
                 format(shstr, sizeof(shstr), "Error: Only numbers can be entered!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -403,7 +403,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pSaldoGopay])
             {
                 format(shstr, sizeof(shstr), "Error: Invalid amount or insufficient Gopay balance!\nAlright, you want to go to %s with %s people.\nPlease enter the fare you want to offer the driver:", frmtloc, passenger);
-                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App",
+                ShowPlayerDialog(playerid, DIALOG_PESANGOCARCONF, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App",
                 shstr, "Submit", "Cancel");
                 return 1;
             }
@@ -449,35 +449,35 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: //Nasi Goreng
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 1: //Meatball
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 2: //Pecel
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 3: //Bubur
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 4: //susu
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 5: //IcedTea
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 6: //Kopi
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 7: //Choco
                 {
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Please enter the quantity you want to buy:", "Input", "Cancel");
                 }
                 case 8: // 
                 {
@@ -502,7 +502,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         return ShowTDN(playerid, NOTIFICATION_ERROR, "Your Gopay balance is insufficient!");
                     }
                     
-                    ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", "Where should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", "Where should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 }
             }
         }
@@ -512,21 +512,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIGORENG, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -550,21 +550,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BAKSO, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -588,21 +588,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NASIPECEL, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -626,21 +626,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_BUBUR, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -664,21 +664,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_SUSU, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -702,21 +702,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_ESTEH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -740,21 +740,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_KOPI, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -778,21 +778,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Only numbers can be entered!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_CHOCOMATCH, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Invalid quantity!\nPlease enter the quantity you want to buy:", "Input", "Cancel");
                 return 1;
             }
@@ -819,21 +819,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be empty!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Cannot be numbers!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }
 
             if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
             {
-                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""MHRP"MHRP Roleplay "WHITE"- Rider App", 
+                ShowPlayerDialog(playerid, DIALOG_PESAN_NOTES, DIALOG_STYLE_INPUT, ""KCRP"KCRP Roleplay "WHITE"- Rider App", 
                 "Error: Must be between 1 and 128 characters!\nWhere should this order be delivered? (Write a note for your driver)", "Input", "Cancel");
                 return 1;
             }

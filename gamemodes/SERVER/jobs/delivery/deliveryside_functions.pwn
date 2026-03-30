@@ -115,7 +115,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
             if(AccountData[playerid][pDeliveryTime] == 0)
             {
                 SetCameraBehindPlayer(playerid); // This is a function call, not user-facing text.
-                ShowPlayerDialog(playerid, DIALOG_DELIVERY_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Delivery Sidejob", // This is a title, not user-facing text.
+                ShowPlayerDialog(playerid, DIALOG_DELIVERY_START, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Delivery Sidejob", // This is a title, not user-facing text.
                 ""WHITE"This job is to deliver packages to every house.\nYou can find houses in every city. Follow the "RED"radar "WHITE"instructions provided.\nThat is the location you need to go to.\n\
                     \n\n"RED"WARNING: "WHITE"Get out of the vehicle to take the package box and place it in front of the house.", "Yes", "No");
             }

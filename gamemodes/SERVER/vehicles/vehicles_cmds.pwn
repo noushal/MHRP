@@ -219,7 +219,7 @@ CMD:sellveh(playerid, params[])
 			format(AccountData[otherid][pTempText], 256, "%s", PlayerVehicle[i][pVehPlate]);
 			SetPVarString(otherid, "CarName", GetVehicleName(PlayerVehicle[i][pVehPhysic]));
 
-			Dialog_Show(playerid, SellVehMenu, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Payment Method", "Cash\nBank Account", "Select", "Cancel");
+			Dialog_Show(playerid, SellVehMenu, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Payment Method", "Cash\nBank Account", "Select", "Cancel");
 			SetPVarInt(playerid, "CarBuyer", otherid);
 		}
 	}
@@ -239,7 +239,7 @@ Dialog:SellVehMenu(playerid, response, listitem, inputtext[])
 		{
 			case 0: // Cash
 			{
-				Dialog_Show(otherid, BuyvehCashMenu, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
+				Dialog_Show(otherid, BuyvehCashMenu, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Buy Vehicle",
 				""WHITE"%s is offering you {FFFF00}%s{FFFFFF} for {00FF00}%s\
 				\n"WHITE"Payment Method: "YELLOW"Cash\
 				\n"WHITE"Press "GREEN"Yes"WHITE" to buy the vehicle\
@@ -248,7 +248,7 @@ Dialog:SellVehMenu(playerid, response, listitem, inputtext[])
 			}
 			case 1: // Bank
 			{
-				Dialog_Show(otherid, BuyvehRekeningMenu, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Buy Vehicle",
+				Dialog_Show(otherid, BuyvehRekeningMenu, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Buy Vehicle",
 				""WHITE"%s is offering you {FFFF00}%s{FFFFFF} for {00FF00}%s\
 				\n"WHITE"Payment Method: "YELLOW"Bank Balance\
 				\n"WHITE"Press "GREEN"Yes"WHITE" to buy the vehicle\
@@ -711,7 +711,7 @@ CMD:avehlist(playerid, params[])
 		}
 	}
 	if(found)
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Player Vehicle", CMDString, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Player Vehicle", CMDString, "Close", "");
 	else 
 		ShowTDN(playerid, NOTIFICATION_WARNING, "That player does not own any vehicles!");
 	return 1;
@@ -811,7 +811,7 @@ CMD:respawnveh(playerid, params[])
 CMD:myv(playerid, params[])
 {
 	if(!AccountData[playerid][IsLoggedIn]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be connected to the server!");
-	if(!GetOwnedVeh(playerid)) return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Ownership", "You do not own any vehicles!", "Close", "");
+	if(!GetOwnedVeh(playerid)) return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Ownership", "You do not own any vehicles!", "Close", "");
 
 	new count = GetOwnedVeh(playerid);
 	static 
@@ -859,7 +859,7 @@ CMD:myv(playerid, params[])
 		else format(list, sizeof(list), "%s\t%s [%d]\t%s %s\t%s"WHITE"/%s/\n", StatusSpawn, GetVehicleModelName(PlayerVehicle[vid][pVehModelID]), PlayerVehicle[vid][pVehID], PlayerVehicle[vid][pVehPlate], PlateStatus, Status1, GetMyVehicleStatus(vid, "Spawned"));
 		strcat(CMDString, list);
 	}
-	ShowPlayerDialog(playerid, DialogMyVeh, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Ownership", CMDString, "Find", "Cancel");
+	ShowPlayerDialog(playerid, DialogMyVeh, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Ownership", CMDString, "Find", "Cancel");
 	return 1;
 }
 
@@ -899,7 +899,7 @@ CMD:windows(playerid, params[])
 	if(!IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be inside a vehicle to use this!");
 	if(!IsFourWheelVehicle(vehicleid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You can only use this in a 4-wheeled vehicle!");
 
-	Dialog_Show(playerid, WindowsControl, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Windows Control", "Driver Seat\nPassenger Seat\nBack Left\nBack Right\nClose All", "Select", "Close");
+	Dialog_Show(playerid, WindowsControl, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Windows Control", "Driver Seat\nPassenger Seat\nBack Left\nBack Right\nClose All", "Select", "Close");
 	return 1;
 }
 

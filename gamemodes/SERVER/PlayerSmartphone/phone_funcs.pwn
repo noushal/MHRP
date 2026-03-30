@@ -27,7 +27,7 @@ new PlayerText: HandphoneGps[MAX_PLAYERS][54];
 new TweetPage[MAX_PLAYERS];
 new YellowPage[MAX_PLAYERS];
 
-mhrpPhoneLoad(playerid)
+KCRPPhoneLoad(playerid)
 {
 	//handphone gps
 	HandphoneGps[playerid][0] = CreatePlayerTextDraw(playerid, 523.000, 173.000, "LD_BEAT:chit");
@@ -301,8 +301,8 @@ mhrpPhoneLoad(playerid)
 	PlayerTextDrawFont(playerid, HandphoneGps[playerid][26], 4);
 	PlayerTextDrawSetProportional(playerid, HandphoneGps[playerid][26], 1);
 
-	HandphoneGps[playerid][27] = CreatePlayerTextDraw(playerid, 530.000, 215.000, "Mallu Hub Roleplay - GPS");
-	PlayerTextDrawLetterSize(playerid, HandphoneGps[playerid][27], 0.150, 0.899); //"Mallu Hub Roleplay - GPS"
+	HandphoneGps[playerid][27] = CreatePlayerTextDraw(playerid, 530.000, 215.000, "KRYPTON CITY ROLEPLAY - GPS");
+	PlayerTextDrawLetterSize(playerid, HandphoneGps[playerid][27], 0.150, 0.899); //"KRYPTON CITY ROLEPLAY - GPS"
 	PlayerTextDrawAlignment(playerid, HandphoneGps[playerid][27], 1);
 	PlayerTextDrawColor(playerid, HandphoneGps[playerid][27], -1);
 	PlayerTextDrawSetShadow(playerid, HandphoneGps[playerid][27], 0);
@@ -9645,7 +9645,7 @@ hook OnPlayerConnect(playerid)
         SharelocSender[playerid] = INVALID_STREAMER_ID;
     }
 
-    mhrpPhoneLoad(playerid);
+    KCRPPhoneLoad(playerid);
     TweetPage[playerid] = 0;
     return 1;
 }
@@ -10064,21 +10064,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TWITTER_LOGIN:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGIN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Login Twitter",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGIN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Login Twitter",
             "Error: Cannot be empty!\nHi, welcome to Twitter!\nPlease enter your registered Twitter username:", "Input", "Cancel");
 
             if(strcmp(inputtext, AccountData[playerid][TwitterName])) return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("Twitter account %s not found!", inputtext));
 
-            ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Login Twitter",
+            ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Login Twitter",
             sprintf("Hi, %s!\nPlease enter your Twitter account password to log in:", inputtext), "Input", "Cancel");
         }
         case DIALOG_TWITTER_LOGINPASSWORD:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Login Twitter",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Login Twitter",
             sprintf("Error: You must enter a password!\nHi, %s!\nPlease enter your Twitter account password to log in:", AccountData[playerid][TwitterName]), "Input", "Cancel");
 
-            if(strcmp(inputtext, AccountData[playerid][TwitterPassword])) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Login Twitter",
+            if(strcmp(inputtext, AccountData[playerid][TwitterPassword])) return ShowPlayerDialog(playerid, DIALOG_TWITTER_LOGINPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Login Twitter",
             sprintf("Error: The password you entered is incorrect!\nHi, %s!\nPlease enter your Twitter account password to log in:", AccountData[playerid][TwitterName]), "Input", "Cancel");
 
             AccountData[playerid][Twitter] = true;
@@ -10088,27 +10088,27 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_TWITTER_SIGN:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter", "Error: Cannot be empty!\nHi, welcome to Twitter!\
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Register Twitter", "Error: Cannot be empty!\nHi, welcome to Twitter!\
             \nPlease enter your Twitter username, this will be displayed on every tweet you post:\
             \nRemember: Username can only contain letters and numbers, no symbols!\
             \nUsername length 7 - 24 characters!", "Set", "Cancel");
 
-            if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter", "Error: Name cannot be less than 7 or more than 24 characters!\nHi, welcome to Twitter!\
+            if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Register Twitter", "Error: Name cannot be less than 7 or more than 24 characters!\nHi, welcome to Twitter!\
             \nPlease enter your Twitter username, this will be displayed on every tweet you post:\
             \nRemember: Username can only contain letters and numbers, no symbols!\
             \nUsername length 7 - 24 characters!", "Set", "Cancel");
 
             format(AccountData[playerid][pTempText], 24, inputtext);
-            ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
+            ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Register Twitter",
             sprintf("Hi %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", inputtext), "Set", "");
         }
         case DIALOG_TWITTER_SIGNPASSWORD:
         {
             if(!response) return 1;
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Register Twitter",
             sprintf("Error: Cannot be empty!\nHi, %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", AccountData[playerid][pTempText]), "Set", "");
 
-            if(strlen(inputtext) < 7 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""MHRP"Mallu Hub Roleplay "WHITE"- Register Twitter",
+            if(strlen(inputtext) < 7 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_TWITTER_SIGNPASSWORD, DIALOG_STYLE_PASSWORD, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Register Twitter",
             sprintf("Error: Password cannot be less than 7 or more than 32 characters!\nHi, %s!\nPlease enter a password for your Twitter account:\nRemember: Password length 7 - 32 characters!\nThis step cannot be canceled!", AccountData[playerid][pTempText]), "Set", "");
 
             format(AccountData[playerid][TwitterName], 128, AccountData[playerid][pTempText]);
@@ -10122,7 +10122,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0: // 
                 {
-                    ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact",
+                    ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact",
                 "Please enter the name of the contact to be saved below:", "Set", "Cancel"); // "Add Contact"
                 }
                 case 1: //
@@ -10147,7 +10147,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     new strings[255];
                     format(strings, sizeof(strings), "Status: %s\nShare Contacts", AccountData[playerid][AirdropPermission] ? ""LIGHTGREEN"Share Contact allowed" : ""RED"Share Contact not allowed");
                     
-                    ShowPlayerDialog(playerid, DIALOG_AIRDROPDISPLAY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop", strings, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_AIRDROPDISPLAY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop", strings, "Select", "Cancel");
                 }
                 case 1: // share
                 {
@@ -10165,11 +10165,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop",
                         "There are no players near you!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop", frmxt, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_AIRDROP, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop", frmxt, "Select", "Cancel");
                 }
             }
         }
@@ -10186,7 +10186,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             new shstr[522];
             format(shstr, sizeof(shstr), "You received a contact save request from:\nName: %s\nPhone Number: %s\nAre you sure you want to save this contact?", AccountData[playerid][pName], AccountData[playerid][pPhone]);
-            ShowPlayerDialog(targetid, DIALOG_AIRDROP_CONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Airdrop", shstr, "Yes", "No");
+            ShowPlayerDialog(targetid, DIALOG_AIRDROP_CONF, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Airdrop", shstr, "Yes", "No");
         }
         case DIALOG_AIRDROP_CONF:
         {
@@ -10279,41 +10279,41 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
                 "Error: Cannot be empty!\nPlease enter the name of the contact to be saved below:", "Set", "Cancel");
                 return 1;
             }
 
             if(strlen(inputtext) < 1 || strlen(inputtext) > 64)
             {
-                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
                 "Error: Cannot be less than 1 or more than 64 characters!\nPlease enter the name of the contact to be saved below:", "Set", "Cancel");
                 return 1;
             }
             
             strpack(AccountData[playerid][pTempText], inputtext, 64);
-            ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+            ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
             sprintf("Please enter the phone number of %s:", inputtext), "Input", "Back");
         }
         case DIALOG_ADD_CONTACTNUMB:
         {
             if(!response)
             {
-                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
                 "Please enter the name of the contact to be saved below:", "Set", "Cancel");
                 return 1;
             }
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
                 "Error: Cannot be empty!\nPlease enter the contact's phone number to be saved below:", "Input", "Back");
                 return 1;
             }
 
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Contact", //"Add Contact"
+                ShowPlayerDialog(playerid, DIALOG_ADD_CONTACTNUMB, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Contact", //"Add Contact"
                 "Error: Enter the contact's phone number with numbers only!\nPlease enter the contact's phone number to be saved below:", "Input", "Back");
                 return 1;
             }
@@ -10346,27 +10346,27 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][phoneAirplaneMode])
                 return ShowTDN(playerid, NOTIFICATION_ERROR, "Smartphone is in Airplane Mode!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Phone", //"Phone"
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Phone", //"Phone"
             "Error: Cannot be empty!\nPlease enter the phone number you want to call:", "Input", "Cancel");
                
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Phone", //"Phone"
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTelepon, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Phone", //"Phone"
             "Error: Can only be filled with numbers!\nPlease enter the phone number you want to call:", "Input", "Cancel");
 
             if(!strcmp(inputtext, "110", true)) // Police
             {
-                Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Emergency Call", //"Police Emergency Call"
+                Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Emergency Call", //"Police Emergency Call"
                 "Enter your problem that you want to report to the police below\
                 \nExplain the details and problems you are experiencing and want to report to the police:", "Send", "Cancel");
             }
             else if(!strcmp(inputtext, "118", true)) // Ems
             {
-                Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Hospital Emergency Call", //"Hospital Emergency Call"
+                Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Hospital Emergency Call", //"Hospital Emergency Call"
                 "Enter your problem that you want to report to the Hospital below\
                 \nExplain the details and problems you are experiencing and want to report to the Hospital:", "Send", "Cancel");
             }
             else if(!strcmp(inputtext, "117", true)) // Government
             {
-                Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Call Center", //"Government Call Center"
+                Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Call Center", //"Government Call Center"
                 "Enter your problem that you want to report to the Government below\
                 \nExplain the details and problems you are experiencing and want to report to the Government:", "Send", "Cancel");
             }
@@ -10440,7 +10440,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][pContact] = index;
                 
-                ShowPlayerDialog(playerid, DialogContactMenus, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
+                ShowPlayerDialog(playerid, DialogContactMenus, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]),
                 "Call\
                 \n"GRAY"Whatsapp\
                 \nShare Location\
@@ -10461,7 +10461,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 return AccountData[playerid][CurrentlyReadYellow] = false;
             }
 
-            ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Create Ad", "Enter the ad you want to create below:", "Send", "Back");
+            ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Create Ad", "Enter the ad you want to create below:", "Send", "Back");
         }
         case DIALOG_YELLOW_PAGE:
         {
@@ -10484,7 +10484,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 
                     SetPVarString(playerid, "YellowNumber", YellowNumber);
                     format(frmxt, sizeof(frmxt), ""WHITE"Sender: "YELLOW"%s\n"BLUEJEGE"%s", YellowSender, YellowMessage);
-                    ShowPlayerDialog(playerid, DIALOG_YELLOW_CALL, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Iklan",
+                    ShowPlayerDialog(playerid, DIALOG_YELLOW_CALL, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Iklan",
                     frmxt, "Call", "Cancel");
                 }
             }
@@ -10505,7 +10505,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 1: //Create Ad
                 {
-                    ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Create Ad",
+                    ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Create Ad",
                     "Enter the ad you want to create below:", "Send", "Back");
                 }
             }
@@ -10546,13 +10546,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 return 1;
             }
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Buat Iklan",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Buat Iklan",
                 "Error: Ad cannot be empty!\nEnter the ad you want to create below:", "Send", "Back");
             
-            if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Buat Iklan",
+            if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_YELLOW_PAGE_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Buat Iklan",
                 "Error: Ad cannot be less than 1 or more than 128 characters!\nEnter the ad you want to create below:", "Send", "Back");
             
-            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet",
+            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet",
                 "Error: Using the '\'' sign or anything like it is prohibited!\nEnter the Tweet you want to create below:", "Send", "Back");
 
             new frmttime[255], query[600];
@@ -10622,7 +10622,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_WHATSAPP_SEND, DIALOG_STYLE_INPUT, title, 
             "Error: Message cannot be less than 1 or more than 128 characters!\nEnter the WhatsApp message you want to send below:", "Send", "Back");
 
-            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet",
+            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet",
             "Error: Using the '\'' sign or anything like it is prohibited!\nEnter the Tweet you want to create below:", "Send", "Back");
 
             if(CheckNumberBlocked(targetid, AccountData[playerid][pPhone])) return ShowTDN(playerid, NOTIFICATION_WARNING, "You cannot send a message, your number is blocked!");
@@ -10655,7 +10655,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 return 1;
             }
 
-            ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet", "Enter the Tweet you want to create below:", "Send", "Back");
+            ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet", "Enter the Tweet you want to create below:", "Send", "Back");
         }
         case DIALOG_TWITTER_POST:
         {
@@ -10665,7 +10665,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 return 1;
             }
 
-            ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet", "Enter the Tweet you want to create below:", "Send", "Back");
+            ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet", "Enter the Tweet you want to create below:", "Send", "Back");
         }
         case DIALOG_TWITTER_POST_SEND:
         {
@@ -10675,13 +10675,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 return 1;
             }
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet",
                 "Error: Tweet cannot be empty!\nEnter the Tweet you want to create below:", "Send", "Back");
             
-            if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet",
+            if(strlen(inputtext) < 1 || strlen(inputtext) > 128) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet",
                 "Error: Tweet cannot be less than 1 or more than 128 characters!\nEnter the Tweet you want to create below:", "Send", "Back");
 
-            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "GRAY"- Send Tweet",
+            if(!IsValidFormatText(inputtext)) return ShowPlayerDialog(playerid, DIALOG_TWITTER_POST_SEND, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "GRAY"- Send Tweet",
             "Error: Using the '\'' sign or anything like it is prohibited!\nEnter the Tweet you want to create below:", "Send", "Back");
 
             new frmttime[255], query[522];
@@ -10793,12 +10793,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 3: // Edit Name Contact
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
+                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
                 case 4: // Edit Number
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
+                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Number", //"Edit Contact Number"
                     sprintf("Please enter a new number to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
                 case 5: // Block Contact
@@ -10894,12 +10894,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 }
                 case 2: // Edit Name Contact
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
+                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Name", //"Edit Contact Name"
                     sprintf("Please enter a new name to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
                 case 3: // Edit Number
                 {
-                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
+                    ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Number", //"Edit Contact Number"
                     sprintf("Please enter a new number to apply to the contact %s", ContactData[playerid][cidt][contactName]), "Save", "Cancel");
                 }
                 case 4: // Block Contact
@@ -10952,10 +10952,10 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(response)
             {
-                if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
+                if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Number", //"Edit Contact Number"
                 sprintf("Error: Cannot be empty!\nPlease enter a new number to apply to the contact %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]), "Save", "Cancel");
 
-                if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Number", //"Edit Contact Number"
+                if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNUMBER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Number", //"Edit Contact Number"
                 sprintf("Error: Can only be filled with numbers!\nPlease enter a new number to apply to the contact %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]), "Save", "Cancel");
 
                 CallLocalFunction("OnContactEditNumber", "dds", playerid, AccountData[playerid][pContact], inputtext);
@@ -10966,13 +10966,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(response)
             {
-                if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
+                if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Name", //"Edit Contact Name"
                 sprintf("Error: Cannot be empty!\nPlease enter a new name to apply to the contact %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]), "Save", "Cancel");
 
-                if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
+                if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Name", //"Edit Contact Name"
                 sprintf("Error: Cannot enter all numbers!\nPlease enter a new name to apply to the contact %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]), "Save", "Cancel");
 
-                if(strlen(inputtext) < 1 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Contact Name", //"Edit Contact Name"
+                if(strlen(inputtext) < 1 || strlen(inputtext) > 32) return ShowPlayerDialog(playerid, DIALOG_EDIT_CONTACTNAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Contact Name", //"Edit Contact Name"
                 sprintf("Error: Name cannot be less than 1 or more than 32 characters!\nPlease enter a new name to apply to the contact %s", ContactData[playerid][AccountData[playerid][pContact]][contactName]), "Save", "Cancel");
 
                 CallLocalFunction("OnContactEditName", "dds", playerid, AccountData[playerid][pContact], inputtext);
@@ -10983,13 +10983,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         {
             if(!response) return false;
             
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Must be filled, cannot be empty!\nPlease enter the account number you want to transfer to:", "Submit", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Can only be filled with numbers!\nPlease enter the account number you want to transfer to:", "Submit", "Cancel");
 
-            if(strval(inputtext) == AccountData[playerid][pBankRek]) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(strval(inputtext) == AccountData[playerid][pBankRek]) return ShowPlayerDialog(playerid, DialogTransfer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Cannot send to your own account!\nPlease enter the account number you want to transfer to:", "Submit", "Cancel");
 
             new query[128];
@@ -11002,13 +11002,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
             new targetid = GetRekeningOwner(AccountData[playerid][pTransferRek]);
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Must be filled, cannot be empty!\nPlease enter the amount you want to send to that account:", "Send", "Cancel"); 
         
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Can only be filled with numbers!\nPlease enter the amount you want to send to that account:", "Send", "Cancel");
         
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pBankMoney]) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pBankMoney]) return ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
             "Error: Invalid amount!\nPlease enter the amount you want to send to that account:", "Send", "Cancel");
         
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "The account owner is not connected to the server!");
@@ -11042,7 +11042,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     {
                         static jskc[512];
                         format(jskc, sizeof(jskc), ""VERONA_ARWIN"Spotify Music - Brighten your life as bright as the morning sun\n\n"VERONA_ARWIN"We recommend you to upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not support direct YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-                        ShowPlayerDialog(playerid, DialogSpotify1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Spotify", jskc, "Input", "Cancel"); //"Spotify"
+                        ShowPlayerDialog(playerid, DialogSpotify1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Spotify", jskc, "Input", "Cancel"); //"Spotify"
                     }
                 }
             }
@@ -11073,22 +11073,22 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 {
                     new minsty[4096];
                     format(minsty, sizeof(minsty), "Name\tLocation\tDistance\
-                    \nMHRP City Hall\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP Police Headquarters\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \nKCRP City Hall\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP Police Headquarters\t"GRAY"%s\t"YELLOW"%.2f m\
                     \nPillbox Hospital\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP City Workshop\t"GRAY"%s\t"YELLOW"%.2f m\
-                    \nMHRP Lounge\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP Wedding\t"GRAY"%s\t"YELLOW"%.2f m\
-                    \nMHRP Marketplace\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP Dealer\t"GRAY"%s\t"YELLOW"%.2f m\
-                    \nMHRP Carnival\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP City Workshop\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \nKCRP Lounge\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP Wedding\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \nKCRP Marketplace\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP Dealer\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \nKCRP Carnival\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Warehouse 1\t"GRAY"%s\t"YELLOW"%.2f m\
                     \nWarehouse 2\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Warehouse 3\t"GRAY"%s\t"YELLOW"%.2f m\
                     \nSports Store\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP Motel\t"GRAY"%s\t"YELLOW"%.2f m\
-                    \nMHRP Insurance LS\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"MHRP Insurance LV\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP Motel\t"GRAY"%s\t"YELLOW"%.2f m\
+                    \nKCRP Insurance LS\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"KCRP Insurance LV\t"GRAY"%s\t"YELLOW"%.2f m\
                     \n"GRAY"Island\t"GRAY"%s\t"YELLOW"%.2f m\
                     \n"GRAY"Drag Race\t"GRAY"%s\t"YELLOW"%.2f m\
                     ",
@@ -11110,23 +11110,23 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     GetLocation(40.9869, 1211.4176, 19.0493), GetPlayerDistanceFromPoint(playerid, 40.9869, 1211.4176, 19.0493), //AsuransiLV
                     GetLocation(-2608.0696, -2323.1155, 11.2235), GetPlayerDistanceFromPoint(playerid, -2608.0696, -2323.1155, 11.2235), //Pulau
                     GetLocation(2832.8967, 1903.7570, 10.8203), GetPlayerDistanceFromPoint(playerid, 2832.8967, 1903.7570, 10.8203)); //drag race
-                    ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, LokasiUmum, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
                 }
                 case 1:
                 {
                     new minsty[4012];
                     format(minsty, sizeof(minsty), "Job\tName\tLocation\tDistance\
                     \n"GRAY"Electrician Job\t"GRAY"( Multiplayer Job )\t"GRAY"%s\t"YELLOW"%.2f m\
-                    \nBus Driver\tMHRP Terminal\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"Chicken Farmer #1\t"GRAY"MHRP Chicken Coop\t%s\t"YELLOW"%.2f m\
-                    \nChicken Farmer #2\tMHRP Chicken Office\t%s\t"YELLOW"%.2f m\
+                    \nBus Driver\tKCRP Terminal\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"Chicken Farmer #1\t"GRAY"KCRP Chicken Coop\t%s\t"YELLOW"%.2f m\
+                    \nChicken Farmer #2\tKCRP Chicken Office\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Farmer #1\t"GRAY"Seed Purchase\t%s\t"YELLOW"%.2f m\
                     \nFarmer #2\tPlantation Field\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Farmer #3\t"GRAY"Plant Processing\t%s\t"YELLOW"%.2f m\
                     \nLumberjack\tWood Forest\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Cargo\t"GRAY"Cargo Truck Pickup\t%s\t"YELLOW"%.2f m\
                     \nCow Milker\tMilking Location\t%s\t"YELLOW"%.2f m\
-                    \n"GRAY"Miner #1\t"GRAY"MHRP Mining\t%s\t"YELLOW"%.2f m\
+                    \n"GRAY"Miner #1\t"GRAY"KCRP Mining\t%s\t"YELLOW"%.2f m\
                     \nMiner #2\tStone Washing\t%s\t"YELLOW"%.2f m\
                     \n"GRAY"Miner #3\t"GRAY"Stone Smelting\t%s\t"YELLOW"%.2f m\
                     \nTailor #1\tTailor Office\t%s\t"YELLOW"%.2f m\
@@ -11175,7 +11175,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     GetLocation(604.9979, -1508.6365, 14.9549), GetPlayerDistanceFromPoint(playerid, 604.9979, -1508.6365, 14.9549),
                     GetLocation(1001.3441, -1445.8391, 13.5469), GetPlayerDistanceFromPoint(playerid, 1001.3441, -1445.8391, 13.5469),
                     GetLocation(-1723.7289, -63.5671, 3.5547), GetPlayerDistanceFromPoint(playerid, -1723.7289, -63.5671, 3.5547));
-                    ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, LokasiPeWorkan, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
                 }
                 case 2:
                 {
@@ -11190,11 +11190,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     GetLocation(1052.0156,-345.4073,73.9922), GetPlayerDistanceFromPoint(playerid, 1052.0156,-345.4073,73.9922),
                     GetLocation(-387.3126,-2259.8279,45.5646), GetPlayerDistanceFromPoint(playerid, -387.3126,-2259.8279,45.5646),
                     GetLocation(-1693.3431,-88.9088,3.5654), GetPlayerDistanceFromPoint(playerid, -1693.3431,-88.9088,3.5654)); //"Hobby\tName\tLocation\tDistance", "Fishing #1", "Fishing Spot", "Fishing #2", "Fish Sale", "Hunting #1", "Hunting Spot", "Hunting #2", "Hunting Results Sale"
-                    ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS", minsty, "Select", "Cancel");
+                    ShowPlayerDialog(playerid, LokasiHobi, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS", minsty, "Select", "Cancel");
                 }
                 case 3:
                 {
-                    ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- GPS",
+                    ShowPlayerDialog(playerid, LokasiPertokoan, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- GPS",
                     "Nearest Clothing Store\
                     \n"GRAY"Nearest Electronics Store", "Select", "Cancel");
                 }
@@ -11806,7 +11806,7 @@ public SearchBankRek(playerid, norekening)
         new ownerRek = GetRekeningOwner(norekening); //"That player is not connected to the server!"
         if(!IsPlayerConnected(ownerRek)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
         AccountData[playerid][pTransferRek] = norekening;
-        ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Transfer",
+        ShowPlayerDialog(playerid, DialogTransfer1, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Transfer",
         "Please enter the amount you want to send to that account:", "Send", "Cancel");
     }
     return 1;
@@ -11825,11 +11825,11 @@ Dialog:SettingPhone(playerid, response, listitem, inputtext[])
                 \nPhone Number: %s\
                 \nSeries Model Name: X25\
                 \nSerial Number: VR81AXS23S33\nIMEI (slot 1): 7182991211\nIMEI (slot 2): 9928192882", ReturnName(playerid), AccountData[playerid][pPhone]);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- About Phone", minsty, "Close", "");
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- About Phone", minsty, "Close", "");
             }
             case 1: // Change Ringtone
             {
-                Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone", //"Change Ringtone"
+                Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Ringtone", //"Change Ringtone"
                 "Please enter the mp3 link that you have uploaded anywhere to be used as a ringtone for incoming calls\
                 \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
             }
@@ -11864,16 +11864,16 @@ Dialog:PhoneRingtone(playerid, response, listitem, inputtext[])
 {
     if(!response) 
     {
-        return Dialog_Show(playerid, SettingPhone, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Settings", //"Settings"
+        return Dialog_Show(playerid, SettingPhone, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Settings", //"Settings"
         "About Phone\
         \nChange Phone Ringtone", "Select", "Cancel");
     }
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone", //"Change Ringtone"
+    if(isnull(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Ringtone", //"Change Ringtone"
     "Error: Cannot be empty!\nPlease enter the mp3 link that you have uploaded anywhere to be used as a ringtone for incoming calls\
     \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
     
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Change Ringtone",
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, PhoneRingtone, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Change Ringtone",
     "Error: Numbers are not allowed!\nPlease enter an MP3 link that you have uploaded anywhere. This will be used as your ringtone for incoming calls\
     \nNOTE: You cannot enter a direct link from YouTube!", "Submit", "Cancel");
 
@@ -11890,7 +11890,7 @@ Dialog:GpsMenu(playerid, response, listitem, inputtext[])
         {
             case 0: //Lokasi GPS
             {
-                ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Location",
+                ShowPlayerDialog(playerid, LokasiGps, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Location",
                 "Public Locations\
                 \n"GRAY"Job Locations\
                 \nHobby Locations\
@@ -11907,7 +11907,7 @@ Dialog:GpsMenu(playerid, response, listitem, inputtext[])
             }
             case 1: // Emergency Signal
             {
-                if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP EMS!");
+                if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP EMS!");
                 if(!AccountData[playerid][pDutyEms]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on EMS duty!");
 
                 new list[525], count = 0;
@@ -11920,11 +11920,11 @@ Dialog:GpsMenu(playerid, response, listitem, inputtext[])
 
                 if(count == 0)
                 {
-                    return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Emergency Signal",
+                    return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Emergency Signal",
                     "No one has sent an Emergency Signal!", "Close", "");
                 }
 
-                Dialog_Show(playerid, EmergencySignal, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Emergency Signal", list, "Select", "Cancel");
+                Dialog_Show(playerid, EmergencySignal, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Emergency Signal", list, "Select", "Cancel");
             }
         }
     }
@@ -11935,7 +11935,7 @@ Dialog:EmergencySignal(playerid, response, listitem, inputtext[])
 {
     if(response)
     {   
-        if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP EMS!");
+        if(AccountData[playerid][pFaction] != FACTION_EMS) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP EMS!");
         if(!AccountData[playerid][pDutyEms]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on EMS duty!");
 
         new id = ListSignal[playerid][listitem];
@@ -11960,15 +11960,15 @@ Dialog:CALLCENTER_POLISI(playerid, response, listitem, inputtext[])
     new Float:X, Float:Y, Float:Z;
     GetPlayerPos(playerid, X, Y, Z);
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Emergency Call",
+    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Emergency Call",
     "Error: Cannot be empty!\nEnter your problem that you want to report to the police below\
     \nExplain the details and problems you are experiencing and want to report to the police:", "Send", "Cancel");
 
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Emergency Call",
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Emergency Call",
     "Error: Cannot be filled with numbers!\nEnter your problem that you want to report to the police below\
     \nExplain the details and problems you are experiencing and want to report to the police:", "Send", "Cancel");
     
-    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Emergency Call",
+    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_POLISI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Emergency Call",
     "Error: Cannot be more than 128 characters!\nEnter your problem that you want to report to the police below\
     \nExplain the details and problems you are experiencing and want to report to the police:", "Send", "Cancel");
     
@@ -11995,15 +11995,15 @@ Dialog:CALLCENTER_EMS(playerid, response, listitem, inputtext[])
     new Float:X, Float:Y, Float:Z;
     GetPlayerPos(playerid, X, Y, Z);
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Hospital Emergency Call",
+    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Hospital Emergency Call",
     "Error: Cannot be empty!\nEnter your problem that you want to report to the Hospital below\
     \nExplain the details and problems you are experiencing and want to report to the Hospital:", "Send", "Cancel");
 
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Hospital Emergency Call",
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Hospital Emergency Call",
     "Error: Cannot be filled with numbers!\nEnter your problem that you want to report to the Hospital below\
     \nExplain the details and problems you are experiencing and want to report to the Hospital:", "Send", "Cancel");
     
-    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Hospital Emergency Call",
+    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_EMS, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Hospital Emergency Call",
     "Error: Cannot be more than 128 characters!\nEnter your problem that you want to report to the Hospital below\
     \nExplain the details and problems you are experiencing and want to report to the Hospital:", "Send", "Cancel");
     
@@ -12032,15 +12032,15 @@ Dialog:CALLCENTER_PEMDA(playerid, response, listitem, inputtext[])
     new Float:X, Float:Y, Float:Z;
     GetPlayerPos(playerid, X, Y, Z);
 
-    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Call Center",
+    if(isnull(inputtext)) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Call Center",
     "Error: Cannot be empty!\nEnter your problem that you want to report to the Government below\
     \nExplain the details and problems you are experiencing and want to report to the Government:", "Send", "Cancel");
 
-    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Call Center",
+    if(IsNumeric(inputtext)) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Call Center",
     "Error: Cannot be filled with numbers!\nEnter your problem that you want to report to the Government below\
     \nExplain the details and problems you are experiencing and want to report to the Government:", "Send", "Cancel");
     
-    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Call Center",
+    if(strlen(inputtext) > 128) return Dialog_Show(playerid, CALLCENTER_PEMDA, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Call Center",
     "Error: Cannot be more than 128 characters!\nEnter your problem that you want to report to the Government below\
     \nExplain the details and problems you are experiencing and want to report to the Government:", "Send", "Cancel");
     

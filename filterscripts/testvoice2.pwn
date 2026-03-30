@@ -97,8 +97,8 @@ public OnPlayerConnect(playerid)
     if (SvGetVersion(playerid) == SV_NULL)
     {
         new lstring[512];
-        format(lstring, sizeof(lstring), ""WHITE"From: Mallu Hub city guard\nTo: Citizens in the Mallu Hub City, "RED"%s\n\n"WHITE"To roleplay in Mallu Hub Roleplay, you must meet the requirement of installing your Voice Plugin.", GetName(playerid));
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""AETERNA"Mallu Hub Roleplay "WHITE"- Plugin Not Detected.", lstring, "Exit", "");
+        format(lstring, sizeof(lstring), ""WHITE"From: KRYPTON CITY ROLEPLAY city guard\nTo: Citizens in KRYPTON CITY ROLEPLAY, "RED"%s\n\n"WHITE"To roleplay in KRYPTON CITY ROLEPLAY, you must meet the requirement of installing your Voice Plugin.", GetName(playerid));
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""AETERNA"KRYPTON CITY ROLEPLAY "WHITE"- Plugin Not Detected.", lstring, "Exit", "");
 
         SendClientMessage(playerid, 0xFFFF00AA, "[i] You have been kicked from the server because "RED"Plugin Voice "YELLOW"Not detected!");
         return KickEx(playerid);
@@ -106,8 +106,8 @@ public OnPlayerConnect(playerid)
     else if(!SvHasMicro(playerid))
     {
         new lstring[512];
-        format(lstring, sizeof(lstring), ""WHITE"From: Mallu Hub city guard\nTo: Citizens in the Mallu Hub City, "RED"%s\n\n"WHITE"To roleplay in Mallu Hub Roleplay, you must meet the requirement of activating your Voice System.", GetName(playerid));
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""AETERNA"Mallu Hub Roleplay "WHITE"- Mic Not Detected.", lstring, "Exit", "");
+        format(lstring, sizeof(lstring), ""WHITE"From: KRYPTON CITY ROLEPLAY city guard\nTo: Citizens in KRYPTON CITY ROLEPLAY, "RED"%s\n\n"WHITE"To roleplay in KRYPTON CITY ROLEPLAY, you must meet the requirement of activating your Voice System.", GetName(playerid));
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""AETERNA"KRYPTON CITY ROLEPLAY "WHITE"- Mic Not Detected.", lstring, "Exit", "");
 
         SendClientMessage(playerid, 0xFFFF00AA, "[i] You have been kicked from the server because "RED"Mic/Headset "YELLOW"Not detected!");
         return KickEx(playerid);
@@ -115,7 +115,7 @@ public OnPlayerConnect(playerid)
     else if((vdLocalStream[playerid] = SvCreateDLStreamAtPlayer(15.0, SV_INFINITY, playerid, 0xffff0000, "")))
     {
         SendClientMessage(playerid, -1, "[i] Always remember that this server uses a voice-only system, mute/deaf roleplay is strictly prohibited.");
-        SendClientMessage(playerid, -1, "[i] While in the server, remember the main rule of Mallu Hub Roleplay -> {FFFF00}Respect & Good Attitude.");
+        SendClientMessage(playerid, -1, "[i] While in the server, remember the main rule of KRYPTON CITY ROLEPLAY -> {FFFF00}Respect & Good Attitude.");
         SendClientMessage(playerid, -1, "[i] {FF0000}Strictly prohibited to blow into the microphone!");
         SvAddKey(playerid, KeyVoice[playerid]);
 
@@ -162,10 +162,10 @@ public OnFilterScriptInit()
         SvStreamParameterSet(vdRadioStream[x], SV_PARAMETER_VOLUME, 0.4);
     }
 
-    print("-------------------- [Mallu Hub Voice Chat System] --------------------\
+    print("-------------------- [KRYPTON CITY ROLEPLAY Voice Chat System] --------------------\
     \n===>> Successfully loaded!\
     \n===>> by: Agent47\
-    \n===>> dedicated to Mallu Hub Roleplay\
+    \n===>> dedicated to KRYPTON CITY ROLEPLAY\
     \n-----------------------------------------------------------------");
     return 1;
 }

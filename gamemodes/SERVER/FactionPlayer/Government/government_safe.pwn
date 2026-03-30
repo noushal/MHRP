@@ -38,8 +38,8 @@ stock Pemerintah_OpenStorage(playerid, facid)
             }
         }
     }
-    if(!count3) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", "There are no items in the safe at this time!", "Close", "");
-    Dialog_Show(playerid, PemerintahBrankasItem, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Select", "Cancel");
+    if(!count3) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Safe", "There are no items in the safe at this time!", "Close", "");
+    Dialog_Show(playerid, PemerintahBrankasItem, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Safe", str, "Select", "Cancel");
     return 1;
 }
 
@@ -185,7 +185,7 @@ Dialog:PemerintahBrankasDeposit(playerid, response, listitem, inputtext[])
         new amount = floatround(strval(inputtext));
 
         if(amount < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Input");
-        if(amount > InventoryData[playerid][itemid][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have that many items!");
+        if(amount > InventoryData[playerid][itemid][invQuantity]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have that many items!");
 
         PemerintahItem_Add(facid, string, InventoryData[playerid][itemid][invModel], amount);
         Inventory_Remove(playerid, string, amount);
@@ -211,7 +211,7 @@ Dialog:PemerintahBrankasItem(playerid, response, listitem, inputtext[])
         if(PemerintahStorage[facid][AccountData[playerid][pListItemwarehouse]][ItemExists])
         {
             format(str, sizeof(str), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take:", name, PemerintahStorage[facid][AccountData[playerid][pListItemwarehouse]][ItemQuantity]);
-            Dialog_Show(playerid, PemerintahWithdraw, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Safe", str, "Submit", "Back");
+            Dialog_Show(playerid, PemerintahWithdraw, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Safe", str, "Submit", "Back");
         }
     }
     return 1;

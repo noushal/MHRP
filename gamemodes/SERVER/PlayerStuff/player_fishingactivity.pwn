@@ -91,7 +91,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if(count <= 4 && count2 <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum 4 Police on Duty & 2 EMS on Duty");
             
-            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Sell Illegal Fish",
+            ShowPlayerDialog(playerid, DIALOG_SELLFISH_ILEGAL, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sell Illegal Fish",
             "Shark\nTurtle", "Select", "Cancel");
         }
 

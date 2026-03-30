@@ -396,7 +396,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.0, -547.7806, -185.1288, 78.4063))
         {
-            ShowPlayerDialog(playerid, DIALOG_BUY_SEEDS, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Buy Seeds",
+            ShowPlayerDialog(playerid, DIALOG_BUY_SEEDS, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Buy Seeds",
             "Seed Type\tPrice\
             \nChili\t"DARKGREEN"$7\
             \nSugarcane\t"DARKGREEN"$10\
@@ -407,7 +407,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(GetPlayerJob(playerid) == JOB_FARMER)
             {
-                ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Olah Tanaman",
+                ShowPlayerDialog(playerid, DIALOG_FARMER_OLAH, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Olah Tanaman",
                 "Item\tReqruitment\
                 \nChili Sauce\tChili: 4 | Bottle: 1\
                 \n"GRAY"Rice\t"GRAY"Rice: 4 | Cloth: 1\
@@ -452,19 +452,19 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 case 0:// Chili
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Chili Seeds",
                     ""WHITE"You are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
                 case 1:// Sugarcane
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- SugarcaneSeeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- SugarcaneSeeds",
                     ""WHITE"You are about to buy "YELLOW"SugarcaneSeeds"WHITE" for "DARKGREEN"$10/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
                 case 2:// Rice
                 {
-                    ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Rice Seeds",
+                    ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Rice Seeds",
                     ""WHITE"You are about to buy "YELLOW"Rice seeds"WHITE" for "DARKGREEN"$8/seed\
                     \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
                 }
@@ -476,21 +476,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 7)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Chili Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_CABE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Chili Seeds",
                 ""WHITE"ERROR: Invalid amount or not enough money!\nYou are about to buy "YELLOW"chili seeds"WHITE" for "DARKGREEN"$7/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
@@ -510,21 +510,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- SugarcaneSeeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- SugarcaneSeeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"SugarcaneSeeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- SugarcaneSeeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- SugarcaneSeeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"SugarcaneSeeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 10)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- SugarcaneSeeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_TEBU, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- SugarcaneSeeds",
                 ""WHITE"ERROR: Invalid amount or not enough money!\nYou are about to buy "YELLOW"SugarcaneSeeds"WHITE" for "DARKGREEN"$10/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
@@ -544,21 +544,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             
             if(isnull(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Rice Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Rice Seeds",
                 ""WHITE"ERROR: Cannot be empty!\nYou are about to buy "YELLOW"Rice seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Rice Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Rice Seeds",
                 ""WHITE"ERROR: Only numbers are allowed!\nYou are about to buy "YELLOW"Rice seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > strval(inputtext) * 8)
             {
-                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Rice Seeds",
+                return ShowPlayerDialog(playerid, DIALOG_BIBIT_PADI, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Rice Seeds",
                 ""WHITE"ERROR: Invalid amount!\nYou are about to buy "YELLOW"Rice seeds"WHITE" for "DARKGREEN"$8/seed\
                 \n"YELLOW"(Enter how many seeds you want to buy):", "Input", "Cancel");
             }

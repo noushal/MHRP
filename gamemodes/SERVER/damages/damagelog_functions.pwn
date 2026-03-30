@@ -3,16 +3,146 @@
 // Variable
 new GetDamageID[MAX_PLAYERS] = { INVALID_PLAYER_ID, ... };
 
+#define MAX_DMG_ENTRIES 5
+
+enum e_DmgEntry
+{
+    bool:dmgActive,
+    dmgOpponentID,
+    dmgOpponentName[MAX_PLAYER_NAME],
+    Float:dmgAccum,
+    dmgIsShooter,
+    dmgExpiry
+};
+new DmgEntry[MAX_PLAYERS][MAX_DMG_ENTRIES][e_DmgEntry];
+new PlayerText:DamageTD[MAX_PLAYERS] = { PlayerText:INVALID_TEXT_DRAW, ... };
+new DmgRefreshTimer[MAX_PLAYERS] = { -1, ... };
+
+RefreshDamageTD(playerid)
+{
+    if(DamageTD[playerid] == PlayerText:INVALID_TEXT_DRAW) return 0;
+
+    new str[256];
+    new bool:anyActive = false;
+    new curtime = gettime();
+    new bool:first = true;
+
+    for(new i = 0; i < MAX_DMG_ENTRIES; i++)
+    {
+        if(!DmgEntry[playerid][i][dmgActive]) continue;
+        if(curtime >= DmgEntry[playerid][i][dmgExpiry])
+        {
+            DmgEntry[playerid][i][dmgActive] = false;
+            continue;
+        }
+        anyActive = true;
+        if(!first) strcat(str, "~n~", sizeof(str));
+        first = false;
+
+        new line[96];
+        if(DmgEntry[playerid][i][dmgIsShooter])
+            format(line, sizeof(line), "~g~~h~%s got %.0f by %s", DmgEntry[playerid][i][dmgOpponentName], DmgEntry[playerid][i][dmgAccum], ReturnName(playerid));
+        else
+            format(line, sizeof(line), "~r~~h~%s got %.0f by %s", ReturnName(playerid), DmgEntry[playerid][i][dmgAccum], DmgEntry[playerid][i][dmgOpponentName]);
+        strcat(str, line, sizeof(str));
+    }
+
+    if(!anyActive)
+    {
+        PlayerTextDrawHide(playerid, DamageTD[playerid]);
+        KillTimer(DmgRefreshTimer[playerid]);
+        DmgRefreshTimer[playerid] = -1;
+        return 1;
+    }
+
+    PlayerTextDrawSetString(playerid, DamageTD[playerid], str);
+    PlayerTextDrawShow(playerid, DamageTD[playerid]);
+    return 1;
+}
+
+forward DmgRefreshTick(playerid);
+public DmgRefreshTick(playerid)
+{
+    RefreshDamageTD(playerid);
+    return 1;
+}
+
+AddDamageEntry(playerid, Float:amount, isShooter, opponentid)
+{
+    if(DamageTD[playerid] == PlayerText:INVALID_TEXT_DRAW) return 0;
+
+    for(new i = 0; i < MAX_DMG_ENTRIES; i++)
+    {
+        if(DmgEntry[playerid][i][dmgActive]
+        && DmgEntry[playerid][i][dmgOpponentID] == opponentid
+        && DmgEntry[playerid][i][dmgIsShooter] == isShooter)
+        {
+            DmgEntry[playerid][i][dmgAccum] += amount;
+            DmgEntry[playerid][i][dmgExpiry] = gettime() + 2;
+            if(DmgRefreshTimer[playerid] == -1)
+                DmgRefreshTimer[playerid] = SetTimerEx("DmgRefreshTick", 500, true, "d", playerid);
+            return 1;
+        }
+    }
+
+    for(new i = 0; i < MAX_DMG_ENTRIES; i++)
+    {
+        if(!DmgEntry[playerid][i][dmgActive])
+        {
+            DmgEntry[playerid][i][dmgActive] = true;
+            DmgEntry[playerid][i][dmgOpponentID] = opponentid;
+            DmgEntry[playerid][i][dmgAccum] = amount;
+            DmgEntry[playerid][i][dmgIsShooter] = isShooter;
+            DmgEntry[playerid][i][dmgExpiry] = gettime() + 2;
+            if(IsPlayerConnected(opponentid))
+                format(DmgEntry[playerid][i][dmgOpponentName], MAX_PLAYER_NAME, "%s", ReturnName(opponentid));
+            if(DmgRefreshTimer[playerid] == -1)
+                DmgRefreshTimer[playerid] = SetTimerEx("DmgRefreshTick", 500, true, "d", playerid);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+ResetDamageTD(playerid)
+{
+    if(DmgRefreshTimer[playerid] != -1)
+    {
+        KillTimer(DmgRefreshTimer[playerid]);
+        DmgRefreshTimer[playerid] = -1;
+    }
+    for(new i = 0; i < MAX_DMG_ENTRIES; i++)
+        DmgEntry[playerid][i][dmgActive] = false;
+    if(DamageTD[playerid] != PlayerText:INVALID_TEXT_DRAW)
+        PlayerTextDrawHide(playerid, DamageTD[playerid]);
+}
+
 hook OnPlayerConnect(playerid)
 {
     GetDamageID[playerid] = INVALID_PLAYER_ID;
+    DmgRefreshTimer[playerid] = -1;
+    for(new i = 0; i < MAX_DMG_ENTRIES; i++)
+        DmgEntry[playerid][i][dmgActive] = false;
+
+    DamageTD[playerid] = CreatePlayerTextDraw(playerid, 630.0, 310.0, "~w~0");
+    PlayerTextDrawAlignment(playerid, DamageTD[playerid], 3);
+    PlayerTextDrawFont(playerid, DamageTD[playerid], 1);
+    PlayerTextDrawLetterSize(playerid, DamageTD[playerid], 0.20, 0.90);
+    PlayerTextDrawSetOutline(playerid, DamageTD[playerid], 1);
+    PlayerTextDrawSetProportional(playerid, DamageTD[playerid], 1);
     return 1;
 }
 
 hook OnPlayerDisconnect(playerid, reason)
 {
-	GetDamageID[playerid] = INVALID_PLAYER_ID;
-	return 1;
+    GetDamageID[playerid] = INVALID_PLAYER_ID;
+    ResetDamageTD(playerid);
+    if(DamageTD[playerid] != PlayerText:INVALID_TEXT_DRAW)
+    {
+        PlayerTextDrawDestroy(playerid, DamageTD[playerid]);
+        DamageTD[playerid] = PlayerText:INVALID_TEXT_DRAW;
+    }
+    return 1;
 }
 
 /*hook OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ)
@@ -54,6 +184,7 @@ hook OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
 	if(damagedid != INVALID_PLAYER_ID)
 	{
 		GetDamageID[damagedid] = playerid;
+		AddDamageEntry(playerid, amount, 1, damagedid);
 	}
 	return 1;
 }
@@ -78,6 +209,9 @@ hook OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 	new query[300];
 	mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `damagelogs` SET `IDs`=%d, `dWeapon`=%d, `dBodyPart`=%d, `dAmount`='%.1f', `dIssuer`='%s', `dTime`=CURRENT_TIMESTAMP()", AccountData[playerid][pID], weaponid, bodypart, Float:amount, issuer);
 	mysql_tquery(g_SQL, query);
+
+	if(issuerid != INVALID_PLAYER_ID)
+		AddDamageEntry(playerid, amount, 0, issuerid);
 	return 1;
 }
 
@@ -106,14 +240,14 @@ Damage_Show(playerid)
 
 			format(list, sizeof(list), "%s%s\t%s\t%.1f-%s\n", list, date, ReturnWeaponName(weaponid), damage, GetBodyPartName(bodypart));
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Damage Log", list, "Close", "");
 	}
 	else 
 	{
 		new list[108];
 		format(list, sizeof(list), "Date\tWeapon\tDamage\n");
 		format(list, sizeof(list), "%sThere are no Damage Logs to display to you!", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Damage Log", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Damage Log", list, "Close", "");
 	}
 
 	cache_delete(execute);

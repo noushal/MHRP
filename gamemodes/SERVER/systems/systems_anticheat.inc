@@ -70,49 +70,6 @@ NgecekCiter(playerid)
 			SendClientMessageToAllEx(X11_RED, "[AntiCheat]"YELLOW" %s(%d)"LIGHTGREY" has been kicked from the server for allegedly using Jetpack Hacks!", AccountData[playerid][pName], playerid);
 			KickEx(playerid);
 		}
-		// Armor hacks
-		if(!IsPlayerInEvent(playerid))
-		{
-		    new
-   				Float:armor;
-
-			GetPlayerArmour(playerid, armor);
-
-  			if(!(gettime() - AccountData[playerid][pLastUpdate] > 5))
-  			{
-				if(floatround(armor) > floatround(AccountData[playerid][pArmour]) && gettime() > AccountData[playerid][pACTime] && gettime() > AccountData[playerid][pArmorTime] && AccountData[playerid][pAdmin] < 2 && AccountData[playerid][pFaction] != FACTION_POLICE)
-				{
-		            AccountData[playerid][pACWarns]++;
-	    	        AccountData[playerid][pArmorTime] = gettime() + 10;
-
-				    if(AccountData[playerid][pACWarns] < MAX_ANTICHEAT_WARNINGS)
-				    {
-						SendStaffMessage(X11_RED, "[AntiCheat]"YELLOW" %s(%d)"LIGHTGREY" is suspected of using Armor Hack, [Old: %.2f New: %.2f]", AccountData[playerid][pName], playerid, AccountData[playerid][pArmour], armor);
-					}
-					else
-					{
-						SendClientMessageToAllEx(X11_RED, "[AntiCheat]"YELLOW" %s(%d)"LIGHTGREY" has been kicked from the server for allegedly using Armour Hacks!", AccountData[playerid][pName], playerid);
-                        KickEx(playerid);
-					}
-				}
-			}
-
-			AccountData[playerid][pArmour] = armor;
-		}
-	}
-	// Ammo hacks
-	if(!IsPlayerInEvent(playerid))
-	{
-	    new
-			weapon,
-			ammo;
-
-		GetPlayerWeaponData(playerid, 8, weapon, ammo);
-
-		if((16 <= weapon <= 18) && ammo <= 0)
-		{
-			RemovePlayerWeapon(playerid, weapon);
-		}
 	}
 
 	// Warping into vehicles while locked

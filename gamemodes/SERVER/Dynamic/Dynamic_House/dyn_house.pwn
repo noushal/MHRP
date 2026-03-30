@@ -95,7 +95,7 @@ ShowKeysHouseList(playerid)
     }
     if(count < MAX_MEMBER_HOUSE)
         strcat(playerName, ""GREEN"+ Give Key");
-    ShowPlayerDialog(playerid, DIALOG_HKEYS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Key Holder", playerName, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_HKEYS, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Key Holder", playerName, "Select", "Cancel");
     return 1;
 }
 
@@ -823,7 +823,7 @@ ShowHouseWeapons(playerid, hid)
         else 
             format(shstr, sizeof(shstr), "%s"GREEN"%d\t"GREEN"%s\t"GREEN"%d\n", shstr, i, ReturnWeaponName(HouseData[hid][hsWeapon][i]), HouseData[hid][hsAmmo][i]);
     }
-    ShowPlayerDialog(playerid, DIALOG_WEAPON_CHEST, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_WEAPON_CHEST, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
     return 1;
 }
 
@@ -892,7 +892,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(!House_HaveAccess(playerid, hid))
                 {
                     new title[100];
-                    format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]);
+                    format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[hid][hsOwner]);
                     PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
                     return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, title, "This house is already owned by another citizen!", "Close", "");
                 }
@@ -940,7 +940,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -955,7 +955,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
             }
@@ -980,7 +980,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = ghid;
-            ShowPlayerDialog(playerid, DIALOG_HOUSEGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- House Garage %d", ghid), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_HOUSEGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Garage %d", ghid), list, "Select", "Cancel");
             HideShortKey(playerid);
         }
 
@@ -1001,7 +1001,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = hpid;
-            ShowPlayerDialog(playerid, DIALOG_HOUSEHELIPAD_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- Helipad Garage %d", hpid), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_HOUSEHELIPAD_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Helipad Garage %d", hpid), list, "Select", "Cancel");
         }
     }
     if(newkeys & KEY_CROUCH && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
@@ -1096,7 +1096,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1111,7 +1111,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 AccountData[playerid][menuShowed] = false;
@@ -1149,12 +1149,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                         "You have no items to store!", "Close", "");
                     }
                 }
@@ -1181,12 +1181,12 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                             format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                         }
-                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe", str, "Select", "Cancel");
+                        ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe", str, "Select", "Cancel");
                     }
                     else 
                     {
                         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                         "There are no items in the safe at the moment!", "Close", "");
                     }
                 }
@@ -1217,7 +1217,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                 new shstr[528];
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -1234,7 +1234,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Cannot be empty!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1243,7 +1243,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Only numbers are allowed!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1252,7 +1252,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nError: Invalid amount!\nPlease enter the amount you want to store:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1306,7 +1306,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "hsItemQuantity", HouseBrankas[playerid][housebrankasQuant]);
 
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Workshop Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Workshop Safe",
                 shstr, "Input", "Cancel");
             }
         }
@@ -1323,7 +1323,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Cannot be empty!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1332,7 +1332,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Only numbers are allowed!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1341,7 +1341,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 AccountData[playerid][menuShowed] = true;
                 format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nError: Invalid amount!\nPlease enter the amount you want to take:", HouseBrankas[playerid][housebrankasTemp], HouseBrankas[playerid][housebrankasQuant]);
-                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                 shstr, "Input", "Cancel");
                 return 1;
             }
@@ -1397,11 +1397,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(count == 0)
                     {
                         PlayerPlaySound(playerid, 5206, 0, 0, 0);
-                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
+                        return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend",
                         "There are no players near your house door!", "Close", "");
                     }
 
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend", frmxt, "Invite", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_INVITE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend", frmxt, "Invite", "Cancel");
                 }
                 case 4:
                 {
@@ -1421,13 +1421,13 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 7:
                 {
                     if(!House_HaveAccess(playerid, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Only the owner and key holders can access!");
-                    ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- House Safe",
+                    ShowPlayerDialog(playerid, DIALOG_HOUSEVAULT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Safe",
                     "Store Item\n"GRAY"Take Item", "Select", "Cancel");
                     AccountData[playerid][menuShowed] = true;
                 }
                 case 8:// Putar Music
                 {
-                    Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music",
+                    Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Music",
                     "House Music - Brighten your life as bright as the morning sun\
                     \nWe recommend you upload the mp3 file to Discord first.\
                     \n"RED"NOTE: This feature does not directly support YouTube links!\
@@ -1462,7 +1462,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1477,7 +1477,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", hid, GetLocation(HouseData[hid][hsExtPos][0], HouseData[hid][hsExtPos][1], HouseData[hid][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[hid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[hid][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
@@ -1528,7 +1528,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1543,7 +1543,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
@@ -1558,7 +1558,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
             
             AccountData[targetid][pInviteAccept] = AccountData[playerid][pInHouse];
-            ShowPlayerDialog(targetid, DIALOG_HOUSE_INVITECONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
+            ShowPlayerDialog(targetid, DIALOG_HOUSE_INVITECONF, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend",
             "The owner of the house invites you to enter their house", "Yes", "No");
         }
         case DIALOG_HOUSE_INVITECONF:
@@ -1663,7 +1663,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Music\
                     \nKey Holder", houseid, GetLocation(HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2]));
                     
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[houseid][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1679,18 +1679,18 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music", houseid, GetLocation(HouseData[houseid][hsExtPos][0], HouseData[houseid][hsExtPos][1], HouseData[houseid][hsExtPos][2]));
                     
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[houseid][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[houseid][hsOwner]),
                     shstr, "Select", "Cancel");
                 }
                 return 1;
             }
 
-            if(HouseMemberName[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(HouseMemberName[playerid][listitem][0] == EOS) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Share Key",
             "Please enter the playerid you want to give the house key to:", "Input", "Back");
             
             static shstr[255];
             format(shstr, sizeof(shstr), "Are you sure you want to take the key from %s?", HouseMemberName[playerid][listitem]);
-            ShowPlayerDialog(playerid, DIALOG_HKEYS_REMOVE, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay"WHITE"- Key Holder", shstr, "Yes", "No");
+            ShowPlayerDialog(playerid, DIALOG_HKEYS_REMOVE, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- Key Holder", shstr, "Yes", "No");
             SetPVarString(playerid, "RemoveKeysName", HouseMemberName[playerid][listitem]);
         }
         case DIALOG_HKEYS_REMOVE:
@@ -1740,7 +1740,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \nSafe\
                     \n"GRAY"Music\
                     \nKey Holder", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");
                 } 
                 else 
@@ -1755,16 +1755,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     \n"GRAY"Weapon Chest\
                     \nSafe\
                     \n"GRAY"Music", id, GetLocation(HouseData[id][hsExtPos][0], HouseData[id][hsExtPos][1], HouseData[id][hsExtPos][2]));
-                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[id][hsOwner]),
+                    ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[id][hsOwner]),
                     shstr, "Select", "Cancel");             
                 }
                 return 1;
             }
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Share Key",
             "Error: Cannot be empty!\nPlease enter the playerid you want to give the house key to:", "Input", "Back");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Share Key",
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_HKEYS_ADD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Share Key",
             "Error: Only numbers are allowed!\nPlease enter the playerid you want to give the house key to:", "Input", "Back");
             
             new targetid = strval(inputtext);
@@ -1806,7 +1806,7 @@ Dialog:DialogHouseMusic(playerid, response, listitem, inputtext[])
             \nSafe\
             \n"GRAY"Music\
             \nKey Holder", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
             shstr, "Select", "Cancel");
         } 
         else 
@@ -1821,7 +1821,7 @@ Dialog:DialogHouseMusic(playerid, response, listitem, inputtext[])
             \n"GRAY"Weapon Chest\
             \nSafe\
             \n"GRAY"Music", AccountData[playerid][pInHouse], GetLocation(HouseData[AccountData[playerid][pInHouse]][hsExtPos][0], HouseData[AccountData[playerid][pInHouse]][hsExtPos][1], HouseData[AccountData[playerid][pInHouse]][hsExtPos][2]));
-            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
+            ShowPlayerDialog(playerid, DIALOG_HOUSE_BRANKAS, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", HouseData[AccountData[playerid][pInHouse]][hsOwner]),
             shstr, "Select", "Cancel");             
         }
         return 1;
@@ -1831,7 +1831,7 @@ Dialog:DialogHouseMusic(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\nError: Cannot be empty!\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 
@@ -1839,7 +1839,7 @@ Dialog:DialogHouseMusic(playerid, response, listitem, inputtext[])
     {
         static jskc[512];
         format(jskc, sizeof(jskc), ""VERONA_ARWIN"House Music - Brighten Your Life as Bright as the Morning Sun\n\n"VERONA_ARWIN"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):");
-        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- House Music", jskc, "Input", "Cancel");
+        Dialog_Show(playerid, DialogHouseMusic, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- House Music", jskc, "Input", "Cancel");
         return 1;
     }
 

@@ -104,7 +104,7 @@ Dialog:BEE_HOUSE_MANAGE(playerid, response, listitem, inputtext[])
             if(BeeHouseData[houseid][bhQueens] >= MAX_QUEENS_PER_HOUSE)
                 return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("This bee house already has maximum queens (%d)!", MAX_QUEENS_PER_HOUSE));
 
-            Dialog_Show(playerid, BEE_ADD_QUEEN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Queen Bees",
+            Dialog_Show(playerid, BEE_ADD_QUEEN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Queen Bees",
                 sprintf("Current Queens: %d/%d\nYou have: %d Queen Bees\n\nEnter amount to add:",
                     BeeHouseData[houseid][bhQueens], MAX_QUEENS_PER_HOUSE,
                     Inventory_Count(playerid, "Queen Bee")),
@@ -118,7 +118,7 @@ Dialog:BEE_HOUSE_MANAGE(playerid, response, listitem, inputtext[])
             if(BeeHouseData[houseid][bhWorkers] >= MAX_WORKERS_PER_HOUSE)
                 return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("This bee house already has maximum workers (%d)!", MAX_WORKERS_PER_HOUSE));
 
-            Dialog_Show(playerid, BEE_ADD_WORKER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Add Worker Bees",
+            Dialog_Show(playerid, BEE_ADD_WORKER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Add Worker Bees",
                 sprintf("Current Workers: %d/%d\nYou have: %d Worker Bees\n\nEnter amount to add:",
                     BeeHouseData[houseid][bhWorkers], MAX_WORKERS_PER_HOUSE,
                     Inventory_Count(playerid, "Worker Bee")),
@@ -189,7 +189,7 @@ Dialog:BEE_HOUSE_MANAGE(playerid, response, listitem, inputtext[])
 
             format(statusStr, sizeof(statusStr), ""WHITE"Bee House Status\n\nLocation: "YELLOW"%s\n"WHITE"Queens: "YELLOW"%d/%d\n"WHITE"Workers: "YELLOW"%d/%d\n"WHITE"Honey Stored: "YELLOW"%d\n"WHITE"Wax Stored: "YELLOW"%d\n"WHITE"Durability: "YELLOW"%d%%\n"WHITE"Health Status: %s", BeeHouseData[houseid][bhCity], BeeHouseData[houseid][bhQueens], MAX_QUEENS_PER_HOUSE, BeeHouseData[houseid][bhWorkers], MAX_WORKERS_PER_HOUSE, BeeHouseData[houseid][bhHoneyStored], BeeHouseData[houseid][bhWaxStored], BeeHouseData[houseid][bhDurability], infectedStr);
 
-            Dialog_Show(playerid, BEE_STATUS_VIEW, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Bee House Status",
+            Dialog_Show(playerid, BEE_STATUS_VIEW, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Bee House Status",
                 statusStr, "Close", "");
         }
     }

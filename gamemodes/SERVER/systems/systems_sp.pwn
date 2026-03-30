@@ -1,6 +1,6 @@
 #include <YSI_Coding\y_hooks>
 
-CMD:ilovemhrp(playerid, params[])
+CMD:ilovekcrp(playerid, params[])
 {
     if(IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are in a vehicle!");
     if(AccountData[playerid][pStarterpack]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have already claimed the starter pack!");

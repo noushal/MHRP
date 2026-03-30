@@ -115,7 +115,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
             {
                 if(AccountData[playerid][pSweeperTime] > 0) return ShowTDN(playerid, NOTIFICATION_WARNING, sprintf("You must wait %d minutes before working again!", AccountData[playerid][pSweeperTime]/60)), RemovePlayerFromVehicle(playerid);
                 
-                ShowPlayerDialog(playerid, DIALOG_SWEEPER_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Sweeper Sidejob", "Do you want to start the sweeper job?\
+                ShowPlayerDialog(playerid, DIALOG_SWEEPER_START, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Sweeper Sidejob", "Do you want to start the sweeper job?\
                 \nYou must clean the streets according to the checkpoints.", "Yes", "No");
             }
         }

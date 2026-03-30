@@ -105,7 +105,7 @@ hook OnPlayerStateChange(playerid, newstate, oldstate)
         if(!AccountData[playerid][pForkliftTime])
         {
             SetCameraBehindPlayer(playerid);
-            ShowPlayerDialog(playerid, DIALOG_FORKLIFT_START, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Forklift Sidejob",
+            ShowPlayerDialog(playerid, DIALOG_FORKLIFT_START, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Forklift Sidejob",
             "Do you want to start the forklift job?\nYou will receive payment after unloading 10 crates", "Yes", "No");
         }
         else

@@ -82,8 +82,6 @@ new const stock WeaponNamesc[][32] = {
 
 new PlayerChar[MAX_PLAYERS][MAX_CHARS][MAX_PLAYER_NAME + 1];
 new CharSkin[MAX_PLAYERS][MAX_CHARS];
-new Chartgllahirstats[MAX_PLAYERS][MAX_CHARS][MAX_PLAYER_NAME + 1];
-new Cashcharstats[MAX_PLAYERS][MAX_CHARS];
 new HouseMemberName[MAX_PLAYERS][3][MAX_PLAYER_NAME + 1];
 
 new g_RaceCheck[MAX_PLAYERS];

@@ -1,69 +1,3 @@
-// Kill notification sounds
-#define SOUND_KILL_NORMAL       1057    // Normal kill sound
-#define SOUND_KILL_HEADSHOT     1085    // Headshot kill sound (more impactful)
-
-// Headshot tracking
-new LastHitWasHeadshot[MAX_PLAYERS];
-
-forward HideKillTD(playerid);
-public HideKillTD(playerid)
-{
-    if(!IsPlayerConnected(playerid)) return 0;
-    for(new i = 0; i < 4; i++)
-    {
-        PlayerTextDrawHide(playerid, KillTD[playerid][i]);
-    }
-    KillTDTimer[playerid] = -1;
-    return 1;
-}
-
-stock ShowKillTD(playerid, bool:isHeadshot = false)
-{
-    if(!IsPlayerConnected(playerid)) return 0;
-
-    // Kill any existing timer
-    if(KillTDTimer[playerid] != -1)
-    {
-        KillTimer(KillTDTimer[playerid]);
-        KillTDTimer[playerid] = -1;
-    }
-
-    // Show the KillTD
-    for(new i = 0; i < 4; i++)
-    {
-        PlayerTextDrawShow(playerid, KillTD[playerid][i]);
-    }
-
-    // Play appropriate sound
-    if(isHeadshot)
-    {
-        PlayerPlaySound(playerid, SOUND_KILL_HEADSHOT, 0.0, 0.0, 0.0);
-    }
-    else
-    {
-        PlayerPlaySound(playerid, SOUND_KILL_NORMAL, 0.0, 0.0, 0.0);
-    }
-
-    // Set timer to hide after 2 seconds
-    KillTDTimer[playerid] = SetTimerEx("HideKillTD", 2000, false, "i", playerid);
-    return 1;
-}
-
-// Hook OnPlayerGiveDamage to track headshots
-hook OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart)
-{
-    // Bodypart 9 = Head
-    if(bodypart == 9)
-    {
-        LastHitWasHeadshot[playerid] = 1;
-    }
-    else
-    {
-        LastHitWasHeadshot[playerid] = 0;
-    }
-    return 1;
-}
-
 forward TambahJamFivEm();
 public TambahJamFivEm()
 {
@@ -174,159 +108,73 @@ forward CheckCharacters(playerid);
 public CheckCharacters(playerid)
 {
 	new query[256];
-	mysql_format(g_SQL, query, sizeof(query), "SELECT `Char_Name`, `Char_Skin`, `Char_Age`, `Char_Money` FROM `player_characters` WHERE `Char_UCP`= '%s' LIMIT %d;", AccountData[playerid][pUCP], AccountData[playerid][pCharSlots]);
-	mysql_tquery(g_SQL, query, "LoadCharacter", "d", playerid);
+	mysql_format(g_SQL, query, sizeof(query), "SELECT * FROM `player_characters` WHERE `Char_Name` = '%s' LIMIT 1;", AccountData[playerid][pName]);
+	mysql_tquery(g_SQL, query, "CheckSingleChar", "d", playerid);
+	return 1;
+}
+
+forward CheckSingleChar(playerid);
+public CheckSingleChar(playerid)
+{
+	if(cache_num_rows())
+	{
+		new regDate[30];
+		cache_get_value_name(0, "Char_RegisterDate", regDate, sizeof(regDate));
+		if(strlen(regDate) > 0)
+		{
+			// Character creation is complete - load it
+			LoadPlayerData(playerid);
+			return 1;
+		}
+		// Row exists (from Discord/whitelist INSERT) but character not yet created
+		// Store pID so character creation can UPDATE this row instead of INSERT a duplicate
+		cache_get_value_name_int(0, "pID", AccountData[playerid][pID]);
+	}
+
+	// No complete character found - show character creation UI
+	SetSpawnInfo(playerid, 0, 1, 2408.1855, 1591.7855, 30.4131, 87.8793, 0, 0, 0, 0, 0, 0);
+	SpawnPlayer(playerid);
+	PlayerSpawn[playerid] = 1;
+
+	// Pre-set name as the player's SA-MP username
+	AccountData[playerid][pBetulNama] = 1;
+	SetPVarInt(playerid, "CreateName", 1);
+	format(AccountData[playerid][pTempName], MAX_PLAYER_NAME, AccountData[playerid][pName]);
+
+	new AtmInfo[MAX_PLAYER_NAME + 1];
+	format(AtmInfo, sizeof(AtmInfo), "%s", AccountData[playerid][pName]);
+	PlayerTextDrawSetString(playerid, RegisterPixel[playerid][28], AtmInfo);
+
+	forex(i, 55) PlayerTextDrawShow(playerid, RegisterPixel[playerid][i]);
+	SelectTextDraw(playerid, 461004191);
 	return 1;
 }
 
 forward LoadCharacter(playerid);
 public LoadCharacter(playerid)
 {
-	for(new x = 0; x < MAX_CHARS; x ++)
-	{
-		PlayerChar[playerid][x][0] = EOS;
-		CharSkin[playerid][x] = EOS;
-		Chartgllahirstats[playerid][x][0] = EOS;
-		Cashcharstats[playerid][x] = EOS;
-	}
-	for(new x = 0; x < cache_num_rows(); x ++)
-	{
-		cache_get_value_name(x, "Char_Name", PlayerChar[playerid][x]);
-		cache_get_value_name_int(x, "Char_Skin", CharSkin[playerid][x]);
-		cache_get_value_name(x, "Char_Age", Chartgllahirstats[playerid][x]);
-		cache_get_value_name_int(x, "Char_Money", Cashcharstats[playerid][x]);
-	}
-	ShowCharacterList(playerid);
+	// Legacy stub - no longer used
 	return 1;
 }
 stock ShowCharacterList(playerid)
 {
- 	SetSpawnInfo(playerid, 0, 1, 2408.1855,1591.7855,30.4131,87.8793, 0, 0, 0, 0, 0, 0);
-	SpawnPlayer(playerid);
-
-	new str[32];
-	new totalChar = 0;
-	new slotText[120];
-	new charSlots = AccountData[playerid][pCharSlots];
-
-	// Slot 1 (Left) - always available
-	if(PlayerChar[playerid][0][0] != EOS)
-	{
-		format(str, sizeof(str), "%s", PlayerChar[playerid][0]);
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][30], str);
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][12], "Spawn");
-		totalChar++;
-	}
-	else
-	{
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][30], "Create Character");
-		PlayerTextDrawSetString(playerid, Character_Select[playerid][12], "Create");
-	}
-
-	// Slot 2 (Right) - only if charSlots >= 2
-	if(charSlots >= 2)
-	{
-		if(PlayerChar[playerid][1][0] != EOS)
-		{
-			format(str, sizeof(str), "%s", PlayerChar[playerid][1]);
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][29], str);
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Spawn");
-			totalChar++;
-		}
-		else
-		{
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][29], "Create Character");
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][13], "Create");
-		}
-	}
-
-	// Slot 3 (Middle) - only if charSlots >= 3
-	if(charSlots >= 3)
-	{
-		if(PlayerChar[playerid][2][0] != EOS)
-		{
-			format(str, sizeof(str), "%s", PlayerChar[playerid][2]);
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][37], str);
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Spawn");
-			totalChar++;
-		}
-		else
-		{
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][37], "Create Character");
-			PlayerTextDrawSetString(playerid, Character_Select[playerid][36], "Create");
-		}
-	}
-
-    format(slotText, sizeof(slotText), "%d/%d CHARACTERS", totalChar, charSlots);
-    PlayerTextDrawSetString(playerid, Character_Select[playerid][11], slotText);
-
-    // Show common textdraws (always visible)
-    new commonTDs[] = {0, 1, 2, 10, 11, 31, 32, 33};
-    for(new i = 0; i < sizeof(commonTDs); i++)
-    {
-    	PlayerTextDrawShow(playerid, Character_Select[playerid][commonTDs[i]]);
-    }
-
-    // Slot 1 textdraws (Left) - always shown
-    new slot1TDs[] = {3, 4, 7, 8, 9, 12, 14, 15, 16, 17, 18, 19, 30};
-    for(new i = 0; i < sizeof(slot1TDs); i++)
-    {
-    	PlayerTextDrawShow(playerid, Character_Select[playerid][slot1TDs[i]]);
-    }
-
-    // Slot 2 textdraws (Right) - shown if charSlots >= 2
-    if(charSlots >= 2)
-    {
-    	new slot2TDs[] = {5, 6, 13, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29};
-    	for(new i = 0; i < sizeof(slot2TDs); i++)
-    	{
-    		PlayerTextDrawShow(playerid, Character_Select[playerid][slot2TDs[i]]);
-    	}
-    }
-
-    // Slot 3 textdraws (Middle) - shown if charSlots >= 3
-    if(charSlots >= 3)
-    {
-    	new slot3TDs[] = {34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45};
-    	for(new i = 0; i < sizeof(slot3TDs); i++)
-    	{
-    		PlayerTextDrawShow(playerid, Character_Select[playerid][slot3TDs[i]]);
-    	}
-    }
-
-	SelectTextDraw(playerid, COLOR_SYNTAX);
+	// Legacy stub - single character system, character list is removed
+	CheckCharacters(playerid);
 	return 1;
 }
 
 stock SpawnChar(playerid, char_id)
 {
-	if(AccountData[playerid][IsLoggedIn] == true)
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are already logged in!");
-
-	forex(i, 46)
-	{
-		PlayerTextDrawHide(playerid, Character_Select[playerid][i]);
-	}
-	CancelSelectTextDraw(playerid);
-	PlayerSpawn[playerid] = 1;
-	if(PlayerChar[playerid][char_id][0] == EOS) return Register(playerid);
-
-	SetPlayerName(playerid, PlayerChar[playerid][char_id]);
-	StopStream(playerid);
-
-	if(!Blacklist_Check(playerid, "name", PlayerChar[playerid][char_id]))
-	{
-		mysql_tquery(g_SQL, sprintf("SELECT * FROM `player_characters` WHERE `Char_Name` = '%s' LIMIT 1;", PlayerChar[playerid][char_id]), "LoadPlayerData", "d", playerid);
-	}
+	#pragma unused char_id
+	// Legacy stub - single character system, use CheckCharacters instead
+	CheckCharacters(playerid);
 	return 1;
 }
+
 stock Register(playerid)
 {
-    forex (i, 55)
-	{
-		PlayerTextDrawShow(playerid, RegisterPixel[playerid][i]);
-	}
-	SelectTextDraw(playerid, 461004191);
+	// Legacy stub - single character system, use CheckCharacters instead
+	CheckCharacters(playerid);
 	return 1;
 }
 /*
@@ -341,7 +189,7 @@ ShowCharacterList(playerid)
 	}
 	if (count < MAX_CHARS)	
 		strcat(frmtname, ""GREEN"+ Karakter Baru");
-	ShowPlayerDialog(playerid, DIALOG_CHARLIST, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Character List", frmtname, "Select", "Exit");
+	ShowPlayerDialog(playerid, DIALOG_CHARLIST, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Character List", frmtname, "Select", "Exit");
 	return 1;
 }*/
 
@@ -473,26 +321,31 @@ public CheckPlayerUCP(playerid, rcc)
 
 	for(new x = 0; x < 3; x ++)
 	{
-		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
+		PlayerTextDrawShow(playerid, KCRPTD[playerid][x]);
 	}
 	
 	new frmxtdialog[255];
 	if(cache_num_rows())
 	{
-		cache_get_field_content(0, "password", AccountData[playerid][pPassword], 65);
-		cache_get_field_content(0, "salt", AccountData[playerid][pSalt], 65);
-		AccountData[playerid][pVerifyCode] = cache_get_field_int(0, "verifycode");
-		AccountData[playerid][pCharSlots] = cache_get_field_int(0, "char_slots");
-		if(AccountData[playerid][pCharSlots] < 1) AccountData[playerid][pCharSlots] = 1;
-		if(AccountData[playerid][pCharSlots] > 3) AccountData[playerid][pCharSlots] = 3;
+		cache_get_field_content(0, "Char_Password", AccountData[playerid][pPassword], 65);
+		cache_get_field_content(0, "Char_Salt", AccountData[playerid][pSalt], 65);
+		AccountData[playerid][pVerifyCode] = cache_get_field_int(0, "Char_VerifyCode");
+		AccountData[playerid][pWhitelist] = cache_get_field_int(0, "Char_Whitelist");
+
+		if(AccountData[playerid][pWhitelist] != 1)
+		{
+			SendClientMessage(playerid, 0xFF0000FF, "[Server] You are not whitelisted. Get whitelist from Discord.");
+			KickEx(playerid);
+			return 1;
+		}
 
 		if(!Blacklist_Check(playerid, "name", AccountData[playerid][pUCP]))
 		{
 			if(strlen(AccountData[playerid][pPassword]) < 1)
 			{
-				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-				\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please create a password to register):", AccountData[playerid][pUCP]);
-				ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", frmxtdialog, "Register", "Decline");
+				format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "KCRP"KRYPTON CITY ROLEPLAY\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+				\n"WHITE"Version: "KCRP"KCRP 2026\n"YELLOW"(Please create a password to register):", AccountData[playerid][pUCP]);
+				ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "KCRP"KRYPTON CITY ROLEPLAY", frmxtdialog, "Register", "Decline");
 			}
 			else
 			{
@@ -503,20 +356,19 @@ public CheckPlayerUCP(playerid, rcc)
 					PlayerTextDrawShow(playerid, LoginTD[playerid][x]);
 				}
 				SelectTextDraw(playerid, COLOR_LOGS);
-				//format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
-			//	\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please enter your password correctly to log in):", AccountData[playerid][pUCP]);
+				//format(frmxtdialog, sizeof(frmxtdialog), ""WHITE"Welcome to "KCRP"KRYPTON CITY ROLEPLAY\n"WHITE"This UCP is already registered!\nUCP Name: "LIGHTGREEN"%s\
+			//	\n"WHITE"Version: "KCRP"KCRP 2026\n"YELLOW"(Please enter your password correctly to log in):", AccountData[playerid][pUCP]);
 			//	ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "UCP - Login", frmxtdialog, "Input", "Exit");
 			}
 		}
 	}
 	else
 	{
-		new shstr[596], insertQuery[256];
-		mysql_format(g_SQL, insertQuery, sizeof(insertQuery), "INSERT IGNORE INTO `playerucp` (`ucp`) VALUES ('%e')", AccountData[playerid][pUCP]);
+		new insertQuery[256];
+		mysql_format(g_SQL, insertQuery, sizeof(insertQuery), "INSERT IGNORE INTO `player_characters` (`Char_Name`, `Char_Whitelist`) VALUES ('%e', 0)", AccountData[playerid][pName]);
 		mysql_tquery(g_SQL, insertQuery);
-		format(shstr, sizeof(shstr), ""WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"New UCP! Create your account.\nUCP Name: "LIGHTGREEN"%s\
-		\n"WHITE"Version: "MHRP"MHRP 2026\n"YELLOW"(Please create a password to register):", AccountData[playerid][pUCP]);
-		ShowPlayerDialog(playerid, DIALOG_REGISTER, DIALOG_STYLE_PASSWORD, "Register - "MHRP"Mallu Hub Roleplay", shstr, "Register", "Decline");
+		SendClientMessage(playerid, 0xFF0000FF, "[Server] You are not whitelisted. Get whitelist from Discord.");
+		KickEx(playerid);
 	}
 	return 1;
 }
@@ -565,15 +417,15 @@ public CheckBanUCP(playerid)
 			
 			if(banTime_Int == 0)
 			{
-				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason);
-				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
+				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from KRYPTON CITY ROLEPLAY!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/kcrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason);
+				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 			else
 			{
-				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason, RemainingTimelapse(banTime_Int));
-				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
+				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from KRYPTON CITY ROLEPLAY!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/kcrp"WHITE" then select the #req-unbanned channel", BannedName, PlayerIP, PlayerName, ReturnDate(banDate), Reason, RemainingTimelapse(banTime_Int));
+				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
   		}
 	}
@@ -750,33 +602,26 @@ Function: LoadPlayerData(playerid)
 	cache_get_value_name_int(0, "Char_SP", AccountData[playerid][pStarterpack]);
 	cache_get_value_name_int(0, "Char_Citizen", AccountData[playerid][newCitizen]);
 	cache_get_value_name_int(0, "Char_CitizenTimer", AccountData[playerid][newCitizenTimer]);
-	
-	for (new i; i < 17; i++)
-	{
-		WeaponSettings[playerid][i][Position][0] = -0.116;
-		WeaponSettings[playerid][i][Position][1] = 0.189;
-		WeaponSettings[playerid][i][Position][2] = 0.088;
-		WeaponSettings[playerid][i][Position][3] = 0.0;
-		WeaponSettings[playerid][i][Position][4] = 44.5;
-		WeaponSettings[playerid][i][Position][5] = 0.0;
-		WeaponSettings[playerid][i][Bone] = 1;
-		WeaponSettings[playerid][i][Hidden] = false;
-	}
+	cache_get_value_name_int(0, "Char_HelperLevel", AccountData[playerid][pHelper]);
+	cache_get_value_name_int(0, "Char_HelperNewbieMuted", AccountData[playerid][pHelperNewbieMuted]);
+	cache_get_value_name_int(0, "Char_HelperHelpMuted", AccountData[playerid][pHelperHelpMuted]);
+	cache_get_value_name_int(0, "Char_HelperToggle", AccountData[playerid][pToggleHelper]);
+	cache_get_value_name_int(0, "Char_NewbieToggle", AccountData[playerid][pToggleNewbie]);
+	cache_get_value_name_int(0, "Char_HelperNewbies", AccountData[playerid][pHelperNewbies]);
+	cache_get_value_name_int(0, "Char_HelperRequests", AccountData[playerid][pHelperRequests]);
 
 	if(!AccountData[playerid][pMaskID])
 		AccountData[playerid][pMaskID] = random(90000) + 10000;
 	
 	AccountData[playerid][IsLoggedIn] = true;
 	AccountData[playerid][pACTime] = gettime() + 5;
+	DCLog_Login(playerid);
 	// EnablePlayerCameraTarget(playerid, true);
 
 	new cQuery[1048];
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT * FROM `inventory` WHERE `ID`=%d", AccountData[playerid][pID]);
 	mysql_tquery(g_SQL, cQuery, "LoadPlayerInventory", "d", playerid);
 	
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT * FROM `weaponsettings` WHERE `Owner`=%d", AccountData[playerid][pID]);
-	mysql_tquery(g_SQL, cQuery, "OnWeaponsLoaded", "d", playerid);
-
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT * FROM `contacts` WHERE `ID`=%d AND `contactOwner`=%d", AccountData[playerid][pID], AccountData[playerid][pID]);
 	mysql_tquery(g_SQL, cQuery, "LoadPlayerContact", "d", playerid);
 
@@ -802,9 +647,9 @@ Function: LoadPlayerData(playerid)
 			AccountData[playerid][pInjuredTime] = 0;
 			Inventory_Clear(playerid);
 			
-			forex(i, 42) PlayerTextDrawShow(playerid, MHRPSpawn[playerid][i]);
+			forex(i, 42) PlayerTextDrawShow(playerid, KCRPSpawn[playerid][i]);
 			SelectTextDraw(playerid, -1);
-			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
+			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Select Spawn Location",
 			"Titik Spawn\tDetail\tLokasi\
 			\nBandara International\tAnda akan spawn di bandara\tLos Santos\
 			\nPelabuhan Merak\tAnda akan spawn di pelabuhan\tOcean Docs\
@@ -838,9 +683,9 @@ Function: LoadPlayerData(playerid)
 			Info(playerid, "Your last Exit time has expired by 1 hour. Please choose a spawn location again.");
 
 			ResetVariableSpawn(playerid);
-			forex(i, 42) PlayerTextDrawShow(playerid, MHRPSpawn[playerid][i]);
+			forex(i, 42) PlayerTextDrawShow(playerid, KCRPSpawn[playerid][i]);
 			SelectTextDraw(playerid, -1);
-			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Select Spawn Location",
+			/* ShowPlayerDialog(playerid, DIALOG_SELECT_SPAWNEXPIRED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Select Spawn Location",
 			"Titik Spawn\tDetail\tLokasi\
 			\nBandara International\tAnda akan spawn di bandara\tLos Santos\
 			\nPelabuhan Merak\tAnda akan spawn di pelabuhan\tOcean Docs\
@@ -864,10 +709,11 @@ Function: LoadPlayerData(playerid)
 	else
 	{
 		// HideSpawnTextdraws(playerid);
-		forex(i, 42) PlayerTextDrawHide(playerid, MHRPSpawn[playerid][i]);
+		forex(i, 42) PlayerTextDrawHide(playerid, KCRPSpawn[playerid][i]);
 		CancelSelectTextDraw(playerid);
 		// SetPVarInt(playerid, "SpawnExpired", 1);
 	}
+	PlayerSpawn[playerid] = 1;
 	SetSpawnInfo(playerid, NO_TEAM, AccountData[playerid][pSkin], AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ], AccountData[playerid][pPosA], 0, 0, 0, 0, 0, 0);
 	SpawnPlayer(playerid);
 	Streamer_UpdateEx(playerid, AccountData[playerid][pPosX], AccountData[playerid][pPosY], AccountData[playerid][pPosZ]);
@@ -945,8 +791,8 @@ public InsertPlayerName(playerid, const name[])
 	new rows = cache_num_rows();
 	if(rows > 0)
 	{
-		ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Character Creation",
-		""RED"Error:"WHITE" That name is already in use by someone else!\n"WHITE"Welcome to "MHRP"Mallu Hub Roleplay\n"WHITE"Before playing, you must create your character first\nEnter a character name using only this format!\nExample: Agent_Ken, See_Ikka, etc", "Input", "Cancel");
+		ShowPlayerDialog(playerid, DIALOG_MAKE_CHAR, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Character Creation",
+		""RED"Error:"WHITE" That name is already in use by someone else!\n"WHITE"Welcome to "KCRP"KRYPTON CITY ROLEPLAY\n"WHITE"Before playing, you must create your character first\nEnter a character name using only this format!\nExample: Agent_Ken, See_Ikka, etc", "Input", "Cancel");
 	}
 	else
 	{
@@ -958,7 +804,7 @@ public InsertPlayerName(playerid, const name[])
         PlayerTextDrawSetString(playerid, RegisterPixel[playerid][28], AtmInfo);
         PlayerTextDrawShow(playerid, RegisterPixel[playerid][28]);
 		format(AccountData[playerid][pUCP], 22, GetName(playerid));
-		//ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Date Lahir", "Mohon masukkan Date lahir sesuai format hh/bb/tttt cth: (25/09/2001)", "Input", "");
+		//ShowPlayerDialog(playerid, DIALOG_AGE, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Date Lahir", "Mohon masukkan Date lahir sesuai format hh/bb/tttt cth: (25/09/2001)", "Input", "");
 	}
 	return 1;
 }
@@ -968,7 +814,8 @@ public OnPlayerRegister(playerid)
 {
 	if(AccountData[playerid][IsLoggedIn] == true) return ShowTDN(playerid, NOTIFICATION_ERROR, "Your account is already logged in!");
 
-	AccountData[playerid][pID] = cache_insert_id();
+	if(AccountData[playerid][pID] == 0)
+		AccountData[playerid][pID] = cache_insert_id();
 	AccountData[playerid][IsLoggedIn] = true;
 	format(AccountData[playerid][pName], MAX_PLAYER_NAME, AccountData[playerid][pTempName]);
 	format(AccountData[playerid][pAdminname], MAX_PLAYER_NAME, AccountData[playerid][pUCP]);
@@ -1091,6 +938,7 @@ public OnPlayerRegister(playerid)
 	ShowHbeTextdraws(playerid);
 	SetPlayerColor(playerid, COLOR_WHITE);
 	Player_ToggleAntiHealthHack(playerid, true);
+	DCLog_Register(playerid);
 	return 1;
 }
 
@@ -1399,7 +1247,7 @@ public CheckUCP(playerid, nameucp[])
 				strcat(line, "\n");
 		}
 
-		tstr = ""MHRP"Mallu Hub Roleplay"WHITE"- UCP: {FFFF00}", strcat(tstr, nameucp);
+		tstr = ""KCRP"KRYPTON CITY ROLEPLAY"WHITE"- UCP: {FFFF00}", strcat(tstr, nameucp);
 		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, tstr, line, "Close", "");
 	}
 	else
@@ -1506,7 +1354,7 @@ public UsingDokterLokal(playerid)
 stock LoadServerPickup()
 {
 	static strings[598];
-	format(strings, sizeof(strings), "Welcome to "MHRP"Mallu Hub Roleplay\n"YELLOW"'/help'"WHITE" -> Instructions & help.\n"YELLOW"'/ask'"WHITE" -> Only for asking about the server & features.\n"YELLOW"'/report"WHITE" -> Report bugs or players who break the rules.");
+	format(strings, sizeof(strings), "Welcome to "KCRP"KRYPTON CITY ROLEPLAY\n"YELLOW"'/help'"WHITE" -> Instructions & help.\n"YELLOW"'/ask'"WHITE" -> Only for asking about the server & features.\n"YELLOW"'/report"WHITE" -> Report bugs or players who break the rules.");
 	CreateDynamicPickup(1239, 23, 2756.3777, -2447.4297, 13.7050, -1, -1, -1, 10.0);
 	CreateDynamicPickup(1239, 23, 1692.4619, -2325.5718, 13.5469, -1, -1, -1, 10.0);
 	CreateDynamicPickup(1239, 23, 1682.6135, 1444.3638, 10.7720, -1, -1, -1, 10.0);
@@ -1514,7 +1362,7 @@ stock LoadServerPickup()
 	CreateDynamic3DTextLabel(strings, -1, 1692.4619, -2325.5718, 13.5469 + 1.2, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 	CreateDynamic3DTextLabel(strings, -1, 1682.6135, 1444.3638, 10.7720 + 1.2, 8.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 
-	format(strings, sizeof(strings), ""MHRP"[Mount Chilliad Skydiving Point]\n\n"YELLOW"`/skydive`"WHITE"-> Start skydiving.\n"WHITE"[Price]:"GREEN"$50");
+	format(strings, sizeof(strings), ""KCRP"[Mount Chilliad Skydiving Point]\n\n"YELLOW"`/skydive`"WHITE"-> Start skydiving.\n"WHITE"[Price]:"GREEN"$50");
 	CreateDynamic3DTextLabel(strings, COLOR_WHITE, -2237.6846, -1743.9290, 480.8447 + 0.25, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
 	CreateDynamicPickup(1310, 23, -2237.6846, -1743.9290, 480.8447, -1, -1, -1, 15.0); // Skydive
 	
@@ -1726,15 +1574,15 @@ Blacklist_Check(playerid, const type[], target[])
 
 			if(!time)
 			{
-				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason);
-				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
+				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from KRYPTON CITY ROLEPLAY!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"Permanent\
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/kcrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason);
+				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 			else
 			{
-				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from Mallu Hub Roleplay!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
-				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/mhrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason, RemainingTimelapse(time));
-				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- UCP Blocked", strgbg, "Exit", "");
+				format(strgbg, sizeof(strgbg), ""WHITE"Your UCP is blocked from KRYPTON CITY ROLEPLAY!\n\nBased on information:\n"YELLOW"UCP Name:"WHITE" %s\n"YELLOW"IP Address:"WHITE" %s\n"YELLOW"Admin On Duty:"WHITE" %s\n"YELLOW"Block Date: "WHITE"%s\n"YELLOW"Reason:"WHITE" %s\n"YELLOW"Block Duration: "WHITE"%s\
+				\n\n"VERONA_G"REMEMBER:"WHITE" If you want to play again and not repeat this, go to Discord: "YELLOW"discord.gg/kcrp"WHITE" then select the #req-unbanned channel", username, PlayerIP, banby, ReturnDate(date), reason, RemainingTimelapse(time));
+				ShowPlayerDialog(playerid, DIALOG_DISPLAYBANNED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- UCP Blocked", strgbg, "Exit", "");
 			}
 		}
 		// KickEx(playerid);

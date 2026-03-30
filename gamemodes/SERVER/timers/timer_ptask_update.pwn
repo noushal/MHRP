@@ -168,7 +168,7 @@ ptask PlayerUpdate[1000](playerid)
 		{
 		    Kick(playerid);
 		    new strrcheat[42+10+145];
-			format(strrcheat, 42+10+145, "{FFFFFF}Mallu Hub Roleplay - Anti Cheat\n\n{FF9200}You have been kicked for suspected Health Cheat\n\nIf you were kicked incorrectly, take a screenshot (F8) and go to the technical section of the forum.");
+			format(strrcheat, 42+10+145, "{FFFFFF}KRYPTON CITY ROLEPLAY - Anti Cheat\n\n{FF9200}You have been kicked for suspected Health Cheat\n\nIf you were kicked incorrectly, take a screenshot (F8) and go to the technical section of the forum.");
 			ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "{FFD300}IND-AC", strrcheat , "OK","");
 
 			return 1;
@@ -177,7 +177,7 @@ ptask PlayerUpdate[1000](playerid)
 		if(ArmorPlayers[playerid] > 100 && AccountData[playerid][pAdmin] < 1)
 		{
 			new strrcheat[42+10+145];
-			format(strrcheat, 42+10+145, "{FFFFFF}Mallu Hub Roleplay - Anti Cheat\n\n{FF9200}You have been kicked for suspected Health Cheat\n\nIf you were kicked incorrectly, take a screenshot (F8) and go to the technical section of the forum.");
+			format(strrcheat, 42+10+145, "{FFFFFF}KRYPTON CITY ROLEPLAY - Anti Cheat\n\n{FF9200}You have been kicked for suspected Health Cheat\n\nIf you were kicked incorrectly, take a screenshot (F8) and go to the technical section of the forum.");
 			ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "{FFD300}AG-AC", strrcheat , "OK","");
 			Kick(playerid);
 		}
@@ -209,37 +209,6 @@ ptask PlayerUpdate[1000](playerid)
 			PlayerTextDrawShow(playerid, FPStextdraws[playerid][0]);
 		}
 
-		/* Weapon Attachment */
-		if(NetStats_GetConnectedTime(playerid) - WeaponTick[playerid] >= 250)
-		{
-			static weaponid, ammo, objectslot, count, index;
-
-			for (new i = 2; i <= 7; i++) //Loop only through the slots that may contain the wearable weapons
-			{
-				GetPlayerWeaponData(playerid, i, weaponid, ammo);
-				index = weaponid - 22;
-
-				if (weaponid && ammo && !WeaponSettings[playerid][index][Hidden] && IsWeaponWearable(weaponid) && EditingWeapon[playerid] != weaponid)
-				{
-					objectslot = GetWeaponObjectSlot(weaponid);
-
-					if (GetPlayerWeapon(playerid) != weaponid)
-						SetPlayerAttachedObject(playerid, objectslot, GetWeaponModel(weaponid), WeaponSettings[playerid][index][Bone], WeaponSettings[playerid][index][Position][0], WeaponSettings[playerid][index][Position][1], WeaponSettings[playerid][index][Position][2], WeaponSettings[playerid][index][Position][3], WeaponSettings[playerid][index][Position][4], WeaponSettings[playerid][index][Position][5], 1.0, 1.0, 1.0);
-
-					else if (IsPlayerAttachedObjectSlotUsed(playerid, objectslot)) RemovePlayerAttachedObject(playerid, objectslot);
-				}
-			}
-			for (new i = 6; i <= 8; i++) if (IsPlayerAttachedObjectSlotUsed(playerid, i))
-			{
-				count = 0;
-
-				for (new j = 22; j <= 38; j++) if (PlayerHasWeapon(playerid, j) && GetWeaponObjectSlot(j) == i)
-					count++;
-
-				if(!count) RemovePlayerAttachedObject(playerid, i);
-			}
-			WeaponTick[playerid] = NetStats_GetConnectedTime(playerid);
-		}
 
 		/* Anti Money Hack */
 		if(GetPlayerMoney(playerid) != AccountData[playerid][pMoney])

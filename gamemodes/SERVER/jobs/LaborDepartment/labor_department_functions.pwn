@@ -67,7 +67,7 @@ stock HideJobTD(playerid)
 
 hook OnGameModeInit()
 {
-    CreateDynamic3DTextLabel(""GREEN"[Y]"WHITE" MHRP Government", -1, 1480.9910, -1803.2869, 13.6628, 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
+    CreateDynamic3DTextLabel(""GREEN"[Y]"WHITE" KCRP Government", -1, 1480.9910, -1803.2869, 13.6628, 15.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
     // CreateDynamic3DTextLabel(""GREEN"[Y]"WHITE" Create ID Card", -1, 1376.7292, 1573.6344, 17.0003, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1);
     return 1;
 }
@@ -112,7 +112,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.0, 1480.9910, -1803.2869, 13.6628))
         {
-            Dialog_Show(playerid, DISNAKER_MENU, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Government Menu",
+            Dialog_Show(playerid, DISNAKER_MENU, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Government Menu",
             "Get Job\n"GRAY"Create ID Card", "Select", "Cancel");
         }
         /*if(IsPlayerInRangeOfPoint(playerid, 2.0, 1376.7292, 1573.6344, 17.0003))
@@ -193,7 +193,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             countpetani, 
             countkargo, 
             countrecycler);
-            ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- LaborDepartment", string, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_DISNAKER, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- LaborDepartment", string, "Select", "Cancel");
 		}*/
     }
     return 1;

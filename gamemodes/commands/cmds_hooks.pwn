@@ -818,20 +818,20 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
     else if(dialogid == DIALOG_CHANGE_PASSWORD)
     {
         if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have canceled changing the password for your account!");
-        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Ubah Password",
         "Error: Cannot be empty!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
-        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Ubah Password",
         "Error: Cannot be numbers only!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
-        if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Ubah Password",
+        if(strlen(inputtext) < 7 || strlen(inputtext) > 24) return ShowPlayerDialog(playerid, DIALOG_CHANGE_PASSWORD, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Ubah Password",
         "Error: Cannot be less than 7 characters or more than 24 characters!\nPlease enter the new password you want to apply:", "Change", "Cancel");
 
         for (new i = 0; i < 16; i++) AccountData[playerid][pSalt][i] = random(94) + 33;
 		SHA256_PassHash(inputtext, AccountData[playerid][pSalt], AccountData[playerid][pPassword], 65);
 
         new query[255];
-        mysql_format(g_SQL, query, sizeof(query), "UPDATE `playerucp` SET `password`='%s', `salt`='%e' WHERE `ucp`='%s'", AccountData[playerid][pPassword], AccountData[playerid][pSalt], AccountData[playerid][pUCP]);
+        mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Password`='%s', `Char_Salt`='%e' WHERE `Char_Name`='%s'", AccountData[playerid][pPassword], AccountData[playerid][pSalt], AccountData[playerid][pName]);
         mysql_tquery(g_SQL, query);
         ShowTDN(playerid, NOTIFICATION_INFO, sprintf("You have successfully changed your password. New Password "YELLOW"(%s)", inputtext));
     }

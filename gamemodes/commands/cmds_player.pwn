@@ -389,7 +389,7 @@ CMD:settings(playerid, params[])
 	\n"GRAY"Notification Style\t%s", AccountData[playerid][pID], AccountData[playerid][pUCP], AccountData[playerid][pName], GetPlayerRenderName(playerid),
 	AccountData[playerid][pTogAutoEngine] ? ""GREEN"Active" : ""RED"Inactive", AccountData[playerid][pTogPM] ? ""GREEN"Active" : ""RED"Inactive", AccountData[playerid][pTogGlobal] ? ""GREEN"Active" : ""RED"Inactive",
 	AccountData[playerid][pStyleNotif] == 1 ? ""YELLOW"Textdraw" : ""YELLOW"Chat Logs");
-	Dialog_Show(playerid, DialogToggle, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Settings", list, "Select", "Cancel");
+	Dialog_Show(playerid, DialogToggle, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Settings", list, "Select", "Cancel");
 	return 1;
 }
 
@@ -458,14 +458,14 @@ CMD:mywarn(playerid, params[])
 
 			format(list, sizeof(list), "%s%s\t%s\t%s\t%s\n", list, typename, sender, ReturnDateNoTime(date), reason);
 		}
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Warning History", list, "Close", "");
 	}
 	else 
 	{
 		new list[255];
 		format(list, sizeof(list), "Type\tIssuer\tDate\tReason\n");
 		format(list, sizeof(list), "%sThere are no warnings to display to you.", list);
-		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Warning History", list, "Close", "");
+		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Warning History", list, "Close", "");
 	}
 	return 1;
 }
@@ -487,7 +487,7 @@ CMD:delay(playerid, params[])
 	AccountData[playerid][pSweeperTime]/60,
 	AccountData[playerid][pForkliftTime]/60,
 	AccountData[playerid][pTrashmasterDelay]/60);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Waktu Delay", shstr, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Waktu Delay", shstr, "Close", "");
 	return 1;
 }*/
 
@@ -542,7 +542,7 @@ CMD:evipname(playerid, params[])
 {
 	if(!AccountData[playerid][pVip]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a VIP user!");	
 
-	ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vip Name Custom",
+	ShowPlayerDialog(playerid, DIALOG_VIP_NAME, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vip Name Custom",
 	"Use the format below to add colors\
 	\n- (b) = BLUE Color\
 	\n- (p) = Pink Color\
@@ -562,7 +562,7 @@ CMD:mprice(playerid, params[])
 		return 0;
 	
 	static frmtprice[3000];
-	format(frmtprice, sizeof(frmtprice), ""YELLOW"========== [MHRP Marketplace] ==========\
+	format(frmtprice, sizeof(frmtprice), ""YELLOW"========== [KCRP Marketplace] ==========\
 	\n\n"WHITE"------ [Mining Products] ------\
 	\n"WHITE"~> Copper Price: "RED"%s"ARWIN1"/pcs"WHITE" =>"GREEN" %s"ARWIN1"/pcs\
 	\n"WHITE"~> Iron Price: "RED"%s"ARWIN1"/pcs"WHITE" =>"GREEN" %s"ARWIN1"/pcs\
@@ -594,7 +594,7 @@ CMD:mprice(playerid, params[])
 	FormatMoney(OldPakaianPrice), FormatMoney(PakaianPrice),
 	FormatMoney(OldKayuKemasPrice), FormatMoney(KayuKemasPrice),
 	FormatMoney(OldGasPrice), FormatMoney(GasPrice));
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Selling Prices", frmtprice, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Selling Prices", frmtprice, "Close", "");
 	return 1;
 }
 
@@ -609,7 +609,7 @@ CMD:cMusic(playerid, params[])
 	
 	if(!IsPlayerInAnyVehicle(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Can only be used inside a vehicle!");
 	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must move to the Driver's seat to use this!");
-	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Music", "Spotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):",
+	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Music", "Spotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):",
 	"Input", "Cancel");
 	return 1;
 }
@@ -619,7 +619,7 @@ Dialog:VehicleAudioPlayer(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		if(strlen(inputtext) < 1 || strlen(inputtext) > 128)
-			return 	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Vehicle Music", "ERROR, link length cannot be less than 1, maximum 128 characters!\n\nSpotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):", "Input", "Cancel");
+			return 	Dialog_Show(playerid, VehicleAudioPlayer, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Vehicle Music", "ERROR, link length cannot be less than 1, maximum 128 characters!\n\nSpotify - Brighten Your Life as Bright as the Morning Sun\n\n"GRAY"We recommend you upload the mp3 file to Discord first.\n"RED_E"Note: This feature does not directly support YouTube links!\nEnter 'off' to turn off the song!\n\n"YELLOW"(If the mp3 file has been uploaded to Discord, please copy the link and paste it below):", "Input", "Cancel");
 
 		PlayVehicleAudioInCar(playerid, inputtext);
 	}
@@ -636,7 +636,7 @@ Dialog:DialogToggle(playerid, response, listitem, inputtext[])
 		{
 			case 4: // Dynamic Render
 			{
-				ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Setting Render",
+				ShowPlayerDialog(playerid, DIALOG_STREAMER_CONFIG, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Setting Render",
 				"Priority\tRendered Object\tRadius Multiplayer\
 				\nVery Low\t250\t0.2\
 				\n"GRAY"Low\t500\t0.5\
@@ -1009,7 +1009,7 @@ CMD:accept(playerid, params[])
 	}
 	else if(!strcmp(option, "taxi", true))
 	{
-		if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of MHRP Transportation!");
+		if(AccountData[playerid][pFaction] != FACTION_TRANSPORT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of KCRP Transportation!");
 		if(!AccountData[playerid][pDutyTrans]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not on Transportation duty!");
 		if(AccountData[playerid][pInjured]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot accept calls while unconscious!");
 		if(!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) == PLAYER_STATE_ONFOOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be inside a Transportation vehicle!");
@@ -1106,7 +1106,7 @@ CMD:elist(playerid, params[])
 {
 	if(AccountData[playerid][IsLoggedIn] == false) return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged in to use this");
 
-	ShowPlayerDialog(playerid, DialogElist, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Animation List", "Elist\nEprop Anim\nInteraction Anim", "Select", "Cancel");
+	ShowPlayerDialog(playerid, DialogElist, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Animation List", "Elist\nEprop Anim\nInteraction Anim", "Select", "Cancel");
 	return 1;
 }
 
@@ -1249,7 +1249,7 @@ CMD:sm(playerid, params[])
 	\nCar Steal\t4 Police & 2 EMS\t%s\
 	\n"GRAY"Shop Robbery\t"GRAY"4 Police & 2 EMS\t%s\
 	\nWarfare\t15 Police & 6 EMS\t%s", status1, status2, status3, status4, status5);
-	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Cloudy Status", list, "Close", "");
+	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Cloudy Status", list, "Close", "");
 	return 1;
 }
 
@@ -1258,7 +1258,7 @@ CMD:fixme(playerid, params[])
 	if(!AccountData[playerid][IsLoggedIn])
 		return false;
 
-	Dialog_Show(playerid, DialogFixMe, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Fix Me", "Complaint\tDescription\
+	Dialog_Show(playerid, DialogFixMe, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Fix Me", "Complaint\tDescription\
 	\nVisual Bug\tIf you cannot see any object/player (in the afterlife)\
 	\n"GRAY"Character Stuck\t"GRAY"If you are stuck because you are hit by an object/vehicle so you cannot move\
 	\nCharacter Freezing\tIf your character really cannot be moved or walk at all", "Select", "Cancel");
@@ -1380,11 +1380,11 @@ CMD:help(playerid, params[])
 	if(!AccountData[playerid][IsLoggedIn])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "You must be logged into the server!");
 
-	Dialog_Show(playerid, DialogHelp, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Help", "Help Type\tDescription\
+	Dialog_Show(playerid, DialogHelp, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Help", "Help Type\tDescription\
 	\nBasic Commands\tContains some basic commands for players\
 	\n"GRAY"Vehicle Commands\t"GRAY"Contains some commands about vehicles\
 	\nRoleplay Commands\tContains some commands to complement roleplay\
-	\n"GRAY"Basic Instructions\tContains some basic instructions for MHRP\
+	\n"GRAY"Basic Instructions\tContains some basic instructions for KCRP\
 	\nHunger & Thirst Instructions\tContains some instructions about character needs", "Select", "Cancel");	
 	return 1;
 }
@@ -1397,7 +1397,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 		{
 			case 0:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Basic Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Basic Commands",
 				"Command Type\tDescription\
 				\n"GRAY"/settings\t"GRAY"To configure server toggles\
 				\n/drag\tCarry another player\
@@ -1420,7 +1420,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 1:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Vehicle Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Vehicle Commands",
 				"Command Type\tDescription\
 				\n/sellveh\tSell a vehicle to another player\
 				\n"GRAY"/en\t"GRAY"Manually turn the vehicle's engine on/off\
@@ -1430,7 +1430,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 2:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Roleplay Commands",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Roleplay Commands",
 				"Command Type\tDescription\
 				\n/ado\tExplain a situation with a 3D text label\
 				\n"GRAY"/me\t"GRAY"Explain an RP activity by displaying a label above the head\
@@ -1442,7 +1442,7 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 3:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Basic Instructions",
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Basic Instructions",
 				"Command Type\tDescription\
 				\n/sv\tTo change the voice distance mode\
 				\n"GRAY"/e (animation name)\t"GRAY"To play an animation\
@@ -1454,8 +1454,8 @@ Dialog:DialogHelp(playerid, response, listitem, inputtext[])
 			}
 			case 4:
 			{
-				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay"WHITE" - Hunger & Thirst Instructions",
-				""WHITE"Because "MHRP"Mallu Hub Roleplay"WHITE" is a Roleplay mode server, your character can certainly\
+				ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Hunger & Thirst Instructions",
+				""WHITE"Because "KCRP"KRYPTON CITY ROLEPLAY"WHITE" is a Roleplay mode server, your character can certainly\
 				\nfeel hunger and thirst.\
 				\nHow to distinguish them and find them on your monitor screen?\
 				\n\nIn general, all three are located at the bottom left of your monitor,\
@@ -1502,7 +1502,7 @@ CMD:saving(playerid, params[])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not logged in!");
 		
 	UpdatePlayerData(playerid);
-	ShowTDN(playerid, NOTIFICATION_INFO, "Successfully updated your account data to the "MHRP"MHRP Database");
+	ShowTDN(playerid, NOTIFICATION_INFO, "Successfully updated your account data to the "KCRP"KCRP Database");
 	return 1;
 }
 
@@ -1535,7 +1535,7 @@ CMD:mypos(playerid, params[])
 // 	format(string, sizeof string, "%s "GRAY"Left Arm\t%d.0%%\n", string, htka);
 // 	format(string, sizeof string, "%s "WHITE"Right Leg\t%d.0%%\n", string, hkk);
 // 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
-// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+// 	ShowPlayerDialog(playerid, DIALOG_HEALTH, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Health", string, "Close", "");
 //     return 1;
 // }
 
@@ -1599,9 +1599,9 @@ CMD:pay(playerid, params[])
 	AddPMoneyLog(AccountData[playerid][pName], AccountData[playerid][pUCP], frmxt, money);
 
 	// new dc[712];
-	// format(dc, sizeof dc, "**🔥 | Pay Logs**\n\n**Sender**: %s\n**UCP Sender**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**amount Nominal**: %s\n\n**NOTE**: Jika Pemberian Money Melebihi $5000 kepada akun baru ditugaskan kalian para admin None bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
+	// format(dc, sizeof dc, "**ðŸ”¥ | Pay Logs**\n\n**Sender**: %s\n**UCP Sender**: %s\n**Level**: %d\n\n**Penerima**: %s\n**UCP Penerima**: %s\n**Level**: %d\n\n**amount Nominal**: %s\n\n**NOTE**: Jika Pemberian Money Melebihi $5000 kepada akun baru ditugaskan kalian para admin None bertanya kepada yang bersangkutan mungkin saja mereka melakukan RTM!",
 	// AccountData[playerid][pName], AccountData[playerid][pUCP], AccountData[playerid][pLevel], AccountData[otherid][pName], AccountData[otherid][pUCP], AccountData[otherid][pLevel], FormatMoney(money));
-	// SendEmbedMessage("MHRP ROLEPLAY", dc, "Security RTM Money", "https://cdn.discordapp.com/attachments/1011319839366856806/1110744778250919976/20230426_210737-1_2.png", "https://cdn.discordapp.com/attachments/1124221192778285076/1124227665201725450/1.png", "1109630050174779472", 0xeeca0d);
+	// SendEmbedMessage("KCRP ROLEPLAY", dc, "Security RTM Money", "https://cdn.discordapp.com/attachments/1011319839366856806/1110744778250919976/20230426_210737-1_2.png", "https://cdn.discordapp.com/attachments/1124221192778285076/1124227665201725450/1.png", "1109630050174779472", 0xeeca0d);
 	return 1;
 }
 
@@ -1687,7 +1687,7 @@ CMD:stats(playerid, params[])
 	}
 
 	new title[255], shstr[2125];
-	format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[playerid][pName], playerid, AccountData[playerid][pUCP]);
+	format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d) - (%s)", AccountData[playerid][pName], playerid, AccountData[playerid][pUCP]);
 	format(shstr, sizeof(shstr), "Category\t\t-	Detail\n");
 	format(shstr, sizeof(shstr), "%sCharacter UID\t\t:	%d\n", shstr, AccountData[playerid][pID]);
 	format(shstr, sizeof(shstr), "%s"GRAY"UCP Name\t\t:	"GRAY"%s\n", shstr, AccountData[playerid][pUCP]);
@@ -1702,7 +1702,7 @@ CMD:stats(playerid, params[])
 	format(shstr, sizeof(shstr), "%sFaction\t\t:	%s\n", shstr, GetFactName(playerid));
 	format(shstr, sizeof(shstr), "%s"GRAY"Faction Rank\t\t:	"GRAY"%s\n", shstr, GetFactionRank(playerid));
 	format(shstr, sizeof(shstr), "%sFamilies\t\t:	%s\n", shstr, fname);
-	format(shstr, sizeof(shstr), "%s"GRAY"Families Rank\t\t:	"GRAY"%s\n", shstr, GetFamilyRank(playerid));
+	format(shstr, sizeof(shstr), "%s"GRAY"Gangs Rank\t\t:	"GRAY"%s\n", shstr, GetFamilyRank(playerid));
 	format(shstr, sizeof(shstr), "%sDirty Money\t\t:	"RED"%s\n", shstr, FormatMoney(AccountData[playerid][pRedMoney]));
 	format(shstr, sizeof(shstr), "%s"GRAY"Cash\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(AccountData[playerid][pMoney]));
 	format(shstr, sizeof(shstr), "%sBank Money\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(AccountData[playerid][pBankMoney]));

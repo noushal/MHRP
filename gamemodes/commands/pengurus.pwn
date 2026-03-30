@@ -245,7 +245,7 @@ CMD:updatedb(playerid, params[])
 	{
 		SavePlayerVehicle(i);
 	}
-	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has backed up all online player data to the "PINK1"MHRP Database", AccountData[playerid][pAdminname]);
+	SendClientMessageToAllEx(X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has backed up all online player data to the "PINK1"KCRP Database", AccountData[playerid][pAdminname]);
 	return 1;
 }
 
@@ -317,3 +317,4 @@ public ChangedName(otherPlayer, playerid, const name[])
 	}
 	return 1;
 }
+

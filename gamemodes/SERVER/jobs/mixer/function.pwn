@@ -370,7 +370,7 @@ FUNC::ShowMixTD(playerid)
 FUNC::jobs_mixer_select_case(playerid, cases)
 {
     jobs::mixer[playerid][mixerSelectCase] = cases;
-    ShowPlayerDialog(playerid, DIALOG_MIXER, DIALOG_STYLE_INPUT, "{FFB6C1}Mallu Hub Roleplay{FFFFFF} - Batching Plant", "Please enter the amount to be set:", "Set", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_MIXER, DIALOG_STYLE_INPUT, "{FFB6C1}KRYPTON CITY ROLEPLAY{FFFFFF} - Batching Plant", "Please enter the amount to be set:", "Set", "Cancel");
     CancelSelectTextDraw(playerid);
     return 1;
 }

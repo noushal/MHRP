@@ -73,15 +73,13 @@ public OnPlayerUpdate(playerid) {
 	#define _ALS_OnPlayerUpdate
 #endif
 #define OnPlayerUpdate AC_NR_OnPlayerUpdate
-#if defined AC_NR_OnPlayerUpdate
-	forward AC_NR_OnPlayerUpdate(playerid);
-#endif
+forward AC_NR_OnPlayerUpdate(playerid);
 
 public OnAntiCheatNoReload(playerid, roundsfired)
 {
 	new str[250];
-	format(str, sizeof(str), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}No Reload\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-	ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", str, "Okay", "");
+	format(str, sizeof(str), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}No Reload\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+	ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", str, "Okay", "");
 	KickEx(playerid);
 	return 1;
 }
@@ -134,9 +132,7 @@ public OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY
 	#define _ALS_OnPlayerWeaponShot
 #endif
 #define OnPlayerWeaponShot AC_NR_OnPlayerWeaponShot
-#if defined AC_NR_OnPlayerWeaponShot
-	forward AC_NR_OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ);
-#endif
+forward AC_NR_OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ);
 
 
 stock AC_NR_SetPlayerSkillLevel(playerid, skill, level) {
@@ -150,3 +146,6 @@ stock AC_NR_SetPlayerSkillLevel(playerid, skill, level) {
 	#define _ALS_SetPlayerSkillLevel
 #endif
 #define SetPlayerSkillLevel AC_NR_SetPlayerSkillLevel
+
+
+

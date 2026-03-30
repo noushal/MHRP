@@ -190,7 +190,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(IsPlayerInDynamicArea(playerid, PlayerChickenVars[playerid][ButcherStartArea]))
             {
-                ShowPlayerDialog(playerid, DIALOG_AYAM_START, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Butcher",
+                ShowPlayerDialog(playerid, DIALOG_AYAM_START, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Butcher",
                 "Start Job\n"GRAY"Finish Job", "Select", "Cancel");
             }
 

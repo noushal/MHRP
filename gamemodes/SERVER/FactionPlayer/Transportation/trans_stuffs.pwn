@@ -73,14 +73,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             GetPlayerPos(playerid, x, y, z);
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Order Transportation",
                 "Error: Cannot be empty!\nHi, where do you want to go today?", "Input", "Cancel");
                 return 1;
             }
 
             if(IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Order Transportation",
+                ShowPlayerDialog(playerid, DIALOG_TRANSORDER, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Order Transportation",
                 "Error: Cannot be numbers!\nHi, where do you want to go today?", "Input", "Cancel");
                 return 1;
             }

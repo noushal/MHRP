@@ -65,7 +65,7 @@ CreateSpawnTextdraws(playerid)
     PlayerTextDrawSetProportional(playerid, Spawntextdraws[playerid][5], 1);
     PlayerTextDrawSetSelectable(playerid, Spawntextdraws[playerid][5], 1);
 
-    Spawntextdraws[playerid][6] = CreatePlayerTextDraw(playerid, 154.000, 207.000, "MHRP City Airport");
+    Spawntextdraws[playerid][6] = CreatePlayerTextDraw(playerid, 154.000, 207.000, "KCRP City Airport");
     PlayerTextDrawLetterSize(playerid, Spawntextdraws[playerid][6], 0.219, 1.500);
     PlayerTextDrawTextSize(playerid, Spawntextdraws[playerid][6], 388.000, 10.000);
     PlayerTextDrawAlignment(playerid, Spawntextdraws[playerid][6], 1);

@@ -236,7 +236,7 @@ CMD:fashion(playerid)
 	}
 	else strcat(string, ""VERONA_ARWIN"Bag/Suitcase\n");
 
-	ShowPlayerDialog(playerid, DIALOG_TOY, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Edit Fashion", string, "Select", "Cancel");
+	ShowPlayerDialog(playerid, DIALOG_TOY, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Edit Fashion", string, "Select", "Cancel");
 	return 1;
 }
 

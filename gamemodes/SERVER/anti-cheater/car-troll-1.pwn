@@ -112,17 +112,13 @@ forward BroadVehicleReset();
 	forward OnPlayerDisconnectACT(playerid, reason);
 #endif
 
-#if defined OnPlayerExitVehicleACT
-	forward OnPlayerExitVehicleACT(playerid, vehicleid);
-#endif
+forward OnPlayerExitVehicleACT(playerid, vehicleid);
 
 #if defined OnPlayerDeathACT
 	forward OnPlayerDeathACT(playerid, killerid, reason);
 #endif
 
-#if defined OnPlayerStateChangeACT
-	forward OnPlayerStateChangeACT(playerid, newstate, oldstate);
-#endif
+forward OnPlayerStateChangeACT(playerid, newstate, oldstate);
 
 #if defined OnGameModeInitACT
 	forward OnGameModeInitACT();
@@ -183,8 +179,8 @@ public OnPlayerCarTroll1(playerid, vehicleid, trolledid, trolltype)
 	{
 		new str[250];
 		//SendPlayerLog(playerid, "SUSPECTED", "Car-Troll", "1145127021094121570");
-		format(str, sizeof(str), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been removed because you are suspected of: {FF000E}CarTroll-Hack\n\n{FFFFFF}NOTE: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an admin!",  GetPlayerNameEx(playerid));
-		ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", str, "Ok", "");
+		format(str, sizeof(str), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been removed because you are suspected of: {FF000E}CarTroll-Hack\n\n{FFFFFF}NOTE: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an admin!",  AccountData[playerid][pName]);
+		ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", str, "Ok", "");
 		KickEx(playerid);
 	}
 	return 1;
@@ -938,4 +934,7 @@ static memoryset(aArray[], iValue, iSize = sizeof(aArray)) { //I didn't create t
 	// aArray is used, just not by its symbol name
 	#pragma unused aArray
 }
+
+
+
 

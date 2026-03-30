@@ -82,7 +82,7 @@ function TDWEBACCOUNT(playerid)
 {
 	PlayerTextDrawHide(playerid, NamaServer[playerid][0]);
 	PlayerTextDrawShow(playerid, NamaServer[playerid][0]);
-	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "MalluHubRoleplay");
+	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "KRYPTONCITYROLEPLAY");
 	ServerName[playerid] = 0;
 	return 1;
 }
@@ -91,7 +91,7 @@ function TDNAMASERVER(playerid)
 {
 	PlayerTextDrawHide(playerid, NamaServer[playerid][0]);
 	PlayerTextDrawShow(playerid, NamaServer[playerid][0]);
-	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "MalluHubRoleplay");
+	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "KRYPTONCITYROLEPLAY");
 	ServerName[playerid] = 1;
 	return 1;
 }
@@ -111,7 +111,7 @@ function OnTextdrawAnimationFinish(playerid, PlayerText:textdraw)
 
 stock CreateTextDrawNamaServer(playerid)
 {
-    NamaServer[playerid][0] = CreatePlayerTextDraw(playerid, 491.000, 8.000, "MalluHubRoleplay");
+    NamaServer[playerid][0] = CreatePlayerTextDraw(playerid, 491.000, 8.000, "KRYPTONCITYROLEPLAY");
 	PlayerTextDrawLetterSize(playerid, NamaServer[playerid][0], 0.180, 1.098);
 	PlayerTextDrawAlignment(playerid, NamaServer[playerid][0], 1);
 	PlayerTextDrawColor(playerid, NamaServer[playerid][0], -1);
@@ -122,6 +122,6 @@ stock CreateTextDrawNamaServer(playerid)
 	PlayerTextDrawSetProportional(playerid, NamaServer[playerid][0], 1);
 
 	PlayerTextDrawShow(playerid, NamaServer[playerid][0]);
-	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "MalluHubRoleplay");
+	CreateTextdrawAnimation(playerid, NamaServer[playerid][0], 150, "", "KRYPTONCITYROLEPLAY");
 	ServerName[playerid] = 1;
 }

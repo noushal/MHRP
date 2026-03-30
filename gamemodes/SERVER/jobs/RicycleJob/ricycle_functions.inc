@@ -122,7 +122,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if(AccountData[playerid][pInjured]) return 0;
                 if(GetPlayerJob(playerid) == JOB_RECYCLER)
                 {
-                    Dialog_Show(playerid, DialogStartRecycler, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Recycler Job", ""VERONA_ARWIN"Start Job\n"WHITE"Finish Job\n", "Select", "Cancel");
+                    Dialog_Show(playerid, DialogStartRecycler, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Recycler Job", ""VERONA_ARWIN"Start Job\n"WHITE"Finish Job\n", "Select", "Cancel");
                 }
             }
 

@@ -241,7 +241,7 @@ CMD:editgarage(playerid, params[])
     {
         format(shstr, sizeof(shstr), "%s#%d\t%s\n", shstr, i, PublicGarage[i][pgName]);
     }
-    Dialog_Show(playerid, DIALOG_GOTO_GARKOT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"MHRP Roleplay "WHITE"- Dynamic Garkot", shstr, "Select", "Cancel");
+    Dialog_Show(playerid, DIALOG_GOTO_GARKOT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KCRP Roleplay "WHITE"- Dynamic Garkot", shstr, "Select", "Cancel");
     return 1;
 }
 

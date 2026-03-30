@@ -56,17 +56,13 @@ static
 	forward RAB_OnPlayerDisconnect(playerid, reason);
 #endif
 
-#if defined RAB_OnPlayerGiveDamage
-	forward RAB_OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart);
-#endif
+forward RAB_OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart);
 
 #if defined RAB_OnPlayerSpawn
 	forward RAB_OnPlayerSpawn(playerid);
 #endif
 
-#if defined RAB_OnPlayerDeath
-	forward RAB_OnPlayerDeath(playerid, killerid, reason);
-#endif
+forward RAB_OnPlayerDeath(playerid, killerid, reason);
 
 #if defined RAB_OnPlayerRequestClass
 	forward RAB_OnPlayerRequestClass(playerid, classid);
@@ -117,7 +113,8 @@ public OnPlayerSpawn(playerid)
 		#endif
 	}
 	#if defined RAB_OnPlayerSpawn
-		return RAB_OnPlayerSpawn(playerid);
+		RAB_OnPlayerSpawn(playerid);
+		return 1;
 	#else
 		return 1;
 	#endif
@@ -212,26 +209,26 @@ public OnPlayerBugAttempt(playerid, bugcode)
 {
     if(bugcode == 0)
     {
-        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Afk-Ghost\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd1, "Okay", "");
+        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Afk-Ghost\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd1, "Okay", "");
         KickEx(playerid);
     }
     if(bugcode == 1)
     {
-        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Npc-Spoof\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd1, "Okay", "");
+        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Npc-Spoof\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd1, "Okay", "");
         KickEx(playerid);
     }
     if(bugcode == 2)
     {
-        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Fake Spawn\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd1, "Okay", "");
+        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Fake Spawn\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd1, "Okay", "");
         KickEx(playerid);
     }
     if(bugcode == 3)
     {
-        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Fake Connect\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  GetPlayerNameEx(playerid));
-        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "MHRP | Anti-Cheater", Strcmd1, "Okay", "");
+        format(Strcmd1, sizeof(Strcmd1), "{FFFFFF}Hello, {FF000E}%s\n\n{FFFFFF}You have been kicked for suspected: {FF000E}Fake Connect\n\n{FFFFFF}Note: If this violation continues, the punishment will be more severe. If this is a mistake\nplease contact an Admin!",  AccountData[playerid][pName]);
+        ShowPlayerDialog(playerid, 0, DIALOG_STYLE_MSGBOX, "KCRP | Anti-Cheater", Strcmd1, "Okay", "");
         KickEx(playerid);
     }
     return 1;
@@ -398,3 +395,6 @@ stock rAB_FUsePlayerPedAnims()
 #define UsePlayerPedAnims rAB_FUsePlayerPedAnims
 
 #endif
+
+
+

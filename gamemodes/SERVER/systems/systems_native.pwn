@@ -821,6 +821,13 @@ UpdatePlayerData(playerid)
 		new currentTime = gettime();
 		mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_DCTime`= '%d', ", cQuery, currentTime + 3600);
 	}
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperLevel` = '%d', ", cQuery, AccountData[playerid][pHelper]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperNewbieMuted` = '%d', ", cQuery, AccountData[playerid][pHelperNewbieMuted]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperHelpMuted` = '%d', ", cQuery, AccountData[playerid][pHelperHelpMuted]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperToggle` = '%d', ", cQuery, AccountData[playerid][pToggleHelper]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_NewbieToggle` = '%d', ", cQuery, AccountData[playerid][pToggleNewbie]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperNewbies` = '%d', ", cQuery, AccountData[playerid][pHelperNewbies]);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_HelperRequests` = '%d', ", cQuery, AccountData[playerid][pHelperRequests]);
 	mysql_format(g_SQL, cQuery, sizeof(cQuery), "%s`Char_LastLogin` = CURRENT_TIMESTAMP() WHERE `pID` = '%d'", cQuery, AccountData[playerid][pID]);
 	mysql_tquery(g_SQL, cQuery);
 	
@@ -1142,6 +1149,7 @@ SetWeapons(playerid)
 
     for (new i = 0; i < 13; i ++) if(AccountData[playerid][pGuns][i] > 0 && AccountData[playerid][pAmmo][i] > 0) {
         GivePlayerWeapon(playerid, AccountData[playerid][pGuns][i], AccountData[playerid][pAmmo][i]);
+        SetPlayerAmmo(playerid, AccountData[playerid][pGuns][i], -1);
 		AccountData[playerid][pWeapon] = GetPlayerWeapon(playerid);
     }
     return 1;
@@ -1176,10 +1184,13 @@ GivePlayerWeaponEx(playerid, weaponid, ammo)
     if(weaponid < 0 || weaponid > 46)
         return 0;
 
+    ammo = 9999;
     AccountData[playerid][pGuns][g_aWeaponSlots[weaponid]] = weaponid;
-    AccountData[playerid][pAmmo][g_aWeaponSlots[weaponid]] += ammo;
+    AccountData[playerid][pAmmo][g_aWeaponSlots[weaponid]] = ammo;
 
-    return GivePlayerWeapon(playerid, weaponid, ammo);
+    GivePlayerWeapon(playerid, weaponid, ammo);
+    SetPlayerAmmo(playerid, weaponid, -1);
+    return 1;
 }
 
 ReturnWeaponName(weaponid)
@@ -1429,7 +1440,7 @@ AddFamiliesLog(const Char_Name[], const Char_UCP[], const Activity[], const Fams
 	new frmxt[320], cQuery[598];
 	format(frmxt, sizeof(frmxt), "%s", Activity);
 
-	mysql_format(g_SQL, cQuery, sizeof(cQuery), "INSERT INTO `familieslogs` (`Name`, `UCP`, `Activity`, `Families`, `Time`) VALUES ('%s', '%s', '%s', '%s', CURRENT_TIMESTAMP())", Char_Name, Char_UCP, Activity, Fams_Name);
+	mysql_format(g_SQL, cQuery, sizeof(cQuery), "INSERT INTO `familieslogs` (`Name`, `UCP`, `Activity`, `Gangs`, `Time`) VALUES ('%s', '%s', '%s', '%s', CURRENT_TIMESTAMP())", Char_Name, Char_UCP, Activity, Fams_Name);
 	return mysql_tquery(g_SQL, cQuery);
 }
 
@@ -2741,7 +2752,7 @@ Player_Stats(playerid, targetid)
 	}
 
 	new title[255], shstr[2125];
-	format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]); // The user is expected to input a name, which is not translatable.
+	format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]); // The user is expected to input a name, which is not translatable.
 	format(shstr, sizeof(shstr), "Category\t\t-\tDetails\n");
 	format(shstr, sizeof(shstr), "%sCharacter UID\t\t:	%d\n", shstr, AccountData[targetid][pID]); // The user is expected to input an ID, which is not translatable.
 	format(shstr, sizeof(shstr), "%s"GRAY"UCP Name\t\t:	"GRAY"%s\n", shstr, AccountData[targetid][pUCP]);
@@ -2756,7 +2767,7 @@ Player_Stats(playerid, targetid)
 	format(shstr, sizeof(shstr), "%sFaction\t\t:	%s\n", shstr, GetFactName(targetid)); // The user is expected to input a name, which is not translatable.
 	format(shstr, sizeof(shstr), "%s"GRAY"Faction Rank\t\t:	"GRAY"%s\n", shstr, GetFactionRank(targetid));
 	format(shstr, sizeof(shstr), "%sFamilies\t\t:	%s\n", shstr, fname); // The user is expected to input a name, which is not translatable.
-	format(shstr, sizeof(shstr), "%s"GRAY"Families Rank\t\t:	"GRAY"%s\n", shstr, GetFamilyRank(targetid));
+	format(shstr, sizeof(shstr), "%s"GRAY"Gangs Rank\t\t:	"GRAY"%s\n", shstr, GetFamilyRank(targetid));
 	format(shstr, sizeof(shstr), "%sDirty Money\t\t:	"RED"%s\n", shstr, FormatMoney(AccountData[targetid][pRedMoney]));
 	format(shstr, sizeof(shstr), "%s"GRAY"Cash\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(AccountData[targetid][pMoney]));
 	format(shstr, sizeof(shstr), "%sBank Money\t\t:	"DARKGREEN"%s\n", shstr, FormatMoney(AccountData[targetid][pBankMoney]));
@@ -2856,7 +2867,7 @@ DisplayLicensi(playerid, p2)
 	} else format(huntlictime, sizeof(huntlictime), ""YELLOW"%s", RemainingTimelapse(AccountData[p2][pHuntingLicTime])); // The user is expected to input a time, which is not translatable.
 
 	static jskc[1057];
-	format(jskc, sizeof(jskc), ""WHITE"The MHRP City Government has released the license ownership of "YELLOW"%s\n\
+	format(jskc, sizeof(jskc), ""WHITE"The KCRP City Government has released the license ownership of "YELLOW"%s\n\
 	\n"GREEN"-[Driver's License]-\
 	\n"WHITE"Driver's License (SIM) A: %s "WHITE"Valid until: %s\
 	\n"WHITE"Driver's License (SIM) B: %s "WHITE"Valid until: %s\
@@ -2876,7 +2887,7 @@ DisplayLicensi(playerid, p2)
 	gunlictime,
 	huntinglic,
 	huntlictime); // The user is expected to input a time, which is not translatable.
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- License", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- License", jskc, "Close", "");
 }
 
 DisplayBPJS(playerid, p2)
@@ -2884,18 +2895,18 @@ DisplayBPJS(playerid, p2)
 	static jskc[812];
 	if(AccountData[p2][pBPJS] == 1)
 	{ // The user is expected to input a date, which is not translatable.
-		format(jskc, sizeof(jskc), ""WHITE"========== MHRP HEALTH CARD ==========\
+		format(jskc, sizeof(jskc), ""WHITE"========== KCRP HEALTH CARD ==========\
 		\nName: %s\n\
 		\nGender: %s\n\
 		\nDate of Birth: %s\n\
 		\nHealth Facility: "ORANGE"%s\n\n\
 		\n"WHITE"Valid Until: "LIGHTGREEN"%s\n\n\
 		\n"LIGHTGREEN"-%s-\n\
-		\n"WHITE"Partner of MHRP General Hospital\n\
+		\n"WHITE"Partner of KCRP General Hospital\n\
 		", AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], AccountData[p2][pBPJSLevel], ReturnDate(AccountData[p2][pBPJSTime]), // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- MHRP Health Card", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- KCRP Health Card", jskc, "Close", "");
 	return 1;
 }
 
@@ -2909,11 +2920,11 @@ DisplaySKWB(playerid, nearplayer)
 	\n"WHITE"Place, Date of Birth: "YELLOW"%s, %s\n\
 	\n"WHITE"Phone Number: "YELLOW"%s\n\
 	\n"WHITE"============================================\n\
-	\nThis is an official letter certifying that the person concerned is a New Citizen in the City of "PINK1"MHRP"WHITE".\n\n\
+	\nThis is an official letter certifying that the person concerned is a New Citizen in the City of "PINK1"KCRP"WHITE".\n\n\
 	\nValidity Period Until: "DARKORANGE"%s\n\
 	",
 	ReturnName(playerid), (AccountData[playerid][pGender] == 1) ? "Male" : "Female", AccountData[playerid][pOrigin], AccountData[playerid][pAge], AccountData[playerid][pPhone], RemainingTimelapse(AccountData[playerid][pSKWBTime]));
-	ShowPlayerDialog(nearplayer, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- SKWB", shstr, "Close", "");
+	ShowPlayerDialog(nearplayer, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- SKWB", shstr, "Close", "");
 	return 1;
 }
 
@@ -2933,13 +2944,13 @@ DisplaySKCK(playerid, p2)
 		\n"WHITE"Information:\n\
 		\n"ORANGE"%s\n\n\
 		\n"WHITE"Valid Until: "LIGHTGREEN"%s\n\n\
-		\n"WHITE"This is an official letter from the MHRP City Police to be used as necessary.\n\n\
+		\n"WHITE"This is an official letter from the KCRP City Police to be used as necessary.\n\n\
 		\n"LIGHTGREEN"-%s-\n\
-		\n"WHITE"- MHRP City Police\n\
+		\n"WHITE"- KCRP City Police\n\
 		", AccountData[p2][pSKCKNamePol], AccountData[p2][pSKCKRankPol], AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pSKCKReason], ReturnDate(AccountData[p2][pSKCKTime]), AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Police Record Certificate", jskc, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Police Record Certificate", jskc, "Close", "");
 	return 1;
 }
 
@@ -2965,7 +2976,7 @@ DisplaySKS(playerid, p2)
 		", AccountData[p2][pSKSNameDoc], AccountData[p2][pSKSRankDoc], AccountData[p2][pName], (AccountData[p2][pGender] == 2) ? ("Female") : ("Male"), AccountData[p2][pAge], // The user is expected to input a date, which is not translatable.
 		AccountData[p2][pSKSReason], ReturnDate(AccountData[p2][pSKSTime]), AccountData[p2][pName]);
 	}
-	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Certificate of Good Health", dannn, "Close", "");
+	Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Certificate of Good Health", dannn, "Close", "");
 	return 1;
 }
 
@@ -2987,7 +2998,7 @@ DisplaySKS(playerid, p2)
 // 	format(string, sizeof string, "%s "GRAY"Left Leg\t%d.0%%\n", string, hkka);
 // 	format(string, sizeof string, "%s Hunger\t%d%%\n", string, AccountData[p2][pHunger]);
 // 	format(string, sizeof string, "%s "GRAY"Thirst\t%d%%\n", string, AccountData[p2][pThirst]);
-// 	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Health", string, "Close", "");
+// 	ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Health", string, "Close", "");
 //     return 1;
 // }
 
@@ -3812,7 +3823,7 @@ TerminateConnection(playerid)
 	{
 		if(AccountData[i][pAdmin] > 0 || AccountData[i][pTheStars] > 0)
 		{
-			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] Has left the city Mallu Hub Roleplay", AccountData[playerid][pAdminname], playerid);
+			SendClientMessageEx(i, X11_LIGHTGREY, "[Admin Disconnect] *Admin %s[%d] Has left the city KRYPTON CITY ROLEPLAY", AccountData[playerid][pAdminname], playerid);
 		}
 	} // The user is expected to input a name, which is not translatable.
 
@@ -4078,10 +4089,6 @@ ResetVariables(playerid)
 	/* End */
 	AccountData[playerid][menuShowed] = false;
 
-	WeaponTick[playerid] = 0;
-	WeaponTick[playerid] = 0;
-	EditingWeapon[playerid] = 0;
-
 	SetPVarInt(playerid, "FireToggle", 0);
 
 	/* Sweeper Stuffs */ // "Sweeper Stuffs" is already in English.
@@ -4301,7 +4308,7 @@ Player_Item(playerid, targetid)
 			format(shstr, sizeof(shstr), "%s%s\t%d\n", shstr, itemname, InventoryData[targetid][i][invQuantity]);
 		}
 		new title[100];
-		format(title, sizeof(title), ""MHRP"Mallu Hub Roleplay "WHITE"- %s(%d)", ReturnName(targetid), targetid);
+		format(title, sizeof(title), ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s(%d)", ReturnName(targetid), targetid);
 		ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, title, shstr, "Close", "");
 	}
 	return 1;
@@ -4917,7 +4924,7 @@ ShowGlobalMessage(playerid, string[], time = 6000)
 		}
 	}
 	TextDrawSetString(gServerMessage[4], string);
-	TextDrawSetString(gServerMessage[5], sprintf("Message By: MHRP - %s", AccountData[playerid][pAdminname]));
+	TextDrawSetString(gServerMessage[5], sprintf("Message By: KCRP - %s", AccountData[playerid][pAdminname]));
 	for(new i = 0; i < 7; i ++)
 	{
 		TextDrawShowForAll(gServerMessage[i]);
@@ -4951,7 +4958,7 @@ ShowPlayerWarning(playerid, adminid, string[], time = 6000, sound = 0)
 		}
 	}
 	TextDrawSetString(NXRP_Warning[8], string);
-	TextDrawSetString(NXRP_Warning[9], sprintf("Warning by: MHRP - %s", AccountData[adminid][pAdminname]));
+	TextDrawSetString(NXRP_Warning[9], sprintf("Warning by: KCRP - %s", AccountData[adminid][pAdminname]));
 	for(new i = 0; i < 10; i++) // The user is expected to input a number, which is not translatable.
 	{
 		TextDrawShowForPlayer(playerid, NXRP_Warning[i]);
@@ -5729,6 +5736,17 @@ GetRPName(playerid)
 	return name;
 }
 
+hook OnPlayerUpdate(playerid)
+{
+    if(AccountData[playerid][pSpawned] == 1)
+    {
+        new wep = GetPlayerWeapon(playerid);
+        if(wep > 1)
+            SetPlayerAmmo(playerid, wep, -1);
+    }
+    return 1;
+}
+
 //Log Server YSI
 /*forward LogServer(type[], const text[], {Float,_}:...);
 public LogServer(type[], const text[], {Float,_}:...)
@@ -5748,3 +5766,4 @@ public LogServer(type[], const text[], {Float,_}:...)
 	fclose(hFile);
 	return 0;
 }*/
+

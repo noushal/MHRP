@@ -49,7 +49,7 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
                 }
                 else 
                 {
-                    ShowKey(playerid, "Family Garage", "Y");
+                    ShowKey(playerid, "Gang Garage", "Y");
                 }
             }
         }
@@ -100,13 +100,13 @@ public LoadFamiliesGarkot()
             Iter_Add(FamiliesGarkot, id);
             i++;
         }
-        printf("[Dynamic Families Garage]: Total number of Family Garages loaded: %d.", i);
+        printf("[Dynamic Gangs Garage]: Total number of Gang Garages loaded: %d.", i);
     }
 }
 forward OnFamiliesGarageCreated(playerid, id);
 public OnFamiliesGarageCreated(playerid, id)
 {
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" created Family Garage ID: %d", GetAdminName(playerid), id);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" created Gang Garage ID: %d", GetAdminName(playerid), id);
     FamiliesGarkot_Save(id);
     return 1;
 }
@@ -132,13 +132,13 @@ FamiliesGarkot_Save(id)
 }
 
 /*Commands*/
-CMD:addfamgarage(playerid, params[])
+CMD:addganggarage(playerid, params[])
 {
     if(CheckAdmin(playerid, 6))
         return PermissionError(playerid);
     
     new id = Iter_Free(FamiliesGarkot), query[512];
-    if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot add another Family Garage!");
+    if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot add another Gang Garage!");
     new Float:x, Float:y, Float:z;
     GetPlayerPos(playerid, x, y, z);
 
@@ -158,16 +158,16 @@ CMD:addfamgarage(playerid, params[])
     return 1;
 }
 
-CMD:gotofamgarage(playerid, params[])
+CMD:gotoganggarage(playerid, params[])
 {
     new 
         id
     ;
     if(!IsPlayerConnected(playerid)) return false;
-    if(sscanf(params, "d", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotofamgarage [id]");
+    if(sscanf(params, "d", id)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotoganggarage [id]");
     if(CheckAdmin(playerid, 3)) return PermissionError(playerid); // This seems to be inverted logic, but I'll leave it.
-    if(!Iter_Contains(FamiliesGarkot, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Family Garage ID not found!");
-    if(id < 0 || id >= MAX_FAMILIES_GARKOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family Garage ID!");
+    if(!Iter_Contains(FamiliesGarkot, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang Garage ID not found!");
+    if(id < 0 || id >= MAX_FAMILIES_GARKOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang Garage ID!");
 
     SetPlayerPos(playerid, FamiliesGarage[id][gFamPOS][0], FamiliesGarage[id][gFamPOS][1], FamiliesGarage[id][gFamPOS][2]);
     SetPlayerVirtualWorld(playerid, FamiliesGarage[id][gFamWorld]);
@@ -177,11 +177,11 @@ CMD:gotofamgarage(playerid, params[])
     AccountData[playerid][pInFamily] = -1;
     AccountData[playerid][pInBiz] = -1;
     AccountData[playerid][pInRusun] = -1;
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has teleported to Family Garage ID: %d", GetAdminName(playerid), id);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has teleported to Gang Garage ID: %d", GetAdminName(playerid), id);
     return 1;
 }
 
-CMD:editfamgarage(playerid, params[])
+CMD:editganggarage(playerid, params[])
 {
     if(CheckAdmin(playerid, 6))
         return PermissionError(playerid);
@@ -193,17 +193,17 @@ CMD:editfamgarage(playerid, params[])
     
     if(sscanf(params, "ds[24]S()[128]", id, type, string))
     {
-        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editfamgarage [id] [Option]\nOption: famid, delete, position, spawnpos");
+        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editganggarage [id] [Option]\nOption: famid, delete, position, spawnpos");
         return 1;
     }
-    if(id < 0 || id >= MAX_FAMILIES_GARKOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family Garage ID!");
-    if(!Iter_Contains(FamiliesGarkot, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Family Garage not found!");
+    if(id < 0 || id >= MAX_FAMILIES_GARKOT) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang Garage ID!");
+    if(!Iter_Contains(FamiliesGarkot, id)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang Garage not found!");
 
     if(!strcmp(type, "famid", true))
     {
         new famid, fgname[128];
-        if(sscanf(string, "d", famid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editfamgarage [id] famid [famid]");
-        if(!Iter_Contains(Families, famid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Family ID not found!");
+        if(sscanf(string, "d", famid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editganggarage [id] famid [famid]");
+        if(!Iter_Contains(Gangs, famid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang ID not found!");
 
         FamiliesGarage[id][gFamID] = famid;
         if(famid != -1)
@@ -214,7 +214,7 @@ CMD:editfamgarage(playerid, params[])
         strunpack(FamiliesGarage[id][gFamName], fgname);
         gFamRefresh(id);
         FamiliesGarkot_Save(id);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has assigned Family Garage ID: %d to Family ID: %d", GetAdminName(playerid), id, famid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has assigned Gang Garage ID: %d to Gang ID: %d", GetAdminName(playerid), id, famid);
     }
     else if(!strcmp(type, "position", true))
     {
@@ -229,7 +229,7 @@ CMD:editfamgarage(playerid, params[])
 
         gFamRefresh(id);
         FamiliesGarkot_Save(id);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the position of Family Garage ID: %d", GetAdminName(playerid), id);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the position of Gang Garage ID: %d", GetAdminName(playerid), id);
     }
     else if(!strcmp(type, "delete", true))
     {
@@ -244,7 +244,7 @@ CMD:editfamgarage(playerid, params[])
         new query[200];
         mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `families_garage` WHERE `ID` = '%d'", id);
         mysql_tquery(g_SQL, query);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted Family Garage ID: %d", GetAdminName(playerid), id);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted Gang Garage ID: %d", GetAdminName(playerid), id);
     }
     else if(!strcmp(type, "spawnpos", true))
     {
@@ -259,7 +259,7 @@ CMD:editfamgarage(playerid, params[])
             FamiliesGarage[id][gFamSpawn][2] = z;
             FamiliesGarage[id][gFamSpawn][3] = angle;
 
-            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the spawn location for Family Garage ID: %d", ReturnName(playerid), id);
+            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the spawn location for Gang Garage ID: %d", ReturnName(playerid), id);
             FamiliesGarkot_Save(id);
         } else {
             GetPlayerPos(playerid, x, y, z);
@@ -270,7 +270,7 @@ CMD:editfamgarage(playerid, params[])
             FamiliesGarage[id][gFamSpawn][2] = z;
             FamiliesGarage[id][gFamSpawn][3] = angle;
 
-            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the spawn location for Family Garage ID: %d", ReturnName(playerid), id);
+            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the spawn location for Gang Garage ID: %d", ReturnName(playerid), id);
             FamiliesGarkot_Save(id);
         }
     }
@@ -287,7 +287,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(IsPlayerInRangeOfPoint(playerid, 2.0, FamiliesGarage[id][gFamPOS][0], FamiliesGarage[id][gFamPOS][1], FamiliesGarage[id][gFamPOS][2]))
             {
                 if(AccountData[playerid][pFamily] != FamiliesGarage[id][gFamID])
-                    return ShowTDN(playerid, NOTIFICATION_ERROR, "Only family members!");
+                    return ShowTDN(playerid, NOTIFICATION_ERROR, "Only gang members!");
                 
                 new 
                     carid = -1,
@@ -296,8 +296,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if((carid = Vehicle_Nearest2(playerid)) != -1)
                 {
                     if(PlayerVehicle[carid][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is not your vehicle!");
-                    if(PlayerVehicle[carid][pVehRental] != -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rented vehicles cannot be stored in the Family Garage!");
-                    if(PlayerVehicle[carid][pVehFaction] != FACTION_NONE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Faction vehicles cannot be stored in the Family Garage!");
+                    if(PlayerVehicle[carid][pVehRental] != -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rented vehicles cannot be stored in the Gang Garage!");
+                    if(PlayerVehicle[carid][pVehFaction] != FACTION_NONE) return ShowTDN(playerid, NOTIFICATION_ERROR, "Faction vehicles cannot be stored in the Gang Garage!");
 
                     GetVehicleHealth(PlayerVehicle[carid][pVehPhysic], PlayerVehicle[carid][pVehHealth]);
                     RemovePlayerFromVehicle(playerid);
@@ -329,7 +329,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     new twsmk[512], tmpcount = 0;
                     AccountData[playerid][pPark] = i;
                     format(twsmk, sizeof(twsmk), "No\tVehicle Model\tNumber Plate\n");
-                    if(!CountPlayerVehicleFamilies(playerid, i)) return ShowTDN(playerid, NOTIFICATION_WARNING, "You don’t have any vehicles stored in this garage!");
+                    if(!CountPlayerVehicleFamilies(playerid, i)) return ShowTDN(playerid, NOTIFICATION_WARNING, "You donâ€™t have any vehicles stored in this garage!");
                     foreach(new id : PvtVehicles)
                     {
                         if(PlayerVehicle[id][pVehOwnerID] == AccountData[playerid][pID])
@@ -344,8 +344,8 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                             }
                         }
                     }
-                    Dialog_Show(playerid, DialogFamiliesGarage, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"MHRP Roleplay "WHITE"- Garage %s", FamiliesGarage[i][gFamName]), twsmk, "Select", "Cancel");
-                } else ShowTDN(playerid, NOTIFICATION_ERROR, "Only relevant family members can use this garage!");
+                    Dialog_Show(playerid, DialogFamiliesGarage, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KCRP Roleplay "WHITE"- Garage %s", FamiliesGarage[i][gFamName]), twsmk, "Select", "Cancel");
+                } else ShowTDN(playerid, NOTIFICATION_ERROR, "Only relevant gang members can use this garage!");
                 HideShortKey(playerid);
             }
         }

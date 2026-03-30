@@ -53,7 +53,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         
         if(IsPlayerInRangeOfPoint(playerid, 1.5, 2234.7104, -1106.1246, 1050.8828) && GetPlayerVirtualWorld(playerid) == AccountData[playerid][pInRusun])
         {
-            Dialog_Show(playerid, RUSUN_BRANKAS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- %s",
+            Dialog_Show(playerid, RUSUN_BRANKAS, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s",
             "Invite\
             \n"GRAY"Clothes\
             \nDiscard Clothes\
@@ -67,13 +67,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 if (RusunsData[rsid][rOwnerID] != AccountData[playerid][pID])
                 {
                     PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", RusunsData[rsid][rName]),
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", RusunsData[rsid][rName]),
                     "Already owned by another citizen!", "Close", "");
                 }
                 else
                 {
                     AccountData[playerid][pInRusun] = rsid;
-                    Dialog_Show(playerid, RUSUN_OWNED, DIALOG_STYLE_LIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", RusunsData[rsid][rName]),
+                    Dialog_Show(playerid, RUSUN_OWNED, DIALOG_STYLE_LIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", RusunsData[rsid][rName]),
                     "Enter\
                     \n"GRAY"Check rental status", "Select", "Cancel");
                 }
@@ -81,7 +81,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             else
             {
                 AccountData[playerid][pInRusun] = rsid;
-                Dialog_Show(playerid, RUSUN_MENU, DIALOG_STYLE_TABLIST, sprintf(""MHRP"Mallu Hub Roleplay "WHITE"- %s", RusunsData[rsid][rName]),
+                Dialog_Show(playerid, RUSUN_MENU, DIALOG_STYLE_TABLIST, sprintf(""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- %s", RusunsData[rsid][rName]),
                 "Rent\t"GREEN"%s / month", "Select", "Cancel", FormatMoney(RusunsData[rsid][rPrice]));
             }
         }
@@ -109,7 +109,7 @@ Dialog:RUSUN_MENU(playerid, response, listitem, inputtext[])
     if (AccountData[playerid][pMoney] < RusunsData[id][rPrice])
     {
         AccountData[playerid][pInRusun] = -1;
-        ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have enough money!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have enough money!");
         return 1;
     }
 
@@ -186,11 +186,11 @@ Dialog:RUSUN_BRANKAS(playerid, response, listitem, inputtext[])
             if(count == 0)
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend",
                 "There are no players near your apartment door!", "Close", "");
             }
 
-            Dialog_Show(playerid, RUSUN_INVITE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend", frmxt, "Select", "Cancel");
+            Dialog_Show(playerid, RUSUN_INVITE, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend", frmxt, "Select", "Cancel");
         }
         case 1:
         {
@@ -202,7 +202,7 @@ Dialog:RUSUN_BRANKAS(playerid, response, listitem, inputtext[])
         }
         case 3:
         {
-            Dialog_Show(playerid, RUSUN_BROPTION, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+            Dialog_Show(playerid, RUSUN_BROPTION, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
             "Store Item\n"GRAY"Take Item", "Select", "Cancel");
         }
     }
@@ -224,7 +224,7 @@ Dialog:RUSUN_INVITE(playerid, response, listitem, inputtext[])
     {
         if (!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
         SetPVarInt(targetid, "RusunID", id);
-        Dialog_Show(targetid, RUSUN_INVITECONF, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite Friend",
+        Dialog_Show(targetid, RUSUN_INVITECONF, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite Friend",
         "Someone is inviting you to enter their apartment", "Accept", "Decline");
     }
     return 1;
@@ -289,12 +289,12 @@ Dialog:RUSUN_BROPTION(playerid, response, listitem, inputtext[])
 
                     format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                 }
-                Dialog_Show(playerid, RUSUNVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe", str, "Select", "Cancel");
+                Dialog_Show(playerid, RUSUNVAULT_DEPOSIT, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe", str, "Select", "Cancel");
             }
             else 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
                 "You have no items to store!", "Close", "");
             }
         }
@@ -313,11 +313,11 @@ Dialog:RUSUN_BROPTION(playerid, response, listitem, inputtext[])
 
                     format(str, sizeof(str), "%s%s\t%d\t-\n", str, itemname, amounts);
                 }
-                    Dialog_Show(playerid, RUSUNVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe", str, "Select", "Cancel");
+                    Dialog_Show(playerid, RUSUNVAULT_WITHDRAW, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe", str, "Select", "Cancel");
             }
             else 
             {
-                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+                    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
                     "There are no items in the safe!", "Close", "");
             }
         }
@@ -340,7 +340,7 @@ Dialog:RUSUNVAULT_DEPOSIT(playerid, response, listitem, inputtext[])
 
     if(listitem == -1)
     {
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected an item yet!");
     }
 
     new tss[712];
@@ -356,7 +356,7 @@ Dialog:RUSUNVAULT_DEPOSIT(playerid, response, listitem, inputtext[])
 
             new shstr[529];
             format(shstr, sizeof(shstr), "You are about to store an item:\nName: %s\nAmount in bag: %d\nPlease enter the amount you want to store:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-            Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+            Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
             shstr, "Input", "Cancel");
         }
     }
@@ -380,7 +380,7 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
     if(isnull(inputtext))
     {
         format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nCannot be left empty!\nPlease enter the amount you want to deposit:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
@@ -388,7 +388,7 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
     if(!IsNumeric(inputtext))
     {
         format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\nNumbers only!\nPlease enter the amount you want to deposit:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
@@ -396,7 +396,7 @@ Dialog:RUSUNVAULT_IN(playerid, response, listitem, inputtext[])
     if(strval(inputtext) < 1 || strval(inputtext) > RusunBrankas[playerid][rusunbrankasQuant])
     {
         format(shstr, sizeof(shstr), "You are about to store the item:\nName: %s\nAmount in bag: %d\namount No valid!\nPlease enter the amount you want to deposit:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_IN, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
@@ -441,7 +441,7 @@ Dialog:RUSUNVAULT_WITHDRAW(playerid, response, listitem, inputtext[])
 
     if(listitem == -1)
     {
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "You haven’t selected an item yet!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "You havenâ€™t selected an item yet!");
     }
 
     new tss[1218];
@@ -458,7 +458,7 @@ Dialog:RUSUNVAULT_WITHDRAW(playerid, response, listitem, inputtext[])
 
             new shstr[529];
             format(shstr, sizeof(shstr), "You are about to take an item:\nName: %s\nAmount in safe: %d\nPlease enter the amount you want to take from the safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-            Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+            Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
             shstr, "Input", "Cancel");
         }
     }
@@ -482,7 +482,7 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
     if(isnull(inputtext))
     {
         format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nAmount in Safe: %d\nCannot be left empty!\nPlease enter the amount you want to take from the safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
@@ -490,7 +490,7 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
     if(!IsNumeric(inputtext))
     {
         format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nAmount in Safe: %d\nNumbers only!\nPlease enter the amount you want to take from the safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }
@@ -498,7 +498,7 @@ Dialog:RUSUNVAULT_OUT(playerid, response, listitem, inputtext[])
     if(strval(inputtext) < 1 || strval(inputtext) > RusunBrankas[playerid][rusunbrankasQuant])
     {
         format(shstr, sizeof(shstr), "You are about to take the item:\nName: %s\nAmount in Safe: %d\namount No valid!\nPlease enter the amount you want to take from the safe:", RusunBrankas[playerid][rusunbrankasTemp], RusunBrankas[playerid][rusunbrankasQuant]);
-        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe",
+        Dialog_Show(playerid, RUSUNVAULT_OUT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe",
         shstr, "Input", "Cancel");
         return 1;
     }

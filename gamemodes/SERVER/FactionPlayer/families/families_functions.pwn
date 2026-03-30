@@ -35,9 +35,10 @@ enum familiesData {
     STREAMER_TAG_AREA:famgarageArea,
     famgarageInt,
     famgarageWorld,
+    famColor[8],
 };
 new FamData[MAX_FAMILIES][familiesData],
-    Iterator:Families<MAX_FAMILIES>;
+    Iterator:Gangs<MAX_FAMILIES>;
 
 enum e_familiesstuffs
 {
@@ -76,7 +77,7 @@ ShowFamiliesWeapon(playerid, famid)
         else 
             format(shstr, sizeof(shstr), "%s"ORANGE"%d\t"ORANGE"%s\t"ORANGE"%d\n", shstr, i, ReturnWeaponName(FamData[famid][famWeapon][i]), FamData[famid][famAmmo][i]);
     }
-    ShowPlayerDialog(playerid, DIALOG_FAMS_WEAPON, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
+    ShowPlayerDialog(playerid, DIALOG_FAMS_WEAPON, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Weapon Chest", shstr, "Select", "Cancel");
     return 1;
 }
 
@@ -89,7 +90,7 @@ GetFamiliesName(playerid)
 
 IsPlayerNearGarageFamily(playerid)
 {
-    foreach(new i : Families) if (IsPlayerInRangeOfPoint(playerid, 2.0, FamData[i][famgaragePos][0], FamData[i][famgaragePos][1], FamData[i][famgaragePos][2]))
+    foreach(new i : Gangs) if (IsPlayerInRangeOfPoint(playerid, 2.0, FamData[i][famgaragePos][0], FamData[i][famgaragePos][1], FamData[i][famgaragePos][2]))
     {
         return i;
     }
@@ -100,7 +101,7 @@ Families_Save(famid)
 {
     new query[2046];
     format(query, sizeof(query), "UPDATE families SET F_Name='%s', F_Leader='%s', F_Money='%d', F_Icon='%d', F_BrankasX='%f', F_BrankasY='%f', F_BrankasZ='%f', F_BosDeskX='%f', F_BosDeskY='%f', F_BosDeskZ='%f', F_ExtPosX='%f', F_ExtPosY='%f', F_ExtPosZ='%f', F_ExtPosA='%f', F_IntPosX='%f', F_IntPosY='%f', F_IntPosZ='%f', F_IntPosA='%f', F_Interior='%d', F_Weapon1='%d', F_Weapon2='%d', F_Weapon3='%d', F_Weapon4='%d', F_Weapon5='%d', F_Ammo1='%d', F_Ammo2='%d', F_Ammo3='%d', F_Ammo4='%d', F_Ammo5='%d', F_RedMoney='%d', \
-    F_GarageX=%f, F_GarageY=%f, F_GarageZ=%f,  F_GarageSpawnX=%f, F_GarageSpawnY=%f, F_GarageSpawnZ=%f, F_GarageSpawnA=%f, F_GarageInterior=%d, F_GarageWorld=%d WHERE F_ID='%d'",
+    F_GarageX=%f, F_GarageY=%f, F_GarageZ=%f,  F_GarageSpawnX=%f, F_GarageSpawnY=%f, F_GarageSpawnZ=%f, F_GarageSpawnA=%f, F_GarageInterior=%d, F_GarageWorld=%d, F_Color='%s' WHERE F_ID='%d'",
     FamData[famid][famName],
     FamData[famid][famLeader],
     FamData[famid][famMoney],
@@ -140,13 +141,14 @@ Families_Save(famid)
     FamData[famid][famgaragespawnPos][3],
     FamData[famid][famgarageInt],
     FamData[famid][famgarageWorld],
+    FamData[famid][famColor],
     famid);
     return mysql_tquery(g_SQL, query);
 }
 
 IsDoorMyFamilie(playerid)
 {
-    foreach(new famid : Families) 
+    foreach(new famid : Gangs) 
     {
         if(IsPlayerInRangeOfPoint(playerid, 2.0, FamData[famid][famExtPos][0], FamData[famid][famExtPos][1], FamData[famid][famExtPos][2])) {
             return famid;
@@ -204,7 +206,7 @@ Families_Refresh(id)
 
         if(FamData[id][famBosDeskPos][0] != 0.0 && FamData[id][famBosDeskPos][1] != 0.0 && FamData[id][famBosDeskPos][2] != 0.0)
         {
-            FamData[id][famBosDeskLabel] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE" Families Desk", -1, FamData[id][famBosDeskPos][0], FamData[id][famBosDeskPos][1], FamData[id][famBosDeskPos][2] + 0.25, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, id, FamData[id][famInterior], -1);
+            FamData[id][famBosDeskLabel] = CreateDynamic3DTextLabel(""YELLOW"[Y]"WHITE" Gangs Desk", -1, FamData[id][famBosDeskPos][0], FamData[id][famBosDeskPos][1], FamData[id][famBosDeskPos][2] + 0.25, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, id, FamData[id][famInterior], -1);
         }
 
         if(FamData[id][famgaragePos][0] != 0.0)
@@ -241,11 +243,12 @@ stock Families_GedelahFiture(playerid, targetid)
         }
     }
     if(!count2) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player doesn't have any items!");
-    Dialog_Show(playerid, FamiliesGeledah, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Search", str, "Select", "Close");
+    Dialog_Show(playerid, FamiliesGeledah, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Search", str, "Select", "Close");
     return 1;
 }
 
-VRRP::OnFamiliesCreated(id)
+forward OnFamiliesCreated(id);
+public OnFamiliesCreated(id)
 {
     Families_Save(id);
     Families_Refresh(id);
@@ -304,25 +307,29 @@ public Families_Load()
             cache_get_value_name_float(i, "F_GarageSpawnA", FamData[fid][famgaragespawnPos][3]);
             cache_get_value_int(i, "F_GarageWorld", FamData[fid][famgarageWorld]);
             cache_get_value_int(i, "F_GarageInterior", FamData[fid][famgarageInt]);
-            
-            Iter_Add(Families, fid); //
+            new colorBuf[8];
+            cache_get_value_name(i, "F_Color", colorBuf);
+            if(strlen(colorBuf) < 1) format(colorBuf, 8, "FF4500");
+            format(FamData[fid][famColor], 8, colorBuf);
+
+            Iter_Add(Gangs, fid); //
             Families_Refresh(fid);
             i++;
         }
-        printf("[Families]: Total number of Families loaded: %d", rows);
+        printf("[Gangs]: Total number of Gangs loaded: %d", rows);
     }
 }
 
-CMD:setfamilies(playerid, params[])
+CMD:setgang(playerid, params[])
 {
     if(CheckAdmin(playerid, 5))
         return PermissionError(playerid);
     
     new otherid, famid, rank;
     if(sscanf(params, "udd", otherid, famid, rank))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setfamilies [playerid/Name] [Family ID] [Rank 1 - 6]");
-    if(!Iter_Contains(Families, famid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Family ID does not exist!");
-    if(famid >= MAX_FAMILIES) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family ID!");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setgang [playerid/Name] [Gang ID] [Rank 1 - 6]");
+    if(!Iter_Contains(Gangs, famid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang ID does not exist!");
+    if(famid >= MAX_FAMILIES) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang ID!");
     if(rank < 1 || rank > 6) return ShowTDN(playerid, NOTIFICATION_ERROR, "Rank cannot be less than 1 or more than 6!");
     if(otherid == INVALID_PLAYER_ID || !IsPlayerConnected(otherid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     if(AccountData[otherid][pFaction] != 0) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a good-side faction!");
@@ -338,27 +345,46 @@ CMD:setfamilies(playerid, params[])
         AccountData[otherid][pFamilyRank] = rank;
     }
 
-    SendClientMessageEx(playerid, -1, ""VERONADOT"You have set %s as a member of Family: %s with Rank: %s", ReturnName(otherid), FamData[famid][famName], GetFamilyRank(rank));
-    SendClientMessageEx(otherid, -1, ""VERONADOT"Admin %s has made you a part of Family: %s with Rank: %s", GetAdminName(playerid), FamData[famid][famName], GetFamilyRank(rank));
+    SendClientMessageEx(playerid, -1, ""VERONADOT"You have set %s as a member of Gang: %s with Rank: %s", ReturnName(otherid), FamData[famid][famName], GetFamilyRank(rank));
+    SendClientMessageEx(otherid, -1, ""VERONADOT"Admin %s has made you a part of Gang: %s with Rank: %s", GetAdminName(playerid), FamData[famid][famName], GetFamilyRank(rank));
     return 1;
 }
 
-CMD:famcreate(playerid, params[])
+CMD:setgangcolor(playerid, params[])
+{
+    if(CheckAdmin(playerid, 5))
+        return PermissionError(playerid);
+
+    new famid, hexcolor[8];
+    if(sscanf(params, "ds[8]", famid, hexcolor))
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/setgangcolor [Gang ID] [HexColor - e.g. FF0000]");
+    if(!Iter_Contains(Gangs, famid))
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang ID does not exist!");
+    if(strlen(hexcolor) < 6 || strlen(hexcolor) > 6)
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Color must be exactly 6 hex characters (e.g. FF0000)!");
+
+    format(FamData[famid][famColor], 8, hexcolor);
+    Families_Save(famid);
+    SendClientMessageEx(playerid, -1, ""VERONADOT"Gang '%s' color set to {%s}#%s"WHITE".", FamData[famid][famName], hexcolor, hexcolor);
+    return 1;
+}
+
+CMD:gangcreate(playerid, params[])
 {
     if(CheckAdmin(playerid, 5))
         return PermissionError(playerid);
     
-    new id = Iter_Free(Families);
-    if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot create any more families!");
+    new id = Iter_Free(Gangs);
+    if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot create any more gangs!");
     new name[50], otherid, query[200];
     if(sscanf(params, "us[50]", otherid, name)) 
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famcreate [playerid/Name] [Family Name]");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangcreate [playerid/Name] [Gang Name]");
     
     if(otherid == INVALID_PLAYER_ID)
         return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
     
     if(AccountData[otherid][pFamily] != -1)
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a family!");
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a gang!");
     
     if(AccountData[otherid][pFaction] != 0)
         return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a Faction!");
@@ -406,9 +432,9 @@ CMD:famcreate(playerid, params[])
         FamData[id][famAmmo][i] = 0;
     }
 
-    Iter_Add(Families, id);
-    SendClientMessageEx(otherid, -1, ""VERONADOT"Admin %s has created Family: %s, and you are the Leader.", GetAdminName(playerid), name);
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" created Family ID: "YELLOW"%d %s"ARWIN1" with "YELLOW"%s"ARWIN1" as its leader.", AccountData[playerid][pAdminname], id, name, AccountData[otherid][pName]);
+    Iter_Add(Gangs, id);
+    SendClientMessageEx(otherid, -1, ""VERONADOT"Admin %s has created Gang: %s, and you are the Leader.", GetAdminName(playerid), name);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" created Gang ID: "YELLOW"%d %s"ARWIN1" with "YELLOW"%s"ARWIN1" as its leader.", AccountData[playerid][pAdminname], id, name, AccountData[otherid][pName]);
 
     new icsr[200];
     mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Family`=%d, `Char_FamilyRank`=6 WHERE `pID`=%d", id, AccountData[otherid][pID]);
@@ -419,7 +445,7 @@ CMD:famcreate(playerid, params[])
 	return 1;
 }
 
-CMD:famedit(playerid, params[])
+CMD:gangedit(playerid, params[])
 {
     static 
         fid,
@@ -432,14 +458,14 @@ CMD:famedit(playerid, params[])
 
     if(sscanf(params, "ds[24]S()[128]", fid, type, string))
     {
-        // ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [name]~n~location, interior, name, leader, safe, money");
-        Syntax(playerid, "/famedit [id] [entity] (location, interior, name, leader, bosdesk, Safe, money, garage, garagespawn)");
+        // ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangedit [id] [name]~n~location, interior, name, leader, safe, money");
+        Syntax(playerid, "/gangedit [id] [entity] (location, interior, name, leader, bosdesk, Safe, money, garage, garagespawn)");
         return 1;
     }
     if(fid < 0 || fid >= MAX_FAMILIES)
         return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Input!");
-    if(!Iter_Contains(Families, fid))
-        return ShowTDN(playerid, NOTIFICATION_ERROR, "Family ID does not exist!");
+    if(!Iter_Contains(Gangs, fid))
+        return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang ID does not exist!");
     
     if(!strcmp(type, "location", true))
     {
@@ -449,7 +475,7 @@ CMD:famedit(playerid, params[])
         Families_Save(fid);
         Families_Refresh(fid);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Exterior Door for Family: %s ID: %d", GetAdminName(playerid), FamData[fid][famName], fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Exterior Door for Gang: %s ID: %d", GetAdminName(playerid), FamData[fid][famName], fid);
     }
     else if(!strcmp(type, "interior", true))
     {
@@ -460,25 +486,25 @@ CMD:famedit(playerid, params[])
         Families_Save(fid);
         Families_Refresh(fid);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Interior Door for Family: %s ID: %d", GetAdminName(playerid), FamData[fid][famName], fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Interior Door for Gang: %s ID: %d", GetAdminName(playerid), FamData[fid][famName], fid);
     }
     else if(!strcmp(type, "name", true))
     {
         new name[50];
 
         if(sscanf(string, "s[50]", name))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [name] [fam name]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangedit [id] [name] [fam name]");
         
         format(FamData[fid][famName], 50, name);
         Families_Save(fid);
         Families_Refresh(fid);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the name of Family ID: %d to %s", GetAdminName(playerid), fid, name);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the name of Gang ID: %d to %s", GetAdminName(playerid), fid, name);
     }
     else if(!strcmp(type, "leader", true))
     {
         if(sscanf(string, "u", otherid))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [leader] [playerid]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangedit [id] [leader] [playerid]");
         
         if(otherid == INVALID_PLAYER_ID || !IsPlayerConnected(otherid))
             return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
@@ -487,7 +513,7 @@ CMD:famedit(playerid, params[])
         Families_Save(fid);
         Families_Refresh(fid);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the Leader of Family: %s to %s", GetAdminName(playerid), FamData[fid][famName], AccountData[otherid][pName]);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has changed the Leader of Gang: %s to %s", GetAdminName(playerid), FamData[fid][famName], AccountData[otherid][pName]);
     }
     else if(!strcmp(type, "Safe", true))
     {
@@ -495,7 +521,7 @@ CMD:famedit(playerid, params[])
 
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the safe for Family ID: %d", GetAdminName(playerid), fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the safe for Gang ID: %d", GetAdminName(playerid), fid);
     }
     else if(!strcmp(type, "bosdesk", true))
     {
@@ -503,32 +529,32 @@ CMD:famedit(playerid, params[])
 
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the boss desk for Family ID: %d", GetAdminName(playerid), fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the boss desk for Gang ID: %d", GetAdminName(playerid), fid);
     }
     else if(!strcmp(type, "icon", true))
     {
         new icon;
 
         if(sscanf(string, "d", icon))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [icon] [icon id]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangedit [id] [icon] [icon id]");
         
         FamData[fid][famIcon] = icon;
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the icon for Family ID: %s to %d", GetAdminName(playerid), FamData[fid][famName], icon);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the icon for Gang ID: %s to %d", GetAdminName(playerid), FamData[fid][famName], icon);
     }
     else if(!strcmp(type, "money", true))
     {
         new money;
 
         if(sscanf(string, "d", money))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famedit [id] [money] [ammount]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangedit [id] [money] [ammount]");
 
         FamData[fid][famMoney] = money;
 
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the money for Family ID: %s to %s", GetAdminName(playerid), FamData[fid][famName], FormatMoney(money));
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the money for Gang ID: %s to %s", GetAdminName(playerid), FamData[fid][famName], FormatMoney(money));
     }
     else if(!strcmp(type, "garage", true))
     {
@@ -543,7 +569,7 @@ CMD:famedit(playerid, params[])
 
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Family Garage for ID: %d", AccountData[playerid][pAdminname], fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Gang Garage for ID: %d", AccountData[playerid][pAdminname], fid);
     }
     else if(!strcmp(type, "garagespawn", true))
     {
@@ -561,7 +587,7 @@ CMD:famedit(playerid, params[])
 
             Families_Save(fid);
             Families_Refresh(fid);
-            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Garage Spawn for Family ID: %d", AccountData[playerid][pAdminname], fid);
+            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Garage Spawn for Gang ID: %d", AccountData[playerid][pAdminname], fid);
         }
         else 
         {
@@ -575,7 +601,7 @@ CMD:famedit(playerid, params[])
 
             Families_Save(fid);
             Families_Refresh(fid);
-            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Garage Spawn for Family ID: %d", AccountData[playerid][pAdminname], fid);
+            SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set the Garage Spawn for Gang ID: %d", AccountData[playerid][pAdminname], fid);
         }
     }
     else if(!strcmp(type, "garagedelete", true))
@@ -588,25 +614,25 @@ CMD:famedit(playerid, params[])
         
         Families_Save(fid);
         Families_Refresh(fid);
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted the Garage for Family ID: %d", AccountData[playerid][pAdminname], fid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted the Garage for Gang ID: %d", AccountData[playerid][pAdminname], fid);
     }
     return 1;
 }
-CMD:gotofamdoor(playerid, params[])
+CMD:gotogangdoor(playerid, params[])
 {
     if(CheckAdmin(playerid, 5))
         return PermissionError(playerid);
     
     new fdid;
     if(sscanf(params, "d", fdid))
-        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotofamdoor [id]");
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gotogangdoor [id]");
     
-    if(fdid == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family ID!");
-    if(!Iter_Contains(Families, fdid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Family ID not found!");
+    if(fdid == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang ID!");
+    if(!Iter_Contains(Gangs, fdid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Gang ID not found!");
     
     if(FamData[fdid][famExtPos][0] == 0.0 && FamData[fdid][famExtPos][1] == 0.0 && FamData[fdid][famExtPos][2] == 0.0)
     {
-        ShowTDN(playerid, NOTIFICATION_ERROR, "That Family does not have an exterior door set!");
+        ShowTDN(playerid, NOTIFICATION_ERROR, "That Gang does not have an exterior door set!");
         return 1;
     }
     else 
@@ -614,7 +640,7 @@ CMD:gotofamdoor(playerid, params[])
         SetPlayerPos(playerid, FamData[fdid][famExtPos][0], FamData[fdid][famExtPos][1], FamData[fdid][famExtPos][2]);
         SetPlayerFacingAngle(playerid, FamData[fdid][famExtPos][3]);
 
-        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" teleported to the door of Family: %s, Family ID: %d", GetAdminName(playerid), FamData[fdid][famName], fdid);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" teleported to the door of Gang: %s, Gang ID: %d", GetAdminName(playerid), FamData[fdid][famName], fdid);
         SetPlayerVirtualWorldEx(playerid, 0);
         SetPlayerInteriorEx(playerid, 0);
         AccountData[playerid][pInFamily] = -1;
@@ -626,14 +652,14 @@ CMD:gotofamdoor(playerid, params[])
     return 1;
 }
 
-CMD:famdelete(playerid, params[])
+CMD:gangdelete(playerid, params[])
 {
     if(CheckAdmin(playerid, 5))
         return PermissionError(playerid);
     
     new fid, query[128];
-    if(sscanf(params, "i", fid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/famdelete [families id]");
-    if(!Iter_Contains(Families, fid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Family ID!");
+    if(sscanf(params, "i", fid)) return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gangdelete [gangs id]");
+    if(!Iter_Contains(Gangs, fid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid Gang ID!");
 
     format(FamData[fid][famName], 50, "N/A");
     format(FamData[fid][famLeader], 50, "N/A");
@@ -676,7 +702,7 @@ CMD:famdelete(playerid, params[])
     FamData[fid][famInterior] = 0;
     FamData[fid][famMoney] = 0;
 
-    Iter_Remove(Families, fid);
+    Iter_Remove(Gangs, fid);
 
     foreach(new i : Player) if (IsPlayerConnected(i) && AccountData[i][pSpawned])
     {
@@ -692,7 +718,65 @@ CMD:famdelete(playerid, params[])
 
     mysql_format(g_SQL, query, sizeof(query), "DELETE FROM families WHERE F_ID ='%d'", fid);
     mysql_tquery(g_SQL, query);
-    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted Family: "YELLOW"%s"GRAY" Family ID: "YELLOW"%d.", GetAdminName(playerid), FamData[fid][famName], fid);
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has deleted Gang: "YELLOW"%s"GRAY" Gang ID: "YELLOW"%d.", GetAdminName(playerid), FamData[fid][famName], fid);
+    return 1;
+}
+
+CMD:removegang(playerid, params[])
+{
+    if(CheckAdmin(playerid, 5))
+        return PermissionError(playerid);
+
+    new otherid;
+    if(!sscanf(params, "u", otherid) && IsPlayerConnected(otherid))
+    {
+        // Online player
+        if(AccountData[otherid][pFamily] == -1)
+            return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not in any gang!");
+
+        new gangName[50], query[128];
+        format(gangName, sizeof(gangName), "%s", FamData[AccountData[otherid][pFamily]][famName]);
+
+        AccountData[otherid][pFamily] = -1;
+        AccountData[otherid][pFamilyRank] = 0;
+        RefreshFactionMap(otherid);
+
+        mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Family`=-1, `Char_FamilyRank`=0 WHERE `pID`=%d", AccountData[otherid][pID]);
+        mysql_tquery(g_SQL, query);
+
+        SendClientMessageEx(otherid, X11_YELLOW, "[AdmCmd] "RED"%s"ARWIN1" has removed you from gang "YELLOW"%s"ARWIN1".", GetAdminName(playerid), gangName);
+        SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has removed "YELLOW"%s(%d)"ARWIN1" from gang "YELLOW"%s"ARWIN1".", GetAdminName(playerid), AccountData[otherid][pName], otherid, gangName);
+        return 1;
+    }
+
+    // Offline player
+    new offname[MAX_PLAYER_NAME];
+    if(sscanf(params, "s[24]", offname))
+        return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/removegang [name/playerid]");
+
+    new query[178];
+    mysql_format(g_SQL, query, sizeof(query), "SELECT `pID`, `Char_Name`, `Char_Family` FROM `player_characters` WHERE `Char_Name`='%s'", offname);
+    mysql_tquery(g_SQL, query, "RemoveGangOffline", "ds", playerid, offname);
+    return 1;
+}
+
+forward RemoveGangOffline(adminid, const name[]);
+public RemoveGangOffline(adminid, const name[])
+{
+    if(!cache_num_rows())
+        return ShowTDN(adminid, NOTIFICATION_ERROR, sprintf("No account found with the name %s!", name));
+
+    new dbID, dbFamid, query[128];
+    cache_get_value_name_int(0, "pID", dbID);
+    cache_get_value_name_int(0, "Char_Family", dbFamid);
+
+    if(dbFamid == -1)
+        return ShowTDN(adminid, NOTIFICATION_ERROR, sprintf("%s is not in any gang!", name));
+
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `player_characters` SET `Char_Family`=-1, `Char_FamilyRank`=0 WHERE `pID`=%d", dbID);
+    mysql_tquery(g_SQL, query);
+
+    SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has removed (offline) "YELLOW"%s"ARWIN1" from their gang.", GetAdminName(adminid), name);
     return 1;
 }
 
@@ -711,8 +795,8 @@ GetFamiliesOnlineCount(famid)
     return onlinecount;
 }
 
-alias:families("famlist")
-CMD:families(playerid, params[])
+alias:gangs("ganglist")
+CMD:gangs(playerid, params[])
 {
     new id, famname[126], famleader[MAX_PLAYER_NAME], famonline, Cache:execute;
     execute = mysql_query(g_SQL, sprintf("SELECT `F_ID`, `F_Name`, `F_Leader` FROM `families` ORDER BY `F_ID` ASC"), true);
@@ -731,10 +815,10 @@ CMD:families(playerid, params[])
 
             format(list, sizeof(list), "%s%d\t%s\t%d\t%s\n", list, id, famname, famonline, famleader);
         }
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay"WHITE" - Fam List", list, "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - Fam List", list, "Close", "");
     }
     else 
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Official Family", "There are currently no official families in the city.", "Close", "");
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Official Gang", "There are currently no official gangs in the city.", "Close", "");
     
     cache_delete(execute);
     return 1;
@@ -778,15 +862,15 @@ hook OnPlayerEnterDynArea(playerid, STREAMER_TAG_AREA:areaid)
         ShowKey(playerid, "Wash Money", "Y");
     }
     
-    foreach(new i : Families) if (areaid == FamData[i][famgarageArea])
+    foreach(new i : Gangs) if (areaid == FamData[i][famgarageArea])
     {
         if(IsPlayerInAnyVehicle(playerid))
         {
-            ShowKey(playerid, "Garage Families", "H");
+            ShowKey(playerid, "Garage Gangs", "H");
         }
         else
         {
-            ShowKey(playerid, "Family Garage", "Y");
+            ShowKey(playerid, "Gang Garage", "Y");
         }
     }
     return 1;
@@ -804,7 +888,7 @@ hook OnPlayerLeaveDynArea(playerid, STREAMER_TAG_AREA:areaid)
         HideShortKey(playerid);
     }
 
-    foreach(new i : Families) if (areaid == FamData[i][famgarageArea])
+    foreach(new i : Gangs) if (areaid == FamData[i][famgarageArea])
     {
         HideShortKey(playerid);
     }
@@ -818,7 +902,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         new gid = IsPlayerNearGarageFamily(playerid);
         if(gid > -1)
         {
-            if(AccountData[playerid][pFamily] != gid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Family!");
+            if(AccountData[playerid][pFamily] != gid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Gang!");
             new carid = -1, bool: found = false;
             if((carid = Vehicle_Nearest2(playerid)) != -1)
             {
@@ -841,7 +925,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         new gid = IsPlayerNearGarageFamily(playerid);
         if(gid > -1)
         {
-            if(AccountData[playerid][pFamily] != gid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Family!");
+            if(AccountData[playerid][pFamily] != gid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this Gang!");
             if(CountPlayerVehicleFamilies(playerid, gid) < 1) return ShowTDN(playerid, NOTIFICATION_WARNING, "You do not have any vehicles stored in this garage!");
             
             new vehid, count = CountPlayerVehicleFamilies(playerid, gid), list[598];
@@ -855,13 +939,13 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 } else format(list, sizeof(list), "%s%d\t%s\t%s\n", list, itt+1, GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]);
             }
             AccountData[playerid][pPark] = gid;
-            ShowPlayerDialog(playerid, DIALOG_FAMGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""MHRP"Mallu Hub Roleplay"WHITE" - %s Garage", FamData[gid][famName]), list, "Select", "Cancel");
+            ShowPlayerDialog(playerid, DIALOG_FAMGARAGE_OUT, DIALOG_STYLE_TABLIST_HEADERS, sprintf(""KCRP"KRYPTON CITY ROLEPLAY"WHITE" - %s Garage", FamData[gid][famName]), list, "Select", "Cancel");
             HideShortKey(playerid);
         }
 
         if(IsPlayerInDynamicArea(playerid, Families_Stuffs[WashRedMoney]))
         {
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
             
             new countpd, countems;
             foreach(new i : Player) if (AccountData[i][IsLoggedIn])
@@ -871,7 +955,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             }
             if(countpd <= 4 && countems <= 2) return ShowTDN(playerid, NOTIFICATION_ERROR, "A minimum of 4 on-duty police officers and 2 on-duty EMS personnel are required!");
 
-            if(AccountData[playerid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You don’t have Red Money!");
+            if(AccountData[playerid][pRedMoney] < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You donâ€™t have Red Money!");
             if(AccountData[playerid][ActivityTime] != 0) return ShowTDN(playerid, NOTIFICATION_WARNING, "You are currently doing something, please wait until the process is complete!");
 
             AccountData[playerid][ActivityTime] = 1;
@@ -885,7 +969,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         if(IsPlayerInDynamicArea(playerid, Families_Stuffs[BlackmarketArea]))
         {
             if(AccountData[playerid][newCitizen]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are a new citizen.");
-            ShowPlayerDialog(playerid, DIALOG_BLACKMARKET, DIALOG_STYLE_TABLIST, ""MHRP"Mallu Hub Roleplay "WHITE"- BlackMarket Store",
+            ShowPlayerDialog(playerid, DIALOG_BLACKMARKET, DIALOG_STYLE_TABLIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- BlackMarket Store",
             "Desert Eagle\t"RED"$80,000\
             \n"GRAY"Shotgun\t"RED"$100,000\
             \nTec 9\t"RED"$145,000\
@@ -915,11 +999,11 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     if(AccountData[playerid][pFamilyRank] >= 4)
                     {
-                        Dialog_Show(playerid, Bosdesk_Family, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Boss Desk", ""WHITE"Invite\n"VERONA_ARWIN"Manage Positions\n"WHITE"Kick\n"WHITE"Check Finances\n"VERONA_ARWIN"Deposit/Withdraw Money", "Select", "Cancel");
+                        Dialog_Show(playerid, Bosdesk_Family, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Boss Desk", ""WHITE"Invite\n"VERONA_ARWIN"Manage Positions\n"WHITE"Kick\n"WHITE"Check Finances\n"VERONA_ARWIN"Deposit/Withdraw Money", "Select", "Cancel");
                     }
                     else ShowTDN(playerid, NOTIFICATION_ERROR, "Your rank is too low!");
                 }
-                else ShowTDN(playerid, NOTIFICATION_ERROR, "Only associated family members can open the safe!");
+                else ShowTDN(playerid, NOTIFICATION_ERROR, "Only associated gang members can open the safe!");
             }
         }
 
@@ -932,12 +1016,12 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 {
                     if(AccountData[playerid][pFamilyRank] < 3) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank of Insider required to access the safe!");
                     
-                    ShowPlayerDialog(playerid, DIALOG_FAMSBRANKAS, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Safe Families",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSBRANKAS, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Safe Gangs",
                     "Red Money Storage\
                     \n"GRAY"Weapon Storage\
                     \nItem Storage", "Select", "Cancel");
                     SetPVarInt(playerid, "FamiliesID", fid);
-                } else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of this Family!");
+                } else ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of this Gang!");
             }
         }
     }
@@ -957,7 +1041,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             new id = ReturnAnyVehicleFamilies(playerid, listitem, AccountData[playerid][pPark]);
             if(id == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You have not selected a vehicle to take out!");
 
-            if(!IsPlayerInRangeOfPoint(playerid, 2.0, FamData[AccountData[playerid][pPark]][famgaragePos][0], FamData[AccountData[playerid][pPark]][famgaragePos][1], FamData[AccountData[playerid][pPark]][famgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near the Family Garage!");
+            if(!IsPlayerInRangeOfPoint(playerid, 2.0, FamData[AccountData[playerid][pPark]][famgaragePos][0], FamData[AccountData[playerid][pPark]][famgaragePos][1], FamData[AccountData[playerid][pPark]][famgaragePos][2])) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not near the Gang Garage!");
             if(PlayerVehicle[id][pVehOwnerID] != AccountData[playerid][pID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "This is not your vehicle!");
             PlayerVehicle[id][pVehParked] = -1;
 			PlayerVehicle[id][pVehHouseGarage] = -1;
@@ -984,14 +1068,14 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_FAMSBRANKAS:
         {
             new famid = AccountData[playerid][pFamily];
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
             if(!response) return 1;
             switch(listitem)
             {
                 case 0: // Money RED
                 {       
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_VAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Red Money Storage",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_VAULT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Red Money Storage",
                     "Check Red Money\
                     \n"GRAY"Deposit\
                     \nWithdraw", "Select", "Cancel");
@@ -1005,7 +1089,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     if(NearPlayerOpenStorage(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "A nearby player is using the safe!");
                     
                     AccountData[playerid][menuShowed] = true;
-                    ShowPlayerDialog(playerid, DIALOG_FAMSVAULT, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Safe",
+                    ShowPlayerDialog(playerid, DIALOG_FAMSVAULT, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Gang Safe",
                     "Store Item\n"GRAY"Retrieve Item", "Select", "Cancel");
                 }
             }
@@ -1013,55 +1097,55 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_FAMSRM_VAULT:
         {
             new famid = AccountData[playerid][pFamily];
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
             if(!response) return 1;
             switch(listitem)
             {
                 case 0: // cek
                 {
                     static frmtmoney[255];
-                    format(frmtmoney, sizeof(frmtmoney), "Currently, the %s Family has\
+                    format(frmtmoney, sizeof(frmtmoney), "Currently, the %s Gang has\
                     \n"RED"%s in red money.", FamData[famid][famName], FormatMoney(FamData[famid][famRedMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Red Money", frmtmoney, "Close", "");
+                    ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Red Money", frmtmoney, "Close", "");
                 }
                 case 1: //
                 {
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                    "Please enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                    "Please enter the amount of red money you want to store in the gang safe:", "Input", "Cancel");
                 }
                 case 2: //
                 {
-                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                    "Please enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                    "Please enter the amount of red money you want to take from the gang safe:", "Input", "Cancel");
                 }
             }
         }
         case DIALOG_FAMSRM_WITHDRAW:
         {
             new famid = AccountData[playerid][pFamily];
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
             if(!response) return 1;
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Cannot be empty!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Cannot be empty!\nPlease enter the amount of red money you want to take from the gang safe:", "Input", "Cancel");
                 return 1;
             }
             
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to take from the gang safe:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > FamData[famid][famRedMoney])
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Invalid amount or not enough red money in the safe!\nPlease enter the amount of red money you want to take from the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_WITHDRAW, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Invalid amount or not enough red money in the safe!\nPlease enter the amount of red money you want to take from the gang safe:", "Input", "Cancel");
                 return 1;
             }
 
@@ -1075,28 +1159,28 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         case DIALOG_FAMSRM_DEPOSIT:
         {
             new famid = AccountData[playerid][pFamily];
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
             if(!response) return 1;
 
             if(isnull(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Cannot be empty!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Cannot be empty!\nPlease enter the amount of red money you want to store in the gang safe:", "Input", "Cancel");
                 return 1;
             }
             
             if(!IsNumeric(inputtext))
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Only numbers can be entered!\nPlease enter the amount of red money you want to store in the gang safe:", "Input", "Cancel");
                 return 1;
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pRedMoney])
             {
-                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Deposit",
-                "Error: Invalid amount or you do not have that much red money!\nPlease enter the amount of red money you want to store in the family safe:", "Input", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMSRM_DEPOSIT, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Deposit",
+                "Error: Invalid amount or you do not have that much red money!\nPlease enter the amount of red money you want to store in the gang safe:", "Input", "Cancel");
                 return 1;
             }
 
@@ -1217,21 +1301,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Cannot be empty!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Only numbers can be entered!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) >= AccountData[targetid][pMoney])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Invalid amount/exceeds the amount the player has!\nAmount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Money", frmxt, "Input", "Cancel");
             }
             new value = strval(inputtext);
 
@@ -1272,21 +1356,21 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Cannot be empty!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
 
             if(!IsNumeric(inputtext))
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Only numbers can be entered!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
 
             if(strval(inputtext) < 1 || strval(inputtext) >= AccountData[targetid][pRedMoney])
             {
                 new frmxt[225];
                 format(frmxt, sizeof(frmxt), ""WHITE"Error: Invalid amount/exceeds the amount the player has!\nAmount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                return ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
             }
             new value = strval(inputtext);
 
@@ -1310,7 +1394,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1) 
             {
                 AccountData[playerid][menuShowed] = false;    
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Family member!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gang member!");
             }
 
             switch(listitem)
@@ -1382,7 +1466,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Family member!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gang member!");
             }
             new famid = AccountData[playerid][pFamily];
             
@@ -1415,7 +1499,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Family member!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gang member!");
             }
             new famid = AccountData[playerid][pFamily];
             
@@ -1479,7 +1563,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Family member!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gang member!");
             }
             
             if(!response)
@@ -1515,7 +1599,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(AccountData[playerid][pFamily] == -1)
             {
                 AccountData[playerid][menuShowed] = false;
-                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Family member!");
+                return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a Gang member!");
             }
             new famid = AccountData[playerid][pFamily];
             
@@ -1576,7 +1660,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             ShowItemBox(playerid, sprintf("Received %dx", quantity), FactionBrankas[playerid][factionBrankasTemp], FactionBrankas[playerid][factionBrankasModel]);
             
             new frmxt[268];
-            format(frmxt, sizeof(frmxt), "Took %d %s from the family safe", quantity, FactionBrankas[playerid][factionBrankasTemp]);
+            format(frmxt, sizeof(frmxt), "Took %d %s from the gang safe", quantity, FactionBrankas[playerid][factionBrankasTemp]);
             AddFamiliesLog(AccountData[playerid][pName], AccountData[playerid][pUCP], frmxt, GetFamiliesName(playerid));
             
             FactionBrankas[playerid][factionBrankasID] = 0;
@@ -1591,8 +1675,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(famid == -1) return false;
 
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have cancelled the selection.");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
 
             mysql_query(g_SQL, sprintf("SELECT * FROM `player_characters` WHERE `Char_Family` = %d ORDER BY `Char_FamilyRank` DESC", famid));
             new rows = cache_num_rows();
@@ -1602,7 +1686,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 cache_get_value_name_int(listitem, "Char_FamilyRank", AccountData[playerid][pTempSQLFamRank]);
                 if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFamMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set your own position!");
                 if(AccountData[playerid][pTempSQLFamRank] >= AccountData[playerid][pFamilyRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot set a position for a rank higher than or equal to yours!");
-                ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position",
+                ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position",
                 "Please select the position to be set (enter numbers only):\n\
                 1. Associate\n\
                 2. Outsider\n\
@@ -1618,8 +1702,8 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(famid == -1) return false;
 
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have cancelled the selection.");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this family!");
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of this gang!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
 
             mysql_query(g_SQL, sprintf("SELECT * FROM `player_characters` WHERE `Char_Family` = %d ORDER BY `Char_FamilyRank` DESC", famid));
             if(cache_num_rows())
@@ -1641,7 +1725,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                         AccountData[i][pFamily] = -1;
                         AccountData[i][pFamilyRank] = 0;
 
-                        ShowTDN(i, NOTIFICATION_WARNING, sprintf("You have been removed from the %s Family.", FamData[famid][famName]));
+                        ShowTDN(i, NOTIFICATION_WARNING, sprintf("You have been removed from the %s Gang.", FamData[famid][famName]));
                     }
                 }
                 mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Family`=-1, `Char_FamilyRank`=0 WHERE `pID`=%d", pidrow);
@@ -1650,7 +1734,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 Name: %s\n\
                 Rank: %s\n\
                 Last Online: %s", fckname, FamiliesRank[fckrank], fcklastlogin);
-                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+                ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
                 kckstr, "Close", "");
             }
         }
@@ -1660,11 +1744,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if(famid == -1) return false;
 
             if(!response) return ShowTDN(playerid, NOTIFICATION_INFO, "You have cancelled the selection.");
-            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of this Family!");
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any Family!");
+            if(AccountData[playerid][pFamily] != famid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not a member of this Gang!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any Gang!");
             if(AccountData[playerid][pFamilyRank] < 5) return ShowTDN(playerid, NOTIFICATION_ERROR, "Minimum rank of Deputy Leader required to access the Boss Desk!");
 
-            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+            if(isnull(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
             "Error: Cannot be empty!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1674,7 +1758,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Leader\n\
             6. Leader", "Set", "Cancel");
 
-            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+            if(!IsNumeric(inputtext)) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
             "Error: Only numbers can be entered!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1684,7 +1768,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             5. Deputy Leader\n\
             6. Leader", "Set", "Cancel");
 
-            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFamilyRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Manage Positions", \
+            if(strval(inputtext) < 1 || strval(inputtext) > AccountData[playerid][pFamilyRank]) return ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Manage Positions", \
             "Error: Cannot be set to a rank lower than 1 or higher than your own!\n\
             Please select the position to be set (enter numbers only):\n\
             1. Associate\n\
@@ -1703,16 +1787,16 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 if(AccountData[i][IsLoggedIn] && AccountData[i][pSpawned] && AccountData[playerid][pTempSQLFamMemberID] == AccountData[i][pID])
                 {
                     AccountData[i][pFamilyRank] = strval(inputtext);
-                    ShowTDN(i, NOTIFICATION_INFO, "Your position in the family has been changed.");
+                    ShowTDN(i, NOTIFICATION_INFO, "Your position in the gang has been changed.");
                 }
             }
 
-            ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully changed the player's family position.");
+            ShowTDN(playerid, NOTIFICATION_SUKSES, "You have successfully changed the player's gang position.");
         }
         case DIALOG_FAMILY_PANEL:
         {
             if(!response) return 1;
-            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any family!");
+            if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any gang!");
             if(IsPlayerInjured(playerid) == 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are injured and cannot use the panel!");
             new targetid = AccountData[playerid][pTarget];
             if(!IsPlayerConnected(targetid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is not connected to the server!");
@@ -1828,7 +1912,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                     
                     new frmxt[225];
                     format(frmxt, sizeof(frmxt), ""WHITE"Amount of red money owned: "RED"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pRedMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_REDMONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Red Money", frmxt, "Input", "Cancel");
                     SetPVarInt(playerid, "TargetFamsID", targetid);
                 }
                 case 10: // take Money
@@ -1837,7 +1921,7 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 
                     new frmxt[225];
                     format(frmxt, sizeof(frmxt), ""WHITE"Amount of money owned: "DARKGREEN"%s"WHITE"\nPlease enter the amount you want to forcibly take:", FormatMoney(AccountData[targetid][pMoney]));
-                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Take Money", frmxt, "Input", "Cancel");
+                    ShowPlayerDialog(playerid, DIALOG_FAMSTAKE_MONEY, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Take Money", frmxt, "Input", "Cancel");
                     SetPVarInt(playerid, "TargetFamsID", targetid);
                 }
                 case 11: // Cek Weapon
@@ -1882,7 +1966,7 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
     if(id == -1) return 0;
 
     if(!response) return 1; //
-    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any Family!");
+    if(AccountData[playerid][pFamily] == -1) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not part of any Gang!");
     if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are injured and cannot do this!");
     switch(listitem)
     {
@@ -1896,8 +1980,8 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
                     ListBosDesk[playerid][count ++] = i;
                 }
             }
-            if(!count) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", "There is no one near you!", "Close", "");
-            Dialog_Show(playerid, FamiliesInvite, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Invite", sstr, "Select", "Cancel");
+            if(!count) return Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite", "There is no one near you!", "Close", "");
+            Dialog_Show(playerid, FamiliesInvite, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Invite", sstr, "Select", "Cancel");
         }
         case 1:// Manage Positions Online / Offline
         {
@@ -1917,12 +2001,12 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
 
                     format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, FamiliesRank[fckrank], fcklastlogin);
                 }
-                ShowPlayerDialog(playerid, DIALOG_FAMILIESSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", shstr, "Select", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMILIESSETRANK, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", shstr, "Select", "Cancel");
             }
             else 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position", "No Family Members!", "Close", "");
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position", "No Gang Members!", "Close", "");
             }
         }
         case 2:// Offline Kick / Online
@@ -1943,25 +2027,25 @@ Dialog:Bosdesk_Family(playerid, response, listitem, inputtext[])
 
                     format(shstr, sizeof(shstr), "%s%s\t%s\t%s\n", shstr, fckname, FamiliesRank[fckrank], fcklastlogin);
                 }
-                ShowPlayerDialog(playerid, DIALOG_FAMILIESKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", shstr, "Kick", "Cancel");
+                ShowPlayerDialog(playerid, DIALOG_FAMILIESKICKMEMBER, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", shstr, "Kick", "Cancel");
             }
             else 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member", "No Family Members!", "Close", "");
+                return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member", "No Gang Members!", "Close", "");
             }
         }
         case 3:// cek keMoneyan
         {
             new sstr[512];
-            format(sstr, sizeof(sstr), "Our family currently has %s\nAnyone who takes money without mutual consent will be punished.", FormatMoney(FamData[id][famMoney]));
-            Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Close", "");
+            format(sstr, sizeof(sstr), "Our gang currently has %s\nAnyone who takes money without mutual consent will be punished.", FormatMoney(FamData[id][famMoney]));
+            Dialog_Show(playerid, ShowOnly, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Gang Finances", sstr, "Close", "");
         }
         case 4:// take or taruh Money
         {
             new sstr[512];
             format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'deposit [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
+            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Gang Finances", sstr, "Input", "Cancel");
         }
     }
     return 1;
@@ -1977,7 +2061,7 @@ Dialog:FamiliesKeMoneyan(playerid, response, listitem, inputtext[])
         {
             new sstr[512];
             format(sstr, sizeof sstr, "Please follow this format:\nUse 'take [amount]' or 'deposit [amount]' to withdraw or deposit money.\nUse without brackets [] in the field below:");
-            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Family Finances", sstr, "Input", "Cancel");
+            Dialog_Show(playerid, FamiliesKeMoneyan, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Gang Finances", sstr, "Input", "Cancel");
         }
 
         if(!strcmp(option, "take", true))
@@ -2012,12 +2096,12 @@ Dialog:FamiliesInvite(playerid, response, listitem, inputtext[])
         if(AccountData[id][pFaction] != 0)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is in another Faction!");
         if(AccountData[id][pFamily] != -1)
-            return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a Family!");
+            return ShowTDN(playerid, NOTIFICATION_ERROR, "That player is already in a Gang!");
         
         AccountData[id][pFamily] = AccountData[playerid][pFamily];
         AccountData[id][pFamilyRank] = 1;
-        ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have made %s a part of the family!", GetRPName(id)));
-        ShowTDN(id, NOTIFICATION_INFO, sprintf("%s has made you a part of their family.", GetRPName(playerid)));
+        ShowTDN(playerid, NOTIFICATION_SUKSES, sprintf("You have made %s a part of the gang!", GetRPName(id)));
+        ShowTDN(id, NOTIFICATION_INFO, sprintf("%s has made you a part of their gang.", GetRPName(playerid)));
         
         new icsr[200];
         mysql_format(g_SQL, icsr, sizeof(icsr), "UPDATE `player_characters` SET `Char_Family`=%d, `Char_FamilyRank`=1 WHERE `pID`=%d", AccountData[playerid][pFamily], AccountData[id][pID]);
@@ -2041,7 +2125,7 @@ Dialog:FamiliesGeledah(playerid, response, listitem, inputtext[])
         if(InventoryData[targetid][listitem][invExists])
         {
             format(str, sizeof(str), "You are about to take an item:\nName: %s\nAmount: %d\nPlease enter the amount you want to take:", name, InventoryData[targetid][listitem][invQuantity]);
-            Dialog_Show(playerid, FamiliesTakeBarang, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Search", str, "Input", "Back");
+            Dialog_Show(playerid, FamiliesTakeBarang, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Search", str, "Input", "Back");
         }
     }
     return 1;
@@ -2265,7 +2349,7 @@ public WashingRedMoney(playerid)
         cache_get_value_name_int(listitem, "Char_FamilyRank", AccountData[playerid][pTempSQLFamRank]);
         if(AccountData[playerid][pID] == AccountData[playerid][pTempSQLFamMemberID]) return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda No dapat mengatur jabatan diri sendiri!");
         if(AccountData[playerid][pTempSQLFamRank] >= AccountData[playerid][pFamilyRank]) return ShowTDN(playerid, NOTIFICATION_ERROR, "No dapat mengatur jabatan pangkat diatasmu!");
-        ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Set Position",
+        ShowPlayerDialog(playerid, DIALOG_RANK_SET_FAMILIES, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Set Position",
         "Please select a position to assign (enter numbers only):\n\
         1. Relasi\n\
         2. Outsider\n\
@@ -2315,7 +2399,7 @@ DialogPages:FamiliesKickMember(playerid, response, listitem, inputtext[])
         Name: %s\n\
         Rank: %s\n\
         Last Online: %s", fckname, FamiliesRank[fckrank], fcklastlogin);
-        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""MHRP"Mallu Hub Roleplay "WHITE"- Kick Member",
+        ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_MSGBOX, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Kick Member",
         kckstr, "Close", "");
     }
     return 1;
@@ -2332,3 +2416,4 @@ public OnBadsideDeposit(playerid)
     FactionBrankas[playerid][factionBrankasQuant] = 0;
     return 1;
 }
+

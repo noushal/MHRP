@@ -545,7 +545,7 @@ DropPlayerItem(playerid, itemid, quantity = 1)
 
 	strunpack(string, InventoryData[playerid][itemid][invItem]);
 
-    if(Inventory_Count(playerid, string) < AccountData[playerid][pAmountInv]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("You don’t have that many %s!", string));
+    if(Inventory_Count(playerid, string) < AccountData[playerid][pAmountInv]) return ShowTDN(playerid, NOTIFICATION_ERROR, sprintf("You donâ€™t have that many %s!", string));
 	GetPlayerPos(playerid, x, y, z);
 	GetPlayerFacingAngle(playerid, angle);
 
@@ -581,11 +581,11 @@ hook OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
 			{
 				if(isnull(inputtext))
 				return format(str, sizeof str, "Item: %s - amount : %dx\n\nPlease enter the amount you want to drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Item", str, "Drop", "Cancel");
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Drop Item", str, "Drop", "Cancel");
 
 				if(strval(inputtext) < 1 || strval(inputtext) > InventoryData[playerid][itemid][invQuantity])
-				return format(str, sizeof str, "ERROR: You don’t have that many items!\n\nItem: %s - amount : %dx\n\nPlease enter the amount you want to drop:", string, InventoryData[playerid][itemid][invQuantity]);
-				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""MHRP"Mallu Hub Roleplay "WHITE"- Drop Item", str, "Drop", "Cancel");
+				return format(str, sizeof str, "ERROR: You donâ€™t have that many items!\n\nItem: %s - amount : %dx\n\nPlease enter the amount you want to drop:", string, InventoryData[playerid][itemid][invQuantity]);
+				ShowPlayerDialog(playerid, DialogDropItem, DIALOG_STYLE_INPUT, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Drop Item", str, "Drop", "Cancel");
 
 				DropPlayerItem(playerid, itemid, strval(inputtext));
 			}
@@ -641,7 +641,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                 }
                 else ShowTDN(playerid, NOTIFICATION_ERROR, "Your inventory is full!");
             }
-            else ShowPlayerDialog(playerid, DIALOG_ITEM_PICKUP, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Pickup Item", shstr, "take", "Cancel");
+            else ShowPlayerDialog(playerid, DIALOG_ITEM_PICKUP, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Pickup Item", shstr, "take", "Cancel");
         }
     }
 	return 1;

@@ -167,7 +167,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             if(IsPlayerInjured(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are unconscious!");
             if(AccountData[playerid][pJob] != JOB_TAILOR) return false;
 
-            Dialog_Show(playerid, DialogOlahTailor, DIALOG_STYLE_TABLIST_HEADERS, "Process Material -"MHRP" Mallu Hub Roleplay",
+            Dialog_Show(playerid, DialogOlahTailor, DIALOG_STYLE_TABLIST_HEADERS, "Process Material -"KCRP" KRYPTON CITY ROLEPLAY",
             "Material\tRequirement\
             \nCloth\t1 Thread\
             \n"LIGHTGREY"Clothes\t1 Cloth", "Process", "Cancel");

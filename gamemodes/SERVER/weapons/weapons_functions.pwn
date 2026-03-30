@@ -1,32 +1,7 @@
-//Weapon Attach
-enum weaponSettings
-{
-    Float:Position[6],
-    Bone,
-    Hidden
-}
-new WeaponSettings[MAX_PLAYERS][17][weaponSettings], WeaponTick[MAX_PLAYERS], EditingWeapon[MAX_PLAYERS];
- 
-GetWeaponObjectSlot(weaponid)
-{
-    new objectslot;
- 
-    switch (weaponid)
-    {
-        case 22..24: objectslot = 4;	// Handguns
-        case 25..27: objectslot = 5;	// Shotguns
-        case 28, 29, 32: objectslot = 6;	//Sub-Machineguns
-        case 30, 31: objectslot = 7;	//Machineguns
-        case 33, 34: objectslot = 8;	//Rifles
-        //case 35..38: objectslot = 9; //Heavy Weapons
-    }
-    return objectslot;
-}
- 
-GetWeaponModel(weaponid) //Will only return the model of wearable weapons (22-38)
+	
+GetWeaponModel(weaponid)
 {
     new model;
-   
     switch(weaponid)
     {
         case 22..29: model = 324 + weaponid;
@@ -37,25 +12,7 @@ GetWeaponModel(weaponid) //Will only return the model of wearable weapons (22-38
     }
     return model;
 }
- 
-PlayerHasWeapon(playerid, weaponid)
-{
-    new weapon, ammo;
- 
-    for (new i; i < 13; i++)
-    {
-        GetPlayerWeaponData(playerid, i, weapon, ammo);
-        if (weapon == weaponid && ammo) return 1;
-    }
-    return 0;
-}
- 
-IsWeaponWearable(weaponid)
-    return (weaponid >= 22 && weaponid <= 38);
- 
-IsWeaponHideable(weaponid)
-    return (weaponid >= 22 && weaponid <= 24 || weaponid == 28 || weaponid == 32);
-	
+
 //Drop Weapon
 #define MAX_DROP_WEAPON 5000
 enum droppedweapons {
@@ -137,33 +94,6 @@ PickupWeapon(playerid, itemid)
     return 1;
 }
 	
-//Weapon Attach System
-forward OnWeaponsLoaded(playerid);
-public OnWeaponsLoaded(playerid)
-{
-    new rows, weaponid, index;
-   
-    cache_get_row_count(rows);
-   
-    for (new i; i < rows; i++)
-    {
-        cache_get_value_name_int(i, "WeaponID", weaponid);
-        index = weaponid - 22;
-       
-        cache_get_value_name_float(i, "PosX", WeaponSettings[playerid][index][Position][0]);
-        cache_get_value_name_float(i, "PosY", WeaponSettings[playerid][index][Position][1]);
-        cache_get_value_name_float(i, "PosZ", WeaponSettings[playerid][index][Position][2]);
-       
-        cache_get_value_name_float(i, "RotX", WeaponSettings[playerid][index][Position][3]);
-        cache_get_value_name_float(i, "RotY", WeaponSettings[playerid][index][Position][4]);
-        cache_get_value_name_float(i, "RotZ", WeaponSettings[playerid][index][Position][5]);
-       
-        cache_get_value_name_int(i, "Bone", WeaponSettings[playerid][index][Bone]);
-        cache_get_value_name_int(i, "Hidden", WeaponSettings[playerid][index][Hidden]);
-    }
-}
-
-//Weapon Attach System
 alias:weapon("gun")
 CMD:weapon(playerid, params[])
 {
@@ -172,79 +102,9 @@ CMD:weapon(playerid, params[])
 	
 	new name[20], give[128];
 	if(sscanf(params, "s[20]S()[128]", name, give))
-		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gun [name]~n~ give, drop, pickup, pos, bone, hide");
+		return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/gun [name]~n~ give, drop, pickup");
 
-	if(!strcmp(name, "pos", true))
-	{
-		if (!weaponid) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not holding a weapon!");
-		if(!IsWeaponWearable(weaponid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "This weapon cannot be edited!");
-		if(EditingWeapon[playerid]) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are already in edit mode!");
-		if(IsPlayerInEvent(playerid)) return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently in an event!");
-
-		new index = weaponid - 22;
-		SetPlayerArmedWeapon(playerid, 0);
-		SetPlayerAttachedObject(playerid, GetWeaponObjectSlot(weaponid), GetWeaponModel(weaponid), WeaponSettings[playerid][index][Bone], WeaponSettings[playerid][index][Position][0], WeaponSettings[playerid][index][Position][1], WeaponSettings[playerid][index][Position][2], WeaponSettings[playerid][index][Position][3], WeaponSettings[playerid][index][Position][4], WeaponSettings[playerid][index][Position][5], 1.0, 1.0, 1.0);
-		EditAttachedObject(playerid, GetWeaponObjectSlot(weaponid));
-	   
-		EditingWeapon[playerid] = weaponid;
-	}
-	else if (!strcmp(name, "bone", true))
-	{
-		if (!weaponid)
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not holding a weapon!");
-
-		if (!IsWeaponWearable(weaponid))
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "This weapon cannot be edited.");
-			
-		if (EditingWeapon[playerid])
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are already in edit mode!");
-
-		if(IsPlayerInEvent(playerid)) 
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently in an event!");
-
-		ShowPlayerDialog(playerid, DIALOG_EDITBONE, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Bone", "Spine\nHead\nLeft upper arm\nRight upper arm\nLeft hand\nRight hand\nLeft thigh\nRight thigh\nLeft foot\nRight foot\nRight calf\nLeft calf\nLeft forearm\nRight forearm\nLeft shoulder\nRight shoulder\nNeck\nJaw", "Choose", "Cancel");
-		EditingWeapon[playerid] = weaponid;
-	}
-	else if (!strcmp(name, "hide", true))
-	{
-		if (!weaponid)
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not holding a weapon!");
-
-		if (!IsWeaponWearable(weaponid))
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "This weapon cannot be edited.");
-			
-		if (EditingWeapon[playerid])
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You cannot hide a weapon while you are editing it.");
-
-		if (!IsWeaponHideable(weaponid))
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "This weapon cannot be hidden.");
-
-		if(IsPlayerInEvent(playerid)) 
-			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are currently in an event!");
-
-		new index = weaponid - 22, weaponname[18], string[150];
-
-		GetWeaponName(weaponid, weaponname, sizeof(weaponname));
-	   
-		if (WeaponSettings[playerid][index][Hidden])
-		{
-			format(string, sizeof(string), "You have set your %s to show.", weaponname);
-			WeaponSettings[playerid][index][Hidden] = false;
-		}
-		else
-		{
-			if (IsPlayerAttachedObjectSlotUsed(playerid, GetWeaponObjectSlot(weaponid)))
-				RemovePlayerAttachedObject(playerid, GetWeaponObjectSlot(weaponid));
-
-			format(string, sizeof(string), "You have set your %s not to show.", weaponname);
-			WeaponSettings[playerid][index][Hidden] = true;
-		}
-		SendClientMessage(playerid, -1, string);
-	   
-		mysql_format(g_SQL, string, sizeof(string), "INSERT INTO weaponsettings (Owner, WeaponID, Hidden) VALUES ('%d', %d, %d) ON DUPLICATE KEY UPDATE Hidden = VALUES(Hidden)", AccountData[playerid][pID], weaponid, WeaponSettings[playerid][index][Hidden]);
-		mysql_tquery(g_SQL, string);
-	}
-	else if(!strcmp(name, "give", true))
+	if(!strcmp(name, "give", true))
 	{
 		if (!weaponid)
 			return ShowTDN(playerid, NOTIFICATION_ERROR, "You are not holding a weapon!");

@@ -1540,7 +1540,7 @@ public OpenInventory(playerid)
     if(count)
     {
         AccountData[playerid][pStorageSelect] = 0;
-        ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Inventory", shstr, "Select", "Cancel");
+        ShowPlayerDialog(playerid, DIALOG_INVENTORY, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Inventory", shstr, "Select", "Cancel");
         return 1;
     }
     ShowTDN(playerid, NOTIFICATION_ERROR, "You do not have any items in your inventory!");
@@ -2418,7 +2418,7 @@ CMD:itemlist(playerid, params[])
             format(string, sizeof(string), "%s%s\n", string, g_aInventoryItems[i][e_InventoryItem]);
         }
     }
-    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""MHRP"Mallu Hub Roleplay "WHITE"- Item Name", string, "Select", "Cancel");
+    return ShowPlayerDialog(playerid, DIALOG_UNUSED, DIALOG_STYLE_LIST, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Item Name", string, "Select", "Cancel");
 }
 
 forward LoadPlayerInventory(playerid);

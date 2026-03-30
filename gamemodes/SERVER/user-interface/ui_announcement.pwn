@@ -144,31 +144,35 @@ function tickAnnouncement(playerid) {
     forex(i, 13) PlayerTextDrawHide(playerid, ANNOUNCEMENT[playerid][i]);
    	for(new x = 0; x < 3; x ++)
 	{
-		PlayerTextDrawShow(playerid, MHRPTD[playerid][x]);
+		PlayerTextDrawShow(playerid, KCRPTD[playerid][x]);
 	}
 	return 1;
 }
 
+stock ShowServerAnnouncement(const teks[])
+{
+    foreach(new i : Player) if(AccountData[i][pSpawned])
+    {
+        forex(ii, 13) PlayerTextDrawShow(i, ANNOUNCEMENT[i][ii]);
+        for(new x = 0; x < 3; x++)
+            PlayerTextDrawHide(i, KCRPTD[i][x]);
+        PlayerTextDrawSetString(i, ANNOUNCEMENT[i][2], teks);
+        SetTimerEx("tickAnnouncement", 5000, false, "i", i);
+    }
+}
+
 CMD:ann(playerid, params[])
 {
-	if(AccountData[playerid][pAdmin] < 2) 
+	if(AccountData[playerid][pAdmin] < 2)
 		return PermissionError(playerid);
 
     new teks[250];
     if(sscanf(params, "s[250]", teks))
     {
-        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/ann [text]"); // Already in English
+        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/ann [text]");
         return 1;
-    }		
+    }
     if(strlen(teks) < 1) return ShowTDN(playerid, NOTIFICATION_ERROR, "Text is too short.");
-    foreach(new i : Player) if(AccountData[i][pSpawned]) {
-        forex(ii, 13) PlayerTextDrawShow(i, ANNOUNCEMENT[i][ii]);
-        for(new x = 0; x < 3; x ++)
-		{
-			PlayerTextDrawHide(playerid, MHRPTD[playerid][x]);
-		}
-        PlayerTextDrawSetString(i, ANNOUNCEMENT[i][2], teks);	
-        SetTimerEx("tickAnnouncement", 5000, false, "i", i);	
-    }	
+    ShowServerAnnouncement(teks);
 	return 1;
 }

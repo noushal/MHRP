@@ -25,7 +25,7 @@ new Float:GatePosition[MAX_PLAYERS][3],
 GateSave(id)
 {
     new query[2012];
-    mysql_format(g_SQL, query, sizeof(query), "UPDATE `gate` SET `Model`=%d, `Faction`=%d, `Family`=%d, `Owner`=%d, `Speed`=%f, `cX`=%f, `cY`=%f, `cZ`=%f, `cRX`=%f, `cRY`=%f, `cRZ`=%f,\
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `gate` SET `Model`=%d, `Faction`=%d, `Gang`=%d, `Owner`=%d, `Speed`=%f, `cX`=%f, `cY`=%f, `cZ`=%f, `cRX`=%f, `cRY`=%f, `cRZ`=%f,\
     `oX`=%f, `oY`=%f, `oZ`=%f, `oRX`=%f, `oRY`=%f, `oRZ`=%f WHERE `ID`=%d", GateData[id][gateModel], GateData[id][gateFaction], GateData[id][gateFamily], GateData[id][gateOwnerID], GateData[id][gateSpeed], GateData[id][gateclosePos][0], GateData[id][gateclosePos][1], GateData[id][gateclosePos][2], GateData[id][gatecloseRot][0], GateData[id][gatecloseRot][1], GateData[id][gatecloseRot][2],
     GateData[id][gateopenPos][0], GateData[id][gateopenPos][1], GateData[id][gateopenPos][2], GateData[id][gateopenRot][0], GateData[id][gateopenRot][1], GateData[id][gateopenRot][2], id);
     mysql_tquery(g_SQL, query);
@@ -63,7 +63,7 @@ public LoadGate()
             cache_get_value_name_int(x, "ID", id);
             cache_get_value_name_int(x, "Model", GateData[id][gateModel]);
             cache_get_value_name_int(x, "Faction", GateData[id][gateFaction]);
-            cache_get_value_name_int(x, "Family", GateData[id][gateFamily]);
+            cache_get_value_name_int(x, "Gang", GateData[id][gateFamily]);
             cache_get_value_name_int(x, "Owner", GateData[id][gateOwnerID]);
             
             cache_get_value_name_float(x, "Speed", GateData[id][gateSpeed]);
@@ -167,7 +167,7 @@ CMD:editgate(playerid, params[])
 
     if(sscanf(params, "ds[24]S()[125]", id, option, nextParams))
     {
-        Syntax(playerid, "/editgate [id] [name] (model, faction, family, owner, close, open, speed, password)");
+        Syntax(playerid, "/editgate [id] [name] (model, faction, gang, owner, close, open, speed, password)");
         return 1;
     }
     if(id < 0 || id >= MAX_DYNAMIC_GATE) return Error(playerid, "Invalid Gate ID!");
@@ -193,15 +193,15 @@ CMD:editgate(playerid, params[])
         GateSave(id);
         Info(playerid, "You have set Dynamic Gate ID %d for Faction ID %d", id, fid);
     }
-    else if(!strcmp(option, "family", true))
+    else if(!strcmp(option, "gang", true))
     {
         new fid;
-        if(sscanf(nextParams, "d", fid)) return Syntax(playerid, "/editgate [id] [faction] [family id]");
+        if(sscanf(nextParams, "d", fid)) return Syntax(playerid, "/editgate [id] [faction] [gang id]");
         if(fid < -1) return Error(playerid, "Invalid Faction ID!");
 
         GateData[id][gateFamily] = fid;
         GateSave(id);
-        Info(playerid, "You have set Dynamic Gate ID %d for Family ID %d", id, fid);
+        Info(playerid, "You have set Dynamic Gate ID %d for Gang ID %d", id, fid);
     }
     else if(!strcmp(option, "owner", true))
     {
@@ -280,7 +280,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
                     }
                     if(GateData[id][gateFamily] > -1)
                     {
-                        if(GateData[id][gateFamily] != AccountData[playerid][pFamily]) return Error(playerid, "This gate is for members of a specific Family only!");
+                        if(GateData[id][gateFamily] != AccountData[playerid][pFamily]) return Error(playerid, "This gate is for members of a specific Gang only!");
                     }
                     if(GateData[id][gateOwnerID] > -1)
                     {

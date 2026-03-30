@@ -13,7 +13,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
             {
                 AccountData[playerid][pTempValue2] = -1;
 
-                Dialog_Show(playerid, "CardealerCatalog", DIALOG_STYLE_LIST, ""MHRP"MHRP "WHITE"- Cardealer",
+                Dialog_Show(playerid, "CardealerCatalog", DIALOG_STYLE_LIST, ""KCRP"KCRP "WHITE"- Cardealer",
                 "Light Truck & Vans\n\
                 "GRAY"Heavy Truck\n\
                 SUV & Wagon\n\

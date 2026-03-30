@@ -43,7 +43,7 @@ new DoorData[MAX_DOOR][ddoor],
 Doors_Save(id)
 {
 	new dquery[2048];
-	mysql_format(g_SQL, dquery, sizeof(dquery), "UPDATE doors SET name='%s', password='%s', icon='%d', locked='%d', admin='%d', owner='%d', vip='%d', faction='%d', family='%d', garage='%d', custom='%d', extvw='%d', extint='%d', extposx='%f', extposy='%f', extposz='%f', extposa='%f', intvw='%d', intint='%d', intposx='%f', intposy='%f', intposz='%f', intposa='%f', mapicon='%d' WHERE ID='%d'",
+	mysql_format(g_SQL, dquery, sizeof(dquery), "UPDATE doors SET name='%s', password='%s', icon='%d', locked='%d', admin='%d', owner='%d', vip='%d', faction='%d', gang='%d', garage='%d', custom='%d', extvw='%d', extint='%d', extposx='%f', extposy='%f', extposz='%f', extposa='%f', intvw='%d', intint='%d', intposx='%f', intposy='%f', intposz='%f', intposa='%f', mapicon='%d' WHERE ID='%d'",
 	DoorData[id][dName], DoorData[id][dPass], DoorData[id][dIcon], DoorData[id][dLocked], DoorData[id][dAdmin], DoorData[id][dOwner], DoorData[id][dVip], DoorData[id][dFaction], DoorData[id][dFamily], DoorData[id][dGarage], DoorData[id][dCustom], DoorData[id][dExtvw], DoorData[id][dExtint], DoorData[id][dExtposX], DoorData[id][dExtposY], DoorData[id][dExtposZ], DoorData[id][dExtposA], DoorData[id][dIntvw], DoorData[id][dIntint],
 	DoorData[id][dIntposX], DoorData[id][dIntposY], DoorData[id][dIntposZ], DoorData[id][dIntposA], DoorData[id][dMapIcon], id);
 	mysql_tquery(g_SQL, dquery);
@@ -113,7 +113,7 @@ Doors_Updatelabel(id)
 
 /*LoadDoors()
 {
-	mysql_tquery(D_SQL, "SELECT ID,name,password,icon,locked,admin,vip,faction,family,custom,extvw,extint,extposx,extposy,extposz,extposa,intvw,intint,intposx,intposy,intposz,intposa FROM doors ORDER BY ID", "LoadDoorsData");
+	mysql_tquery(D_SQL, "SELECT ID,name,password,icon,locked,admin,vip,faction,gang,custom,extvw,extint,extposx,extposy,extposz,extposa,intvw,intint,intposx,intposy,intposz,intposa FROM doors ORDER BY ID", "LoadDoorsData");
 }*/
 
 function OnDoorsCreated(playerid, id)
@@ -145,7 +145,7 @@ public LoadDoors()
 			cache_get_value_name_int(i, "owner", DoorData[did][dOwner]);
 		    cache_get_value_name_int(i, "vip", DoorData[did][dVip]);
 		    cache_get_value_name_int(i, "faction", DoorData[did][dFaction]);
-		    cache_get_value_name_int(i, "family", DoorData[did][dFamily]);
+		    cache_get_value_name_int(i, "gang", DoorData[did][dFamily]);
 			cache_get_value_name_int(i, "garage", DoorData[did][dGarage]);
 		    cache_get_value_name_int(i, "custom", DoorData[did][dCustom]);
 		    cache_get_value_name_int(i, "extvw", DoorData[did][dExtvw]);
@@ -261,7 +261,7 @@ CMD:createdoor(playerid, params[])
 	{
 		format(shstr, sizeof(shstr), "%s#%d\t%s\n", shstr, i, DoorData[i][dName]);
 	}
-	Dialog_Show(playerid, DIALOG_GOTO_DOOR, DIALOG_STYLE_TABLIST_HEADERS, ""MHRP"Mallu Hub Roleplay "WHITE"- Dynamic Door", shstr, "Select", "Cancel");
+	Dialog_Show(playerid, DIALOG_GOTO_DOOR, DIALOG_STYLE_TABLIST_HEADERS, ""KCRP"KRYPTON CITY ROLEPLAY "WHITE"- Dynamic Door", shstr, "Select", "Cancel");
 	return 1;
 }
 
@@ -316,7 +316,7 @@ CMD:editdoor(playerid, params[])
 
     if(sscanf(params, "ds[24]S()[128]", did, type, string))
     {
-        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [name]~n~location, interior, password, name,~n~ locked, pickup, admin, vip, faction, family, custom, virtual, iconmap");
+        ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [name]~n~location, interior, password, name,~n~ locked, pickup, admin, vip, faction, gang, custom, virtual, iconmap");
         return 1;
     }
     if((did < 0 || did >= MAX_DOOR))
@@ -511,21 +511,21 @@ CMD:editdoor(playerid, params[])
 
 		SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set Door ID: %d for Faction ID: %d.", GetAdminName(playerid), did, fid);
     }
-	else if(!strcmp(type, "family", true))
+	else if(!strcmp(type, "gang", true))
     {
         new fid;
 
         if(sscanf(string, "d", fid))
-            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [family] [family id]");
+            return ShowTDN(playerid, NOTIFICATION_SYNTAX, "/editdoor [id] [gang] [gang id]");
 
         if(fid < -1 || fid > 9)
-            return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use -1 - 9 for family id.");
+            return ShowTDN(playerid, NOTIFICATION_ERROR, "Invalid value. Use -1 - 9 for gang id.");
 
         DoorData[did][dFamily] = fid;
         Doors_Save(did);
 		Doors_Updatelabel(did);
 
-		SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set Door ID: %d for Families ID: %d.", GetAdminName(playerid), did, fid);
+		SendStaffMessage(X11_YELLOW, ""RED"%s"ARWIN1" has set Door ID: %d for Gangs ID: %d.", GetAdminName(playerid), did, fid);
     }
 	else if(!strcmp(type, "garage", true))
 	{
@@ -639,7 +639,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 				if(DoorData[did][dFamily] > -1)
 				{
 					if(DoorData[did][dFamily] != AccountData[playerid][pFamily] || AccountData[playerid][pFamily] == -1)
-						return ShowTDN(playerid, NOTIFICATION_ERROR, "This door is specifically for members of a certain Family!");
+						return ShowTDN(playerid, NOTIFICATION_ERROR, "This door is specifically for members of a certain Gang!");
 				}
 				
 				if(DoorData[did][dVip] > AccountData[playerid][pVip])
@@ -734,7 +734,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 						if(DoorData[did][dFamily] > 0)
 						{
 							if(DoorData[did][dFamily] != AccountData[playerid][pFamily])
-								return ShowTDN(playerid, NOTIFICATION_ERROR, "This door is for family members only.");
+								return ShowTDN(playerid, NOTIFICATION_ERROR, "This door is for gang members only.");
 						}
 						
 						if(DoorData[did][dVip] > AccountData[playerid][pVip])
@@ -833,3 +833,4 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 	}
 	return 1;
 }
+

@@ -221,7 +221,7 @@ CMD:event(playerid, params[])
 		if(GetPVarInt(playerid, "EventTDM")) {
 			DialogTDMShow(playerid);
 		}
-        else Dialog_Show(playerid, eventType, DIALOG_STYLE_LIST, ""MHRP"MHRP Roleplay "WHITE"- Event Type", "Team Deathmatch\n"GRAY"Jetpack Race\nDeathMatch", "Select", "Cancel");
+        else Dialog_Show(playerid, eventType, DIALOG_STYLE_LIST, ""KCRP"KCRP Roleplay "WHITE"- Event Type", "Team Deathmatch\n"GRAY"Jetpack Race\nDeathMatch", "Select", "Cancel");
 	}
 	else if(!strcmp(option, "end")) {
 		if(CheckAdmin(playerid, 4))

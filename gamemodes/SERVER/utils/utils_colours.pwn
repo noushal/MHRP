@@ -66,7 +66,7 @@
 #define REACTIONS   "{FD4141}"
 #define COLOR_GPS	"{9AD0EC}"
 
-#define MHRP		"{840091}"
+#define KCRP		"{840091}"
 #define VERONA		"{840091}"
 #define VTWITTER	"{0599fb}"
 #define VERONADOT	"{FFFF00}[!] {FFFFFF}"
